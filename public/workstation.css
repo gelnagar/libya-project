@@ -706,3 +706,5 @@ html[data-theme] .tip { flex-direction: column; align-items: stretch; }
 html[data-theme] .tip p { margin: 0; }
 html[data-theme] .tip .tip-note { line-height: 1.45; }
 html[data-theme] .tip #tip-ok { align-self: flex-end; }
+/* profile and present-day markers: the drawing takes the marker colour, so it is never white on the white panel background */
+html[data-theme] .osm-ic svg { fill: var(--c); }

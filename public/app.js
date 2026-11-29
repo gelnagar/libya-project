@@ -102,14 +102,16 @@
   /* Light and Dark are OpenStreetMap tiles with a grey or night filter (see .tiles-light / .tiles-dark in index.html).
      CARTO's grey maps now show an "API key required" watermark, Esri's were unreliable, and OSM needs no key. */
   var OSM_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  // keepBuffer: rows of tiles kept and loaded beyond the edge of the view, so panning shows map instead of grey (Leaflet default 2)
+  var TILE_OPT = { keepBuffer: 6, updateWhenIdle: false };
   var BASEMAPS = {
-    light: { name: 'Light', note: 'Neutral', layers: [L.tileLayer(OSM_URL, { maxZoom: 19, className: 'tiles-light', attribution: OSM_ATTR })] },
-    dark: { name: 'Dark', note: 'Low light', layers: [L.tileLayer(OSM_URL, { maxZoom: 19, className: 'tiles-dark', attribution: OSM_ATTR })] },
+    light: { name: 'Light', note: 'Neutral', layers: [L.tileLayer(OSM_URL, L.extend({ maxZoom: 19, className: 'tiles-light', attribution: OSM_ATTR }, TILE_OPT))] },
+    dark: { name: 'Dark', note: 'Low light', layers: [L.tileLayer(OSM_URL, L.extend({ maxZoom: 19, className: 'tiles-dark', attribution: OSM_ATTR }, TILE_OPT))] },
     satellite: { name: 'Satellite', note: 'Aerial imagery', layers: [
-      L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }),
+      L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', L.extend({ maxNativeZoom: 18, maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }, TILE_OPT)),
       L.tileLayer(ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 19 })
     ] },
-    street: { name: 'Streets', note: 'Road network', layers: [L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: OSM_ATTR })] },
+    street: { name: 'Streets', note: 'Road network', layers: [L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', L.extend({ maxZoom: 19, attribution: OSM_ATTR }, TILE_OPT))] },
     terrain: { name: 'Terrain', note: 'Relief', layers: [L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { subdomains: 'abc', maxNativeZoom: 17, maxZoom: 19, attribution: OSM_ATTR + ', SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a>' })] }
   };
   var currentBase = null;
@@ -940,7 +942,7 @@
         });
       });
       if (!loading && tooFar.length) status('Zoom in to see ' + tooFar.join(', ') + '.', 3500);
-    }, now === true ? 0 : 500);
+    }, now === true ? 0 : 120);
   }
   map.on('moveend', function () { refreshOSM(); });
   /* ---------- buildings: loaded in ~1 km squares, drawn as each arrives ---------- */

@@ -708,3 +708,9 @@ html[data-theme] .tip .tip-note { line-height: 1.45; }
 html[data-theme] .tip #tip-ok { align-self: flex-end; }
 /* profile and present-day markers: the drawing takes the marker colour, so it is never white on the white panel background */
 html[data-theme] .osm-ic svg { fill: var(--c); }
+html[data-theme] .ws-legend-prof { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 4px; }
+html[data-theme] .ws-legend-prof .osm-ic { display: grid; place-items: center; width: 14px; height: 14px; }
+html[data-theme] .ws-legend-prof .osm-ic svg { width: 10px; height: 10px; }
+/* miscellaneous marker: solid grey tile with white dots, so it never reads as an empty square */
+html[data-theme] .osm-ic.prof.misc { background: var(--c); border-color: var(--c); }
+html[data-theme] .osm-ic.prof.misc svg { fill: #fff; }

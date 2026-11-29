@@ -284,6 +284,10 @@
     var keys = Object.keys(LAYERS).filter(function (k) { return counts[k]; });
     legendBox.appendChild(h('ul', {}, keys.length ? keys.map(function (k) { return h('li', {}, [h('span', { class: 'g-shp', html: A.shapeSvg(LAYERS[k].shape, LAYERS[k].color) }), h('span', { text: LAYERS[k].label.replace(/^Gaddafi's residences & seats/, 'Seats') }), h('span', { class: 'n', text: String(counts[k]) })]); })
       : [h('li', { text: 'Nothing shown' })]));
+    // researched buildings and places drawn as square markers (shown from city zoom)
+    if (A.profIcons) legendBox.appendChild(h('ul', { class: 'ws-legend-prof' }, A.profIcons().map(function (p) {
+      return h('li', {}, [h('span', { class: 'glyph', html: '<span class="osm-ic prof' + (p[3] ? ' misc' : '') + '" style="--c:' + p[2] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + p[1] + '</svg></span>' }), h('span', { text: p[0] })]);
+    })));
   }
   var North = L.Control.extend({ options: { position: 'topright' }, onAdd: function () { return h('div', { class: 'ws-north leaflet-control', title: 'North is up', html: '<div><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M5 0 10 12 5 9 0 12z"/></svg>N</div>' }); } });
   new North().addTo(map);

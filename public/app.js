@@ -1489,7 +1489,18 @@
 
   /* researched landmarks and buildings: one marker each, opening the full profile */
   var milCount = 0, wpnGroup = L.layerGroup(), profGroup = L.layerGroup(), profOn = store.get('prof', true), milGroup = L.layerGroup(), milOn = store.get('milprof', true);
-  var PROF_SVG = '<path d="M12 2 2 7v2h20V7zM4 11v8H2v3h20v-3h-2v-8h-3v8h-2v-8h-4v8H9v-8z"/>';
+  var PROF_SVG = '<path d="M12 2 2 7v2h20V7zM4 11v8H2v3h20v-3h-2v-8h-3v8h-2v-8h-4v8H9v-8z"/>';   // government building
+  var PRISON_SVG = '<path fill-rule="evenodd" d="M3 3h18v18H3zm3 3v12h1.8V6zm4.2 0v12H12V6zm4.2 0v12h1.8V6z"/>';   // prison: barred window
+  // miscellaneous: any researched place with no drawing of its own (landmarks, unclassified military sites, neighbourhoods)
+  var MISC_SVG = '<circle cx="5" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="12" r="2.6"/>';
+  var MISC_C = '#6b7280';   // neutral grey: no layer uses it
+  function profIcon(a) {
+    var mil = a.kind === 'military' || /^wp-|^npic-/.test(a.id) || !!WEAPON_ICON[a.id], w = mil ? weaponSvg(a) : null;
+    if (w) return { svg: w, c: '#55603a' };
+    if (a.kind === 'government') return { svg: PROF_SVG, c: '#6f5f45' };
+    if (a.kind === 'prison') return { svg: PRISON_SVG, c: '#6f5f45' };
+    return { svg: MISC_SVG, c: mil ? '#55603a' : MISC_C, misc: true };
+  }
   var MISSILE_SVG = '<path d="M2 17.2h20v2.3H2z"/><circle cx="5" cy="21.6" r="1.5"/><circle cx="10" cy="21.6" r="1.5"/><circle cx="15.5" cy="21.6" r="1.5"/><path d="M16.5 11.5H21v5.7h-4.5z"/><path transform="rotate(-55 5.5 16.6)" d="M5.5 14.4h9.6v4.4H5.5z"/><g transform="translate(11.2 9.4) rotate(-55)"><path d="M0-.95H6.6L10 0 6.6.95H0z"/><path d="M0-.95-1.9-2.8H2.2L3.2-.95zM0 .95-1.9 2.8H2.2L3.2.95z"/></g><circle cx="13.6" cy="12.7" r="1.5"/><circle cx="15.3" cy="14.4" r="1.1"/>';
   /* one distinct glyph per weapons-programme site (24x24, drawn in the military colour) */
   function trefoil() { var o = '', R = 9.2, r = 3.3, i, a0, a1, p = function (rad, a) { return (12 + rad * Math.cos(a)).toFixed(2) + ' ' + (12 + rad * Math.sin(a)).toFixed(2); }; for (i = 0; i < 3; i++) { a0 = (-90 + i * 120 - 30) * Math.PI / 180; a1 = (-90 + i * 120 + 30) * Math.PI / 180; o += '<path d="M' + p(r, a0) + 'L' + p(R, a0) + 'A' + R + ' ' + R + ' 0 0 1 ' + p(R, a1) + 'L' + p(r, a1) + 'A' + r + ' ' + r + ' 0 0 0 ' + p(r, a0) + 'z"/>'; } return o + '<circle cx="12" cy="12" r="1.9"/>'; }
@@ -1525,11 +1536,12 @@
     AREAS.filter(function (a) { return ['landmark', 'government', 'prison', 'military'].indexOf(a.kind) >= 0 && a.lat && a.lon && !merged[a.id]; }).forEach(function (a) {
       var dup = SITES.some(function (s) { return map.distance([a.lat, a.lon], [s.lat, s.lon]) < 120 && (s.layer === 'landmark' || s.layer === 'power') && fold(s.name).split(' ')[0] === fold(a.name).split(' ')[0]; });
       if (dup) return;
+      var pi = profIcon(a);
       var m = L.marker([a.lat, a.lon], { keyboard: false, title: a.name, zIndexOffset: -200, icon: L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14],
-        html: '<div class="osm-ic prof" style="--c:' + (isWpn(a) ? '#55603a' : '#6f5f45') + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + (weaponSvg(a) || PROF_SVG) + '</svg></div>' }) });
+        html: '<div class="osm-ic prof' + (pi.misc ? ' misc' : '') + '" style="--c:' + pi.c + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + pi.svg + '</svg></div>' }) });
       m.bindTooltip(a.name, { direction: 'top', offset: [0, -12], className: 'site-label' });
       m.on('click', function (ev) { L.DomEvent.stop(ev); if (picking) { openSpot(ev.latlng); return; } openArea(a); });
-      m.on('mouseover', function () { m.closeTooltip(); hoverCard([a.lat, a.lon], isWpn(a) ? '#55603a' : '#6f5f45', '▣', a.name, [['Type', KIND_LABEL[a.kind] || a.kind], ['Arabic', a.ar]], [0, -16]); });
+      m.on('mouseover', function () { m.closeTooltip(); hoverCard([a.lat, a.lon], pi.c, '▣', a.name, [['Type', pi.misc && !isWpn(a) ? 'Other researched place (' + (KIND_LABEL[a.kind] || a.kind).toLowerCase() + ')' : KIND_LABEL[a.kind] || a.kind], ['Arabic', a.ar]], [0, -16]); });
       m.on('mouseout', hideCard);
       if (a.documented || isWpn(a)) milCount++;
       m.addTo(a.documented ? wpnGroup : isWpn(a) ? milGroup : profGroup);
@@ -2842,7 +2854,7 @@
     var x = AREA_BY_ID[o.id]; if (!x) return;
     var mil = x.kind === 'military' || /^wp-/.test(x.id), drawn = ['landmark', 'government', 'prison', 'military'].indexOf(x.kind) >= 0;
     if (drawn && map.hasLayer(mil ? milGroup : profGroup)) return;
-    L.marker([x.lat, x.lon], { zIndexOffset: 400, title: x.name, icon: L.divIcon({ className: '', iconSize: [24, 24], iconAnchor: [12, 12], html: '<div class="osm-ic prof" style="--c:' + (mil ? '#55603a' : drawn ? '#6f5f45' : '#738091') + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + PROF_SVG + '</svg></div>' }) })
+    L.marker([x.lat, x.lon], { zIndexOffset: 400, title: x.name, icon: L.divIcon({ className: '', iconSize: [24, 24], iconAnchor: [12, 12], html: (function () { var pi = profIcon(x); return '<div class="osm-ic prof' + (pi.misc ? ' misc' : '') + '" style="--c:' + pi.c + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + pi.svg + '</svg></div>'; })() }) })
       .bindTooltip(x.name, { direction: 'right', offset: [12, 0], className: 'site-label' }).on('click', function () { openArea(x); }).addTo(linkLayer);
   }
   function profileSections(b) {
@@ -3636,6 +3648,7 @@
     closeDrawer: function () { closePanel('drawer'); },
     openPerson: function (name) { var pp = (window.ATLAS_PEOPLE || []).filter(function (x) { return x.name === name; })[0]; if (pp) openPerson(pp); },
     startStory: startStory, showYear: showYear, openDoor: openDoor,
+    profIcons: function () { return [['Government site', PROF_SVG, '#6f5f45'], ['Prison (researched)', PRISON_SVG, '#6f5f45'], ['Other researched place', MISC_SVG, MISC_C, true]]; },
     sites: SITES, layers: LAYERS, levels: LEVELS, visible: function (s) { return siteLayer.hasLayer(markers[s.id]) || !!townOn[s.id]; }, focusSite: focusSite, selected: function () { return selected; },
     shapeSvg: shapeSvg, yrs: yrs, store: store, desktop: DESKTOP, publicView: PUBLIC_VIEW, family: FAMILY, gated: GATED, canReport: canReport,
     openTerm: openTerm, openSettings: openSettings, setTheme: setTheme, openSpot: openSpot, openStreet: openStreet, openReportForm: openReportForm, status: status,

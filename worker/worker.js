@@ -634,12 +634,38 @@ async function handleLogin(request, env) {
   return new Response(null, { status: 303, headers: h });
 }
 
+// Background map squares, kept at Cloudflare's data centre nearest each visitor so panning is quick.
+// Only OpenStreetMap squares over Libya and its neighbours, zoom 0-19, so this is no open proxy.
+// The Cache API works only on a custom domain; on workers.dev the page asks OpenStreetMap directly.
+const TILE_RE = /^\/tile\/(\d{1,2})\/(\d{1,7})\/(\d{1,7})\.png$/;
+const TILE_BOX = { w: 5, e: 30, s: 15, n: 38 };
+function tileInBox(z, x, y) {
+  const n = 2 ** z; if (x >= n || y >= n) return false; if (z < 5) return true;
+  const lon = (v) => v / n * 360 - 180, lat = (v) => Math.atan(Math.sinh(Math.PI * (1 - 2 * v / n))) * 180 / Math.PI;
+  return lon(x + 1) > TILE_BOX.w && lon(x) < TILE_BOX.e && lat(y) > TILE_BOX.s && lat(y + 1) < TILE_BOX.n;
+}
+async function serveTile(m, request, ctx) {
+  const z = +m[1], x = +m[2], y = +m[3];
+  if (z > 19 || !tileInBox(z, x, y)) return new Response('Not found', { status: 404, headers: SECURITY });
+  const key = new Request('https://tile-cache.invalid/osm/' + z + '/' + x + '/' + y + '.png');
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  if (cache) { const hit = await cache.match(key); if (hit) return hit; }
+  const up = await fetch('https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png', {
+    headers: { 'User-Agent': 'TripoliOpenSource/1.0 (+https://github.com/gelnagar/libya-project)', Referer: new URL(request.url).origin + '/' } });
+  if (!up.ok) return new Response('Map square unavailable', { status: up.status === 404 ? 404 : 502, headers: SECURITY });
+  const out = new Response(up.body, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800', 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' } });
+  if (cache) later(ctx, cache.put(key, out.clone()));
+  return out;
+}
+
 const ICONS = new Set(['/favicon.svg', '/favicon-32.png', '/favicon.ico', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png']);
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    const tm = request.method === 'GET' && TILE_RE.exec(path);
+    if (tm) return serveTile(tm, request, ctx);
     if (path !== '/api' && request.method !== 'POST' && request.method !== 'OPTIONS') later(ctx, countRequest(env, path === '/login' || path === '/logout' ? path.slice(1) : 'page'));
 
     if (path === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { ...SECURITY, 'Content-Type': 'text/plain' } });

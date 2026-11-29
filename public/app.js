@@ -101,7 +101,10 @@
   var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
   /* Light and Dark are OpenStreetMap tiles with a grey or night filter (see .tiles-light / .tiles-dark in index.html).
      CARTO's grey maps now show an "API key required" watermark, Esri's were unreliable, and OSM needs no key. */
-  var OSM_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  // On the site's own domain the Worker keeps these squares in Cloudflare's cache (/tile/, worker.js); that cache does not work
+  // on workers.dev, and the local test server has no Worker, so those ask OpenStreetMap directly.
+  var OSM_BASE = /(^|\.)workers\.dev$|^localhost$|^127\.|^\[::1\]$/.test(location.hostname) || location.protocol === 'file:' ? 'https://tile.openstreetmap.org/' : '/tile/';
+  var OSM_URL = OSM_BASE + '{z}/{x}/{y}.png';
   // keepBuffer: rows of tiles kept and loaded beyond the edge of the view, so panning shows map instead of grey (Leaflet default 2)
   var TILE_OPT = { keepBuffer: 6, updateWhenIdle: false };
   var BASEMAPS = {
@@ -111,7 +114,7 @@
       L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', L.extend({ maxNativeZoom: 18, maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }, TILE_OPT)),
       L.tileLayer(ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 19 })
     ] },
-    street: { name: 'Streets', note: 'Road network', layers: [L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', L.extend({ maxZoom: 19, attribution: OSM_ATTR }, TILE_OPT))] },
+    street: { name: 'Streets', note: 'Road network', layers: [L.tileLayer(OSM_URL, L.extend({ maxZoom: 19, attribution: OSM_ATTR }, TILE_OPT))] },
     terrain: { name: 'Terrain', note: 'Relief', layers: [L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { subdomains: 'abc', maxNativeZoom: 17, maxZoom: 19, attribution: OSM_ATTR + ', SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a>' })] }
   };
   var currentBase = null;
@@ -127,9 +130,9 @@
       THUMB_Y = Math.floor((1 - Math.log(Math.tan(THUMB_LA) + 1 / Math.cos(THUMB_LA)) / Math.PI) / 2 * Math.pow(2, THUMB_Z));
   Object.keys(BASEMAPS).forEach(function (k) {
     var tz = THUMB_Z, tx = THUMB_X, ty = THUMB_Y;
-    var tile = { light: 'https://tile.openstreetmap.org/' + tz + '/' + tx + '/' + ty + '.png', dark: 'https://tile.openstreetmap.org/' + tz + '/' + tx + '/' + ty + '.png',
+    var tile = { light: OSM_BASE + tz + '/' + tx + '/' + ty + '.png', dark: OSM_BASE + tz + '/' + tx + '/' + ty + '.png',
       satellite: ESRI + 'World_Imagery/MapServer/tile/' + tz + '/' + ty + '/' + tx,
-      street: 'https://tile.openstreetmap.org/' + tz + '/' + tx + '/' + ty + '.png',
+      street: OSM_BASE + tz + '/' + tx + '/' + ty + '.png',
       terrain: 'https://a.tile.opentopomap.org/' + tz + '/' + tx + '/' + ty + '.png' }[k];
     $('basemaps').appendChild(h('button', { 'data-key': k, 'aria-pressed': 'false', onclick: function () { setBase(k); } },
       [h('span', { class: 'thumb' + (k === 'light' || k === 'dark' ? ' tiles-' + k : ''), style: 'background-image:url(' + tile + ')' }), h('span', { class: 'nm', text: BASEMAPS[k].name }), h('small', { text: BASEMAPS[k].note })]));

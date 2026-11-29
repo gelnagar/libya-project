@@ -155,4 +155,27 @@ ok('undoing a decision removes its time', (await rv({ id: 'c1', verdict: 'clear'
   ok('the removal token hash is never sent to anyone', !JSON.stringify((await api({ reports: true }, fam)).j).includes('"tk"') && !JSON.stringify((await api({ owner: true }, own, '10.11.0.2')).j.reports).includes('"tk"'));
 }
 
+/* map squares: cached copies of OpenStreetMap over Libya only, no counting, no open proxy */
+{
+  const tileStore = new Map(); let osmCalls = 0, osmUA = '';
+  globalThis.caches = { default: { async match(k) { const r = tileStore.get(k.url); return r ? r.clone() : undefined; }, async put(k, r) { tileStore.set(k.url, r); } } };
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { if (String(u).startsWith('https://tile.openstreetmap.org/')) { osmCalls++; osmUA = (o && o.headers && o.headers['User-Agent']) || ''; return new Response(new Uint8Array([137, 80, 78, 71]), { headers: { 'Content-Type': 'image/png' } }); } return prevFetch(u, o); };
+  const get = async (p) => { const r = await W.fetch(new Request(U + p), env, ctx); while (pending.length) await pending.shift(); return r; };
+  const pages = () => sql.prepare("SELECT COALESCE(SUM(n),0) AS n FROM reqs WHERE kind = ?").get("page").n; const before = pages();
+  const r1 = await get('/tile/13/4394/3290.png');
+  ok('a Tripoli map square is fetched from OpenStreetMap and served as an image', r1.status === 200 && r1.headers.get('Content-Type') === 'image/png' && osmCalls === 1);
+  ok('the square says it may be cached for a week', /max-age=604800/.test(r1.headers.get('Cache-Control') || ''));
+  ok('OpenStreetMap is asked with a named User-Agent', /TripoliOpenSource/.test(osmUA));
+  const r2 = await get('/tile/13/4394/3290.png');
+  ok('the second request for the same square comes from the cache', r2.status === 200 && osmCalls === 1);
+  ok('a square far outside Libya is refused (no open proxy)', (await get('/tile/13/1205/1539.png')).status === 404 && osmCalls === 1);
+  ok('zoom above 19 is refused', (await get('/tile/20/560000/421000.png')).status === 404);
+  ok('a square number beyond the zoom grid is refused', (await get('/tile/3/9/1.png')).status === 404);
+  ok('a world-scale square (zoom under 5) is allowed', (await get('/tile/2/2/1.png')).status === 200);
+  ok('a malformed square path falls through to the site files', (await get('/tile/13/abc/1.png')).status === 200 && osmCalls === 2);
+  ok("map squares are not counted as page views", pages() === before + 1);
+  globalThis.fetch = prevFetch; delete globalThis.caches;
+}
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

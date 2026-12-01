@@ -19,7 +19,9 @@
   "d1_databases": [
     { "binding": "STATS", "database_name": "tripoli-atlas-stats", "database_id": "bf51ba0c-b02a-4806-a485-5acc21ef7242" }
   ],
-  "vars": { "CF_PLAN": "free", "ALLOWED_ORIGINS": "https://gelnagar.github.io" },
+  // RELAY_TO: sign-in, sign-out and /api go to the first account's Worker, which holds the AI key and passwords.
+  // Set the same random RELAY_KEY secret on both Workers (worker.js, "The relay").
+  "vars": { "CF_PLAN": "free", "ALLOWED_ORIGINS": "https://gelnagar.github.io", "RELAY_TO": "https://tripoli-atlas-ai.gsea2020.workers.dev" },
   // Keep variables set in the dashboard (credit loaded, owner name, etc.).
   "keep_vars": true,
   "observability": { "enabled": true }

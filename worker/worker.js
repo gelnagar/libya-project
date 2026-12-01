@@ -221,8 +221,26 @@ async function countRequest(env, kind) {
   const db = await statsDb(env); if (!db) return;
   await db.prepare('INSERT INTO reqs (day, kind, n) VALUES (?, ?, 1) ON CONFLICT(day, kind) DO UPDATE SET n = n + 1').bind(dayOf(Date.now()), kind).run();
 }
+/* The relay. The map's own address (tripoli.gordonelnagar.dev) lives in a second Cloudflare account that holds no
+   secrets, so its Worker (wrangler.home.jsonc: RELAY_TO) passes sign-in, sign-out and /api to this one, which does
+   the work. RELAY_KEY, a random value set as a secret on both Workers, proves a request came through the relay, so
+   only then is the visitor's own address taken from X-Atlas-Client-IP (otherwise every relayed visitor would share
+   the relay's address, and one person's wrong passwords would lock everyone out). */
+function isRelay(request, env) { const k = env.RELAY_KEY, got = request.headers.get('X-Atlas-Relay'); return !!k && k.length >= 32 && got === k; }
+function clientIp(request, env) { return (isRelay(request, env) && request.headers.get('X-Atlas-Client-IP')) || request.headers.get('CF-Connecting-IP') || null; }
+async function relay(request, env, url) {
+  const h = new Headers(request.headers);
+  for (const k of [...h.keys()]) if (k === 'host' || k.startsWith('cf-') || k.startsWith('x-atlas-')) h.delete(k);
+  if (env.RELAY_KEY) { h.set('X-Atlas-Relay', env.RELAY_KEY); h.set('X-Atlas-Client-IP', request.headers.get('CF-Connecting-IP') || ''); }
+  const init = { method: request.method, headers: h, redirect: 'manual' };
+  if (request.method !== 'GET' && request.method !== 'HEAD') init.body = await request.arrayBuffer();   // at most a few MB (api() refuses more)
+  let res;
+  try { res = await fetch(env.RELAY_TO.replace(/\/+$/, '') + url.pathname + url.search, init); }
+  catch { return new Response('The AI service is not reachable right now.', { status: 502, headers: { ...SECURITY, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } }); }
+  return new Response(res.body, res);   // status, Location and Set-Cookie pass through unchanged (both are relative / host-only)
+}
 async function visitorId(env, request) {
-  const raw = (request.headers.get('CF-Connecting-IP') || '') + '|' + (request.headers.get('User-Agent') || '');
+  const raw = (clientIp(request, env) || '') + '|' + (request.headers.get('User-Agent') || '');
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('visitor:' + (env.STATS_SALT || env.FAMILY_CODE || 'atlas')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(raw)));
   return [...sig.slice(0, 8)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -619,7 +637,7 @@ small { color: #abb3bf; }
 async function handleLogin(request, env) {
   const url = new URL(request.url);
   if (request.method !== 'POST') return loginPage(env, '', url.searchParams.get('next'));
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const ip = clientIp(request, env) || 'unknown';
   if ((await failCount(env, ip)) >= MAX_FAILS) return loginPage(env, 'Too many wrong tries. Wait 15 minutes, then try again.', '/', 429);
   let form; try { form = await request.formData(); } catch { form = new FormData(); }
   const next = safeNext(form.get('next'));
@@ -667,6 +685,7 @@ export default {
     const path = url.pathname;
     const tm = request.method === 'GET' && TILE_RE.exec(path);
     if (tm) return serveTile(tm, request, ctx);
+    if (env.RELAY_TO && (path === '/login' || path === '/logout' || path === '/api' || request.method === 'POST' || request.method === 'OPTIONS')) return relay(request, env, url);
     if (path !== '/api' && request.method !== 'POST' && request.method !== 'OPTIONS') later(ctx, countRequest(env, path === '/login' || path === '/logout' ? path.slice(1) : 'page'));
 
     if (path === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { ...SECURITY, 'Content-Type': 'text/plain' } });
@@ -694,6 +713,7 @@ export default {
 async function api(request, env, url, ctx) {
   const allowed = [url.origin].concat((env.ALLOWED_ORIGINS || 'https://gelnagar.github.io').split(',').map((s) => s.trim()).filter(Boolean));
   const origin = request.headers.get('Origin') || '';
+  if (origin && isRelay(request, env)) allowed.push(origin);   // the relay only forwards its own page's calls
   const cors = {
     'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : allowed[0],
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -720,7 +740,7 @@ async function api(request, env, url, ctx) {
 
   /* ----- visitor statistics: a small batch of events from the map (anyone; no AI, no KV) ----- */
   if (body.track) {
-    const tip = request.headers.get('CF-Connecting-IP') || 'unknown', tnow = Date.now();
+    const tip = clientIp(request, env) || 'unknown', tnow = Date.now();
     const seen = (trackHits.get(tip) || []).filter((x) => tnow - x < 60000);
     if (seen.length >= 20) return json({ ok: false }, 429, cors);
     seen.push(tnow); trackHits.set(tip, seen);
@@ -747,7 +767,7 @@ async function api(request, env, url, ctx) {
     const kind = CORR_KINDS.includes(c.kind) ? c.kind : 'correction', text = clip(c.text, 4000).trim();
     if (text.length < 10) return json({ error: 'Please say what is wrong (at least a sentence).' }, 400, cors);
     const db = await statsDb(env).catch(() => null); if (!db) return json({ error: 'Requests cannot be received just now.' }, 503, cors);
-    const who = await corrKey(env, request.headers.get('CF-Connecting-IP') || 'unknown'), now = Date.now();
+    const who = await corrKey(env, clientIp(request, env) || 'unknown'), now = Date.now();
     const seen = await db.prepare('SELECT COUNT(*) AS n FROM corrections WHERE who = ? AND at > ?').bind(who, now - 86400000).first();
     if (seen && seen.n >= CORR_PER_DAY) return json({ error: 'Too many requests from here today. Please try again tomorrow.' }, 429, cors);
     const id = 'c' + now.toString(36) + Math.random().toString(36).slice(2, 7);
@@ -758,7 +778,7 @@ async function api(request, env, url, ctx) {
 
   /* ----- owner: read and clear requests ----- */
   if (body.owner) {
-    const ipo = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const ipo = clientIp(request, env) || 'unknown';
     if ((await failCount(env, ipo)) >= MAX_FAILS) return json({ error: 'Too many wrong passwords. Wait 15 minutes.' }, 429, cors);
     if (!(await samePassword(request.headers.get('X-Owner-Code'), env.OWNER_CODE))) { await noteFail(env, ipo); return json({ error: 'Wrong owner password' }, 401, cors); }
     if (!env.ATLAS_KV) return json({ error: 'Storage is not set up' }, 503, cors);
@@ -792,7 +812,7 @@ async function api(request, env, url, ctx) {
   /* ----- who is calling: family (signed in, or the password in X-Family-Code) or the public ----- */
   let family = viaSession;
   if (!family && request.headers.get('X-Family-Code')) {
-    const ip0 = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const ip0 = clientIp(request, env) || 'unknown';
     if ((await failCount(env, ip0)) >= MAX_FAILS) return json({ error: 'Too many wrong passwords. Wait 15 minutes.' }, 429, cors);
     if (!(await samePassword(request.headers.get('X-Family-Code'), env.FAMILY_CODE))) { await noteFail(env, ip0); return json({ error: 'Wrong family code' }, 401, cors); }
     family = true;
@@ -802,7 +822,7 @@ async function api(request, env, url, ctx) {
   const publicRead = (body.reports && !body.report && !body.reportDelete) || body.mediaGet;
   if (!family && !publicRead) return json({ error: 'Family sign-in needed', signin: true }, 403, cors);
 
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const ip = clientIp(request, env) || 'unknown';
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((t) => now - t < 60000);
   if (recent.length >= MAX_PER_MINUTE) return json({ error: 'Too many requests' }, 429, cors);

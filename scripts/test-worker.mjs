@@ -178,4 +178,32 @@ ok('undoing a decision removes its time', (await rv({ id: 'c1', verdict: 'clear'
   globalThis.fetch = prevFetch; delete globalThis.caches;
 }
 
+/* the relay: the new address's Worker has no secrets and passes sign-in and /api to the first account's Worker */
+{
+  const K = 'k'.repeat(40), OLD = 'https://old-worker.test', NEWU = 'https://tripoli.example';
+  const oldEnv = { ...env, RELAY_KEY: K, DAILY_AI_LIMIT_USD: '1000' }, assetsHit = [];   // earlier tests spend the $1 test limit
+  const newEnv = { RELAY_TO: OLD, RELAY_KEY: K, ASSETS: { fetch: async (r) => { assetsHit.push(new URL(r.url).pathname); return new Response('site file'); } } };
+  let relayed = 0, oldUp = true; const prevFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { if (String(u).startsWith(OLD)) { if (!oldUp) throw new Error('down'); relayed++; return W.fetch(new Request(String(u), o), oldEnv, ctx); } return prevFetch(u, o); };
+  const via = async (p, init = {}, ip = '10.9.0.1') => { const r = await W.fetch(new Request(NEWU + p, { ...init, headers: { 'CF-Connecting-IP': ip, ...(init.headers || {}) } }), newEnv, ctx); while (pending.length) await pending.shift(); return r; };
+  const form = (code) => ({ method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'code=' + encodeURIComponent(code) + '&next=%2F' });
+  const lr = await via('/login', form(FAMILY), '10.9.0.2'), lc = lr.headers.getSetCookie();
+  ok('relay: sign-in on the new address is checked by the old Worker', relayed === 1 && lr.status === 303 && lr.headers.get('Location') === '/' && lc.some((c) => /^tos_session=v1./.test(c) && !/Domain=/i.test(c)));
+  const sess = lc.map((c) => c.split(';')[0]).join('; '), before = aiCalls;
+  const q = await via('/api', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: NEWU, Cookie: sess }, body: JSON.stringify({ question: 'hi' }) }, '10.9.0.2');
+  ok('relay: a signed-in family member can ask the AI on the new address', q.status === 200 && aiCalls === before + 1, String(q.status));
+  const v = await via('/api', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: NEWU }, body: JSON.stringify({ question: 'hi' }) });
+  ok('relay: a visitor still cannot use the AI', v.status === 403 && aiCalls === before + 1);
+  ok('relay: a visitor can read reports from the new address', (await via('/api', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: NEWU }, body: '{"reports":true}' })).status === 200);
+  let lastL; for (let i = 0; i < 9; i++) lastL = await via('/login', form('wrong' + i), '10.9.1.1');
+  ok('relay: wrong passwords lock out only that visitor', lastL.status === 429 && (await via('/login', form(FAMILY), '10.9.1.2')).status === 303);
+  const forged = await W.fetch(new Request(OLD + '/api', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: NEWU, 'CF-Connecting-IP': '10.9.2.1', 'X-Atlas-Relay': 'k'.repeat(39) + 'x', 'X-Atlas-Client-IP': '10.9.1.2' }, body: '{"reports":true}' }), oldEnv, ctx);
+  ok('relay: a guessed relay key is not trusted (origin refused)', forged.status === 403);
+  const before2 = relayed; const page = await via('/');
+  ok('relay: map pages are served by the new Worker itself, not relayed', relayed === before2 && assetsHit.includes('/') && (await page.text()) === 'site file');
+  oldUp = false;
+  ok('relay: if the old Worker is unreachable the new address says so (502)', (await via('/api', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: NEWU }, body: '{"reports":true}' })).status === 502);
+  globalThis.fetch = prevFetch;
+}
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

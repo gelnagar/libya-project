@@ -282,7 +282,7 @@
     if (!legendOpen) return;
     var counts = {}; SITES.forEach(function (s) { if (A.visible(s)) counts[s.layer] = (counts[s.layer] || 0) + 1; });
     var keys = Object.keys(LAYERS).filter(function (k) { return counts[k]; });
-    legendBox.appendChild(h('ul', {}, keys.length ? keys.map(function (k) { return h('li', {}, [h('span', { class: 'g-shp', html: A.shapeSvg(LAYERS[k].shape, LAYERS[k].color) }), h('span', { text: LAYERS[k].label.replace(/^Gaddafi's residences & seats/, 'Seats') }), h('span', { class: 'n', text: String(counts[k]) })]); })
+    legendBox.appendChild(h('ul', {}, keys.length ? keys.map(function (k) { return h('li', {}, [A.bigIcon(k) ? h('span', { class: 'g-big', style: '--c:' + LAYERS[k].color, html: A.bigIcon(k) }) : h('span', { class: 'g-shp', html: A.shapeSvg(LAYERS[k].shape, LAYERS[k].color) }), h('span', { text: LAYERS[k].label.replace(/^Gaddafi's residences & seats/, 'Seats') }), h('span', { class: 'n', text: String(counts[k]) })]); })
       : [h('li', { text: 'Nothing shown' })]));
     // researched buildings and places drawn as square markers (shown from city zoom)
     if (A.profIcons) legendBox.appendChild(h('ul', { class: 'ws-legend-prof' }, A.profIcons().map(function (p) {

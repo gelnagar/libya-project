@@ -573,6 +573,23 @@ html[data-theme] .z-icons .mk.v-testimony .mkI { background: color-mix(in srgb, 
 html[data-theme] .z-icons .mk.v-suspected .mkI { background: var(--halo); color: var(--c); border: 2px solid var(--c); }
 html[data-theme] .z-icons .mk.sel::before { inset: -9px; }
 
+/* Priority markers (prisons, security, seats of power, landmarks): the drawing at every zoom, sized by zoom and kept legible
+   when the whole city is in view. The evidence level keeps its fill, as above. */
+html[data-theme] .leaflet-container { --pri: 24px; }
+html[data-theme] .leaflet-container.z-far { --pri: 18px; }
+html[data-theme] .leaflet-container.z-mid { --pri: 22px; }
+html[data-theme] .leaflet-container.z-icons { --pri: 26px; }
+html[data-theme] .leaflet-container .mk.pri .shp { display: none; }
+html[data-theme] .leaflet-container .mk.pri .mkI { display: grid; place-items: center; position: absolute; box-sizing: border-box; left: calc((12px - var(--pri)) / 2); top: calc((12px - var(--pri)) / 2); width: var(--pri); height: var(--pri); background: var(--c); color: #fff; border: 1px solid var(--mk-line); box-shadow: 0 0 0 1px var(--halo) !important; }
+html[data-theme] .leaflet-container .mk.pri .mkI svg { width: calc(var(--pri) - 4px); height: calc(var(--pri) - 4px); display: block; }
+html[data-theme] .leaflet-container .mk.pri.v-testimony .mkI { background: color-mix(in srgb, var(--c) 45%, var(--map-bg)); color: var(--c); border-color: var(--c); }
+html[data-theme] .leaflet-container .mk.pri.v-suspected .mkI { background: var(--halo); color: var(--c); border: 2px solid var(--c); }
+html[data-theme] .leaflet-container .mk.pri.sel::before { inset: calc((12px - var(--pri)) / 2 - 4px); }
+html[data-theme] .leaflet-container .osm-ic.prof.pri { display: grid; place-items: center; box-sizing: border-box; width: var(--pri); height: var(--pri); margin: calc((28px - var(--pri)) / 2); }
+html[data-theme] .leaflet-container .osm-ic.prof.pri svg { width: calc(var(--pri) - 6px); height: calc(var(--pri) - 6px); }
+html[data-theme] .ws-legend .g-big { flex: none; display: grid; place-items: center; width: 14px; height: 14px; background: var(--c); color: #fff; }
+html[data-theme] .ws-legend .g-big svg { width: 12px; height: 12px; display: block; }
+
 /* Timeline lane for records with no map position (see unLane in app.js): neutral grey, a tick at the first year; hollow when the
    date is only a decade or "about"; a bar where the text gives a range. The list opens to each record's text and sources. */
 html[data-theme] #timeline .tl-span.un { background: var(--text-muted); }

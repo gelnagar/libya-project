@@ -180,15 +180,17 @@
     });
   });
 
+  // prisons, security, seats of power and landmarks keep their drawing at every zoom, larger than the rest and drawn on top
+  var PRI = { detention: 1, security: 1, power: 1, landmark: 1 };
   function siteIcon(s) {
     var lay = LAYERS[s.layer];
     return L.divIcon({ className: '', iconSize: [24, 24], iconAnchor: [12 - s.dx, 12 - s.dy],
-      html: '<div class="mk ' + lay.shape + ' v-' + s.level + '" style="--c:' + lay.color + '">' + shapeSvg(lay.shape, lay.color) + '<span class="mkI">' + (LAYER_ICON[s.layer] || '') + '</span></div>' });
+      html: '<div class="mk ' + lay.shape + (PRI[s.layer] ? ' pri' : '') + ' v-' + s.level + '" style="--c:' + lay.color + '">' + shapeSvg(lay.shape, lay.color) + '<span class="mkI">' + (LAYER_ICON[s.layer] || '') + '</span></div>' });
   }
   SITES.forEach(function (s) {
     var lay = LAYERS[s.layer];
     var icon = siteIcon(s);
-    markers[s.id] = L.marker([s.lat, s.lon], { icon: icon, title: s.name, keyboard: true, riseOnHover: true })
+    markers[s.id] = L.marker([s.lat, s.lon], { icon: icon, title: s.name, keyboard: true, riseOnHover: true, zIndexOffset: PRI[s.layer] ? 600 : 0 })
       .bindTooltip(s.name, { permanent: true, direction: 'right', offset: [9 + s.dx, s.dy], className: 'site-label', interactive: false })
       .on('click', function () { openSite(s); })
       .on('mouseover', function () { hoverCard([s.lat, s.lon], lay.color, siteCode(s), s.name, [['When', s.period], ['Type', lay.label], ['Evidence', LEVELS[s.level]], ['Accuracy', '± ' + s.r + ' km']], [s.dx, -8 + s.dy]); })
@@ -248,7 +250,7 @@
     var pts = vis.map(function (s) { return { s: s, p: map.project([s.lat, s.lon], z), g: -1 }; }), groups = [];
     if (z >= 13) pts.forEach(function (a, i) {
       if (a.g >= 0) return; var g = groups.length; groups.push([a]); a.g = g;
-      pts.forEach(function (b) { if (b.g < 0 && Math.hypot(b.p.x - a.p.x, b.p.y - a.p.y) < 15) { b.g = g; groups[g].push(b); } });
+      pts.forEach(function (b) { if (b.g < 0 && Math.hypot(b.p.x - a.p.x, b.p.y - a.p.y) < (PRI[a.s.layer] || PRI[b.s.layer] ? 20 : 15)) { b.g = g; groups[g].push(b); } });
     });
     var off = {};
     groups.forEach(function (g) {
@@ -258,10 +260,11 @@
       // a place with events on it (the compound with its attacks and strikes) stays in the middle; the events fan out around it
       var EVT = { airstrike: 1, battle: 1, massacre: 1 }, hubs = g.filter(function (a) { return !EVT[a.s.layer]; }), hub = hubs.length === 1 && g.length > 2 ? hubs[0] : (hubs.length === 1 && g.length === 2 ? hubs[0] : null);
       if (hub) { off[hub.s.id] = { dx: Math.round(cx - hub.p.x), dy: Math.round(cy - hub.p.y), p: hub.p, hub: true }; g = g.filter(function (a) { return a !== hub; }); }
-      var n = g.length, rings = n <= 8 ? [n] : [6, n - 6], k = 0;
+      var n = g.length, rings = n <= 8 ? [n] : [6, n - 6], k = 0, wide = g.some(function (a) { return PRI[a.s.layer]; }) || hub ? 1.35 : 1;
       rings.forEach(function (m, ri) {
         var R = ri ? 38 + Math.max(0, m - 12) * 2 : (hub ? Math.max(22, 14 / Math.sin(Math.PI / Math.max(m, 3))) : Math.max(14, 11 / Math.sin(Math.PI / Math.max(m, 3))));
         if (ri === 0 && n > 8) R = 21;
+        R *= wide;
         for (var j = 0; j < m; j++, k++) {
           var ang = -Math.PI / 2 + (j + (ri ? .5 : 0)) * 2 * Math.PI / m, a = g[k];
           off[a.s.id] = { dx: Math.round(cx + Math.cos(ang) * R - a.p.x), dy: Math.round(cy + Math.sin(ang) * R - a.p.y), p: a.p };
@@ -374,6 +377,7 @@
     el.classList.toggle('hide-districts', z < 12);
     el.classList.toggle('hide-osm-icons', z < 13);
     el.classList.toggle('z-icons', z >= 15); // close in, markers show the layer's drawing as well as its shape
+    el.classList.toggle('z-far', z <= 10); el.classList.toggle('z-mid', z === 11 || z === 12); // sizes of the priority icons
   }
   map.on('zoomend', zoomClasses);
 
@@ -1616,7 +1620,7 @@
   AREAS.forEach(function (a) { AREA_BY_ID[a.id] = a; });
 
   /* researched landmarks and buildings: one marker each, opening the full profile */
-  var milCount = 0, wpnGroup = L.layerGroup(), profGroup = L.layerGroup(), profOn = store.get('prof', true), milGroup = L.layerGroup(), milOn = store.get('milprof', true);
+  var milCount = 0, priGroup = L.layerGroup(), wpnGroup = L.layerGroup(), profGroup = L.layerGroup(), profOn = store.get('prof', true), milGroup = L.layerGroup(), milOn = store.get('milprof', true);
   var PROF_SVG = '<path d="M12 2 2 7v2h20V7zM4 11v8H2v3h20v-3h-2v-8h-3v8h-2v-8h-4v8H9v-8z"/>';   // government building
   var PRISON_SVG = '<path fill-rule="evenodd" d="M3 3h18v18H3zm3 3v12h1.8V6zm4.2 0v12H12V6zm4.2 0v12h1.8V6z"/>';   // prison: barred window
   // miscellaneous: any researched place with no drawing of its own (landmarks, unclassified military sites, neighbourhoods)
@@ -1659,23 +1663,26 @@
   function weaponSvg(a) { return WEAPON_ICON[a.id] || (a.sym === 'sam' ? MISSILE_SVG : SYM_ICON[a.sym]) || (isMissile(a) ? MISSILE_SVG : null); }
   function isMissile(a) { return /missile|\bSAM\b|scud|surface-to-air/i.test((a.name || '') + ' ' + (a.summary || '')); }
   function drawProfiles() {
-    profGroup.clearLayers(); milGroup.clearLayers(); wpnGroup.clearLayers(); milCount = 0;
+    priGroup.clearLayers(); profGroup.clearLayers(); milGroup.clearLayers(); wpnGroup.clearLayers(); milCount = 0;
     var merged = {}; SITES.forEach(function (s) { if (s.profile) merged[s.profile] = 1; });
     AREAS.filter(function (a) { return ['landmark', 'government', 'prison', 'military'].indexOf(a.kind) >= 0 && a.lat && a.lon && !merged[a.id]; }).forEach(function (a) {
       var dup = SITES.some(function (s) { return map.distance([a.lat, a.lon], [s.lat, s.lon]) < 120 && (s.layer === 'landmark' || s.layer === 'power') && fold(s.name).split(' ')[0] === fold(a.name).split(' ')[0]; });
       if (dup) return;
       var pi = profIcon(a);
-      var m = L.marker([a.lat, a.lon], { keyboard: false, title: a.name, zIndexOffset: -200, icon: L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14],
-        html: '<div class="osm-ic prof' + (pi.misc ? ' misc' : '') + '" style="--c:' + pi.c + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + pi.svg + '</svg></div>' }) });
+      // researched prisons and security sites show at every zoom, unless a prison or security pin already marks the spot
+      var pri = (a.kind === 'prison' || (a.kind === 'government' && /prison|detention|security|interior/i.test(a.name))) &&
+        !SITES.some(function (s) { return (s.layer === 'detention' || s.layer === 'security') && map.distance([a.lat, a.lon], [s.lat, s.lon]) < 300; });
+      var m = L.marker([a.lat, a.lon], { keyboard: false, title: a.name, zIndexOffset: pri ? 500 : -200, icon: L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14],
+        html: '<div class="osm-ic prof' + (pri ? ' pri' : '') + (pi.misc ? ' misc' : '') + '" style="--c:' + pi.c + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + pi.svg + '</svg></div>' }) });
       m.bindTooltip(a.name, { direction: 'top', offset: [0, -12], className: 'site-label' });
       m.on('click', function (ev) { L.DomEvent.stop(ev); if (picking) { openSpot(ev.latlng); return; } openArea(a); });
       m.on('mouseover', function () { m.closeTooltip(); hoverCard([a.lat, a.lon], pi.c, '▣', a.name, [['Type', pi.misc && !isWpn(a) ? 'Other researched place (' + (KIND_LABEL[a.kind] || a.kind).toLowerCase() + ')' : KIND_LABEL[a.kind] || a.kind], ['Arabic', a.ar]], [0, -16]); });
       m.on('mouseout', hideCard);
       if (a.documented || isWpn(a)) milCount++;
-      m.addTo(a.documented ? wpnGroup : isWpn(a) ? milGroup : profGroup);
+      m.addTo(pri ? priGroup : a.documented ? wpnGroup : isWpn(a) ? milGroup : profGroup);
     });
   }
-  function syncProfiles() { if (profOn && map.getZoom() >= 14) map.addLayer(profGroup); else map.removeLayer(profGroup); if (milOn && map.getZoom() >= 14) map.addLayer(milGroup); else map.removeLayer(milGroup); if (milOn && map.getZoom() >= 12) map.addLayer(wpnGroup); else map.removeLayer(wpnGroup); }
+  function syncProfiles() { if (profOn) map.addLayer(priGroup); else map.removeLayer(priGroup); if (profOn && map.getZoom() >= 14) map.addLayer(profGroup); else map.removeLayer(profGroup); if (milOn && map.getZoom() >= 14) map.addLayer(milGroup); else map.removeLayer(milGroup); if (milOn && map.getZoom() >= 12) map.addLayer(wpnGroup); else map.removeLayer(wpnGroup); }
   map.on('zoomend', syncProfiles);
   $('hist-toggles').appendChild(toggleRow('profiles', 'Researched landmarks & buildings', 'Ministries, hospitals, mosques, old city and historic sites, with histories', profOn, function (v) { profOn = v; store.set('prof', v); syncProfiles(); }));
   $('hist-toggles').appendChild(toggleRow('milprof', 'Camps & weapons sites', 'Researched military camps, missile and weapons-programme sites; each profile gives the dates its sources cover', milOn, function (v) { milOn = v; store.set('milprof', v); syncProfiles(); }));
@@ -3782,6 +3789,7 @@
     openPerson: function (name) { var pp = (window.ATLAS_PEOPLE || []).filter(function (x) { return x.name === name; })[0]; if (pp) openPerson(pp); },
     startStory: startStory, showYear: showYear, openDoor: openDoor,
     profIcons: function () { return [['Government site', PROF_SVG, '#6f5f45'], ['Prison (researched)', PRISON_SVG, '#6f5f45'], ['Other researched place', MISC_SVG, MISC_C, true]]; },
+    bigIcon: function (k) { return PRI[k] ? LAYER_ICON[k] : null; },
     sites: SITES, layers: LAYERS, levels: LEVELS, visible: function (s) { return siteLayer.hasLayer(markers[s.id]) || !!townOn[s.id]; }, focusSite: focusSite, selected: function () { return selected; },
     shapeSvg: shapeSvg, yrs: yrs, store: store, desktop: DESKTOP, publicView: PUBLIC_VIEW, family: FAMILY, gated: GATED, canReport: canReport,
     openTerm: openTerm, openSettings: openSettings, setTheme: setTheme, openSpot: openSpot, openStreet: openStreet, openReportForm: openReportForm, status: status,

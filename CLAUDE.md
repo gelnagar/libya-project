@@ -13,6 +13,7 @@ No package.json and no build step: the site is static files in `public/`, the sc
 - One-command check before any push to `main`: `node scripts/preflight.mjs` (about two minutes; must end `0 FAIL`). It runs `node --check` on every JS file and all the tests below. It rewrites `archive/model/{check.json,model.sql,subjects.json}` and `archive/review/rule8.json`; discard those with `git checkout` if nothing else changed.
 - Single tests (each prints `N passed, M failed`): `node scripts/test-worker.mjs`, `test-timeline`, `test-search`, `test-text`, `test-lebanon`, `test-positions`, `test-sw`; checks: `check-panels`, `check-model`, `check-evidence`, `check-secrets`, `build-claims.mjs --check`.
 - Paid AI reading runs only in GitHub Actions, only on the owner's go-ahead: `gh workflow run crest-extract.yml --ref <branch> -f mode=sample|batch|positions -f set=crest|other|cables`. Results are committed back to that branch by the workflow.
+- Two Cloudflare accounts while the map moves: `wrangler.jsonc` is the first account, `wrangler.home.jsonc` the one holding gordonelnagar.dev (build command `npx wrangler deploy -c wrangler.home.jsonc`). Change both together.
 - Deploy: Workers Builds redeploys on every push to `main` (`wrangler.jsonc`, Worker `tripoli-atlas-ai`); check with `gh api repos/gelnagar/libya-project/commits/<sha>/check-runs`.
 
 ## Layout

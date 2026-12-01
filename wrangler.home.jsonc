@@ -8,6 +8,8 @@
   "main": "worker/worker.js",
   "compatibility_date": "2025-09-01",
   "workers_dev": true,
+  // The site's own address. Cloudflare creates the DNS record and certificate for it.
+  "routes": [{ "pattern": "tripoli.gordonelnagar.dev", "custom_domain": true }],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

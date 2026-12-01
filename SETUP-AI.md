@@ -35,7 +35,7 @@ Every push to `main` redeploys automatically. Secrets stay as they are.
 
 ## 3. Keep the old public copy
 
-The GitHub Pages copy (`gelnagar.github.io/libya-project/public/`, which GitHub forwards to `gordonelnagar.dev/libya-project/public/`) is the link printed on a resume that has already been sent. **Do not unpublish GitHub Pages, make the repository private, or rename the repository or the account.** `public/boot.js` forwards that address to `tripoli.gordonelnagar.dev` once the new address answers, and leaves it showing the map if the new address is down. `node scripts/test-redirect.mjs` checks this. Everything tracked in the repository is public, so keep documents and secrets out of it.
+The GitHub Pages copy (`gelnagar.github.io/libya-project/public/`, which GitHub forwards to `gordonelnagar.dev/libya-project/public/`) is the link printed on a resume that has already been sent. **Do not unpublish GitHub Pages, make the repository private, or rename the repository or the account.** `public/moved.js` forwards every page and subfolder of that address, and of the `workers.dev` address, to `tripoli.gordonelnagar.dev` once the new address answers, and leaves the old one showing the map if the new address is down. `node scripts/test-redirect.mjs` checks this. Everything tracked in the repository is public, so keep documents and secrets out of it.
 
 ## 4. Give family the code
 

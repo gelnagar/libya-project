@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 An interactive map of Tripoli under Gaddafi (1969–2011) for older relatives. A static Leaflet app in `public/`, served by Cloudflare (`worker/worker.js`, name `tripoli-atlas-ai`). The map is public and read-only and served straight from static files; the family password (at `/login`) unlocks the AI and adding to the map, and the Worker enforces that on `/api` (visitors may only read non-home family reports and their media). Cloudflare Workers Builds redeploys on every push to `main`, so a broken file on `main` goes live. See `README.md` (plain overview), `ARCHITECTURE.md` (technical) and `SETUP-AI.md` for setup and secrets (never commit secrets).
 
-**Never break `gelnagar.github.io/libya-project/public/`**: it is on a sent resume. Keep GitHub Pages published, the repository public and its name unchanged; run `node scripts/test-redirect.mjs` after editing `public/boot.js` or the map-square address in `app.js`.
+**Never break `gelnagar.github.io/libya-project/public/`**: it is on a sent resume. Keep GitHub Pages published, the repository public and its name unchanged; run `node scripts/test-redirect.mjs` after editing `public/moved.js` or the map-square address in `app.js`, and load `moved.js` in any new page.
 
 ## Commands
 No package.json and no build step: the site is static files in `public/`, the scripts are plain Node (`.mjs`) and Python.

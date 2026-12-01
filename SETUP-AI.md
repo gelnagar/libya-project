@@ -33,9 +33,9 @@ In the Anthropic Console (console.anthropic.com) open **Settings → Limits** an
 
 Every push to `main` redeploys automatically. Secrets stay as they are.
 
-## 3. Close the old public copy
+## 3. Keep the old public copy
 
-The previous GitHub Pages copy (`gelnagar.github.io/libya-project`) has no password. Turn it off: repository **Settings → Pages → Unpublish site**. Better still, make the repository **private** (Settings → General → Danger zone → Change visibility). Cloudflare can still deploy a private repository. This also keeps the raw research files (`archive/`) out of public view.
+The GitHub Pages copy (`gelnagar.github.io/libya-project/public/`, which GitHub forwards to `gordonelnagar.dev/libya-project/public/`) is the link printed on a resume that has already been sent. **Do not unpublish GitHub Pages, make the repository private, or rename the repository or the account.** `public/boot.js` forwards that address to `tripoli.gordonelnagar.dev` once the new address answers, and leaves it showing the map if the new address is down. `node scripts/test-redirect.mjs` checks this. Everything tracked in the repository is public, so keep documents and secrets out of it.
 
 ## 4. Give family the code
 

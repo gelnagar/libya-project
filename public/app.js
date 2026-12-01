@@ -31,6 +31,8 @@
      atlas_family cookie only tells this page which buttons to show. The old GitHub Pages copy still uses the relay. */
   var GATED = location.protocol !== 'file:' && !/github\.io$/.test(location.hostname);
   if (GATED) CFG.aiEndpoint = '/api';
+  // the GitHub Pages copy has no sign-in of its own (/login is a missing page there): send it to the Worker's
+  var LOGIN_URL = /^(gordonelnagar\.dev|gelnagar\.github\.io)$/.test(location.hostname) ? 'https://tripoli-atlas-ai.gsea2020.workers.dev/login' : '/login';
   var FAMILY = !GATED || /(?:^|;\s*)atlas_family=1/.test(document.cookie);
   var PUBLIC_VIEW = GATED && !FAMILY;      // visitors: read the map and family notes, no AI, no adding
   var AI_ON = !!CFG.aiEndpoint && !PUBLIC_VIEW;
@@ -101,9 +103,10 @@
   var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
   /* Light and Dark are OpenStreetMap tiles with a grey or night filter (see .tiles-light / .tiles-dark in index.html).
      CARTO's grey maps now show an "API key required" watermark, Esri's were unreliable, and OSM needs no key. */
-  // On the site's own domain the Worker keeps these squares in Cloudflare's cache (/tile/, worker.js); that cache does not work
-  // on workers.dev, and the local test server has no Worker, so those ask OpenStreetMap directly.
-  var OSM_BASE = /(^|\.)workers\.dev$|^localhost$|^127\.|^\[::1\]$/.test(location.hostname) || location.protocol === 'file:' ? 'https://tile.openstreetmap.org/' : '/tile/';
+  // On the site's own domain the Worker keeps these squares in Cloudflare's cache (/tile/, worker.js). Only that address uses it:
+  // the GitHub Pages copy and the local test server have no Worker, and the cache does not work on workers.dev. Name each host
+  // that has the route; every other host asks OpenStreetMap directly, so an unknown address never gets a blank map.
+  var OSM_BASE = location.hostname === 'tripoli.gordonelnagar.dev' ? '/tile/' : 'https://tile.openstreetmap.org/';
   var OSM_URL = OSM_BASE + '{z}/{x}/{y}.png';
   // keepBuffer: rows of tiles kept and loaded beyond the edge of the view, so panning shows map instead of grey (Leaflet default 2)
   var TILE_OPT = { keepBuffer: 6, updateWhenIdle: false };
@@ -2585,7 +2588,7 @@
     $('chat-input').placeholder = 'AI guide off. Enter the AI password to ask.';
     $('chat-send').textContent = 'Off';
     $('chat-send').title = 'AI Password Access';
-    $('chat-form').addEventListener('submit', function (e) { e.preventDefault(); location.href = '/login'; });
+    $('chat-form').addEventListener('submit', function (e) { e.preventDefault(); location.href = LOGIN_URL; });
   }
 
   if (GATED) store.set('code', 'session');
@@ -2637,7 +2640,7 @@
     $('code-field').hidden = !CFG.aiEndpoint || GATED;
     $('sign-out').hidden = !GATED;
     $('sign-out').textContent = PUBLIC_VIEW ? 'Family sign-in (AI guide and adding to the map)' : 'Sign out on this device';
-    $('sign-out').href = PUBLIC_VIEW ? '/login' : '/logout';
+    $('sign-out').href = PUBLIC_VIEW ? LOGIN_URL : '/logout';
     $('family-code').value = store.get('code', '');
     $('set-close').focus();
   }
@@ -3315,7 +3318,7 @@
       doorChoice(IC.find, 'Find a place I knew', 'A street, school, prison or neighbourhood', function () { closeDoor(); openTerm(''); }),
       doorChoice(IC.year, 'Pick a year', 'See only what happened that year', function () { closeDoor(); showYear(1986); }),
       doorChoice(IC.home, 'Where did you live?', 'Mark your old home and see what happened nearby', function () { closeDoor(); pickHome(); }),
-      doorChoice(IC.ask, 'Ask a question', 'In your own words, English or Arabic', function () { closeDoor(); if (!AI_ON && PUBLIC_VIEW) { location.href = '/login'; return; } openChat(); setTimeout(function () { $('chat-input').focus(); }, 60); })
+      doorChoice(IC.ask, 'Ask a question', 'In your own words, English or Arabic', function () { closeDoor(); if (!AI_ON && PUBLIC_VIEW) { location.href = LOGIN_URL; return; } openChat(); setTimeout(function () { $('chat-input').focus(); }, 60); })
     ]));
     box.appendChild(h('div', { class: 'door-foot' }, [
       h('label', { class: 'door-off' }, [h('input', { type: 'checkbox', id: 'door-off' }), ' Don’t show this again']),
@@ -3789,7 +3792,7 @@
     openPerson: function (name) { var pp = (window.ATLAS_PEOPLE || []).filter(function (x) { return x.name === name; })[0]; if (pp) openPerson(pp); },
     startStory: startStory, showYear: showYear, openDoor: openDoor,
     profIcons: function () { return [['Government site', PROF_SVG, '#6f5f45'], ['Prison (researched)', PRISON_SVG, '#6f5f45'], ['Other researched place', MISC_SVG, MISC_C, true]]; },
-    bigIcon: function (k) { return PRI[k] ? LAYER_ICON[k] : null; },
+    loginUrl: LOGIN_URL, bigIcon: function (k) { return PRI[k] ? LAYER_ICON[k] : null; },
     sites: SITES, layers: LAYERS, levels: LEVELS, visible: function (s) { return siteLayer.hasLayer(markers[s.id]) || !!townOn[s.id]; }, focusSite: focusSite, selected: function () { return selected; },
     shapeSvg: shapeSvg, yrs: yrs, store: store, desktop: DESKTOP, publicView: PUBLIC_VIEW, family: FAMILY, gated: GATED, canReport: canReport,
     openTerm: openTerm, openSettings: openSettings, setTheme: setTheme, openSpot: openSpot, openStreet: openStreet, openReportForm: openReportForm, status: status,

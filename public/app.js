@@ -520,9 +520,132 @@
   SITES.slice().sort(function (a, b) { return (a.y0 == null ? 9999 : a.y0) - (b.y0 == null ? 9999 : b.y0); }).forEach(function (s) {
     $('places').appendChild(h('button', { 'data-r': regionOf(s), onclick: function () { focusSite(s); } }, [h('span', { class: 'yr', text: s.y0 == null ? '—' : String(s.y0) }), glyph(s.layer), h('span', { text: s.name })]));
   });
-  UNPLACED.forEach(function (u) {
-    $('unplaced').appendChild(h('div', {}, [h('b', { text: u.name }), h('span', { text: u.when + '. ' }), u.text, u.src ? h('span', {}, [].concat(u.src).reduce(function (acc, sr, i, arr) { acc.push(' ', h('a', { href: sr.u, target: '_blank', rel: 'noopener', title: sr.t || '', text: arr.length > 1 ? 'Source ' + (i + 1) : 'Source' })); return acc; }, [])) : null]));
-  });
+  /* ---------- "No coordinates found": every record with no map position, in one box in the Layers panel, for sorting by hand.
+     Nothing here is placed on the map. Marks and notes are kept in this browser only. ---------- */
+  // records that are the same place or event under different names (identical names group by themselves)
+  var NC_SAME = [
+    ['Central Bank of Libya headquarters', 'Central Bank of Libya'],
+    ['Libyan state TV headquarters (Al-Jamahiriya TV)', 'Libyan Jamahiriya Broadcasting Corporation / Al-Jamahiriya TV'],
+    ['Hammam Dragut (Darghouth Turkish Bath)', 'Darghouth Turkish Bath (Hammam Darghut)'],
+    ['Ahmed Pasha Karamanli Mosque', 'Karamanli Mosque (Ahmed Pasha Karamanli Mosque)'],
+    ['Royal Miramare Theatre', 'Royal Miramare Theatre (demolished)'],
+    ['Tripoli Central Station and the Tripoli-Tajura line', 'Tripoli Central Railway Station (demolished)'],
+    ['Coup seizures in Tripoli, 1 September 1969', '1 September 1969 coup in Tripoli (radio station and barracks)']
+  ];
+  // records whose subject already has a pin
+  var NC_PIN = {
+    'Piazza Italia / Independence Square / Green Square / Martyrs\' Square': 'green',
+    'University of Libya, Tripoli faculties (1957)': 'fateh',
+    'Rixos Al Nasr Hotel and Convention Centre': 'bt-2011-rixos',
+    'Sidi Salem Mosque': 'sidi-salem',
+    'Central Bank of Libya headquarters': 'cbl-hq',
+    'Tripoli International Fair': 'tripoli-fair'
+  };
+  var NC_MARKS = [['', 'To sort'], ['known', 'I know where'], ['dup', 'Duplicate'], ['notplace', 'Not a place']];
+  var ncItems = (function () {
+    var alias = {}, by = {}, out = [];
+    NC_SAME.forEach(function (g) { g.forEach(function (n) { alias[n] = g[0]; }); });
+    UNPLACED.forEach(function (u) {
+      var k = alias[u.name] || u.name, it = by[k];
+      if (!it) { it = by[k] = { key: k, recs: [], pin: null, year: 9999 }; out.push(it); }
+      it.recs.push(u);
+      if (NC_PIN[u.name] && BY_ID[NC_PIN[u.name]]) it.pin = NC_PIN[u.name];
+      var y = String(u.when || '').match(/(1[5-9]|20)\d\d/); if (y) it.year = Math.min(it.year, +y[0]);
+    });
+    return out;
+  })();
+  var ncState = { q: '', sort: 'list', show: 'all' };
+  function ncMarks() { return store.get('ncMarks', {}); }
+  function ncSave(key, field, value) {
+    var m = ncMarks(), e = m[key] || {}; e[field] = value;
+    if (!e.mark && !e.note) delete m[key]; else m[key] = e;
+    store.set('ncMarks', m);
+  }
+  function ncSources(u) {
+    var list = [].concat(u.src || []);
+    return list.length ? h('p', { class: 'nc-src' }, list.map(function (sr, i) { return h('a', { href: sr.u, target: '_blank', rel: 'noopener', title: sr.t || '', text: sr.t || ('Source ' + (i + 1)) }); })) : null;
+  }
+  function ncCard(it) {
+    var e = ncMarks()[it.key] || {}, first = it.recs[0];
+    var note = h('input', { type: 'text', class: 'nc-note', placeholder: 'Your note: address, landmark or coordinates', 'aria-label': 'Your note' });
+    note.value = e.note || ''; note.hidden = !(e.mark || e.note);
+    note.oninput = function () { ncSave(it.key, 'note', note.value.trim()); };
+    var marks = h('div', { class: 'chips nc-marks', role: 'group', 'aria-label': 'Your sorting' }, NC_MARKS.map(function (mk) {
+      return h('button', { type: 'button', 'data-m': mk[0], 'aria-pressed': String((e.mark || '') === mk[0]), text: mk[1], onclick: function () {
+        ncSave(it.key, 'mark', mk[0]);
+        marks.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === mk[0])); });
+        note.hidden = !(mk[0] || note.value); ncCounts();
+      } });
+    }));
+    return h('article', { class: 'nc-card' }, [
+      h('b', { dir: 'auto', 'data-noi18n': '', text: first.name }),
+      h('p', { class: 'nc-tags' }, [
+        first.when ? h('span', { 'data-noi18n': '', text: first.when }) : h('span', { text: 'No date' }),
+        it.recs.length > 1 ? h('span', { class: 'nc-tag', text: it.recs.length + ' records, same subject' }) : null,
+        it.pin ? h('button', { type: 'button', class: 'nc-tag nc-pin', text: 'Already on the map: show', onclick: function () { focusSite(BY_ID[it.pin]); } }) : null
+      ]),
+      h('details', {}, [h('summary', { text: 'Text and sources' })].concat(it.recs.map(function (u) {
+        return h('div', { class: 'nc-rec', 'data-noi18n': '' }, [it.recs.length > 1 ? h('em', { dir: 'auto', text: u.name + (u.when ? ' · ' + u.when : '') }) : null, h('p', { dir: 'auto', text: u.text }), ncSources(u)]);
+      }))),
+      marks, note
+    ]);
+  }
+  function ncShown(it) {
+    var m = (ncMarks()[it.key] || {}).mark || '';
+    if (ncState.q) { // fold() is defined further down the file, so it is applied on first search, not at load
+      it.hay = it.hay || fold(it.recs.map(function (u) { return u.name + ' ' + u.when + ' ' + u.text; }).join(' '));
+      if (ncState.q.split(' ').some(function (w) { return it.hay.indexOf(w) < 0; })) return false;
+    }
+    if (ncState.show === 'all') return true;
+    if (ncState.show === 'map') return !!it.pin;
+    return m === (ncState.show === 'sort' ? '' : ncState.show);
+  }
+  function ncCounts() {
+    var box = $('nc-filter'); if (!box) return;
+    var m = ncMarks();
+    box.querySelectorAll('button').forEach(function (b) {
+      var k = b.dataset.f, n = ncItems.filter(function (it) { var v = (m[it.key] || {}).mark || ''; return k === 'all' || (k === 'map' ? !!it.pin : v === (k === 'sort' ? '' : k)); }).length;
+      b.querySelector('small').textContent = String(n);
+    });
+  }
+  function ncList() {
+    var list = $('nc-list'); if (!list) return;
+    var rows = ncItems.filter(ncShown);
+    if (ncState.sort === 'name') rows.sort(function (a, b) { return a.key.localeCompare(b.key); });
+    if (ncState.sort === 'year') rows.sort(function (a, b) { return a.year - b.year; });
+    list.innerHTML = '';
+    rows.forEach(function (it) { list.appendChild(ncCard(it)); });
+    if (!rows.length) list.appendChild(h('p', { class: 'grp-help', text: 'Nothing matches.' }));
+  }
+  function ncCopy(btn) {
+    var m = ncMarks(), label = {}; NC_MARKS.forEach(function (x) { label[x[0]] = x[1]; });
+    var lines = ncItems.filter(function (it) { return m[it.key]; }).map(function (it) { return it.key + ' | ' + label[m[it.key].mark || ''] + (m[it.key].note ? ' | ' + m[it.key].note : ''); });
+    var say = function (t) { btn.textContent = t; setTimeout(function () { btn.textContent = 'Copy my sorting'; }, 2500); };
+    if (!lines.length) return say('Nothing sorted yet');
+    if (!navigator.clipboard) return say('Copy is not available here');
+    navigator.clipboard.writeText(lines.join('\n')).then(function () { say('Copied'); }, function () { say('Copy is not available here'); });
+  }
+  function ncOpen(on) {
+    $('nc-body').hidden = !on; $('layers-body').hidden = on;
+    if (on) { ncCounts(); ncList(); $('nc-body').scrollTop = 0; }
+  }
+  (function () {
+    var body = $('nc-body'); if (!body) return;
+    var search = h('input', { type: 'search', class: 'nc-search', placeholder: 'Search these records', 'aria-label': 'Search these records' });
+    search.oninput = function () { ncState.q = fold(search.value).trim(); ncList(); };
+    var sort = h('select', { 'aria-label': 'Order' }, [['list', 'As listed'], ['name', 'Name A to Z'], ['year', 'Oldest first']].map(function (o) { return h('option', { value: o[0], text: o[1] }); }));
+    sort.onchange = function () { ncState.sort = sort.value; ncList(); };
+    var filter = h('div', { class: 'chips', id: 'nc-filter' }, [['all', 'All'], ['sort', 'To sort'], ['known', 'I know where'], ['dup', 'Duplicate'], ['notplace', 'Not a place'], ['map', 'Already on the map']].map(function (f) {
+      return h('button', { type: 'button', 'data-f': f[0], 'aria-pressed': String(f[0] === 'all'), onclick: function () {
+        ncState.show = f[0]; filter.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f[0])); }); ncList();
+      } }, [h('span', { text: f[1] }), h('small', {})]);
+    }));
+    var copy = h('button', { type: 'button', class: 'btn', text: 'Copy my sorting', onclick: function () { ncCopy(copy); } });
+    [h('div', { class: 'nc-head' }, [h('button', { type: 'button', class: 'btn', id: 'nc-back', text: 'Back to layers', onclick: function () { ncOpen(false); } }), copy]),
+      h('h3', { text: 'No coordinates found' }),
+      h('p', { class: 'grp-help', text: 'These records have no confirmed position of their own, so they are listed here and not drawn on the map. Your sorting is saved in this browser only.' }),
+      h('div', { class: 'nc-tools' }, [search, sort]), filter, h('div', { id: 'nc-list' })].forEach(function (el) { body.appendChild(el); });
+  })();
 
   /* on phones the place panel covers the lower part of the map: aim the map so the pin sits in the visible strip above it */
   function aimAbovePanel(lat, lon, z) {
@@ -2550,7 +2673,7 @@
   function showTab(which) {
     var lg = which === 'legend';
     $('tab-layers').setAttribute('aria-selected', lg ? 'false' : 'true'); $('tab-legend').setAttribute('aria-selected', lg ? 'true' : 'false');
-    $('layers-body').hidden = lg; $('legend-body').hidden = !lg;
+    $('layers-body').hidden = lg; $('legend-body').hidden = !lg; $('nc-body').hidden = true;
     if (lg) drawLegend();
   }
   $('tab-layers').onclick = function () { showTab('layers'); };
@@ -3260,6 +3383,11 @@
         hd.remove(); while (x.firstChild) d.appendChild(x.firstChild); x.replaceWith(d);
       }
     });
+    body.insertBefore(h('button', { type: 'button', class: 'nc-box', id: 'nc-open', onclick: function () { ncOpen(true); } }, [
+      h('span', { class: 'nc-mark', 'aria-hidden': 'true', text: '?' }),
+      h('span', { class: 'nc-lab' }, [h('b', { text: 'No coordinates found' }), h('span', { text: 'Open the list and sort it' })]),
+      h('small', { text: String(ncItems.length) })
+    ]), body.firstChild);
     syncFilters();
   }
   function allOn() { return Object.keys(LAYERS).every(function (l) { return active[l]; }); }

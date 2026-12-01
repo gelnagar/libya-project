@@ -548,6 +548,30 @@ window.ATLAS_SITES = [
     sources: [{ t: "Martyrs' Square, Tripoli, Wikipedia", u: 'https://en.wikipedia.org/wiki/Martyrs%27_Square,_Tripoli' }]
   },
   {
+    id: 'sidi-salem', layer: 'landmark', level: 'context', y0: 1670, y1: 2011,
+    name: 'Sidi Salem Mosque', ar: 'مسجد سيدي سالم',
+    lat: 32.8999, lon: 13.1746, r: 0.3, period: 'Late 15th century; restored 1670',
+    relevance: "An old mosque of the medina, one of the older religious buildings of the old city. The position is only approximate.",
+    text: "Wikipedia dates Sidi Salem to the late 15th century and a restoration in 1670; the sources opened give no founder or architectural description. The position comes from OpenStreetMap's mosque record, not from a historical source, so the ring of doubt is wide.",
+    sources: [{ t: "Wikipedia: Tripoli, Libya", u: 'https://en.wikipedia.org/wiki/Tripoli,_Libya' }, { t: "OpenStreetMap search: Sidi Salem Mosque, Tripoli (position)", u: 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Sidi%20Salem%20Mosque%2C%20Tripoli%2C%20Libya' }]
+  },
+  {
+    id: 'cbl-hq', layer: 'landmark', level: 'context', y0: 1956, y1: 2011,
+    name: 'Central Bank of Libya headquarters', ar: 'مقر مصرف ليبيا المركزي',
+    lat: 32.8969, lon: 13.1795, r: 0.3, period: 'From 1956',
+    relevance: "Headquarters in Tripoli of Libya's central bank, which began as the National Bank of Libya in 1956. The sources seen do not describe the building or events there between 1969 and 2011.",
+    text: "The bank was set up by a 1955 law and opened on 1 April 1956 as the National Bank of Libya; it became the Bank of Libya in 1963 and took its present name after the 1969 coup. The position comes from OpenStreetMap's bank record, not from a historical source.",
+    sources: [{ t: "Wikipedia: Central Bank of Libya", u: 'https://en.wikipedia.org/wiki/Central_Bank_of_Libya' }, { t: "OpenStreetMap search: Central Bank of Libya, Tripoli (position)", u: 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Central%20Bank%20of%20Libya%2C%20Tripoli' }]
+  },
+  {
+    id: 'tripoli-fair', layer: 'landmark', level: 'context', y0: 1927, y1: 2011,
+    name: 'Tripoli International Fair', ar: 'معرض طرابلس الدولي',
+    lat: 32.8894, lon: 13.1704, r: 0.3, period: 'From 1927',
+    relevance: "Founded by the Italian colonial government in 1927 to show Italian Libya. The fairground's Gaddafi-era role is not documented in the sources opened.",
+    text: "The fair was founded in 1927 and in the 1930s was one of the main international fairs of the colonial world; after World War II it reopened on a smaller scale. The position comes from OpenStreetMap's arts-centre record for the fair, not from a historical source.",
+    sources: [{ t: "Wikipedia: Tripoli International Fair", u: 'https://en.wikipedia.org/wiki/Tripoli_International_Fair' }, { t: "OpenStreetMap search: Tripoli International Fair (position)", u: 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Tripoli%20International%20Fair%2C%20Libya' }]
+  },
+  {
     id: 'fateh', layer: 'landmark', level: 'documented', y0: 1957, y1: 2026, icon: 'university', profile: 'lb-university-of-tripoli',
     name: 'University of Tripoli / Al-Fateh University', ar: 'جامعة طرابلس / جامعة الفاتح',
     lat: 32.8545, lon: 13.2265, r: 0.5, period: '1957–today (Al-Fateh University 1976–2011)',

@@ -79,7 +79,7 @@ erDiagram
 
 | Entity | File | Count |
 |---|---|---|
-| Site (curated event or place) | `public/data/sites.js` | 103 (+ 115 unplaced items) |
+| Site (curated event or place) | `public/data/sites.js` | 106 (+ 115 unplaced items) |
 | Area (profile of a neighbourhood, building or camp) | `archive/areas/*` → `public/data/areas.js` | 172 (incl. 58 without coordinates) |
 | Record (document or event) | `archive/*` → `public/data/records.js` | 4,290 |
 | Connection (evidence-based link between two places) | `archive/research/links*.json` → `public/data/links.js` (`scripts/build-links.mjs`, `scripts/auto-links.py`) | 172 |

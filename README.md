@@ -25,7 +25,7 @@ An **ontology** is just the agreed list of *things* the system knows about and h
 | **Claim** | "This source says this about that subject", with the exact passage | `c-2f63c030f1a7`: "...rebels freed 500 detainees from Jdeida prison" |
 | **Subject** | A place, event or connection on the map | `site:jdeida`: Jdeida prison, detention, 1979–2011, ±3.5 km |
 
-The **claim** is the link. A subject exists on the map only because claims from sources back it. Today the Ontology holds 742 sources, 1,383 claims and 822 subjects (`archive/model/`).
+The **claim** is the link. A subject exists on the map only because claims from sources back it. Today the Ontology holds 745 sources, 1,389 claims and 824 subjects (`archive/model/`).
 
 ## One fact, followed all the way
 

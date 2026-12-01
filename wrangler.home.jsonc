@@ -3,7 +3,8 @@
 // Keep it in step with wrangler.jsonc (the first account) until that one is retired. Secrets (ANTHROPIC_API_KEY, FAMILY_CODE,
 // OWNER_CODE) are set only in the Cloudflare dashboard.
 {
-  "name": "tripoli-atlas-ai",
+  // Must match the Worker that Workers Builds is connected to in that account.
+  "name": "libya-project",
   "main": "worker/worker.js",
   "compatibility_date": "2025-09-01",
   "workers_dev": true,

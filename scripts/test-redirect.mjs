@@ -3,18 +3,39 @@
 import fs from 'node:fs'; import vm from 'node:vm';
 const code = fs.readFileSync('public/moved.js', 'utf8');
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra && !cond ? '   ' + extra : '')); };
-function run(url, newIsUp) {
-  const u = new URL(url), went = []; let probe = null;
+const OWN_SITE = 'https://gordonelnagar.dev/';
+function run(url, newIsUp, referrer = OWN_SITE, stay = false) {
+  const u = new URL(url), went = []; let probe = null, notice = null; const timers = [];
   const location = { hostname: u.hostname, pathname: u.pathname, search: u.search, hash: u.hash, replace: (to) => went.push(to) };
   class Image { set src(v) { probe = v; if (newIsUp) this.onload(); else if (this.onerror) this.onerror(); } }
-  const root = { setAttribute() {}, classList: { add() {} } };
-  vm.runInNewContext(code, { location, Image, Date, JSON, localStorage: { getItem: () => null }, document: { documentElement: root } });
-  return { to: went[0] || null, probe };
+  const els = {}, el = () => ({ style: {}, textContent: '', focus() {}, remove() {} });
+  const body = { appendChild: (b) => { notice = b.innerHTML; for (const id of ['moved-count', 'moved-stay', 'moved-go']) els[id] = el(); } };
+  const root = { setAttribute() {}, classList: { add() {} }, style: {} };
+  const document = { documentElement: root, body, referrer, createElement: () => ({ ...el(), setAttribute() {} }), getElementById: (id) => els[id], addEventListener() {} };
+  vm.runInNewContext(code, { location, Image, Date, JSON, URL, document, localStorage: { getItem: () => null },
+    sessionStorage: { getItem: () => (stay ? '1' : null), setItem() {} }, setTimeout: (f, ms) => timers.push([f, ms]), clearTimeout() {}, setInterval: () => 0, clearInterval() {} });
+  for (const [f] of timers) f();
+  return { to: went[0] || null, probe, notice, wait: timers[0]?.[1] };
 }
-const N = 'https://tripoli.gordonelnagar.dev/';
+const N = 'https://tripoli.gordonelnagar.dev/', P = 'https://gordonelnagar.dev/projects.html';
+// visitors from outside the personal site (the resume link carries no referrer) see the notice, then the projects page
+for (const [name, from, ref] of [
+  ['resume link on github.io, no referrer', 'https://gelnagar.github.io/libya-project/public/', ''],
+  ['resume link after GitHub sends it on, no referrer', 'https://gordonelnagar.dev/libya-project/public/', ''],
+  ['a shared pin link from an email', 'https://gordonelnagar.dev/libya-project/public/#p=sidi-salem', 'https://mail.google.com/'],
+  ['the project root from a search', 'https://gordonelnagar.dev/libya-project/', 'https://www.google.com/'],
+  ['an old subfolder', 'https://gordonelnagar.dev/libya-project/some/old/folder', ''],
+]) {
+  for (const up of [true, false]) {
+    const r = run(from, up, ref);
+    ok(name + (up ? '' : ' (new address down)') + ': notice, then the projects page', r.to === P && r.probe === null && /Go to Gordon’s projects page to find this updated\./.test(r.notice || '') && r.wait >= 5000, JSON.stringify(r).slice(0, 200));
+  }
+}
+const stayed = run('https://gordonelnagar.dev/libya-project/public/', false, '', true);
+ok('"open the archived map here" keeps the visitor on the map', stayed.to === null && stayed.notice === null);
 const cases = [
-  ['the resume link, after GitHub sends it to the personal domain', 'https://gordonelnagar.dev/libya-project/public/', N],
-  ['the resume link on github.io', 'https://gelnagar.github.io/libya-project/public/', N],
+  ['clicked from the personal site: the map, on the new address', 'https://gordonelnagar.dev/libya-project/public/', N],
+  ['clicked from the personal site (github.io)', 'https://gelnagar.github.io/libya-project/public/', N],
   ['index.html', 'https://gordonelnagar.dev/libya-project/public/index.html', N],
   ['a shared view keeps its place', 'https://gordonelnagar.dev/libya-project/public/#v=32.85,13.19,12', N + '#v=32.85,13.19,12'],
   ['a shared pin and query are kept', 'https://gordonelnagar.dev/libya-project/public/index.html?a=1#p=sidi-salem', N + '?a=1#p=sidi-salem'],

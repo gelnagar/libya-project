@@ -307,6 +307,7 @@
       var pub = r.published, total = pub.places + pub.events + pub.unplaced;
       body.appendChild(A.facts([['Status', r.status === 'published' ? 'Published' : 'Planned. Nothing is published for this region yet.'],
         ['Published entries', total ? nf(total) + ' (' + pub.places + ' places, ' + pub.events + ' events, ' + pub.unplaced + ' with no location)' : 'None'],
+        ['Not on the map', (function () { var n = (window.ATLAS_OFFMAP || []).filter(function (s) { return s.region === r.id; }).length; return n ? n + ' of these name the town but not the site. They are in the Intelligence view.' : ''; })()],
         ['Stored documents naming it', nf(r.docs)], ['Towns counted', r.towns.length]]));
       body.appendChild(A.section('Towns', [h('table', { class: 'kv' }, [h('tbody', {}, r.towns.map(function (t) {
         return h('tr', {}, [h('td', {}, [t.source ? h('a', { href: t.source, target: '_blank', rel: 'noopener', text: t.name, title: 'Position from this article' }) : t.name]),

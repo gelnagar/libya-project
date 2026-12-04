@@ -11,6 +11,7 @@
 //   5. approved positions are ones a locator or the two-stage reading listed (a reading's only when both stages passed), applied,
 //      with who and when
 //   6. drawing (owner, 4 Dec 2026): every entry is its own marker and no marker covers another at any zoom (public/spread.js)
+//   8. entries placed only by town are not on the map; they go to the Intelligence view (owner, 4 Dec 2026)
 //   7. a position matched to OpenStreetMap (scripts/apply-osm-positions.mjs) is the place list's own point and is applied
 import fs from 'node:fs'; import vm from 'node:vm'; import { createRequire } from 'node:module';
 const MAX_STACK = 3;
@@ -19,7 +20,13 @@ const ok = (c, msg, detail) => { if (c) { pass++; console.log('PASS ' + msg); } 
 
 const W = {}; W.window = W;
 for (const f of fs.readdirSync('public/data/regions').filter((x) => x.endsWith('.js') && !x.startsWith('_')).sort()) vm.runInNewContext(fs.readFileSync('public/data/regions/' + f, 'utf8'), W);
-const pins = (W.ATLAS_SITES || []).filter((s) => s.region && s.region !== 'tripoli');
+// entries placed only by town are moved out of ATLAS_SITES at load (zz-positions.js) and shown in the Intelligence view
+const onMap = (W.ATLAS_SITES || []).filter((s) => s.region && s.region !== 'tripoli'), offMap = W.ATLAS_OFFMAP || [];
+const pins = onMap.concat(offMap);
+ok(offMap.length > 0 && !onMap.some((s) => s.pos === 'town') && offMap.every((s) => s.pos === 'town'),
+  `no town-level entry is left on the map: ${offMap.length} are handed to the Intelligence view, ${onMap.length} stay on the map`);
+ok(/ATLAS_OFFMAP/.test(fs.readFileSync('public/unknown.js', 'utf8')) && /intel\.css/.test(fs.readFileSync('public/index.html', 'utf8')),
+  'the Intelligence view reads the entries with no known site, and its stylesheet is loaded');
 const towns = {}; for (const r of JSON.parse(fs.readFileSync('archive/model/regions.json', 'utf8')).regions) towns[r.id] = r.towns || [];
 
 const noPos = pins.filter((s) => s.pos !== 'town' && s.pos !== 'site');

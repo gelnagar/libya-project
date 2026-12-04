@@ -1143,4 +1143,208 @@
     var t = String(s.text || ''), re = /Mapped at the centre of [^:]+: the document names the town, not the site\./;
     s.text = re.test(t) ? t.replace(re, p.where) : t + ' ' + p.where;
   });
+  // Entries whose documents name only the town have no place of their own to be drawn at. They leave the map and are shown in
+  // the Intelligence view, grouped by town (owner, 4 Dec 2026). The region files keep them; this only moves them at load.
+  var S = window.ATLAS_SITES || [], off = [], i;
+  for (i = S.length - 1; i >= 0; i--) if (S[i].region && S[i].region !== 'tripoli' && S[i].pos === 'town') off.unshift(S.splice(i, 1)[0]);
+  var W = {
+ "c-01c703323ece": {
+  "why": "Reports place the shooting near an unnamed barracks, possibly in Tripoli, so no listed Sirte site can be chosen.",
+  "date": "2026-12-04"
+ },
+ "c-0652ebe76847": {
+  "why": "A tour meeting students from two areas (Khoms and Zlitan) names no site, so no single place is better than a coin-flip.",
+  "date": "2026-12-04"
+ },
+ "c-06d8ea5f409e": {
+  "why": "The exercise took place at sea; the Tobruk naval base it was launched from is not on the list, so no point is proposed.",
+  "date": "2026-12-04"
+ },
+ "c-08c31afe9210": {
+  "why": "The fighting spread across the whole city, so no single point holds within a reasonable margin.",
+  "date": "2026-12-04"
+ },
+ "c-093bc12f7ee3": {
+  "why": "The attempt is one of four and the text does not say which was the Benina road case.",
+  "date": "2026-12-04"
+ },
+ "c-0abcd9a926fb": {
+  "why": "The congress was reported from Benghazi but the venue is unknown and a hotel is no better than a guess.",
+  "date": "2026-12-04"
+ },
+ "c-195be392fae6": {
+  "why": "No single place can be named honestly: the candidates are a coin-flip or the named site is not on the list.",
+  "date": "2026-12-04"
+ },
+ "c-1d4499605db4": {
+  "why": "The shelling and siege covered the whole city, so no single point holds within a reasonable margin.",
+  "date": "2026-12-04"
+ },
+ "c-21e04e857f3f": {
+  "why": "The coup plot is not tied to any site; plotters being from Misrata does not put the event at the airbase.",
+  "date": "2026-12-04"
+ },
+ "c-26e31bc456a2": {
+  "why": "The speech was given in one of three towns and the text says the place is not given.",
+  "date": "2026-12-04"
+ },
+ "c-279306026a7e": {
+  "why": "The Tobruk transmitting station is named but is not on the list, and no other Tobruk site fits the event.",
+  "date": "2026-12-04"
+ },
+ "c-2d62ad53bbd5": {
+  "why": "No single place can be named honestly: the candidates are a coin-flip or the named site is not on the list.",
+  "date": "2026-12-04"
+ },
+ "c-2e05e9199930": {
+  "why": "A pipeline runs for hundreds of kilometres from the Sarir well field, so it is not at one point near Sirte.",
+  "date": "2026-12-04"
+ },
+ "c-32b07fb2cd50": {
+  "why": "No mapped site matches the two warehouses near Sabha; the documents give only the town.",
+  "date": "2026-12-04"
+ },
+ "c-3791a18a12e6": {
+  "why": "The overflight was at sea on the voyage from Benghazi to Izmir, not at a Libyan site, so no place is proposed.",
+  "date": "2026-12-04"
+ },
+ "c-3a7820216de9": {
+  "why": "The text places the SA-5 missiles only around the Kufra oasis, which is too wide to pin to a listed site.",
+  "date": "2026-12-04"
+ },
+ "c-3d3058de2a45": {
+  "why": "The coastal camp near Benghazi is not identified; the only naval camp on the list is a weak match of uncertain date.",
+  "date": "2026-12-04"
+ },
+ "c-5697bc4bbe2f": {
+  "why": "No single place can be named honestly: the candidates are a coin-flip or the named site is not on the list.",
+  "date": "2026-12-04"
+ },
+ "c-56d1d65b5ddd": {
+  "why": "The parade could be in the city or at the Benina garrison parade ground, a coin-flip.",
+  "date": "2026-12-04"
+ },
+ "c-5b88ed61d44e": {
+  "why": "The burning happened in Alexandria, Egypt, not in Benghazi, and no Libyan site in Benghazi is named for it.",
+  "date": "2026-12-04"
+ },
+ "c-6039ff67e5f3": {
+  "why": "Kountche arrived in Benghazi that morning and may have been received at the airport or in the city, a coin-flip.",
+  "date": "2026-12-04"
+ },
+ "c-6065c66e6d35": {
+  "why": "Zintan is spread out and no rally ground is known; candidate places are several kilometres apart.",
+  "date": "2026-12-04"
+ },
+ "c-661fbef4d87e": {
+  "why": "The orders were received in Ndjamena, Chad, so the event is outside Libya; the Sabha airlift end is only a consequence.",
+  "date": "2026-12-04"
+ },
+ "c-69bc7017e903": {
+  "why": "The only flour plant in the list lies 12 km out and could not be shown to be the Sabha mill.",
+  "date": "2026-12-04"
+ },
+ "c-741fd0b6b429": {
+  "why": "No single place can be named honestly: the candidates are a coin-flip or the named site is not on the list.",
+  "date": "2026-12-04"
+ },
+ "c-744cf5dae5a8": {
+  "why": "The birth is placed in Janat in Algeria, not in Libya, so no Libyan site applies.",
+  "date": "2026-12-04"
+ },
+ "c-7b1548ace246": {
+  "why": "The journey began somewhere in the Zintan area and the airstrip lies about 17 km away, so no placement holds.",
+  "date": "2026-12-04"
+ },
+ "c-8df310f50e47": {
+  "why": "The aircraft claims concern the Gulf of Sidra at sea, and the SAM sites are only said to be near Surt.",
+  "date": "2026-12-04"
+ },
+ "c-90ffb880d8f2": {
+  "why": "No single place can be named honestly: the candidates are a coin-flip or the named site is not on the list.",
+  "date": "2026-12-04"
+ },
+ "c-972a6aeaa783": {
+  "why": "No single place can be named honestly: the candidates are a coin-flip or the named site is not on the list.",
+  "date": "2026-12-04"
+ },
+ "c-9a3afa081f72": {
+  "why": "The commando facility could be any of several camps around Benghazi, so it is a coin-flip.",
+  "date": "2026-12-04"
+ },
+ "c-a2aea422ce39": {
+  "why": "The incident happened at sea about 60 miles north of Misrata, so no town site is proposed.",
+  "date": "2026-12-04"
+ },
+ "c-a81e33a96e62": {
+  "why": "The report places the death in the Tarhuna fighting with no site.",
+  "date": "2026-12-04"
+ },
+ "c-b4bc06007055": {
+  "why": "No single place can be named honestly: the candidates are a coin-flip or the named site is not on the list.",
+  "date": "2026-12-04"
+ },
+ "c-b650129bd457": {
+  "why": "The exercises took place at sea in the Gulf of Sirte, and no Libyan site is named for them.",
+  "date": "2026-12-04"
+ },
+ "c-b70d869b84b5": {
+  "why": "The overflight was at sea on the voyage from Izmir to Benghazi, not at a Libyan site, so no place is proposed.",
+  "date": "2026-12-04"
+ },
+ "c-b9c458982651": {
+  "why": "The tank depot is described as a large camp outside town and cannot be tied to a listed camp.",
+  "date": "2026-12-04"
+ },
+ "c-bda5b0e61513": {
+  "why": "The SCUD barracks could be the Katiba compound or the Benina garrison, so it is a coin-flip.",
+  "date": "2026-12-04"
+ },
+ "c-be403bb39168": {
+  "why": "This is a company decision with no place given in the text.",
+  "date": "2026-12-04"
+ },
+ "c-c3fb0df7cf66": {
+  "why": "Zintan is spread out and no rally ground is known; candidate places are several kilometres apart.",
+  "date": "2026-12-04"
+ },
+ "c-ca1f2c0781ae": {
+  "why": "The text does not tie the reconnaissance flights to Benghazi, and the base used is not given.",
+  "date": "2026-12-04"
+ },
+ "c-e03f1458779c": {
+  "why": "The aircraft was shot down in the air over the Benghazi Region and no specific Libyan site is named, so no place is proposed.",
+  "date": "2026-12-04"
+ },
+ "c-e565e8097dc7": {
+  "why": "No single place can be named honestly: the candidates are a coin-flip or the named site is not on the list.",
+  "date": "2026-12-04"
+ },
+ "c-e6c71682104e": {
+  "why": "The US aircraft was in the air about 80 km from Benghazi, not in the town, and no Libyan site is named, so no place is proposed.",
+  "date": "2026-12-04"
+ },
+ "c-e91060594383": {
+  "why": "The planned hotel has no named site, so any hotel in Misrata would be a guess.",
+  "date": "2026-12-04"
+ },
+ "c-f33e42545598": {
+  "why": "The street is not in the place list, and nothing in the text fixes the house.",
+  "date": "2026-12-04"
+ },
+ "c-ffe9431d54a5": {
+  "why": "The manoeuvre took place at sea in the Gulf of Sirte, and no Libyan site is named for it.",
+  "date": "2026-12-04"
+ },
+ "fz-otrag-1981": {
+  "why": "The launch pad lay in remote desert and is not in the place list.",
+  "date": "2026-12-04"
+ },
+ "st-gulf-sidra-1986": {
+  "why": "The clash took place at sea in the Gulf of Sidra and the one site involved, the Surt SAM-5 battery, is not in the place list.",
+  "date": "2026-12-04"
+ }
+};
+  off.forEach(function (s) { if (W[s.id]) { s.offWhy = W[s.id].why; s.offDate = W[s.id].date; } });
+  window.ATLAS_OFFMAP = off;
 })();

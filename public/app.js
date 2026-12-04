@@ -201,7 +201,9 @@
     rings[s.id] = L.circle([s.lat, s.lon], { radius: s.r * 1000, color: lt(lay.color), weight: 1.2, dashArray: '5 5', fillColor: lt(lay.color), fillOpacity: 0.03, interactive: false }); rings[s.id]._base = lay.color;
   });
 
-  /* Entries whose sources name only the town (pos 'town') keep the town centre as their position. Each is still drawn as its own
+  /* Since 4 Dec 2026 entries whose sources name only the town are moved off the map at load (ATLAS_OFFMAP, shown in the
+     Intelligence view), so normally none reaches this code; it stays for any that do.
+     Entries whose sources name only the town (pos 'town') keep the town centre as their position. Each is still drawn as its own
      marker: spreadMarkers() below lays the markers of a region out so that none covers another, with a thin line back to the true
      point. A dashed ring around the town centre shows how wide "somewhere in this town" is. */
   var townLayer = L.layerGroup().addTo(map), TOWNS = {};
@@ -3286,7 +3288,7 @@
   function doorMain() {
     var box = door.querySelector('.door-box'); box.innerHTML = '';
     box.appendChild(h('div', { class: 'door-head' }, [h('h2', { text: 'Tripoli under Gaddafi, 1969–2011' }), h('p', { text: 'Places, events and documents, gathered for the family. Where would you like to start?' }),
-      h('p', { class: 'door-note' }, [h('b', { text: 'Developer’s note. ' }), document.createTextNode('Dear user, places inside Tripoli are mapped to their own sites. Outside Tripoli we are still geotagging each event to the place where it happened, so for now many of them sit together at the town centre.')])]));
+      h('p', { class: 'door-note' }, [h('b', { text: 'Developer’s note. ' }), document.createTextNode('Dear user, places inside Tripoli are mapped to their own sites. Outside Tripoli an entry is on the map only where its place is known or estimated; entries whose documents name the town but not the site are in the Intelligence view.')])]));
     box.appendChild(h('div', { class: 'door-grid' }, [
       doorChoice(IC.walk, 'Walk me through it', 'Short guided stories, one place at a time', doorStories),
       doorChoice(IC.find, 'Find a place I knew', 'A street, school, prison or neighbourhood', function () { closeDoor(); openTerm(''); }),

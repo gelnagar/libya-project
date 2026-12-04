@@ -335,6 +335,25 @@
     crumb(A.selected() ? (SITES.filter(function (x) { return x.id === A.selected(); })[0] || {}).name : '');
   }
   if (REGIONS.length) { map.setMinZoom(5); map.on('zoomend', syncCountry); }
+  // the open region follows the map: when the middle of the screen is inside another published region, that region opens.
+  // Where regions overlap (Tripoli inside Greater Tripolitania) the smaller one wins. Outside every region, nothing changes.
+  function regionAt(ll) {
+    var best = null, bestA = Infinity;
+    REGIONS.forEach(function (r) {
+      if (r.status !== 'published' || !r.box) return;
+      var b = r.box, a = (b[1][0] - b[0][0]) * (b[1][1] - b[0][1]);
+      if (ll.lat >= b[0][0] && ll.lat <= b[1][0] && ll.lng >= b[0][1] && ll.lng <= b[1][1] && a < bestA) { best = r; bestA = a; }
+    });
+    return best;
+  }
+  function followMap() {
+    if (inCountry()) return;
+    var r = regionAt(map.getCenter()); if (!r || r.id === A.region()) return;
+    var sel = A.selected(), s = sel && SITES.filter(function (x) { return x.id === sel; })[0];
+    if (s && A.regionOf(s) === A.region()) return;   // an open entry keeps its own region on screen
+    A.setRegion(r.id); syncCountry();
+  }
+  if (REGIONS.length) map.on('moveend', followMap);
 
   /* ---------- speeches: what a source records as said, where and when (only those the owner approved) ---------- */
   var SPEECHES = window.ATLAS_SPEECHES || [];

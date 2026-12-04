@@ -85,10 +85,15 @@
   }, true);
   map.on('movestart zoomstart', closeMenu);
 
-  $('user-lbl').textContent = !A.gated ? 'Local copy' : A.publicView ? 'Visitor' : 'Family';
+  // a device signed in as the admin (admin.js) says so, and its menu leads straight to the owner's board
+  function isAdmin() { return !!(window.ATLAS_ADMIN && window.ATLAS_ADMIN.token()); }
+  $('user-lbl').textContent = isAdmin() ? 'Admin' : !A.gated ? 'Local copy' : A.publicView ? 'Visitor' : 'Family';
   $('btn-user').onclick = function () {
     if (menuEl) { closeMenu(); return; }
     openMenu([
+      isAdmin() ? { hd: 'Admin: recognised on this device' } : null,
+      isAdmin() ? ['Admin board', '', window.ATLAS_ADMIN.board] : null,
+      isAdmin() ? '-' : null,
       { hd: !A.gated ? 'Local copy of the map' : A.publicView ? 'Visitor: full map, AI guide off' : 'AI password access: on' },
       A.gated ? (A.publicView ? ['AI Password Access', '', A.loginUrl] : ['Sign out on this device', '', '/logout']) : null,
       '-',

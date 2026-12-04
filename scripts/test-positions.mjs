@@ -10,14 +10,15 @@
 //   4. site-level pins do not stack: no more than MAX_STACK share one point (the old problem would come back as a failure here)
 //   5. approved positions are ones a locator or the two-stage reading listed (a reading's only when both stages passed), applied,
 //      with who and when
-//   6. app.js draws town-level pins as town markers (the code is present)
-import fs from 'node:fs'; import vm from 'node:vm';
+//   6. drawing (owner, 4 Dec 2026): every entry is its own marker and no marker covers another at any zoom (public/spread.js)
+//   7. a position matched to OpenStreetMap (scripts/apply-osm-positions.mjs) is the place list's own point and is applied
+import fs from 'node:fs'; import vm from 'node:vm'; import { createRequire } from 'node:module';
 const MAX_STACK = 3;
 let pass = 0, fail = 0;
 const ok = (c, msg, detail) => { if (c) { pass++; console.log('PASS ' + msg); } else { fail++; console.log('FAIL ' + msg + (detail ? ': ' + detail : '')); } };
 
 const W = {}; W.window = W;
-for (const f of fs.readdirSync('public/data/regions').filter((x) => x.endsWith('.js') && !x.startsWith('_'))) vm.runInNewContext(fs.readFileSync('public/data/regions/' + f, 'utf8'), W);
+for (const f of fs.readdirSync('public/data/regions').filter((x) => x.endsWith('.js') && !x.startsWith('_')).sort()) vm.runInNewContext(fs.readFileSync('public/data/regions/' + f, 'utf8'), W);
 const pins = (W.ATLAS_SITES || []).filter((s) => s.region && s.region !== 'tripoli');
 const towns = {}; for (const r of JSON.parse(fs.readFileSync('archive/model/regions.json', 'utf8')).regions) towns[r.id] = r.towns || [];
 
@@ -59,8 +60,29 @@ if (fs.existsSync('archive/model/positions.json')) {
   ok(Object.values(A).every((a) => a.by && /^\d{4}-\d{2}-\d{2}$/.test(a.date)), 'every approval records who approved it and when');
 }
 
-const app = fs.readFileSync('public/app.js', 'utf8');
-ok(/s\.pos === 'town'\) \{ townOn\[s\.id\] = on;/.test(app) && /function openTown\(g\)/.test(app), 'app.js draws town-level pins as one marker per town and lists them');
+// Drawing (owner, 4 Dec 2026): every entry is its own marker and none may cover another. The layout is public/spread.js; here it is
+// run over every region at every zoom the pins are shown at, in the order app.js uses, and the drawn boxes are compared.
+const app = fs.readFileSync('public/app.js', 'utf8'), html = fs.readFileSync('public/index.html', 'utf8');
+ok(/window\.ATLAS_SPREAD\(/.test(app) && !/function openTown\(/.test(app) && html.indexOf('src="spread.js"') > 0 && html.indexOf('src="spread.js"') < html.indexOf('src="app.js"'),
+  'app.js lays regional markers out with spread.js (no town count box)');
+const require = createRequire(import.meta.url), spread = require('../public/spread.js');
+const px = (s, z) => { const n = 256 * 2 ** z, sin = Math.sin(s.lat * Math.PI / 180); return { x: (s.lon + 180) / 360 * n, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * n }; };
+const EV = { airstrike: 1, battle: 1, massacre: 1 }, rank = (s) => (s.pos === 'town' ? 4 : 0) + (s.y0 == null ? 0 : EV[s.layer] ? 2 : 1);
+const overlaps = (list, z, cell) => { const ord = list.map((s) => ({ s, p: px(s, z) })).sort((a, b) => rank(a.s) - rank(b.s) || (a.s.y0 || 0) - (b.s.y0 || 0) || (a.s.id < b.s.id ? -1 : 1));
+  const off = spread(ord.map((a) => ({ id: a.s.id, x: a.p.x, y: a.p.y })), cell), at = ord.map((a) => [a.p.x + off[a.s.id].dx, a.p.y + off[a.s.id].dy]); let n = 0;
+  for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) if (Math.abs(at[i][0] - at[j][0]) < 24 && Math.abs(at[i][1] - at[j][1]) < 24) n++; return n; };
+const covered = []; for (const r of new Set(pins.map((s) => s.region))) for (let z = 6; z <= 18; z++) { const n = overlaps(pins.filter((s) => s.region === r), z, 26); if (n) covered.push(`${r} z${z} x${n}`); }
+ok(!covered.length, 'no regional marker is drawn over another, at any zoom from 6 to 18', covered.join('; '));
+ok(overlaps(Array.from({ length: 5 }, (_, i) => ({ id: 'x' + i, lat: 1, lon: 1 })), 12, 1) > 0, 'self-test: markers left on one point are caught');
+
+// positions matched to OpenStreetMap: the point is the one in the place list, never one typed in
+if (fs.existsSync('archive/model/positions-osm.json')) {
+  const M = JSON.parse(fs.readFileSync('archive/model/positions-osm.json', 'utf8')).matched || {}, byId = new Map(pins.map((s) => [s.id, s])), bad = [];
+  const list = {}; for (const f of fs.readdirSync('archive/model/osm-places')) for (const l of fs.readFileSync('archive/model/osm-places/' + f, 'utf8').split('\n')) { const c = l.split('\t'); if (c.length > 5) list[f.replace('.tsv', '') + '|' + c[0]] = [+c[3], +c[4]]; }
+  for (const [id, m] of Object.entries(M)) { const s = byId.get(id), p = list[m.region + '|' + m.osm];
+    if (!s || !p || p[0] !== m.lat || p[1] !== m.lon || s.lat !== m.lat || s.lon !== m.lon || s.pos !== 'site' || !/openstreetmap\.org\/(node|way|relation)\/\d+$/.test(s.posSrc.u) || !/machine reading/.test(s.text)) bad.push(id); }
+  ok(!bad.length, `${Object.keys(M).length} positions matched to OpenStreetMap are each the place list's own point, applied, and say how they were found`, bad.join(', '));
+}
 
 // self-test of the stacking rule on a made-up set, so the check cannot pass by being blind
 const fake = Array.from({ length: MAX_STACK + 1 }, (_, i) => ({ id: 'x' + i, lat: 1, lon: 1 })), fk = {};

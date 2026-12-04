@@ -201,46 +201,27 @@
     rings[s.id] = L.circle([s.lat, s.lon], { radius: s.r * 1000, color: lt(lay.color), weight: 1.2, dashArray: '5 5', fillColor: lt(lay.color), fillOpacity: 0.03, interactive: false }); rings[s.id]._base = lay.color;
   });
 
-  /* Town-level entries (pos 'town'): the documents name the town but not the site, so these entries share the town centre. Drawing
-     dozens of icons on one point would suggest a precision the sources do not have, so each town gets one marker with a count and a
-     dashed ring for the uncertainty; a click lists the entries. The Table and Places list still show every entry, and the entry that
-     is selected is drawn on its own. An entry leaves the town marker only when a source locates it and a person has checked it. */
-  var townLayer = L.layerGroup().addTo(map), TOWNS = {}, townOn = {}, townPick = null;
-  function townName(s) { var best = null; (window.ATLAS_REGIONS || []).forEach(function (r) { (r.towns || []).forEach(function (t) { var d = Math.abs(t.lat - s.lat) + Math.abs(t.lon - s.lon); if (d < 0.02 && (!best || d < best.d)) best = { d: d, n: t.name, u: t.source }; }); }); return best; }
-  function regionName(id) { var r = (window.ATLAS_REGIONS || []).filter(function (x) { return x.id === id; })[0]; return r ? r.name : 'Town'; }
+  /* Entries whose sources name only the town (pos 'town') keep the town centre as their position. Each is still drawn as its own
+     marker: spreadMarkers() below lays the markers of a region out so that none covers another, with a thin line back to the true
+     point. A dashed ring around the town centre shows how wide "somewhere in this town" is. */
+  var townLayer = L.layerGroup().addTo(map), TOWNS = {};
   SITES.forEach(function (s) {
     if (s.pos !== 'town') return;
-    var k = regionOf(s) + '|' + s.lat.toFixed(3) + ',' + s.lon.toFixed(3), tn = townName(s);
-    var g = TOWNS[k] || (TOWNS[k] = { k: k, lat: s.lat, lon: s.lon, name: tn ? tn.n : regionName(regionOf(s)), src: tn && tn.u ? { t: 'Wikipedia: ' + tn.n, u: tn.u } : null, r: 0, list: [], shown: 0, lastN: -1 });
-    g.list.push(s); g.r = Math.max(g.r, s.r || 0); if (!g.src && s.posSrc) g.src = s.posSrc;
+    var k = regionOf(s) + '|' + s.lat.toFixed(3) + ',' + s.lon.toFixed(3);
+    var g = TOWNS[k] || (TOWNS[k] = { lat: s.lat, lon: s.lon, r: 0, list: [] });
+    g.list.push(s); g.r = Math.max(g.r, s.r || 0);
   });
-  function townIcon(n) { return L.divIcon({ className: '', iconSize: [34, 30], iconAnchor: [17, 30], html: '<div class="mk-town"><b>' + n + '</b><i></i></div>' }); }
   Object.keys(TOWNS).forEach(function (k) {
     var g = TOWNS[k];
     g.ring = L.circle([g.lat, g.lon], { radius: g.r * 1000, color: '#738091', weight: 1, dashArray: '4 4', fill: false, interactive: false });
-    g.m = L.marker([g.lat, g.lon], { icon: townIcon(g.list.length), title: g.name + ': entries placed at the town centre', keyboard: true, riseOnHover: true, zIndexOffset: -100 })
-      .bindTooltip(g.name, { permanent: true, direction: 'right', offset: [18, -15], className: 'site-label town-label', interactive: false })
-      .on('click', function () { openTown(g); })
-      .on('mouseover', function () { hoverCard([g.lat, g.lon], '#738091', '#', g.name, [['Entries', String(g.shown)], ['Position', 'Town centre, ± ' + g.r + ' km'], ['Why grouped', 'The sources name the town, not the site']], [0, -30]); })
-      .on('mouseout', hideCard);
   });
   function syncTowns() {
     Object.keys(TOWNS).forEach(function (k) {
-      var g = TOWNS[k], n = 0;
-      g.list.forEach(function (s) { if (townOn[s.id]) n++; });
-      g.shown = n;
-      if (n) { if (n !== g.lastN) { g.m.setIcon(townIcon(n)); g.lastN = n; } if (!townLayer.hasLayer(g.m)) townLayer.addLayer(g.m); if (!townLayer.hasLayer(g.ring)) townLayer.addLayer(g.ring); }
-      else { townLayer.removeLayer(g.m); townLayer.removeLayer(g.ring); }
+      var g = TOWNS[k], on = g.list.some(function (s) { return siteLayer.hasLayer(markers[s.id]); });
+      if (on) { if (!townLayer.hasLayer(g.ring)) townLayer.addLayer(g.ring); } else townLayer.removeLayer(g.ring);
     });
   }
-  // the selected town-level entry is drawn on its own (on the town centre, under the town marker's stem)
-  function syncTownPick(id) {
-    if (townPick && townPick !== id && markers[townPick]) siteLayer.removeLayer(markers[townPick]);
-    townPick = null;
-    var s = id && BY_ID[id];
-    if (s && s.pos === 'town' && markers[id]) { if (!siteLayer.hasLayer(markers[id])) siteLayer.addLayer(markers[id]); townPick = id; }
-  }
-  function locLabel(s) { return (s.pos === 'town' ? 'Town centre, ± ' : '± ') + s.r + ' km'; }
+  function locLabel(s) { return (s.pos === 'town' ? 'Town centre (site not known), ± ' : s.posBasis === 'inferred' ? 'Estimated, ± ' : '± ') + s.r + ' km'; }
 
 
   /* Spread icons that sit on top of each other (Bab al-Aziziya, Abu Salim, the airfield...). Done in screen pixels at the current zoom:
@@ -251,11 +232,21 @@
     var z = map.getZoom(), vis = SITES.filter(function (s) { return siteLayer.hasLayer(markers[s.id]); }), changed = [];
     leaderLayer.clearLayers();
     var pts = vis.map(function (s) { return { s: s, p: map.project([s.lat, s.lon], z), g: -1 }; }), groups = [];
-    if (z >= 13) pts.forEach(function (a, i) {
+    if (z >= 13 && curRegion === 'tripoli') pts.forEach(function (a, i) {
       if (a.g >= 0) return; var g = groups.length; groups.push([a]); a.g = g;
       pts.forEach(function (b) { if (b.g < 0 && Math.hypot(b.p.x - a.p.x, b.p.y - a.p.y) < (PRI[a.s.layer] || PRI[b.s.layer] ? 20 : 15)) { b.g = g; groups[g].push(b); } });
     });
     var off = {};
+    /* Outside Tripoli every entry is its own marker at every zoom and none may cover another (owner, Dec 2026): entries with a
+       position of their own are placed first, places before events, so they keep their point; the rest take the nearest free spot. */
+    if (curRegion !== 'tripoli') {
+      var EV = { airstrike: 1, battle: 1, massacre: 1 };
+      var rank = function (s) { return (s.pos === 'town' ? 4 : 0) + (s.y0 == null ? 0 : EV[s.layer] ? 2 : 1); };
+      var ord = pts.slice().sort(function (a, b) { return rank(a.s) - rank(b.s) || (a.s.y0 || 0) - (b.s.y0 || 0) || (a.s.id < b.s.id ? -1 : 1); });
+      var sp = window.ATLAS_SPREAD(ord.map(function (a) { return { id: a.s.id, x: a.p.x, y: a.p.y }; }), 26);
+      ord.forEach(function (a) { var o = sp[a.s.id]; if (o.dx || o.dy) off[a.s.id] = { dx: o.dx, dy: o.dy, p: a.p }; });
+      groups = [];
+    }
     groups.forEach(function (g) {
       if (g.length < 2) return;
       var cx = 0, cy = 0; g.forEach(function (a) { cx += a.p.x; cy += a.p.y; }); cx /= g.length; cy /= g.length;
@@ -334,7 +325,6 @@
     if (typeof shareSync === "function") shareSync();
     SITES.forEach(function (s) {
       var on = visible(s) && (timeYear == null || span(s)[0] <= timeYear) && (!timeRange || (span(s)[1] >= timeRange[0] && span(s)[0] <= timeRange[1]));
-      if (s.pos === 'town') { townOn[s.id] = on; on = selected === s.id; }
       if (on) { if (!siteLayer.hasLayer(markers[s.id])) siteLayer.addLayer(markers[s.id]); markers[s.id].setOpacity(timeYear == null || activeAt(s, timeYear) ? 1 : 0.3); }
       else siteLayer.removeLayer(markers[s.id]);
       if (on && active.rings && ringIds()[s.id]) { if (!ringLayer.hasLayer(rings[s.id])) ringLayer.addLayer(rings[s.id]); }
@@ -1219,7 +1209,6 @@
     document.querySelectorAll('#timeline [data-ids]').forEach(function (e) { e.classList.toggle('sel', !!id && (' ' + e.getAttribute('data-ids') + ' ').indexOf(' ' + id + ' ') >= 0); });
     if (typeof API !== 'undefined' && API && API.onSelect) API.onSelect(id);
     selected = id; if (typeof shareSync === 'function') shareSync();
-    syncTownPick(id);
     if (typeof syncRings === 'function') syncRings();
     if (typeof applyFocus === 'function') applyFocus();
     if (!id) return;
@@ -1376,21 +1365,6 @@
   function zoomBtn(lat, lon, z) { return h('button', { class: 'btn', text: 'Zoom', onclick: function () { map.flyTo([lat, lon], z || 16, { duration: 0.8 }); } }); }
   function streetBtn(lat, lon, name) { return h('button', { class: 'btn', text: 'Street 3D', onclick: function () { openStreet(lat, lon, name || ''); } }); }
 
-  /* the list behind a town marker */
-  function openTown(g) {
-    var body = newSheet('Town');
-    markSelected(null);
-    var list = g.list.filter(function (s) { return townOn[s.id]; }).sort(function (a, b) { return (a.y0 || 9999) - (b.y0 || 9999) || (a.name < b.name ? -1 : 1); });
-    ppHead(body, { icon: h('span', { class: 'glyph g-town', text: String(list.length) }), title: g.name, type: 'Entries placed at the town centre' });
-    ppStatus(body, [ppField('Entries', String(list.length) + (list.length !== g.list.length ? ' of ' + g.list.length + ' (filters hide the rest)' : '')), ppField('Location', 'Town centre, ± ' + g.r + ' km'),
-      ppField('Position source', g.src ? h('a', { href: g.src.u, target: '_blank', rel: 'noopener', text: g.src.t }) : null)]);
-    ppActs(body, [zoomBtn(g.lat, g.lon, 12)]);
-    ppSec(body, 'Assessment', [h('p', { class: 'pp-bl', text: 'The documents behind these entries name ' + g.name + ' but not the building, street or site, so each entry is placed at the town centre and listed here rather than drawn as its own icon. An entry moves to its own position only when a source locates it and a person has checked the match.' })]);
-    var box = h('div', { class: 'links' });
-    list.forEach(function (s) { box.appendChild(linkBtn(glyph(s.layer), s.name, [s.y0 || 'No date', LAYERS[s.layer].label, LEVELS[s.level]].join(' · '), function () { openSite(s); })); });
-    ppSec(body, 'Entries', [list.length ? box : h('p', { class: 'pp-empty', text: 'No entry here matches the current filters.' })]);
-    openPanel('sheet');
-  }
   function openSite(s) {
     track('open', 'site:' + s.id, s.name);
     var lay = LAYERS[s.layer], P = PANELS[s.id] || {}, ev = siteKind(s) === 'event';
@@ -3793,7 +3767,7 @@
     startStory: startStory, showYear: showYear, openDoor: openDoor,
     profIcons: function () { return [['Government site', PROF_SVG, '#6f5f45'], ['Prison (researched)', PRISON_SVG, '#6f5f45'], ['Other researched place', MISC_SVG, MISC_C, true]]; },
     loginUrl: LOGIN_URL, bigIcon: function (k) { return PRI[k] ? LAYER_ICON[k] : null; },
-    sites: SITES, layers: LAYERS, levels: LEVELS, visible: function (s) { return siteLayer.hasLayer(markers[s.id]) || !!townOn[s.id]; }, focusSite: focusSite, selected: function () { return selected; },
+    sites: SITES, layers: LAYERS, levels: LEVELS, visible: function (s) { return siteLayer.hasLayer(markers[s.id]); }, focusSite: focusSite, selected: function () { return selected; },
     shapeSvg: shapeSvg, yrs: yrs, store: store, desktop: DESKTOP, publicView: PUBLIC_VIEW, family: FAMILY, gated: GATED, canReport: canReport,
     openTerm: openTerm, openSettings: openSettings, setTheme: setTheme, openSpot: openSpot, openStreet: openStreet, openReportForm: openReportForm, status: status,
     marker: function (id) { return markers[id]; }, timeline: function (on) { setInput('timeline', on == null ? !active.timeline : on); }, timelineOn: function () { return !!active.timeline; },

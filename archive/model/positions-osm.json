@@ -1,0 +1,1091 @@
+{
+ "note": "Regional entries matched to a named OpenStreetMap feature by a machine reading. Written by scripts/apply-osm-positions.mjs --import; applied by the same script without arguments. \"unmatched\" lists what was read and found no place, with the reason.",
+ "matched": {
+  "c-060e34c6509f": {
+   "region": "benghazi",
+   "name": "Basic People's Congress of Banghazi Central held an emergency session and passed 14 resolutions on Tunisia,…",
+   "osm": "w101324698",
+   "osmName": "Local Culture Theater (المسرح الشعبي)",
+   "kind": "amenity=theatre",
+   "lat": 32.11458,
+   "lon": 20.06095,
+   "r": 3,
+   "basis": "inferred",
+   "confidence": 55,
+   "quote": "at the people's theatre",
+   "reason": "The report says the congress met at the people's theatre; this is the Benghazi People's Theatre (المسرح الشعبي) in the city centre.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-0d264be6cafb": {
+   "region": "fezzan",
+   "name": "Fidel Castro and delegation made a five-hour visit to the Kufra agricultural project",
+   "osm": "r13109734",
+   "osmName": "Kufra Agricultural Project",
+   "kind": "other",
+   "lat": 24.16026,
+   "lon": 23.45755,
+   "r": 2,
+   "basis": "named",
+   "confidence": 70,
+   "quote": "visit to the Kufra agricultural project",
+   "reason": "The report says Castro's delegation visited the Kufra agricultural project, which is mapped as Kufra Agricultural Project.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-1b4fe075b0b2": {
+   "region": "benghazi",
+   "name": "23 July Avenue, Benghazi",
+   "osm": "r7411688",
+   "osmName": "شارع 23 يوليو",
+   "kind": "other",
+   "lat": 32.10506,
+   "lon": 20.06941,
+   "r": 3,
+   "basis": "named",
+   "confidence": 70,
+   "quote": "23 July Avenue in Benghazi",
+   "reason": "The rally was held on 23 July Avenue, matched to the street now listed as 23 July Street.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-3a5061c0a3d8": {
+   "region": "benghazi",
+   "name": "Students demonstrated against government manipulation of student representative elections",
+   "osm": "r5161341",
+   "osmName": "University Of Benghazi (جامعة بنغازي)",
+   "kind": "amenity=university",
+   "lat": 32.05793,
+   "lon": 20.05116,
+   "r": 2,
+   "basis": "named",
+   "confidence": 80,
+   "quote": "students at the University of Benghazi demonstrated",
+   "reason": "The report says the demonstration was by students at the University of Benghazi (the former Garyounis University campus).",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-51e21ab48481": {
+   "region": "benghazi",
+   "name": "Castro visited the iron pipes plant, cement complex, north Benghazi power station and Wadi al-Gattara farm,…",
+   "osm": "w821497582",
+   "osmName": "ضريح عمر المختار",
+   "kind": "tourism=attraction",
+   "lat": 32.11943,
+   "lon": 20.06827,
+   "r": 3,
+   "basis": "inferred",
+   "confidence": 50,
+   "quote": "laid a wreath at the Umar al-Mukhtar mausoleum",
+   "reason": "Castro visited several sites in Benghazi; the report names the Umar al-Mukhtar mausoleum as one stop, which is mapped here.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-57a97d07feaa": {
+   "region": "fezzan",
+   "name": "Quadripartite talks of Libya, Niger, Chad and Sudan ended with agreement on Chad's internal situation and on…",
+   "osm": "w128637172",
+   "osmName": "Hall of the People (قاعه الشعب)",
+   "kind": "office=government",
+   "lat": 27.02083,
+   "lon": 14.44899,
+   "r": 1,
+   "basis": "named",
+   "confidence": 75,
+   "quote": "held at the People's Hall at Sabha",
+   "reason": "The report says the closed session was held at the People's Hall at Sabha, matched to Sabha's Hall of the People.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-66ab310a5f13": {
+   "region": "tripolitania",
+   "name": "Az Zawiyah refinery",
+   "osm": "w126082243",
+   "osmName": "Az Zawiya Oil Refining Company (شركة الزاوية لتكرير النفط)",
+   "kind": "industrial=refinery",
+   "lat": 32.78336,
+   "lon": 12.70193,
+   "r": 2,
+   "basis": "named",
+   "confidence": 90,
+   "quote": "The Az Zawiyah refiner and terminal complex",
+   "reason": "The documents name the Az Zawiyah refinery, matched to the refinery complex in OpenStreetMap.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-7b8443a57651": {
+   "region": "benghazi",
+   "name": "Qadhdhafi addressed Benghazi University students and faculty",
+   "osm": "r5161341",
+   "osmName": "University Of Benghazi (جامعة بنغازي)",
+   "kind": "amenity=university",
+   "lat": 32.05793,
+   "lon": 20.05116,
+   "r": 3,
+   "basis": "inferred",
+   "confidence": 60,
+   "quote": "STUDENTS GF THE BENGHAZI UNIVERS 1TY",
+   "reason": "The speech was to Benghazi University students and staff; Estimated to have been held at the university campus itself.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-7d8c78ea3e23": {
+   "region": "benghazi",
+   "name": "Revolutionary Committees' third session announces policy of physical liquidation of regime enemies abroad",
+   "osm": "r5161341",
+   "osmName": "University Of Benghazi (جامعة بنغازي)",
+   "kind": "amenity=university",
+   "lat": 32.05793,
+   "lon": 20.05116,
+   "r": 2,
+   "basis": "named",
+   "confidence": 85,
+   "quote": "third session in Qar Yunis University",
+   "reason": "The report says the session met at Qar Yunis (Garyounis) University, now the University of Benghazi.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-7f8541606267": {
+   "region": "benghazi",
+   "name": "Euhesperides (Berenice, Benghazi)",
+   "osm": "w100146122",
+   "osmName": "Euesperides (برنيتشي)",
+   "kind": "historic=archaeological_site",
+   "lat": 32.12485,
+   "lon": 20.06383,
+   "r": 2,
+   "basis": "named",
+   "confidence": 85,
+   "quote": "Euhesperides (later Berenice, present-day Benghazi)",
+   "reason": "The text names the ancient Greek city Euhesperides, whose archaeological site at Sidi Khrebish is in the list.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-90e41725f793": {
+   "region": "benghazi",
+   "name": "Tenth anniversary of the revolution: Qadhafi gave a speech and parade attended by Arab leaders and…",
+   "osm": "r7411688",
+   "osmName": "شارع 23 يوليو",
+   "kind": "other",
+   "lat": 32.10506,
+   "lon": 20.06941,
+   "r": 3,
+   "basis": "named",
+   "confidence": 70,
+   "quote": "Public rally on 23 July Avenue",
+   "reason": "The anniversary rally was held on 23 July Avenue, matched to the street now listed as 23 July Street.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-a213475a7729": {
+   "region": "benghazi",
+   "name": "Tunisian Foreign Minister Beji Caid es-Sebsi arrived in Benghazi",
+   "osm": "r10736637",
+   "osmName": "Benina International Airport (مطار بنينا الدولي)",
+   "kind": "aeroway=aerodrome",
+   "lat": 32.10092,
+   "lon": 20.27497,
+   "r": 5,
+   "basis": "inferred",
+   "confidence": 70,
+   "quote": "arrived today in Banghazi",
+   "reason": "a visiting foreign minister arriving in Benghazi most likely came through Benina airport.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-ccfd8db49f05": {
+   "region": "cyrenaica",
+   "name": "Ajdabiyah schools",
+   "osm": "n4587678007",
+   "osmName": "مدرسة الشعلة",
+   "kind": "amenity=school",
+   "lat": 30.76011,
+   "lon": 20.23186,
+   "r": 3,
+   "basis": "inferred",
+   "confidence": 55,
+   "quote": "Al Shouala and Al Fateh Alzeem schools in Ajdabiyah",
+   "reason": "The report names the Al Shouala school in Ajdabiya; the school of that name (Al Shuala) is mapped here, though the 1980 building is not certain to be the same one.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-e59cdb259b7d": {
+   "region": "benghazi",
+   "name": "Shooting at Benghazi university struggle, described by Qadhdhafi as part of the popular revolution",
+   "osm": "r5161341",
+   "osmName": "University Of Benghazi (جامعة بنغازي)",
+   "kind": "amenity=university",
+   "lat": 32.05793,
+   "lon": 20.05116,
+   "r": 2,
+   "basis": "named",
+   "confidence": 75,
+   "quote": "THE STRUGGLE AT BENGHAZI -UNIVERSITYe",
+   "reason": "The shooting is reported as a struggle at Benghazi University, now the University of Benghazi.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-f4ec6110b6cf": {
+   "region": "sirte",
+   "name": "Brega pipe manufacturing plant",
+   "osm": "w102542873",
+   "osmName": "Great Man Made River Pipe Production Plant (مصنع انابيب النهر)",
+   "kind": "landuse=industrial",
+   "lat": 30.3149,
+   "lon": 19.69236,
+   "r": 2,
+   "basis": "named",
+   "confidence": 80,
+   "quote": "Brega pipe manufacturing plant",
+   "reason": "The report says President Diouf toured the Brega pipe manufacturing plant, which matches the Great Man-Made River pipe plant near Brega.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  },
+  "c-f9cd4c3d8fd1": {
+   "region": "benghazi",
+   "name": "Protests after Minister Roberto Calderoli wore a Muhammad caricature T-shirt led to the closure of the…",
+   "osm": "n4164406492",
+   "osmName": "Italian Consulate (القنصلية الايطالية بنغازي)",
+   "kind": "office=diplomatic",
+   "lat": 32.11652,
+   "lon": 20.06444,
+   "r": 1,
+   "basis": "named",
+   "confidence": 70,
+   "quote": "closure of the Italian consulate in Benghazi",
+   "reason": "The report says the protests closed the Italian consulate in Benghazi.",
+   "by": "machine reading in the session, not checked by a person",
+   "date": "2026-12-04"
+  }
+ },
+ "unmatched": {
+  "bn-1969-coup": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "bn-1977-hangings": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-01c703323ece": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "Reports say he was shot near a military barracks but do not say which one.",
+   "date": "2026-12-04"
+  },
+  "c-04866ac1754a": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-05accf1aa4b9": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-0652ebe76847": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "No site is named, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-06d8ea5f409e": {
+   "region": "cyrenaica",
+   "basis": "elsewhere",
+   "reason": "The exercise took place at sea in the Mediterranean; only its start was from Tobruk.",
+   "date": "2026-12-04"
+  },
+  "c-08c31afe9210": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The fighting covered most of the city, so no single site can be placed.",
+   "date": "2026-12-04"
+  },
+  "c-093bc12f7ee3": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-0a9b5b196c5b": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-0abcd9a926fb": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-195be392fae6": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-1ae8504b375a": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-1d4499605db4": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The siege covered the whole city, so no single site can be placed.",
+   "date": "2026-12-04"
+  },
+  "c-1e4d241606e6": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-21e04e857f3f": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "No site is named, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-22b8249f03a1": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-2338a30e9cb9": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-237568286890": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-2569f427ee24": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "No site is named, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-26b10860d953": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-26e31bc456a2": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The speech covered three towns and the report says the place was not given.",
+   "date": "2026-12-04"
+  },
+  "c-279306026a7e": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-27e16dcd3eaf": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-2bf7e33e7d6f": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-2d62ad53bbd5": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-2e05e9199930": {
+   "region": "sirte",
+   "basis": "elsewhere",
+   "reason": "The pipeline runs from the Sarir well field to Surt, so it is not at one point in the town.",
+   "date": "2026-12-04"
+  },
+  "c-32b07fb2cd50": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The warehouses are only said to be near Sabha, with no site given.",
+   "date": "2026-12-04"
+  },
+  "c-34a0cc76ab3e": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-34b6a5692cdb": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The speech is placed in Zuwarah with no venue named.",
+   "date": "2026-12-04"
+  },
+  "c-36410b4bca1c": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The report names Sabha only, with no venue for the press conference.",
+   "date": "2026-12-04"
+  },
+  "c-3791a18a12e6": {
+   "region": "benghazi",
+   "basis": "elsewhere",
+   "reason": "The overflight happened at sea on the Benghazi to Izmir voyage, not in Benghazi.",
+   "date": "2026-12-04"
+  },
+  "c-3a419bf6bbc3": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "No site is named, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-3a4f395a6309": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "The oilfields are a wide area and the report gives no specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-3a757372e265": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-3a7820216de9": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-3becec266dbe": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "The speech was given in Surt but the venue is not named.",
+   "date": "2026-12-04"
+  },
+  "c-3bf387a16f18": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The report only says 'the college in Misratah'; several colleges (air or military) fit and none is clearly the most likely.",
+   "date": "2026-12-04"
+  },
+  "c-3c309879d1e0": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The meeting was in Sabha, but no venue is given.",
+   "date": "2026-12-04"
+  },
+  "c-3d3058de2a45": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-3e9b13de7557": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "The missile base is not placed at any identifiable site in the town.",
+   "date": "2026-12-04"
+  },
+  "c-43e88a7cb387": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "The interview was held somewhere near Surt with no specific place given.",
+   "date": "2026-12-04"
+  },
+  "c-499989ddc9d5": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The fishing port is named but no matching port feature was found in the OpenStreetMap list or via Nominatim.",
+   "date": "2026-12-04"
+  },
+  "c-49de0c71f362": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The report names only the town, not where in Misrata the demonstrations took place.",
+   "date": "2026-12-04"
+  },
+  "c-4b6d976c1593": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-4d1500bf2de5": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "No site is named, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-4d786801defa": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-518459d3a3bd": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The barracks cannot be reliably matched to a mapped feature.",
+   "date": "2026-12-04"
+  },
+  "c-519f048ec34b": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-529a84b5b669": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-52a3f4b903a7": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-52a45f3afddd": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The 7 April Square in Al Bayda is named but no square of that name is in the map data (only a school with a similar name).",
+   "date": "2026-12-04"
+  },
+  "c-5697bc4bbe2f": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-56d1d65b5ddd": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-59a98f0c7c16": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-5aa1cce3520f": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-5b88ed61d44e": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-6039ff67e5f3": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-6065c66e6d35": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The speech was given to masses at Az-Zintan with no venue named.",
+   "date": "2026-12-04"
+  },
+  "c-60e0f9bea355": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The speech was at a rally in Sabha, but no venue is given.",
+   "date": "2026-12-04"
+  },
+  "c-611562da81ac": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The demonstration marched through the town's streets and squares, with no single site named.",
+   "date": "2026-12-04"
+  },
+  "c-63dfe4d39338": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-661fbef4d87e": {
+   "region": "fezzan",
+   "basis": "elsewhere",
+   "reason": "The orders were received in Ndjamena, Chad; the Sebha end of the airlift is only mentioned in passing.",
+   "date": "2026-12-04"
+  },
+  "c-68ea9b1058b6": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-69bc7017e903": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The mill is in Sabha, but no OSM feature is clearly the Sabha flour mill; the nearby flour plant is a different, unconfirmed site.",
+   "date": "2026-12-04"
+  },
+  "c-6fd606d1b778": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-6ff2c0cb2d43": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-717e64a46c9f": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-741fd0b6b429": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-744cf5dae5a8": {
+   "region": "fezzan",
+   "basis": "elsewhere",
+   "reason": "The article places the birth in Janat, written as being in Algeria (apparently Djanet), not in Libya's Ghat.",
+   "date": "2026-12-04"
+  },
+  "c-77b53ad3a247": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-7a5cd16dc479": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-7b1548ace246": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "A report of a journey starting from Zintan, with no specific site.",
+   "date": "2026-12-04"
+  },
+  "c-7b63a26c85b1": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "The document describes a base without naming or locating it.",
+   "date": "2026-12-04"
+  },
+  "c-8194f48b580f": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "No site is named, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-81e4aad1d4ac": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-8344da7030eb": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The demonstration was in Sabha, but no venue is given.",
+   "date": "2026-12-04"
+  },
+  "c-868958ab0af3": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The session was in Sabha, but no hall or venue is given.",
+   "date": "2026-12-04"
+  },
+  "c-874cc3c084ca": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The statement was issued in Sebha, but no venue is given.",
+   "date": "2026-12-04"
+  },
+  "c-8b1f951d8cd4": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "The report names the town but not which administrative complex or hotel was blown up.",
+   "date": "2026-12-04"
+  },
+  "c-8c257eb87768": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The speech is placed in Zuwara with no venue named.",
+   "date": "2026-12-04"
+  },
+  "c-8df310f50e47": {
+   "region": "sirte",
+   "basis": "elsewhere",
+   "reason": "The aircraft claims concern the Gulf of Sidra at sea, and the SAM sites are only said to be near Surt.",
+   "date": "2026-12-04"
+  },
+  "c-8f4edb804ab7": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "No site is named, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-90ffb880d8f2": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-92085ba25e3d": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-972a6aeaa783": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-998745872d38": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-9a3afa081f72": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-9eed01386367": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-a2aea422ce39": {
+   "region": "tripolitania",
+   "basis": "elsewhere",
+   "reason": "The flights were reported at sea about 60 miles north of Misrata, not in the town.",
+   "date": "2026-12-04"
+  },
+  "c-a81e33a96e62": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The report says only that he was killed in fighting in the Tarhuna area; no site is given.",
+   "date": "2026-12-04"
+  },
+  "c-a91d983cddee": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-aa541c270153": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-ac57651fb925": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The rally was in Sabha, but no venue is given.",
+   "date": "2026-12-04"
+  },
+  "c-ad2dba2dbbf4": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-afe2927a9169": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The address was at a rally in the desert town of Sabha, with no venue named.",
+   "date": "2026-12-04"
+  },
+  "c-b164a246a5a4": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-b4bc06007055": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-b4c932233fe5": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "No site is named, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-b650129bd457": {
+   "region": "sirte",
+   "basis": "elsewhere",
+   "reason": "The exercises were at sea in the Gulf of Sirte, not at a place in the town.",
+   "date": "2026-12-04"
+  },
+  "c-b70d869b84b5": {
+   "region": "benghazi",
+   "basis": "elsewhere",
+   "reason": "The overflight happened at sea on the Izmir to Benghazi voyage, not in Benghazi.",
+   "date": "2026-12-04"
+  },
+  "c-b710d786611d": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "The documents give no specific site in Sirte for this event.",
+   "date": "2026-12-04"
+  },
+  "c-b7690e02dbc2": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-b9726dc702d7": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-b9c458982651": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "The Sebha tank depot cannot be reliably matched to a mapped feature; the documents also call it a SAM site and airfield.",
+   "date": "2026-12-04"
+  },
+  "c-ba531243cbe4": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-bda5b0e61513": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-be403bb39168": {
+   "region": "sirte",
+   "basis": "elsewhere",
+   "reason": "This is a company notice of abandonment of interests in Libya, with no location in Sirte.",
+   "date": "2026-12-04"
+  },
+  "c-c3fb0df7cf66": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The speech was given at Az-Zintan with no venue named.",
+   "date": "2026-12-04"
+  },
+  "c-c62ac047bff1": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-c979d781a223": {
+   "region": "sirte",
+   "basis": "refused",
+   "reason": "Match refused: the quoted words are not in the entry or its documents.",
+   "date": "2026-12-04"
+  },
+  "c-ca1f2c0781ae": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The source names Benghazi but not a specific site, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-cb31c7f3d4ca": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The congress is placed in the city of Az-Zawiyah but no venue is named.",
+   "date": "2026-12-04"
+  },
+  "c-cc474c39eb5d": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-cc8f7a166e40": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-d1fc8da63002": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The rally is placed in Tarhuna but no venue is named.",
+   "date": "2026-12-04"
+  },
+  "c-d32b9c438c99": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-d4c273ba826e": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-d81185d12b81": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-d94c54151d33": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-da24f4394a81": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-dc8f2c40e5bc": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-de63b2b34620": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "The strike was on an unspecified suburb of Surt, with no identifiable site.",
+   "date": "2026-12-04"
+  },
+  "c-dfc79f0e20c3": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-e03f1458779c": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-e565e8097dc7": {
+   "region": "cyrenaica",
+   "basis": "none",
+   "reason": "The document names the town or an unmapped site, not a place that can be matched honestly.",
+   "date": "2026-12-04"
+  },
+  "c-e6c71682104e": {
+   "region": "benghazi",
+   "basis": "elsewhere",
+   "reason": "The aircraft was reported about 80 km from Benghazi, in the air over the sea, not in the town.",
+   "date": "2026-12-04"
+  },
+  "c-e864d100b6bf": {
+   "region": "sirte",
+   "basis": "none",
+   "reason": "The report only says a reception was held in the Surt district, with no specific site.",
+   "date": "2026-12-04"
+  },
+  "c-e91060594383": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The hotel is only said to be at Misratah with no site given.",
+   "date": "2026-12-04"
+  },
+  "c-f1075fea89e2": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The report names only the city, not a site that can be found on the map.",
+   "date": "2026-12-04"
+  },
+  "c-f33e42545598": {
+   "region": "benghazi",
+   "basis": "none",
+   "reason": "The document names only the town, not a specific site.",
+   "date": "2026-12-04"
+  },
+  "c-f353b3ee8145": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "c-fb7829cc5be7": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The teachers' institute is named but no matching feature was found in the OpenStreetMap list.",
+   "date": "2026-12-04"
+  },
+  "c-ffe9431d54a5": {
+   "region": "sirte",
+   "basis": "elsewhere",
+   "reason": "The manoeuvre was held at sea in the Gulf of Sirte.",
+   "date": "2026-12-04"
+  },
+  "fz-otrag-1981": {
+   "region": "fezzan",
+   "basis": "none",
+   "reason": "No specific site is named in the document, so the event stays at the town centre.",
+   "date": "2026-12-04"
+  },
+  "st-gulf-sidra-1986": {
+   "region": "sirte",
+   "basis": "elsewhere",
+   "reason": "The clash took place at sea in the Gulf of Sidra, and the missile site is not located precisely.",
+   "date": "2026-12-04"
+  },
+  "tp-misrata-1983": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The broadcast names only Misrata municipality, no site.",
+   "date": "2026-12-04"
+  },
+  "tp-zuwarah-1973": {
+   "region": "tripolitania",
+   "basis": "none",
+   "reason": "The sources name Zuwarah but do not locate the venue.",
+   "date": "2026-12-04"
+  }
+ }
+}

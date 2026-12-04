@@ -191,7 +191,7 @@ The chunk list above covered the PRD's phases A to E but left out requirements s
 ## People with access (email and a code)
 
 Family sign-in is per person. On the admin board (`public/stats.html`, "People with access") the owner types an email; the Worker
-makes a code, emails it to that person through Resend (`mailCode`), and keeps only a PBKDF2 hash in KV under `accounts`. The
+makes a code, emails it to that person through Resend (`mailCode`), and keeps it in KV under `accounts` as a PBKDF2 hash (sign-in) and sealed with AES-GCM under a Worker secret, so the board can show the owner each person's code (`codeSeal`/`codeOpen`; never returned to anyone else). The
 person signs in at `/login` with their email and code. "Send a new code" replaces the code and ends their sessions; "Remove" ends
 access at once. The shared `FAMILY_CODE` works only while the list is empty. The list can be downloaded or loaded as a TOML file
 of emails and names (never codes); that file stays on the owner's computer and must not be committed, because the repository is

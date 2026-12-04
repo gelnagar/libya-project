@@ -43,8 +43,8 @@
     CF_PLAN            (text)    'free' (default) or 'paid', for the Cloudflare cost estimate
 
   People with access (managed from stats.html, never in the repository): each person has an email and a code of their own.
-    The owner types the email on the board; the code is made here, emailed to the person through Resend, and kept only as a
-    PBKDF2 hash in KV under `accounts`. FAMILY_CODE works only while that list is empty. SITE_URL (text, optional) sets the
+    The owner types the email on the board; the code is made here, emailed to the person through Resend, and kept in KV under `accounts` as a
+    PBKDF2 hash (for sign-in) and sealed with AES-GCM (so the owner's board can show it). FAMILY_CODE works only while that list is empty. SITE_URL (text, optional) sets the
     address the email links to. Sending to people other than the Resend account holder needs a verified sender in ALERT_FROM.
   Email to the owner whenever someone adds to the map (sent through Resend, free up to 3,000 a month):
     RESEND_API_KEY     (secret)  API key from resend.com
@@ -558,6 +558,20 @@ async function codeHash(code, saltHex) {
 }
 async function accountId(email) { return hex(await crypto.subtle.digest('SHA-256', enc.encode('acct:' + email))).slice(0, 16); }
 function newCode() { const A = 'abcdefghjkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(12)); let c = ''; for (let i = 0; i < 12; i++) c += A[r[i] % A.length] + (i === 3 || i === 7 ? '-' : ''); return c; }
+// The owner can look a person's code up on the admin board, so the code is also kept sealed (AES-GCM, key from a Worker secret).
+// Sign-in still checks the hash. A sealed code reads back only inside the Worker, and is returned only to the owner.
+async function codeKey(env) {
+  const raw = await crypto.subtle.digest('SHA-256', enc.encode('codes:' + (env.SESSION_SECRET || ('derived:' + (env.ANTHROPIC_API_KEY || '')))));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+async function codeSeal(env, code) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  return hex(iv) + '.' + hex(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await codeKey(env), enc.encode(String(code))));
+}
+const unhex = (h) => new Uint8Array((String(h).match(/../g) || []).map((b) => parseInt(b, 16)));
+async function codeOpen(env, sealed) {
+  try { const [iv, ct] = String(sealed || '').split('.'); if (!ct) return ''; return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unhex(iv) }, await codeKey(env), unhex(ct))); } catch { return ''; }
+}
 async function accountMake(email, name, code) { const salt = hex(crypto.getRandomValues(new Uint8Array(16))); return { id: await accountId(email), email, name: clip(name, 80), salt, hash: await codeHash(code, salt), added: new Date().toISOString().slice(0, 10) }; }
 // the person an email and code belong to, or null. An unknown email costs the same work as a known one.
 async function accountCheck(list, email, code) {
@@ -609,7 +623,7 @@ async function ownerAccounts(env, q, origin) {
     const code = q.code ? String(q.code) : newCode();
     if (normCode(code).length < 8) return { error: 'A code needs at least 8 letters or digits.' };
     const old = list.find((x) => x.email === email), a = await accountMake(email, q.name || (old && old.name) || '', code);
-    if (old) a.added = old.added;
+    a.sealed = await codeSeal(env, code); if (old) a.added = old.added;
     list = list.filter((x) => x.email !== email).concat([a]); out.code = q.code ? undefined : code; out.email = email;
     if (q.mail !== false) out.mailed = await mailCode(env, email, a.name, code, origin);
   } else if (op === 'remove') { list = list.filter((x) => x.email !== email); }
@@ -618,7 +632,7 @@ async function ownerAccounts(env, q, origin) {
     for (const p of people) {
       const e = normEmail(p && p.email), old = list.find((x) => x.email === e);
       if (!emailOk(e)) { bad.push(String((p && p.email) || '?').slice(0, 60)); continue; }
-      if (p.code) { if (normCode(p.code).length < 8) { bad.push(e + ' (code too short)'); continue; } const a = await accountMake(e, p.name || '', p.code); if (old) a.added = old.added; keep.push(a); }
+      if (p.code) { if (normCode(p.code).length < 8) { bad.push(e + ' (code too short)'); continue; } const a = await accountMake(e, p.name || '', p.code); a.sealed = await codeSeal(env, p.code); if (old) a.added = old.added; keep.push(a); }
       else if (old) keep.push({ ...old, name: clip(p.name || old.name, 80) });
       else bad.push(e + ' (no code)');
     }
@@ -626,7 +640,7 @@ async function ownerAccounts(env, q, origin) {
     list = (q.replace ? [] : list.filter((x) => !named.has(x.email))).concat(keep); out.skipped = bad;
   } else if (op !== 'list') return { error: 'Bad request' };
   if (op !== 'list') await env.ATLAS_KV.put(ACCOUNTS, JSON.stringify(list));
-  out.people = list.map((x) => ({ email: x.email, name: x.name, added: x.added })).sort((x, y) => (x.email < y.email ? -1 : 1));
+  out.people = (await Promise.all(list.map(async (x) => ({ email: x.email, name: x.name, added: x.added, code: await codeOpen(env, x.sealed) })))).sort((x, y) => (x.email < y.email ? -1 : 1));
   out.sharedPassword = list.length === 0 && !!env.FAMILY_CODE;
   return out;
 }

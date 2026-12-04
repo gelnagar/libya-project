@@ -260,7 +260,8 @@ ok('undoing a decision removes its time', (await rv({ id: 'c1', verdict: 'clear'
   const made = await acc({ op: 'add', email: 'Amal@Example.org', name: 'Amal' }), code = made.j.code;
   ok('accounts: adding a person returns a code once and lists them', made.s === 200 && /^[a-z2-9]{4}-[a-z2-9]{4}-[a-z2-9]{4}$/.test(code) && made.j.people.length === 1 && made.j.people[0].email === 'amal@example.org');
   const stored = store.get('accounts').v;
-  ok('accounts: the code itself is never stored, and the list never returns its hash', !stored.includes(code) && !stored.includes(code.replace(/-/g, '')) && /"hash":"[0-9a-f]{64}"/.test(stored) && !JSON.stringify(made.j.people).includes('hash'));
+  ok('accounts: the code is stored only hashed and sealed, never readable, and the list never returns its hash', !stored.includes(code) && !stored.includes(code.replace(/-/g, '')) && /"hash":"[0-9a-f]{64}"/.test(stored) && !JSON.stringify(made.j.people).includes('hash'));
+  ok('accounts: the owner\u2019s list shows each person\u2019s code, and nobody else\u2019s request does', (await acc({ op: 'list' })).j.people[0].code === code && (await acc({ op: 'list' }, {})).s === 401 && /"sealed":"[0-9a-f]{24}\.[0-9a-f]+"/.test(stored));
   ok('accounts: the shared password stops working once a person is on the list', (await login(FAMILY, '10.12.0.3')).status === 401 && (await famCall(oldSess, '10.12.0.3')).s === 403);
   ok('accounts: the right email with a wrong code, or an unknown email, is refused', (await signIn('amal@example.org', 'wrong-code-here', '10.12.0.4')).status === 401 && (await signIn('nobody@example.org', code, '10.12.0.4')).status === 401);
   const good = await signIn('  AMAL@example.org ', code.toUpperCase().replace(/-/g, ' '), '10.12.0.5'), ck = cookieOf(good);

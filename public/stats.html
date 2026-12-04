@@ -79,6 +79,7 @@ td.n, th.n { text-align: right; font-family: "IBM Plex Mono", monospace; font-va
 .people-add input { flex: 1 1 200px; min-width: 0; }
 #people td:last-child { text-align: right; white-space: nowrap; }
 #people button { min-height: 32px; margin-left: 6px; }
+#people .pcode code { font: 600 1em "IBM Plex Mono", monospace; user-select: all; }
 #people-msg code { font: 600 1.05em "IBM Plex Mono", monospace; color: var(--text); user-select: all; }
 details summary { cursor: pointer; color: var(--muted); font-size: .85em; }
 </style>
@@ -124,9 +125,9 @@ details summary { cursor: pointer; color: var(--muted); font-size: .85em; }
         <button class="primary" type="button" id="p-add">Add and email the code</button>
       </div>
       <p class="msg" id="people-msg" aria-live="polite"></p>
-      <table><thead><tr><th>Email</th><th>Name</th><th>Added</th><th></th></tr></thead><tbody id="people"></tbody></table>
+      <table><thead><tr><th>Email</th><th>Their code</th><th>Name</th><th>Added</th><th></th></tr></thead><tbody id="people"></tbody></table>
       <details><summary>Keep the list as a file</summary>
-        <p class="note" style="margin:8px 0">The file is a TOML list of emails and names. It never holds codes, and it stays on your computer: the site's code is public, so the list is not kept there.</p>
+        <p class="note" style="margin:8px 0">The file is a TOML list of emails and names. It never holds codes (those are shown only here), and it stays on your computer: the site's code is public, so the list is not kept there.</p>
         <div class="people-add"><button type="button" id="p-save">Download the list</button><button type="button" id="p-load">Load a list file</button><input id="p-file" type="file" accept=".toml,text/plain" hidden></div>
       </details>
     </section>

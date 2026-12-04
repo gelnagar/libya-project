@@ -182,15 +182,24 @@
     var why = j.mailed === 'off' ? 'Email is not set up on the server' : 'The email could not be sent (' + j.mailed + ')';
     return why + ', so pass this code to ' + j.email + ' yourself: ';
   }
+  // the code the owner gave this person: hidden until asked for, so it is not on show over a shoulder
+  function codeCell(p) {
+    var td = el('td', 'pcode');
+    if (!p.code) { td.appendChild(el('span', 'empty', 'not readable; send a new code')); return td; }
+    var c = el('code', null, '••••-••••-••••'), b = el('button', null, 'Show'), cp = el('button', null, 'Copy'), on = false; b.type = cp.type = 'button';
+    b.onclick = function () { on = !on; c.textContent = on ? p.code : '••••-••••-••••'; b.textContent = on ? 'Hide' : 'Show'; };
+    cp.onclick = function () { navigator.clipboard.writeText(p.code).then(function () { cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy'; }, 1500); }); };
+    td.appendChild(c); td.appendChild(b); td.appendChild(cp); return td;
+  }
   function people(j, note) {
     var box = $('people'), list = j.people || []; box.innerHTML = '';
     $('people-count').textContent = list.length ? list.length + (list.length === 1 ? ' person' : ' people') : '';
     $('people-how').textContent = 'Type a person\'s email. They are sent a code of their own, and sign in with their email and that code.'
       + (j.sharedPassword ? ' Nobody is listed yet, so the old shared password still works. It stops working when you add the first person.' : '');
-    if (!list.length) { var tr0 = el('tr'), td0 = el('td', 'empty', 'Nobody yet.'); td0.colSpan = 4; tr0.appendChild(td0); box.appendChild(tr0); }
+    if (!list.length) { var tr0 = el('tr'), td0 = el('td', 'empty', 'Nobody yet.'); td0.colSpan = 5; tr0.appendChild(td0); box.appendChild(tr0); }
     list.forEach(function (p) {
       var tr = el('tr'), td = el('td');
-      tr.appendChild(el('td', null, p.email)); tr.appendChild(el('td', null, p.name || '')); tr.appendChild(el('td', null, p.added ? new Date(p.added).toLocaleDateString() : ''));
+      tr.appendChild(el('td', null, p.email)); tr.appendChild(codeCell(p)); tr.appendChild(el('td', null, p.name || '')); tr.appendChild(el('td', null, p.added ? new Date(p.added).toLocaleDateString() : ''));
       var again = el('button', null, 'Send a new code'); again.type = 'button';
       again.onclick = function () { if (confirm('Send ' + p.email + ' a new code? Their old code stops working.')) accounts({ op: 'add', email: p.email }); };
       var rm = el('button', null, 'Remove'); rm.type = 'button';

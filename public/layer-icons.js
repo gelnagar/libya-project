@@ -23,13 +23,42 @@
     // Walled residence or seat of power from above: the wall with the gate left open at the front, a solid inner building.
     power: ['<path d="M10 21H3V3H21V21H14"/>', 'M8 8h8v8H8z'],
     // A monument seen from the side: shaft, point and base.
-    landmark: ['', 'M8 20L9 8L12 3L15 8L16 20zM5 20h14v3H5z']
+    landmark: ['', 'M8 20L9 8L12 3L15 8L16 20zM5 20h14v3H5z'],
+
+    /* Classes of regional entry (scripts/apply-icons.mjs), same rules. Each is the drawing inside a marker of its layer's shape
+       and colour, so every class reads apart from the others at 12 px: one mass, one idea. */
+    // A lectern from the front: the slanted desk, its column and foot, and the microphone above it.
+    speech: ['<path d="M12 8V3h4"/>', 'M4 8h16l-3 5H7zM10.5 13h3v6h-3zM6 19h12v3H6z'],
+    // A placard on its pole.
+    protest: ['', 'M3 2h18v10H3zM10.5 12h3v10h-3z'],
+    // Two parties across one table, from the side.
+    diplomacy: ['', 'M2 12h20v3H2zM4 4h5v5H4zM15 4h5v5h-5zM4 15h3v7H4zM17 15h3v7h-3z'],
+    // A chamber from above: two rows of benches curved round the rostrum.
+    assembly: ['<path d="M3 16A9 9 0 0 1 21 16M7.5 16a4.5 4.5 0 0 1 9 0"/>', 'M10 18h4v4h-4z'],
+    // A sheet of paper with its lines and the seal at the foot.
+    decree: ['<path d="M5 2h14v20H5zM9 7h6M9 11h6"/>', 'M13 15h3.5v3.5H13z'],
+    // A runway from above, with its centre-line marks.
+    airfield: ['', 'M8 1h8v22H8zM11 3v3h2V3zM11 10.5v3h2v-3zM11 18v3h2v-3z'],
+    // An aircraft in plan.
+    aircraft: ['', 'M10.5 1h3l1 8 8.5 5v2.5L14.5 14l-.7 5 2.7 2v1.5L12 21.5l-4.5 1V21l2.7-2-.7-5L1 16.5V14l8.5-5z'],
+    // A quay with a ship alongside, from above.
+    port: ['', 'M1 2h6v20H1zM10 6h8l4 6-4 6h-8z'],
+    // A radar dish on its mount, from the side.
+    radar: ['<path d="M5 3C5 12 11 17 20 17Z"/><path d="M12 10l5-5"/>', 'M16 2h4v4h-4zM9 17h4v3H9zM5 20h12v3H5z'],
+    // A works: saw-tooth roof and one stack.
+    industry: ['', 'M1 22V11l6 4v-4l6 4V3h5v19z'],
+    // A school front: the pediment and three bays.
+    education: ['', 'M1 9l11-7 11 7v3H1zm3 5h4v6H4zm6 0h4v6h-4zm6 0h4v6h-4zM1 21h22v2H1z'],
+    // A street from above: both kerbs and the centre line.
+    street: ['<path d="M6 1V23M18 1V23"/>', 'M11 2h2v5h-2zM11 9.5h2v5h-2zM11 17h2v5h-2z'],
+    // A settlement from above: a few blocks of different size.
+    locality: ['', 'M2 2h9v7H2zM14 4h8v5h-8zM2 12h6v10H2zM11 12h11v4H11zM11 19h5v3h-5zM19 19h3v3h-3z']
   };
   window.ATLAS_ICONS = ICONS;
   window.ATLAS_ICON_SVG = function (key, cls) {
     var i = ICONS[key]; if (!i) return '';
     return '<svg class="' + (cls || 'lic') + '" viewBox="0 0 24 24" aria-hidden="true">' +
       (i[0] ? '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">' + i[0] + '</g>' : '') +
-      (i[1] ? '<path fill="currentColor" stroke="none" d="' + i[1] + '"/>' : '') + '</svg>';
+      (i[1] ? '<path fill="currentColor" fill-rule="evenodd" stroke="none" d="' + i[1] + '"/>' : '') + '</svg>';
   };
 })();

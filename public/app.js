@@ -88,7 +88,8 @@
   var SHAPE = { circle: '<circle cx="7" cy="7" r="5.4"/>', square: '<rect x="1.6" y="1.6" width="10.8" height="10.8"/>', diamond: '<path d="M7 .7 13.3 7 7 13.3.7 7z"/>', triangle: '<path d="M7 1.1 13.4 12.6H.6z"/>', tridown: '<path d="M.6 1.4h12.8L7 12.9z"/>' };
   function shapeSvg(shape, color, cls) { return '<svg class="shp' + (cls ? ' ' + cls : '') + '" viewBox="0 0 14 14" aria-hidden="true" style="--c:' + color + '">' + (SHAPE[shape] || SHAPE.square) + '</svg>'; }
   function codeHtml(k) { return LAYER_ICON[k] || LAYERS[k].code; }
-  var SITE_ICON = { university: '<svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 9l11-7 11 7v3H1zm3 5h4v6H4zm6 0h4v6h-4zm6 0h4v6h-4zM1 21h22v2H1z"/></svg>' };
+  // an entry may carry a class of its own (`icon`, set by data/regions/zz-icons.js): it decides the drawing, never the shape or colour
+  var SITE_ICON = Object.assign({}, LAYER_ICON, { university: LAYER_ICON.education });
   function siteCode(s) { return SITE_ICON[s.icon] || codeHtml(s.layer); }
   function glyph(layerKey) { var lay = LAYERS[layerKey]; return h('span', { class: 'glyph g-shp', html: shapeSvg(lay.shape, lay.color) }); }
   function km(m) { return m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1) + ' km'; }
@@ -188,7 +189,7 @@
   function siteIcon(s) {
     var lay = LAYERS[s.layer];
     return L.divIcon({ className: '', iconSize: [24, 24], iconAnchor: [12 - s.dx, 12 - s.dy],
-      html: '<div class="mk ' + lay.shape + (PRI[s.layer] ? ' pri' : '') + ' v-' + s.level + '" style="--c:' + lay.color + '">' + shapeSvg(lay.shape, lay.color) + '<span class="mkI">' + (LAYER_ICON[s.layer] || '') + '</span></div>' });
+      html: '<div class="mk ' + lay.shape + (PRI[s.layer] ? ' pri' : '') + ' v-' + s.level + '" style="--c:' + lay.color + '">' + shapeSvg(lay.shape, lay.color) + '<span class="mkI">' + (SITE_ICON[s.icon] || LAYER_ICON[s.layer] || '') + '</span></div>' });
   }
   SITES.forEach(function (s) {
     var lay = LAYERS[s.layer];
@@ -196,7 +197,7 @@
     markers[s.id] = L.marker([s.lat, s.lon], { icon: icon, title: s.name, keyboard: true, riseOnHover: true, zIndexOffset: PRI[s.layer] ? 600 : 0 })
       .bindTooltip(s.name, { permanent: true, direction: 'right', offset: [9 + s.dx, s.dy], className: 'site-label', interactive: false })
       .on('click', function () { openSite(s); })
-      .on('mouseover', function () { hoverCard([s.lat, s.lon], lay.color, siteCode(s), s.name, [['When', s.period], ['Type', lay.label], ['Evidence', LEVELS[s.level]], ['Accuracy', '± ' + s.r + ' km']], [s.dx, -8 + s.dy]); })
+      .on('mouseover', function () { hoverCard([s.lat, s.lon], lay.color, siteCode(s), s.name, [['When', s.period], ['Type', (window.ATLAS_ICON_CLASSES || {})[s.icon] || lay.label], ['Evidence', LEVELS[s.level]], ['Accuracy', '± ' + s.r + ' km']], [s.dx, -8 + s.dy]); })
       .on('mouseout', hideCard);
     rings[s.id] = L.circle([s.lat, s.lon], { radius: s.r * 1000, color: lt(lay.color), weight: 1.2, dashArray: '5 5', fillColor: lt(lay.color), fillOpacity: 0.03, interactive: false }); rings[s.id]._base = lay.color;
   });
@@ -1374,8 +1375,8 @@
     markSelected(s.id);
     var srcs = s.sources || [], srcList = null, fn = footnotes(srcs, function () { return srcList; });
     ppHead(body, { icon: glyph(s.layer), title: s.name, ar: s.ar, type: lay.label });
-    if (ev) ppStatus(body, [ppField('Occurrence', existPill(s.level)), ppField('Date', P.date || s.period || yrs(s)), ppField('Location', locLabel(s)), P.toll ? ppField('Toll', P.toll) : null]);
-    else ppStatus(body, [ppField('Existence', existPill(s.level)), ppField('In use', yrs(s) || s.period), ppField('Location', locLabel(s)), ppField('Present condition', P.condition)]);
+    if (ev) ppStatus(body, [ppField('Occurrence', existPill(s.level)), ppField('Date', P.date || s.period || yrs(s)), ppField('Location', locLabel(s)), P.toll ? ppField('Toll', P.toll) : null, (window.ATLAS_ICON_CLASSES || {})[s.icon] && s.region ? ppField('Kind', window.ATLAS_ICON_CLASSES[s.icon]) : null]);
+    else ppStatus(body, [ppField('Existence', existPill(s.level)), ppField('In use', yrs(s) || s.period), ppField('Location', locLabel(s)), ppField('Present condition', P.condition), (window.ATLAS_ICON_CLASSES || {})[s.icon] && s.region ? ppField('Kind', window.ATLAS_ICON_CLASSES[s.icon]) : null]);
     ppActs(body, [zoomBtn(s.lat, s.lon), thenNowButton(s.lat, s.lon), streetBtn(s.lat, s.lon, s.name)]);
 
     // assessment: bottom line, then the hand-written chronology (sites, by year) or sequence (events, by day or hour), else the record text.

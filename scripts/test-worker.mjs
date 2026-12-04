@@ -206,4 +206,43 @@ ok('undoing a decision removes its time', (await rv({ id: 'c1', verdict: 'clear'
   globalThis.fetch = prevFetch;
 }
 
+/* the owner's passkey: a made-up authenticator signs as a real device would */
+{
+  const b64u = (buf) => Buffer.from(buf).toString('base64url'), sha = async (v) => new Uint8Array(await crypto.subtle.digest('SHA-256', v));
+  const mk = async () => { const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']); return { kp, spki: b64u(await crypto.subtle.exportKey('spki', kp.publicKey)) }; };
+  const rawToDer = (raw) => { const int = (b) => { let v = [...b]; while (v.length > 1 && v[0] === 0 && !(v[1] & 0x80)) v.shift(); if (v[0] & 0x80) v.unshift(0); return [2, v.length, ...v]; }; const r = int(raw.slice(0, 32)), q = int(raw.slice(32)); return new Uint8Array([0x30, r.length + q.length, ...r, ...q]); };
+  const cdOf = (type, challenge, origin = U) => new TextEncoder().encode(JSON.stringify({ type, challenge: b64u(new TextEncoder().encode(challenge)), origin, crossOrigin: false }));
+  const assertion = async (dev, challenge, { origin = U, flags = 0x05, host = 'atlas.test' } = {}) => {
+    const cd = cdOf('webauthn.get', challenge, origin), authData = new Uint8Array([...(await sha(new TextEncoder().encode(host))), flags, 0, 0, 0, 1]);
+    const signed = new Uint8Array([...authData, ...(await sha(cd))]);
+    const sig = rawToDer(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, dev.kp.privateKey, signed)));
+    return { op: 'login', id: dev.id, authData: b64u(authData), clientData: b64u(cd), sig: b64u(sig) };
+  };
+  const chal = async () => (await api({ passkey: { op: 'challenge' } }, {}, '10.11.0.1')).j;
+  const first = await chal();
+  ok('passkey: a challenge is given to anyone, and no device is enrolled at first', /^\d{13}\.[0-9a-f]{32}\.[0-9a-f]{64}$/.test(first.challenge) && first.ids.length === 0);
+  const dev = await mk(); dev.id = 'cred-' + 'a'.repeat(24);
+  const reg = (h, c, extra = {}) => api({ passkey: { op: 'register', id: dev.id, spki: dev.spki, alg: -7, clientData: b64u(cdOf('webauthn.create', c)), ...extra } }, h, '10.11.0.2');
+  ok('passkey: enrolling a device needs the owner password', (await reg({}, first.challenge)).s === 401 && (await reg({ 'X-Owner-Code': 'nope' }, first.challenge)).s === 401 && (await chal()).ids.length === 0);
+  ok('passkey: enrolment refuses a challenge the Worker did not issue', (await reg(own, first.challenge.replace(/.$/, (x) => (x === '0' ? '1' : '0')))).s === 400);
+  const done = await reg(own, first.challenge);
+  ok('passkey: the owner enrols a device and gets an owner token', done.s === 200 && /^o1\./.test(done.j.token) && (await chal()).ids[0] === dev.id);
+  const c2 = (await chal()).challenge, good = await api({ passkey: await assertion(dev, c2) }, {}, '10.11.0.3');
+  ok('passkey: the enrolled device signs in without the password', good.s === 200 && /^o1\.\d{13}\.[0-9a-f]{64}$/.test(good.j.token));
+  const tok = { 'X-Owner-Token': good.j.token };
+  ok('passkey: the token opens the owner pages', (await api({ owner: true }, tok, '10.11.0.4')).s === 200 && (await api({ owner: true, stats: true, days: 7 }, tok, '10.11.0.4')).s === 200);
+  ok('passkey: a changed or expired token is refused', (await api({ owner: true }, { 'X-Owner-Token': good.j.token.replace(/.$/, (x) => (x === '0' ? '1' : '0')) }, '10.11.0.5')).s === 401
+    && (await api({ owner: true }, { 'X-Owner-Token': 'o1.1000000000000.' + 'a'.repeat(64) }, '10.11.0.5')).s === 401);
+  const other = await mk(); other.id = dev.id;
+  ok('passkey: another key using the same credential id is refused', (await api({ passkey: await assertion(other, (await chal()).challenge) }, {}, '10.11.0.6')).s === 401);
+  ok('passkey: a signature over an old or invented challenge is refused', (await api({ passkey: await assertion(dev, '1000000000000.' + 'a'.repeat(32) + '.' + 'b'.repeat(64)) }, {}, '10.11.0.7')).s === 401);
+  ok('passkey: a signature made for another site is refused', (await api({ passkey: await assertion(dev, (await chal()).challenge, { origin: 'https://evil.test', host: 'evil.test' }) }, {}, '10.11.0.8')).s === 401
+    && (await api({ passkey: await assertion(dev, (await chal()).challenge, { host: 'evil.test' }) }, {}, '10.11.0.8')).s === 401);
+  ok('passkey: a signature made without the device checking its user is refused', (await api({ passkey: await assertion(dev, (await chal()).challenge, { flags: 0x01 }) }, {}, '10.11.0.9')).s === 401);
+  let lk; for (let i = 0; i < 9; i++) lk = await api({ passkey: await assertion(other, (await chal()).challenge) }, {}, '10.11.1.1');
+  ok('passkey: repeated bad sign-ins lock that visitor out', lk.s === 429);
+  ok('passkey: only the owner password can forget the devices', (await api({ passkey: { op: 'forget' } }, tok, '10.11.0.10')).s === 401 && (await api({ passkey: { op: 'forget' } }, own, '10.11.0.10')).s === 200 && (await chal()).ids.length === 0);
+  ok('passkey: a forgotten device can no longer sign in', (await api({ passkey: await assertion(dev, (await chal()).challenge) }, {}, '10.11.0.11')).s === 401);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

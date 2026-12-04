@@ -105,5 +105,15 @@ const fake = Array.from({ length: MAX_STACK + 1 }, (_, i) => ({ id: 'x' + i, lat
 for (const s of fake) { const k = s.lat.toFixed(4) + ',' + s.lon.toFixed(4); (fk[k] = fk[k] || []).push(s.id); }
 ok(Object.values(fk).some((ids) => ids.length > MAX_STACK), 'self-test: a stack of ' + (MAX_STACK + 1) + ' on one point is caught');
 
+// every regional entry has a class, every class has a drawing, and no two classes share one (owner, 4 Dec 2026)
+{
+  const IW = {}; IW.window = IW; vm.runInNewContext(fs.readFileSync('public/layer-icons.js', 'utf8'), IW);
+  const classes = Object.keys(W.ATLAS_ICON_CLASSES || {}), drawn = classes.map((k) => JSON.stringify((IW.ATLAS_ICONS || {})[k] || null));
+  const noClass = pins.filter((s) => !classes.includes(s.icon));
+  ok(pins.length > 0 && !noClass.length, `${pins.length} regional entries each have a class (${new Set(pins.map((s) => s.icon)).size} classes in use)`, noClass.slice(0, 5).map((s) => s.id).join(', '));
+  ok(classes.length > 0 && !drawn.includes('null') && new Set(drawn).size === classes.length, `${classes.length} classes each have a drawing of their own`);
+  const mon = pins.filter((s) => s.icon === 'landmark').length;
+  ok(mon <= 5, `the monument drawing is kept for monuments, ruins and museums (${mon} entries)`);
+}
 console.log(`\ntown-level ${pins.filter((s) => s.pos === 'town').length}, site-level ${site.length}`);
 console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

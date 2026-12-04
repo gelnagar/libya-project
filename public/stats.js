@@ -6,8 +6,10 @@
   var $ = function (id) { return document.getElementById(id); };
   var days = parseInt(get(DKEY), 10) || 30, code = get(KEY), last = null;
 
+  // a device enrolled as the admin's (admin.js) carries a short-lived token in place of the password
+  function adminTok() { return window.ATLAS_ADMIN ? window.ATLAS_ADMIN.token() : ''; }
   function call(c, body) {
-    return fetch('/api', { credentials: 'same-origin', method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Owner-Code': c }, body: JSON.stringify(Object.assign({ owner: true }, body)) })
+    return fetch('/api', { credentials: 'same-origin', method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, adminTok() ? { 'X-Owner-Token': adminTok() } : { 'X-Owner-Code': c }), body: JSON.stringify(Object.assign({ owner: true }, body)) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || r.status); e.code = r.status; throw e; } return j; }); });
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -167,7 +169,7 @@
     var msg = $('login-msg'); msg.textContent = 'Loading…';
     document.querySelectorAll('[data-days]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.days === days)); });
     return call(code, { stats: true, days: days }).then(function (j) {
-      set(KEY, code); msg.textContent = ''; $('login').hidden = true; $('dash').hidden = false; render(j);
+      if (code) set(KEY, code); msg.textContent = ''; $('login').hidden = true; $('dash').hidden = false; render(j);
     }).catch(function (e) {
       $('login').hidden = false; $('dash').hidden = true;
       msg.textContent = e.code === 401 ? 'That owner password is not right.' : e.code === 429 ? 'Too many wrong passwords. Wait 15 minutes.' : 'Could not load the statistics (' + e.message + ').';
@@ -177,7 +179,7 @@
   $('login').addEventListener('submit', function (e) { e.preventDefault(); code = $('code').value.trim(); if (code) load(); });
   document.querySelectorAll('[data-days]').forEach(function (b) { b.onclick = function () { days = +b.dataset.days; set(DKEY, String(days)); load(); }; });
   $('reload').onclick = load;
-  $('logout').onclick = function () { set(KEY, ''); location.reload(); };
+  $('logout').onclick = function () { set(KEY, ''); if (window.ATLAS_ADMIN) window.ATLAS_ADMIN.signOut(); location.reload(); };
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (last) render(last); }, 200); });
-  if (code) load();
+  if (code || adminTok()) load();
 })();

@@ -2571,7 +2571,7 @@
   if (GATED) store.set('code', 'session');
 
   /* ---------- welcome password ---------- */
-  function showTipNow() { if (!store.get('tipSeen', false)) $('tip').hidden = false; }
+  function showTipNow() { if (document.body.classList.contains('gate-on')) return; if (!store.get('tipSeen', false)) $('tip').hidden = false; }
   function showTip() { showTipNow(); }   // the start menu no longer opens by itself; the first-visit tip carries the developer's note
   function closeWelcome() { $('welcome').hidden = true; showTip(); }
   function maybeWelcome() {
@@ -3311,6 +3311,50 @@
     var cb = h('input', { type: 'checkbox', id: 'door-off' }); cb.checked = !!keep;
     box.appendChild(h('div', { class: 'door-foot' }, [h('label', { class: 'door-off' }, [cb, ' Don’t show this again']), h('button', { class: 'btn ghost', text: 'Back', onclick: doorMain })]));
   }
+  /* ---------- start screen (owner, 4 Dec 2026): three ways in, nothing else. Visitor reads; Survivor signs in with the family
+     password to add and to ask; Admin is recognised by an enrolled device (admin.js) and goes to the owner's board. Shown once
+     per browser session; the older guided choices stay behind "Guided start". ---------- */
+  var gate = null;
+  function closeGate(role) { if (gate) gate.hidden = true; if (role) session.set('gate', role); document.body.classList.remove('gate-on'); showTipNow(); }
+  function openGate() {
+    if (!gate) { gate = h('div', { class: 'gate', id: 'gate', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Select access' }); document.body.appendChild(gate); }
+    var ADM = window.ATLAS_ADMIN, stat = h('p', { class: 'gate-stat', 'aria-live': 'polite' }), enrol = h('form', { class: 'gate-enrol', hidden: '' });
+    function row(n, name, sub, go, id) { return h('li', {}, [h('button', { type: 'button', id: id, onclick: go }, [h('span', { class: 'gn', text: n }), h('span', { class: 'gt' }, [h('b', { text: name }), h('small', { text: sub })]), h('span', { class: 'ga', 'aria-hidden': 'true', text: '→' })])]); }
+    function say(t, bad) { stat.textContent = t; stat.classList.toggle('bad', !!bad); }
+    function board() { say('Recognised. Opening the board…'); location.href = (ADM && ADM.board) || 'stats.html'; }
+    function admin() {
+      enrol.hidden = true;
+      if (!ADM) { location.href = 'stats.html'; return; }
+      say('Checking this device…');
+      ADM.signIn().then(function (r) {
+        if (r.ok) return board();
+        if (r.why === 'locked') return say('Too many wrong tries. Wait 15 minutes.', true);
+        say(r.why === 'none' ? 'No device is enrolled yet.' : r.why === 'unsupported' ? 'This browser cannot hold a passkey.' : 'This device was not recognised.', true);
+        enrol.hidden = false; var i = enrol.querySelector('input'); if (i && r.why !== 'unsupported') i.focus();
+      });
+    }
+    enrol.appendChild(h('label', { for: 'gate-code', text: 'Enrol this device with the owner password' }));
+    enrol.appendChild(h('div', { class: 'gate-row' }, [h('input', { type: 'password', id: 'gate-code', autocomplete: 'current-password', placeholder: 'Owner password' }), h('button', { type: 'submit', class: 'btn primary', text: 'Enrol' })]));
+    enrol.appendChild(h('a', { href: 'stats.html', text: 'Open the board with the password only' }));
+    enrol.addEventListener('submit', function (e) {
+      e.preventDefault(); var v = enrol.querySelector('input').value.trim(); if (!v || !ADM) return;
+      say('Follow your device’s prompt…');
+      ADM.enrol(v).then(board).catch(function (er) { say(er && er.code === 401 ? 'That owner password is not right.' : er && er.code === 429 ? 'Too many wrong tries. Wait 15 minutes.' : 'This device was not enrolled' + (er && er.message && !er.code ? ' (' + er.message + ').' : '.'), true); });
+    });
+    gate.textContent = '';
+    gate.appendChild(h('div', { class: 'gate-box' }, [
+      h('div', { class: 'gate-top' }, [h('span', { class: 'gate-mark', 'aria-hidden': 'true' }), h('b', { text: 'Tripoli: Open Source' }), h('span', { text: 'Libya 1969–2011' })]),
+      h('h1', { text: 'Select access' }),
+      h('ol', { class: 'gate-list' }, [
+        row('01', 'Visitor', 'Read the map and the archive.', function () { closeGate('visitor'); }, 'gate-visitor'),
+        row('02', 'Survivor', FAMILY && GATED ? 'Signed in. Add what you remember; ask the guide.' : 'Survivors and family. Sign in to add what you remember.', function () { if (FAMILY) return closeGate('survivor'); session.set('gate', 'survivor'); location.href = LOGIN_URL; }, 'gate-survivor'),
+        row('03', 'Admin', 'Owner only. Recognised by this device.', admin, 'gate-admin')]),
+      stat, enrol,
+      h('div', { class: 'gate-foot' }, [h('span', { text: 'Public record · Read-only unless signed in' }), h('button', { type: 'button', class: 'gate-link', text: 'Guided start', onclick: function () { closeGate('visitor'); openDoor(); } })])
+    ]));
+    gate.hidden = false; document.body.classList.add('gate-on');
+    setTimeout(function () { var b = document.getElementById('gate-visitor'); if (b) b.focus(); }, 50);
+  }
   function openDoor() {
     if (!door) { door = h('div', { class: 'modal door', id: 'door' }, [h('div', { class: 'modal-box door-box', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Where to start' })]); door.addEventListener('click', function (e) { if (e.target === door) closeDoor(true); }); document.body.appendChild(door); }
     door.hidden = false; doorMain();
@@ -3621,6 +3665,7 @@
     });
   }
   setTimeout(function () { if (store.get('doorOff', false)) onThisDay(); }, 2500);
+  if (!session.get('gate') && !/[?&#](s|r|site|p)=/.test(location.href)) openGate();   // a shared link to one place opens that place, not the start screen
 
   /* ---------- then and now: the old map or satellite over today, with the swipe handle ---------- */
   function overlayFor(lat, lon) {
@@ -3767,7 +3812,7 @@
     openRecordById: function (id) { loadRecords().then(function () { if (REC_BY_ID[id]) openRecord(REC_BY_ID[id]); }); },
     closeDrawer: function () { closePanel('drawer'); },
     openPerson: function (name) { var pp = (window.ATLAS_PEOPLE || []).filter(function (x) { return x.name === name; })[0]; if (pp) openPerson(pp); },
-    startStory: startStory, showYear: showYear, openDoor: openDoor,
+    startStory: startStory, showYear: showYear, openDoor: openDoor, openGate: openGate,
     profIcons: function () { return [['Government site', PROF_SVG, '#6f5f45'], ['Prison (researched)', PRISON_SVG, '#6f5f45'], ['Other researched place', MISC_SVG, MISC_C, true]]; },
     loginUrl: LOGIN_URL, bigIcon: function (k) { return PRI[k] ? LAYER_ICON[k] : null; },
     sites: SITES, layers: LAYERS, levels: LEVELS, visible: function (s) { return siteLayer.hasLayer(markers[s.id]); }, focusSite: focusSite, selected: function () { return selected; },

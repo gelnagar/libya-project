@@ -120,3 +120,40 @@ html[data-theme] #unknown.intro .iv-svg { animation: iv-in .35s ease-out; transf
   html[data-theme] #unknown .iv-legend .lg-bar { display: none; }
   html[data-theme] #unknown .iv-nav { bottom: 52px; right: 8px; }
 }
+
+/* ---------- start screen: Visitor, Survivor, Admin (app.js openGate). Flat, hairlines, mono labels, no radius, no shadow. ---------- */
+html[data-theme] .gate { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: 24px; overflow-y: auto; background-color: var(--bg-app); color: var(--text);
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; }
+html[data-theme] .gate[hidden] { display: none; }
+html[data-theme] .gate-box { width: 100%; max-width: 520px; background: var(--bg-app); border: 1px solid var(--text); }
+html[data-theme] .gate-top { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-bottom: 1px solid var(--text); font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+html[data-theme] .gate-top b { font-weight: 600; color: var(--text); }
+html[data-theme] .gate-top span:last-child { margin-left: auto; }
+html[data-theme] .gate-mark { width: 10px; height: 10px; background: var(--text); flex: none; }
+html[data-theme] .gate h1 { margin: 0; padding: 26px 14px 22px; font: 700 28px/1 var(--f-ui); letter-spacing: -.02em; }
+html[data-theme] .gate-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+html[data-theme] .gate-list li { border-bottom: 1px solid var(--text); }
+html[data-theme] .gate-list button { display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; width: 100%; height: auto; min-height: 76px; padding: 0 14px; background: transparent; border: 0; border-radius: 0 !important; color: var(--text); text-align: left; cursor: pointer; }
+html[data-theme] .gate-list .gn { font: 500 12px var(--f-mono); color: var(--text-muted); }
+html[data-theme] .gate-list b { display: block; font: 700 19px/1.1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; }
+html[data-theme] .gate-list small { display: block; margin-top: 5px; font-size: 12.5px; color: var(--text-muted); }
+html[data-theme] .gate-list .ga { font: 400 20px/1 var(--f-mono); text-align: right; opacity: .35; }
+html[data-theme] .gate-list button:hover, html[data-theme] .gate-list button:focus-visible { background: var(--text); color: var(--bg-app); outline: none; }
+html[data-theme] .gate-list button:hover :is(.gn, small), html[data-theme] .gate-list button:focus-visible :is(.gn, small) { color: var(--bg-app); opacity: .75; }
+html[data-theme] .gate-list button:hover .ga, html[data-theme] .gate-list button:focus-visible .ga { opacity: 1; }
+html[data-theme] .gate-stat { margin: 0; padding: 0 14px; font: 500 11.5px/36px var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); min-height: 36px; }
+html[data-theme] .gate-stat:empty { display: none; }
+html[data-theme] .gate-stat.bad { color: var(--danger); }
+html[data-theme] .gate-enrol { padding: 4px 14px 16px; }
+html[data-theme] .gate-enrol[hidden] { display: none; }
+html[data-theme] .gate-enrol label { display: block; margin-bottom: 6px; font: 500 11px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+html[data-theme] .gate-row { display: flex; gap: 0; }
+html[data-theme] .gate-row :is(input, .btn) { box-sizing: border-box; }
+html[data-theme] .gate-row input { flex: 1; min-width: 0; height: 34px; min-height: 34px; border: 1px solid var(--text); border-right: 0; border-radius: 0 !important; background: var(--bg-app); font: 13px var(--f-mono); }
+html[data-theme] .gate-row .btn { height: 34px; min-height: 34px; padding: 0 18px; border: 1px solid var(--text); border-radius: 0 !important; background: var(--text); color: var(--bg-app); font: 600 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+html[data-theme] .gate-enrol a { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+html[data-theme] .gate-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 36px; padding: 0 14px; border-top: 1px solid var(--text); font: 500 10.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+html[data-theme] .gate-list + .gate-foot, html[data-theme] .gate-stat:empty + .gate-enrol[hidden] + .gate-foot { border-top: 0; }
+html[data-theme] .gate-link { height: auto; min-height: 0; padding: 0; background: none; border: 0; color: var(--text-muted); font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: underline; cursor: pointer; }
+html[data-theme] .gate-link:hover { color: var(--text); }
+@media (max-width: 560px) { html[data-theme] .gate { padding: 12px; } html[data-theme] .gate h1 { font-size: 24px; } html[data-theme] .gate-top span:last-child { display: none; } }

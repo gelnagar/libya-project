@@ -575,6 +575,64 @@ async function samePassword(given, real) {
   const d = async (v) => hex(await crypto.subtle.digest('SHA-256', enc.encode(norm(v))));
   return sameText(await d(given), await d(real));
 }
+/* ---------- the owner's passkey: the owner is recognised by a device of their own (WebAuthn), not by a typed word ----------
+   Enrolment needs the owner password once on each device. After that the device signs a short-lived challenge with a key that
+   never leaves it and is unlocked by its own fingerprint, face or PIN check; the Worker holds only the public half. A good
+   signature earns an owner token for 12 hours, which the owner pages send in place of the password. Nothing here is a secret:
+   the stored record is the credential id, its public key and the site it was made on. */
+const OWNER_TOKEN_HOURS = 12, PASSKEYS = 'owner:passkeys', MAX_PASSKEYS = 8;
+const b64uDec = (s) => { const t = String(s || '').replace(/-/g, '+').replace(/_/g, '/'); const bin = atob(t + '==='.slice((t.length + 3) % 4)); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+const b64uEnc = (buf) => { let bin = ''; for (const b of new Uint8Array(buf)) bin += String.fromCharCode(b); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function ownerSig(env, text) { return hex(await crypto.subtle.sign('HMAC', await sessionKey(env), enc.encode('owner.' + text + '.' + norm(env.OWNER_CODE)))); }
+async function ownerToken(env) { const exp = Date.now() + OWNER_TOKEN_HOURS * 3600000; return { token: 'o1.' + exp + '.' + (await ownerSig(env, 'tok.' + exp)), exp }; }
+async function ownerTokenOk(env, t) {
+  const m = String(t || '').match(/^o1\.(\d{13})\.([0-9a-f]{64})$/);
+  if (!m || !env.OWNER_CODE || Number(m[1]) < Date.now()) return false;
+  return sameText(m[2], await ownerSig(env, 'tok.' + m[1]));
+}
+// the owner: the password, or a token earned with the passkey
+async function isOwnerRequest(request, env) {
+  return (await samePassword(request.headers.get('X-Owner-Code'), env.OWNER_CODE)) || (await ownerTokenOk(env, request.headers.get('X-Owner-Token')));
+}
+async function passkeyChallenge(env) { const c = (Date.now() + 300000) + '.' + hex(crypto.getRandomValues(new Uint8Array(16))); return c + '.' + (await ownerSig(env, 'chal.' + c)); }
+async function passkeyChallengeOk(env, ch) {
+  const m = String(ch || '').match(/^(\d{13})\.([0-9a-f]{32})\.([0-9a-f]{64})$/);
+  if (!m || Number(m[1]) < Date.now()) return false;
+  return sameText(m[3], await ownerSig(env, 'chal.' + m[1] + '.' + m[2]));
+}
+async function passkeyList(env) { try { const v = JSON.parse((await env.ATLAS_KV.get(PASSKEYS)) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
+// what the browser signed over: which ceremony, our challenge, and the page's own address
+function clientData(b64, type, allowed) {
+  let cd; try { cd = JSON.parse(new TextDecoder().decode(b64uDec(b64))); } catch { return null; }
+  if (!cd || cd.type !== type || cd.crossOrigin === true || !allowed.includes(cd.origin)) return null;
+  let challenge; try { challenge = new TextDecoder().decode(b64uDec(cd.challenge)); } catch { return null; }
+  return { origin: cd.origin, challenge };
+}
+// an ECDSA signature arrives in DER; WebCrypto wants r and s side by side
+function derToRaw(der) {
+  if (der[0] !== 0x30) return null;
+  let i = 2; if (der[1] & 0x80) i = 2 + (der[1] & 0x7f);
+  const part = () => { if (der[i] !== 0x02) return null; const len = der[i + 1]; let v = der.slice(i + 2, i + 2 + len); i += 2 + len; while (v.length > 32 && v[0] === 0) v = v.slice(1); if (v.length > 32) return null; const out = new Uint8Array(32); out.set(v, 32 - v.length); return out; };
+  const r = part(), s2 = r && part(); if (!r || !s2) return null;
+  const raw = new Uint8Array(64); raw.set(r, 0); raw.set(s2, 32); return raw;
+}
+async function passkeyVerify(env, body, allowed) {
+  const cd = clientData(body.clientData, 'webauthn.get', allowed);
+  if (!cd || !(await passkeyChallengeOk(env, cd.challenge))) return false;
+  const cred = (await passkeyList(env)).find((c) => c.id === String(body.id) && c.origin === cd.origin);
+  if (!cred) return false;
+  let authData, sig, cdBytes; try { authData = b64uDec(body.authData); sig = derToRaw(b64uDec(body.sig)); cdBytes = b64uDec(body.clientData); } catch { return false; }
+  if (!sig || authData.length < 37) return false;
+  const rpHash = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(new URL(cd.origin).hostname)));
+  for (let i = 0; i < 32; i++) if (authData[i] !== rpHash[i]) return false;
+  if ((authData[32] & 0x05) !== 0x05) return false;   // the person was present and the device checked it was them
+  const cdHash = new Uint8Array(await crypto.subtle.digest('SHA-256', cdBytes)), signed = new Uint8Array(authData.length + 32);
+  signed.set(authData, 0); signed.set(cdHash, authData.length);
+  try {
+    const key = await crypto.subtle.importKey('spki', b64uDec(cred.spki), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, signed);
+  } catch { return false; }
+}
 const SECURITY = {
   'X-Robots-Tag': 'noindex, nofollow, noarchive',
   // Map tile servers (OpenStreetMap, Esri) refuse requests that carry no Referer, and 'same-origin' strips it from every cross-origin request.
@@ -717,7 +775,7 @@ async function api(request, env, url, ctx) {
   const cors = {
     'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : allowed[0],
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Family-Code, X-Owner-Code',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Family-Code, X-Owner-Code, X-Owner-Token',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin'
   };
@@ -732,7 +790,7 @@ async function api(request, env, url, ctx) {
   let body;
   try { const raw = await request.text(); if (raw.length > 4500000) return json({ error: 'Too large' }, 413, cors); body = JSON.parse(raw); } catch { return json({ error: 'Bad request' }, 400, cors); }
   body = body && typeof body === 'object' ? body : {};
-  const REQ_KINDS = ['publicStats', 'track', 'correction', 'review', 'approveReport', 'owner', 'agent', 'report', 'reportDelete', 'reports', 'mediaPut', 'mediaGet', 'request', 'status'];
+  const REQ_KINDS = ['publicStats', 'track', 'passkey', 'correction', 'review', 'approveReport', 'owner', 'agent', 'report', 'reportDelete', 'reports', 'mediaPut', 'mediaGet', 'request', 'status'];
   later(ctx, countRequest(env, 'api:' + (REQ_KINDS.find((k) => body[k]) || 'question')));
 
   /* ----- the public analytics page: aggregate counts, no sign-in ----- */
@@ -776,11 +834,36 @@ async function api(request, env, url, ctx) {
     return json({ ok: true, id }, 200, cors);
   }
 
+  /* ----- the owner's passkey: challenge, enrol (owner password), sign in, forget ----- */
+  if (body.passkey) {
+    const op = String(body.passkey.op || ''), ipk = clientIp(request, env) || 'unknown';
+    if (!env.ATLAS_KV || !env.OWNER_CODE) return json({ error: 'Storage is not set up' }, 503, cors);
+    if (op === 'challenge') { const list = await passkeyList(env); return json({ challenge: await passkeyChallenge(env), ids: list.filter((c) => !origin || c.origin === origin).map((c) => c.id) }, 200, cors); }
+    if ((await failCount(env, ipk)) >= MAX_FAILS) return json({ error: 'Too many wrong tries. Wait 15 minutes.' }, 429, cors);
+    if (op === 'login') {
+      if (!(await passkeyVerify(env, body.passkey, allowed))) { await noteFail(env, ipk); return json({ error: 'This device was not recognised' }, 401, cors); }
+      return json(await ownerToken(env), 200, cors);
+    }
+    if (!(await samePassword(request.headers.get('X-Owner-Code'), env.OWNER_CODE))) { await noteFail(env, ipk); return json({ error: 'Wrong owner password' }, 401, cors); }
+    if (op === 'forget') { await env.ATLAS_KV.delete(PASSKEYS); return json({ ok: true }, 200, cors); }
+    if (op === 'register') {
+      const cd = clientData(body.passkey.clientData, 'webauthn.create', allowed), id = String(body.passkey.id || ''), spki = String(body.passkey.spki || '');
+      if (!cd || !(await passkeyChallengeOk(env, cd.challenge))) return json({ error: 'The enrolment expired. Try again.' }, 400, cors);
+      if (Number(body.passkey.alg) !== -7 || !/^[\w-]{16,400}$/.test(id) || !/^[\w-]{80,200}$/.test(spki)) return json({ error: 'This device offers a kind of key the site does not accept' }, 400, cors);
+      try { await crypto.subtle.importKey('spki', b64uDec(spki), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']); } catch { return json({ error: 'The key could not be read' }, 400, cors); }
+      const list = (await passkeyList(env)).filter((c) => c.id !== id).slice(-(MAX_PASSKEYS - 1));
+      list.push({ id, spki, origin: cd.origin, at: new Date().toISOString().slice(0, 10), label: clip(body.passkey.label, 60) });
+      await env.ATLAS_KV.put(PASSKEYS, JSON.stringify(list));
+      return json({ ok: true, devices: list.length, ...(await ownerToken(env)) }, 200, cors);
+    }
+    return json({ error: 'Bad request' }, 400, cors);
+  }
+
   /* ----- owner: read and clear requests ----- */
   if (body.owner) {
     const ipo = clientIp(request, env) || 'unknown';
     if ((await failCount(env, ipo)) >= MAX_FAILS) return json({ error: 'Too many wrong passwords. Wait 15 minutes.' }, 429, cors);
-    if (!(await samePassword(request.headers.get('X-Owner-Code'), env.OWNER_CODE))) { await noteFail(env, ipo); return json({ error: 'Wrong owner password' }, 401, cors); }
+    if (!(await isOwnerRequest(request, env))) { await noteFail(env, ipo); return json({ error: 'Wrong owner password' }, 401, cors); }
     if (!env.ATLAS_KV) return json({ error: 'Storage is not set up' }, 503, cors);
     if (body.stats) return json(await ownerStats(env, body), 200, cors);
     if (body.review) return json(await ownerReview(env, body.review), 200, cors);
@@ -892,7 +975,7 @@ async function api(request, env, url, ctx) {
     }
     if (body.reportDelete) {
       const id = String(body.reportDelete.id || ''), t = await hash(body.reportDelete.token);
-      const isOwner = await samePassword(request.headers.get('X-Owner-Code'), env.OWNER_CODE);
+      const isOwner = await isOwnerRequest(request, env);
       const i = list.findIndex((x) => x.id === id);
       if (i < 0) return json({ error: 'Not found' }, 404, cors);
       if (!isOwner && list[i].tk !== t) return json({ error: 'Only the person who added it can remove it.' }, 403, cors);

@@ -94,7 +94,7 @@
       '-',
       ['Settings', ',', A.openSettings],
       [isDark() ? 'Light theme' : 'Dark theme', 'D', toggleTheme],
-      ['Start screen', '', A.openDoor],
+      ['Start screen', '', A.openGate],
       ['Keyboard shortcuts', '?', showKeys]
     ], 0, 0, $('btn-user'));
   };

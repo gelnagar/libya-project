@@ -187,3 +187,12 @@ The chunk list above covered the PRD's phases A to E but left out requirements s
 - Admin: passkey (WebAuthn) in `worker/worker.js` and `public/admin.js`; stats.html accepts the token. `node scripts/test-worker.mjs` 98 passed (14 new, with a made-up authenticator: enrolment needs the owner password; wrong key, wrong site, old challenge, no user check and a changed token are refused; lock-out after repeated failures; forget). Not tested: a real device in a real browser, because that needs the live Worker.
 - Checked in the local browser: start screen light, dark and phone width; Visitor closes it; a second load in the same session skips it; Admin with no server falls to the enrolment form. `test-positions.mjs` 19 passed; preflight 0 FAIL.
 - Limits: the new start-screen and class wording is English only. requests.html and review.html still ask for the owner password (the Worker would accept the token; the pages do not send it yet).
+
+## People with access (email and a code)
+
+Family sign-in is per person. On the admin board (`public/stats.html`, "People with access") the owner types an email; the Worker
+makes a code, emails it to that person through Resend (`mailCode`), and keeps only a PBKDF2 hash in KV under `accounts`. The
+person signs in at `/login` with their email and code. "Send a new code" replaces the code and ends their sessions; "Remove" ends
+access at once. The shared `FAMILY_CODE` works only while the list is empty. The list can be downloaded or loaded as a TOML file
+of emails and names (never codes); that file stays on the owner's computer and must not be committed, because the repository is
+public. The board unlocks with the owner's passkey ("Unlock with this computer"). Tests: `accounts:` in `scripts/test-worker.mjs`.

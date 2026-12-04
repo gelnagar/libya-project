@@ -75,6 +75,11 @@ button[aria-pressed="true"] { background: var(--accent); border-color: var(--acc
 table { border-collapse: collapse; width: 100%; font-size: .88em; }
 th, td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); }
 td.n, th.n { text-align: right; font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+.people-add { display: flex; gap: 8px; flex-wrap: wrap; }
+.people-add input { flex: 1 1 200px; min-width: 0; }
+#people td:last-child { text-align: right; white-space: nowrap; }
+#people button { min-height: 32px; margin-left: 6px; }
+#people-msg code { font: 600 1.05em "IBM Plex Mono", monospace; color: var(--text); user-select: all; }
 details summary { cursor: pointer; color: var(--muted); font-size: .85em; }
 </style>
 </head>
@@ -87,9 +92,11 @@ details summary { cursor: pointer; color: var(--muted); font-size: .85em; }
   </div>
 
   <form id="login">
-    <label for="code">Owner password</label>
+    <button class="primary" type="button" id="unlock">Unlock with this computer</button>
+    <p class="note">Uses this computer's fingerprint or screen lock. The fingerprint itself never leaves the computer.</p>
+    <label for="code">Or the owner password</label>
     <input id="code" type="password" autocomplete="current-password">
-    <button class="primary" type="submit">Show statistics</button>
+    <button type="submit">Show statistics</button>
     <p class="msg" id="login-msg" aria-live="polite"></p>
   </form>
 
@@ -107,6 +114,22 @@ details summary { cursor: pointer; color: var(--muted); font-size: .85em; }
     <p class="msg" id="dash-msg" aria-live="polite"></p>
 
     <section class="tiles" id="tiles"></section>
+
+    <section class="card" id="people-card">
+      <div class="bar"><h2>People with access</h2><span class="note" id="people-count"></span></div>
+      <p class="sub" id="people-how">Type a person's email. They are sent a code of their own, and sign in with their email and that code.</p>
+      <div class="people-add">
+        <input id="p-email" type="email" autocomplete="off" placeholder="Email address" aria-label="Email address">
+        <input id="p-name" type="text" autocomplete="off" placeholder="Name (optional)" aria-label="Name">
+        <button class="primary" type="button" id="p-add">Add and email the code</button>
+      </div>
+      <p class="msg" id="people-msg" aria-live="polite"></p>
+      <table><thead><tr><th>Email</th><th>Name</th><th>Added</th><th></th></tr></thead><tbody id="people"></tbody></table>
+      <details><summary>Keep the list as a file</summary>
+        <p class="note" style="margin:8px 0">The file is a TOML list of emails and names. It never holds codes, and it stays on your computer: the site's code is public, so the list is not kept there.</p>
+        <div class="people-add"><button type="button" id="p-save">Download the list</button><button type="button" id="p-load">Load a list file</button><input id="p-file" type="file" accept=".toml,text/plain" hidden></div>
+      </details>
+    </section>
 
     <section class="card">
       <div class="bar"><h2>What it costs you</h2><span class="note" id="cost-note"></span></div>
@@ -141,7 +164,7 @@ details summary { cursor: pointer; color: var(--muted); font-size: .85em; }
 
     <div class="grid">
       <section class="card"><h2>Devices</h2><div class="hb" id="devices"></div></section>
-      <section class="card"><h2>Family or public</h2><p class="sub">Signed in with the family password, or not</p><div class="hb" id="audience"></div></section>
+      <section class="card"><h2>Family or public</h2><p class="sub">Signed in, or not</p><div class="hb" id="audience"></div></section>
       <section class="card"><h2>Came from</h2><p class="sub">Links that brought people here</p><div class="hb" id="refs"></div></section>
     </div>
 

@@ -106,4 +106,13 @@ Old spy-satellite film (Feb 1966 GAMBIT; Nov 1972, 1976 north and south, 1983 HE
 - Evidence rule 8 (two independent publishers for a documented killing): `node scripts/check-evidence.mjs` lists the entries that break it.
 - Start screen (`openGate` in app.js, styles at the end of `intel.css`): Visitor, Survivor, Admin, once per browser session; a link to one place skips it. Survivor is the family sign-in. Admin is a passkey: `public/admin.js` and `passkey` in the Worker. A device is enrolled once with the owner password; after that it signs a challenge and gets an owner token for 12 hours (`X-Owner-Token`, accepted wherever `X-Owner-Code` is), and the Admin row opens `stats.html`. The Worker stores only credential ids and public keys (KV `owner:passkeys`); `{passkey:{op:'forget'}}` with the owner password removes them.
 - Classes of regional entry: `node scripts/apply-icons.mjs [--list]` writes `public/data/regions/zz-icons.js` (rules on the entry's name, then hand overrides); drawings in `public/layer-icons.js`. The class decides only the drawing inside the marker.
-- Worker tests: `node scripts/test-worker.mjs` (98 checks; run before any push that touches worker/worker.js). New family reports are held (`held: true`) until the owner approves them on requests.html. This, the corrections route and the daily AI ceiling went live with the push of 19 Nov 2026.
+- Worker tests: `node scripts/test-worker.mjs` (115 checks; run before any push that touches worker/worker.js). New family reports are held (`held: true`) until the owner approves them on requests.html. This, the corrections route and the daily AI ceiling went live with the push of 19 Nov 2026.
+
+## People with access (email and a code)
+
+Family sign-in is per person. On the admin board (`public/stats.html`, "People with access") the owner types an email; the Worker
+makes a code, emails it to that person through Resend (`mailCode`), and keeps only a PBKDF2 hash in KV under `accounts`. The
+person signs in at `/login` with their email and code. "Send a new code" replaces the code and ends their sessions; "Remove" ends
+access at once. The shared `FAMILY_CODE` works only while the list is empty. The list can be downloaded or loaded as a TOML file
+of emails and names (never codes); that file stays on the owner's computer and must not be committed, because the repository is
+public. The board unlocks with the owner's passkey ("Unlock with this computer"). Tests: `accounts:` in `scripts/test-worker.mjs`.

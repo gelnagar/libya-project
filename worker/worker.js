@@ -42,6 +42,10 @@
     STATS_SALT         (secret)  optional key for the visitor hash; defaults to FAMILY_CODE
     CF_PLAN            (text)    'free' (default) or 'paid', for the Cloudflare cost estimate
 
+  People with access (managed from stats.html, never in the repository): each person has an email and a code of their own.
+    The owner types the email on the board; the code is made here, emailed to the person through Resend, and kept only as a
+    PBKDF2 hash in KV under `accounts`. FAMILY_CODE works only while that list is empty. SITE_URL (text, optional) sets the
+    address the email links to. Sending to people other than the Resend account holder needs a verified sender in ALERT_FROM.
   Email to the owner whenever someone adds to the map (sent through Resend, free up to 3,000 a month):
     RESEND_API_KEY     (secret)  API key from resend.com
     ALERT_EMAIL        (secret)  where to send it (comma-separate several); kept out of the repository
@@ -537,11 +541,94 @@ function sameText(a, b) {
   let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
 }
+/* ---------- people with access: an email address and a code the owner gave them (owner, 4 Dec 2026) ----------
+   The owner adds and removes people on the board. The Worker keeps each person's email, name and a salted, stretched hash of
+   their code (PBKDF2-SHA256), never the code. A session cookie names the person and is signed over that hash, so removing a
+   person or changing their code ends their sessions. Until the first person is added, the old shared password still works;
+   from then on it does not. */
+const ACCOUNTS = 'accounts', MAX_ACCOUNTS = 60, PBKDF2_ROUNDS = 100000;
+const normEmail = (v) => String(v || '').trim().toLowerCase().slice(0, 120);
+const normCode = (v) => String(v || '').toLowerCase().replace(/[\s-]+/g, '');
+const emailOk = (e) => /^[^\s@<>"']{1,64}@[a-z0-9.-]{1,80}\.[a-z]{2,24}$/.test(e);
+async function accountsGet(env) { if (!env.ATLAS_KV) return []; try { const v = JSON.parse((await env.ATLAS_KV.get(ACCOUNTS)) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
+async function codeHash(code, saltHex) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(normCode(code)), 'PBKDF2', false, ['deriveBits']);
+  const salt = new Uint8Array(saltHex.match(/../g).map((x) => parseInt(x, 16)));
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: PBKDF2_ROUNDS }, key, 256));
+}
+async function accountId(email) { return hex(await crypto.subtle.digest('SHA-256', enc.encode('acct:' + email))).slice(0, 16); }
+function newCode() { const A = 'abcdefghjkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(12)); let c = ''; for (let i = 0; i < 12; i++) c += A[r[i] % A.length] + (i === 3 || i === 7 ? '-' : ''); return c; }
+async function accountMake(email, name, code) { const salt = hex(crypto.getRandomValues(new Uint8Array(16))); return { id: await accountId(email), email, name: clip(name, 80), salt, hash: await codeHash(code, salt), added: new Date().toISOString().slice(0, 10) }; }
+// the person an email and code belong to, or null. An unknown email costs the same work as a known one.
+async function accountCheck(list, email, code) {
+  const a = list.find((x) => x.email === normEmail(email));
+  const h = await codeHash(code, a ? a.salt : '00'.repeat(16));
+  return a && normCode(code).length >= 6 && sameText(h, a.hash) ? a : null;
+}
+async function signAccount(env, exp, a) { return hex(await crypto.subtle.sign('HMAC', await sessionKey(env), enc.encode('v2.' + exp + '.' + a.id + '.' + a.hash))); }
 async function sessionOk(request, env) {
+  const ck = request.headers.get('Cookie') || '';
+  const m2 = ck.match(new RegExp('(?:^|;\\s*)' + COOKIE + '=v2\\.(\\d+)\\.([0-9a-f]{16})\\.([0-9a-f]{64})'));
+  if (m2) {
+    if (Number(m2[1]) < Date.now()) return false;
+    const a = (await accountsGet(env)).find((x) => x.id === m2[2]);
+    return !!a && sameText(m2[3], await signAccount(env, m2[1], a));
+  }
   if (!env.FAMILY_CODE) return false;
-  const m = (request.headers.get('Cookie') || '').match(new RegExp('(?:^|;\\s*)' + COOKIE + '=v1\\.(\\d+)\\.([0-9a-f]{64})'));
+  const m = ck.match(new RegExp('(?:^|;\\s*)' + COOKIE + '=v1\\.(\\d+)\\.([0-9a-f]{64})'));
   if (!m || Number(m[1]) < Date.now()) return false;
-  return sameText(m[2], await signSession(env, m[1]));
+  if (!sameText(m[2], await signSession(env, m[1]))) return false;
+  return (await accountsGet(env)).length === 0;   // the shared password ends when the first person is added
+}
+// The person's code goes to them by email (Resend). The code is in that one email and nowhere else: only its hash is kept.
+async function mailCode(env, email, name, code, origin) {
+  if (!env.RESEND_API_KEY) return 'off';
+  const site = String(env.SITE_URL || origin || '').replace(/\/$/, ''), hi = name ? 'Hello ' + name + ',' : 'Hello,';
+  const subject = 'Your access to Tripoli: Open Source';
+  const text = `${hi}\n\nYou have been given access to the family side of Tripoli: Open Source.\n\nSign in here: ${site}/login\nEmail: ${email}\nCode: ${code}\n\nThe code is yours alone. Please do not pass it on. If you lose it, ask for a new one.`;
+  const html = `<div style="font-family:system-ui,sans-serif;max-width:520px;line-height:1.5"><p>${escHtml(hi)}</p><p>You have been given access to the family side of <b>Tripoli: Open Source</b>.</p>`
+    + `<table style="border-collapse:collapse;margin:12px 0"><tr><td style="color:#666;padding:2px 12px 2px 0">Email</td><td>${escHtml(email)}</td></tr><tr><td style="color:#666;padding:2px 12px 2px 0">Code</td><td style="font:600 18px monospace;letter-spacing:.04em">${escHtml(code)}</td></tr></table>`
+    + `<p><a href="${escHtml(site)}/login">Sign in</a></p><p style="color:#666">The code is yours alone. Please do not pass it on. If you lose it, ask for a new one.</p></div>`;
+  let ok = 0, info = '';
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: env.ALERT_FROM || 'Tripoli: Open Source <onboarding@resend.dev>', to: [email], subject, text, html })
+    });
+    ok = r.ok ? 1 : 0; info = r.ok ? 'sent' : clip(await r.text(), 300);
+  } catch (e) { info = clip(e && e.message, 300); }
+  try { const db = await statsDb(env), t = Date.now(); if (db) await db.prepare('INSERT INTO emails (ts, day, ok, info) VALUES (?, ?, ?, ?)').bind(t, dayOf(t), ok, ok ? 'access code sent' : info).run(); } catch {}
+  return ok ? 'sent' : (info || 'failed');
+}
+async function ownerAccounts(env, q, origin) {
+  let list = await accountsGet(env); const op = String(q.op || 'list'), out = {};
+  const email = normEmail(q.email);
+  if (op === 'add') {
+    if (!emailOk(email)) return { error: 'That email address does not look right.' };
+    if (list.length >= MAX_ACCOUNTS && !list.some((x) => x.email === email)) return { error: 'The list is full.' };
+    const code = q.code ? String(q.code) : newCode();
+    if (normCode(code).length < 8) return { error: 'A code needs at least 8 letters or digits.' };
+    const old = list.find((x) => x.email === email), a = await accountMake(email, q.name || (old && old.name) || '', code);
+    if (old) a.added = old.added;
+    list = list.filter((x) => x.email !== email).concat([a]); out.code = q.code ? undefined : code; out.email = email;
+    if (q.mail !== false) out.mailed = await mailCode(env, email, a.name, code, origin);
+  } else if (op === 'remove') { list = list.filter((x) => x.email !== email); }
+  else if (op === 'import') {   // an accounts file: people in it are added or updated; with replace, people not in it are removed
+    const people = (Array.isArray(q.people) ? q.people : []).slice(0, MAX_ACCOUNTS), keep = [], bad = [];
+    for (const p of people) {
+      const e = normEmail(p && p.email), old = list.find((x) => x.email === e);
+      if (!emailOk(e)) { bad.push(String((p && p.email) || '?').slice(0, 60)); continue; }
+      if (p.code) { if (normCode(p.code).length < 8) { bad.push(e + ' (code too short)'); continue; } const a = await accountMake(e, p.name || '', p.code); if (old) a.added = old.added; keep.push(a); }
+      else if (old) keep.push({ ...old, name: clip(p.name || old.name, 80) });
+      else bad.push(e + ' (no code)');
+    }
+    const named = new Set(keep.map((x) => x.email));
+    list = (q.replace ? [] : list.filter((x) => !named.has(x.email))).concat(keep); out.skipped = bad;
+  } else if (op !== 'list') return { error: 'Bad request' };
+  if (op !== 'list') await env.ATLAS_KV.put(ACCOUNTS, JSON.stringify(list));
+  out.people = list.map((x) => ({ email: x.email, name: x.name, added: x.added })).sort((x, y) => (x.email < y.email ? -1 : 1));
+  out.sharedPassword = list.length === 0 && !!env.FAMILY_CODE;
+  return out;
 }
 // Wrong-password attempts are counted in D1 when it is bound, because the free plan allows only 1,000 KV writes a day
 // and a burst of bad guesses must not be able to use them up. The address is stored only as a keyed hash.
@@ -644,7 +731,7 @@ const SECURITY = {
 function safeNext(v) { v = String(v || '/'); return v.startsWith('/') && !v.startsWith('//') && !v.startsWith('/login') ? v : '/'; }
 const escHtml = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-function loginPage(env, msg, next, status) {
+function loginPage(env, msg, next, status, byPerson) {
   const owner = escHtml(env.OWNER_NAME || 'Gordon');
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -682,11 +769,14 @@ small { color: #abb3bf; }
   <h1>Tripoli: Open Source</h1>
   <p>Leveraging AI to Map Gaddafi’s Capital of Terror</p>
   ${msg ? `<p class="msg" role="alert">${escHtml(msg)}</p>` : ''}
-  <label for="code">AI Password Access</label>
-  <input id="code" name="code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>
+  ${byPerson ? `<label for="email">Email address</label>
+  <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+  <label for="code">Your code</label>
+  <input id="code" name="code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>` : `<label for="code">AI Password Access</label>
+  <input id="code" name="code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>`}
   <input type="hidden" name="next" value="${escHtml(safeNext(next))}">
-  <button type="submit">Unlock the AI guide</button>
-  <small>The password switches on the AI guide and adding to the map. You only need to enter it once on each device. Ask ${owner} if you don’t have it.</small>
+  <button type="submit">${byPerson ? 'Sign in' : 'Unlock the AI guide'}</button>
+  <small>${byPerson ? `Signing in switches on the AI guide and adding to the map. You only need to do it once on each device. ${owner} gives out the codes.` : `The password switches on the AI guide and adding to the map. You only need to enter it once on each device. Ask ${owner} if you don’t have it.`}</small>
   <small><strong>No password needed to view the map.</strong> Every place, document and timeline is open to everyone. <a href="/" style="color:inherit">Use AI later</a></small>
 </form></body></html>`;
   return new Response(html, { status: status || 200, headers: { ...SECURITY, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -694,17 +784,22 @@ small { color: #abb3bf; }
 
 async function handleLogin(request, env) {
   const url = new URL(request.url);
-  if (request.method !== 'POST') return loginPage(env, '', url.searchParams.get('next'));
+  if (request.method !== 'POST') return loginPage(env, '', url.searchParams.get('next'), 200, (await accountsGet(env)).length > 0);
   const ip = clientIp(request, env) || 'unknown';
-  if ((await failCount(env, ip)) >= MAX_FAILS) return loginPage(env, 'Too many wrong tries. Wait 15 minutes, then try again.', '/', 429);
+  if ((await failCount(env, ip)) >= MAX_FAILS) return loginPage(env, 'Too many wrong tries. Wait 15 minutes, then try again.', '/', 429, (await accountsGet(env)).length > 0);
   let form; try { form = await request.formData(); } catch { form = new FormData(); }
   const next = safeNext(form.get('next'));
-  if (!(await samePassword(form.get('code'), env.FAMILY_CODE))) {
-    await noteFail(env, ip);
-    return loginPage(env, 'That password isn’t right. Try again.', next, 401);
+  const people = await accountsGet(env), exp = Date.now() + SESSION_DAYS * 86400000;
+  let value;
+  if (people.length) {
+    const a = await accountCheck(people, form.get('email'), form.get('code'));
+    if (!a) { await noteFail(env, ip); return loginPage(env, 'That email and code don’t match. Try again.', next, 401, true); }
+    value = `v2.${exp}.${a.id}.${await signAccount(env, exp, a)}`;
+  } else {
+    if (!(await samePassword(form.get('code'), env.FAMILY_CODE))) { await noteFail(env, ip); return loginPage(env, 'That password isn’t right. Try again.', next, 401); }
+    value = `v1.${exp}.${await signSession(env, exp)}`;
   }
-  const exp = Date.now() + SESSION_DAYS * 86400000;
-  const cookie = `${COOKIE}=v1.${exp}.${await signSession(env, exp)}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`;
+  const cookie = `${COOKIE}=${value}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`;
   const hint = `${HINT}=1; Path=/; Max-Age=${SESSION_DAYS * 86400}; Secure; SameSite=Lax`;
   const h = new Headers({ ...SECURITY, Location: next, 'Cache-Control': 'no-store' });
   h.append('Set-Cookie', cookie); h.append('Set-Cookie', hint);
@@ -866,6 +961,7 @@ async function api(request, env, url, ctx) {
     if (!(await isOwnerRequest(request, env))) { await noteFail(env, ipo); return json({ error: 'Wrong owner password' }, 401, cors); }
     if (!env.ATLAS_KV) return json({ error: 'Storage is not set up' }, 503, cors);
     if (body.stats) return json(await ownerStats(env, body), 200, cors);
+    if (body.accounts) { const r = await ownerAccounts(env, body.accounts, new URL(request.url).origin); return json(r, r.error ? 400 : 200, cors); }
     if (body.review) return json(await ownerReview(env, body.review), 200, cors);
     if (body.correctionDone) { const db = await statsDb(env); await db.prepare('UPDATE corrections SET done = ? WHERE id = ?').bind(body.reopen ? 0 : 1, String(body.correctionDone)).run(); return json({ ok: true }, 200, cors); }
     if (body.done) { await env.ATLAS_KV.delete(String(body.done)); return json({ ok: true }, 200, cors); }
@@ -897,7 +993,10 @@ async function api(request, env, url, ctx) {
   if (!family && request.headers.get('X-Family-Code')) {
     const ip0 = clientIp(request, env) || 'unknown';
     if ((await failCount(env, ip0)) >= MAX_FAILS) return json({ error: 'Too many wrong passwords. Wait 15 minutes.' }, 429, cors);
-    if (!(await samePassword(request.headers.get('X-Family-Code'), env.FAMILY_CODE))) { await noteFail(env, ip0); return json({ error: 'Wrong family code' }, 401, cors); }
+    const given = String(request.headers.get('X-Family-Code')), people0 = await accountsGet(env), cut = given.search(/[\s:]/);
+    // with people on the list the header carries "email code"; before that, the shared password
+    const good = people0.length ? (cut > 0 && !!(await accountCheck(people0, given.slice(0, cut), given.slice(cut + 1)))) : await samePassword(given, env.FAMILY_CODE);
+    if (!good) { await noteFail(env, ip0); return json({ error: 'Wrong family code' }, 401, cors); }
     family = true;
   }
   // The public may only read family reports and their media. Everything else (the AI, adding or removing

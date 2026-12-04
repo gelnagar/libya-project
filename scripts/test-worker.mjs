@@ -18,9 +18,11 @@ const store = new Map(); let kvWrites = 0;
 const KV = { async get(k) { return store.has(k) ? store.get(k).v : null; }, async getWithMetadata(k) { const v = store.get(k); return v ? { value: v.v, metadata: v.m || null } : { value: null, metadata: null }; },
   async put(k, v, o = {}) { kvWrites++; store.set(k, { v, m: o.metadata }); }, async delete(k) { store.delete(k); }, async list() { return { keys: [...store.keys()].map((name) => ({ name })) }; } };
 
+const mails = []; let mailDown = false;
 let aiCalls = 0; const realFetch = globalThis.fetch;
 globalThis.fetch = async (u, o) => {
   if (String(u).includes('api.anthropic.com')) { aiCalls++; return new Response(JSON.stringify({ content: [{ type: 'text', text: 'A test answer.' }], stop_reason: 'end_turn', usage: { input_tokens: 400000, output_tokens: 1000 } }), { status: 200, headers: { 'content-type': 'application/json' } }); }
+  if (String(u).includes('api.resend.com')) { mails.push(JSON.parse((o && o.body) || '{}')); if (mailDown) return new Response('{"message":"domain not verified"}', { status: 403 }); }
   if (String(u).includes('api.resend.com')) return new Response('{"id":"x"}', { status: 200 });
   return realFetch(u, o);
 };
@@ -243,6 +245,48 @@ ok('undoing a decision removes its time', (await rv({ id: 'c1', verdict: 'clear'
   ok('passkey: repeated bad sign-ins lock that visitor out', lk.s === 429);
   ok('passkey: only the owner password can forget the devices', (await api({ passkey: { op: 'forget' } }, tok, '10.11.0.10')).s === 401 && (await api({ passkey: { op: 'forget' } }, own, '10.11.0.10')).s === 200 && (await chal()).ids.length === 0);
   ok('passkey: a forgotten device can no longer sign in', (await api({ passkey: await assertion(dev, (await chal()).challenge) }, {}, '10.11.0.11')).s === 401);
+}
+
+/* people with access: an email and a code from the owner take the place of the shared password */
+{
+  const acc = (q, h = own, ip = '10.12.0.1') => api({ owner: true, accounts: q }, h, ip);
+  const signIn = async (email, code, ip) => W.fetch(new Request(U + '/login', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'CF-Connecting-IP': ip }, body: 'email=' + encodeURIComponent(email) + '&code=' + encodeURIComponent(code) + '&next=%2F' }), env, ctx);
+  const cookieOf = (r) => ((r.headers.getSetCookie() || []).find((c) => c.startsWith('tos_session=')) || '').split(';')[0];
+  const famCall = (ck, ip) => api({ status: true }, { Cookie: ck, Origin: U }, ip);
+  const oldSess = cookieOf(await login(FAMILY, '10.12.0.2'));
+  ok('accounts: before anyone is added the shared password still signs in', /=v1\./.test(oldSess) && (await famCall(oldSess, '10.12.0.2')).s === 200 && (await acc({ op: 'list' })).j.sharedPassword === true);
+  ok('accounts: only the owner can see or change the list', (await acc({ op: 'list' }, {})).s === 401 && (await acc({ op: 'add', email: 'x@example.org' }, { 'X-Owner-Code': 'no' })).s === 401);
+  ok('accounts: a bad email or a short code is refused', (await acc({ op: 'add', email: 'not-an-email' })).s === 400 && (await acc({ op: 'add', email: 'a@example.org', code: 'short' })).s === 400);
+  const made = await acc({ op: 'add', email: 'Amal@Example.org', name: 'Amal' }), code = made.j.code;
+  ok('accounts: adding a person returns a code once and lists them', made.s === 200 && /^[a-z2-9]{4}-[a-z2-9]{4}-[a-z2-9]{4}$/.test(code) && made.j.people.length === 1 && made.j.people[0].email === 'amal@example.org');
+  const stored = store.get('accounts').v;
+  ok('accounts: the code itself is never stored, and the list never returns its hash', !stored.includes(code) && !stored.includes(code.replace(/-/g, '')) && /"hash":"[0-9a-f]{64}"/.test(stored) && !JSON.stringify(made.j.people).includes('hash'));
+  ok('accounts: the shared password stops working once a person is on the list', (await login(FAMILY, '10.12.0.3')).status === 401 && (await famCall(oldSess, '10.12.0.3')).s === 403);
+  ok('accounts: the right email with a wrong code, or an unknown email, is refused', (await signIn('amal@example.org', 'wrong-code-here', '10.12.0.4')).status === 401 && (await signIn('nobody@example.org', code, '10.12.0.4')).status === 401);
+  const good = await signIn('  AMAL@example.org ', code.toUpperCase().replace(/-/g, ' '), '10.12.0.5'), ck = cookieOf(good);
+  ok('accounts: email and code sign in (case and spacing forgiven) with a session of their own', good.status === 303 && /=v2\.\d+\.[0-9a-f]{16}\.[0-9a-f]{64}$/.test(ck) && (await famCall(ck, '10.12.0.5')).s === 200);
+  ok('accounts: the sign-in page asks for an email once people are listed', /name="email"/.test(await (await W.fetch(new Request(U + '/login'), env, ctx)).text()));
+  const imp = await acc({ op: 'import', people: [{ email: 'amal@example.org', name: 'Amal A.' }, { email: 'bashir@example.org', name: 'Bashir', code: 'olive-tree-1986' }, { email: 'nocode@example.org' }, { email: 'bad' }] });
+  ok('accounts: a file adds people, keeps the code of a person listed without one, and reports what it skipped', imp.s === 200 && imp.j.people.length === 2 && imp.j.skipped.length === 2 && (await famCall(ck, '10.12.0.6')).s === 200
+    && (await signIn('bashir@example.org', 'olive-tree-1986', '10.12.0.6')).status === 303);
+  const re = await acc({ op: 'add', email: 'amal@example.org', code: 'a-new-code-2026' });
+  ok('accounts: a new code ends that person’s old sessions', re.s === 200 && re.j.code === undefined && (await famCall(ck, '10.12.0.7')).s === 403 && (await signIn('amal@example.org', 'a-new-code-2026', '10.12.0.7')).status === 303);
+  const ck2 = cookieOf(await signIn('bashir@example.org', 'olive-tree-1986', '10.12.0.8'));
+  await acc({ op: 'remove', email: 'bashir@example.org' });
+  ok('accounts: removing a person ends their access at once', (await famCall(ck2, '10.12.0.8')).s === 403 && (await signIn('bashir@example.org', 'olive-tree-1986', '10.12.0.8')).status === 401);
+  {
+    const off = await acc({ op: 'add', email: 'dalia@example.org', name: 'Dalia' });
+    env.RESEND_API_KEY = 'test-key-not-real'; mails.length = 0;
+    const sent = await acc({ op: 'add', email: 'dalia@example.org' }), m = mails[0] || {};
+    ok('accounts: the code is emailed to the person, and only to them', off.j.mailed === 'off' && sent.j.mailed === 'sent' && mails.length === 1 && m.to.length === 1 && m.to[0] === 'dalia@example.org' && m.text.includes(sent.j.code) && m.text.includes(U + '/login') && /Hello Dalia/.test(m.text));
+    ok('accounts: the emailed code signs that person in', (await signIn('dalia@example.org', sent.j.code, '10.12.0.11')).status === 303);
+    mailDown = true; const failed = await acc({ op: 'add', email: 'dalia@example.org' }); mailDown = false;
+    ok('accounts: when the email cannot be sent the owner is told and still gets the code', failed.s === 200 && /not verified/.test(failed.j.mailed) && !!failed.j.code);
+    delete env.RESEND_API_KEY; await acc({ op: 'remove', email: 'dalia@example.org' });
+  }
+  ok('accounts: a made-up admin token cannot open the list', (await acc({ op: 'list' }, { 'X-Owner-Token': (await api({ passkey: { op: 'challenge' } })).j.challenge }, '10.12.0.9')).s === 401);
+  await acc({ op: 'import', people: [], replace: true });
+  ok('accounts: with the list emptied the shared password works again', (await acc({ op: 'list' })).j.people.length === 0 && (await login(FAMILY, '10.12.0.10')).status === 303);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

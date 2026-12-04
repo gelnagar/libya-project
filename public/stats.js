@@ -169,13 +169,92 @@
     var msg = $('login-msg'); msg.textContent = 'Loading…';
     document.querySelectorAll('[data-days]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.days === days)); });
     return call(code, { stats: true, days: days }).then(function (j) {
-      if (code) set(KEY, code); msg.textContent = ''; $('login').hidden = true; $('dash').hidden = false; render(j);
+      if (code) set(KEY, code); msg.textContent = ''; $('login').hidden = true; $('dash').hidden = false; render(j); accounts({ op: 'list' });
     }).catch(function (e) {
       $('login').hidden = false; $('dash').hidden = true;
       msg.textContent = e.code === 401 ? 'That owner password is not right.' : e.code === 429 ? 'Too many wrong passwords. Wait 15 minutes.' : 'Could not load the statistics (' + e.message + ').';
       set(KEY, '');
     });
   }
+  /* ---------- people with access: an email and a code of their own, sent to them by email ---------- */
+  function mailNote(j) {
+    if (j.mailed === 'sent') return 'The code was emailed to ' + j.email + '.';
+    var why = j.mailed === 'off' ? 'Email is not set up on the server' : 'The email could not be sent (' + j.mailed + ')';
+    return why + ', so pass this code to ' + j.email + ' yourself: ';
+  }
+  function people(j, note) {
+    var box = $('people'), list = j.people || []; box.innerHTML = '';
+    $('people-count').textContent = list.length ? list.length + (list.length === 1 ? ' person' : ' people') : '';
+    $('people-how').textContent = 'Type a person\'s email. They are sent a code of their own, and sign in with their email and that code.'
+      + (j.sharedPassword ? ' Nobody is listed yet, so the old shared password still works. It stops working when you add the first person.' : '');
+    if (!list.length) { var tr0 = el('tr'), td0 = el('td', 'empty', 'Nobody yet.'); td0.colSpan = 4; tr0.appendChild(td0); box.appendChild(tr0); }
+    list.forEach(function (p) {
+      var tr = el('tr'), td = el('td');
+      tr.appendChild(el('td', null, p.email)); tr.appendChild(el('td', null, p.name || '')); tr.appendChild(el('td', null, p.added ? new Date(p.added).toLocaleDateString() : ''));
+      var again = el('button', null, 'Send a new code'); again.type = 'button';
+      again.onclick = function () { if (confirm('Send ' + p.email + ' a new code? Their old code stops working.')) accounts({ op: 'add', email: p.email }); };
+      var rm = el('button', null, 'Remove'); rm.type = 'button';
+      rm.onclick = function () { if (confirm('Remove ' + p.email + '? They are signed out at once.')) accounts({ op: 'remove', email: p.email }, p.email + ' was removed.'); };
+      td.appendChild(again); td.appendChild(rm); tr.appendChild(td); box.appendChild(tr);
+    });
+    var msg = $('people-msg'); msg.textContent = '';
+    if (j.email && j.mailed) { msg.textContent = mailNote(j); if (j.mailed !== 'sent' && j.code) msg.appendChild(el('code', null, j.code)); }
+    else if (note) msg.textContent = note;
+    if (j.skipped && j.skipped.length) msg.textContent += ' Skipped: ' + j.skipped.join(', ') + '.';
+  }
+  function accounts(q, note) {
+    $('people-msg').textContent = 'Working…';
+    return call(code, { accounts: q }).then(function (j) { people(j, note); return j; })
+      .catch(function (e) { $('people-msg').textContent = e.message; });
+  }
+  $('p-add').onclick = function () {
+    var e = $('p-email').value.trim(); if (!e) { $('p-email').focus(); return; }
+    accounts({ op: 'add', email: e, name: $('p-name').value.trim() }).then(function (j) { if (j && j.people) { $('p-email').value = ''; $('p-name').value = ''; } });
+  };
+  $('p-email').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('p-add').click(); });
+  // the list as a TOML file: emails and names only, never codes
+  function tomlStr(v) { return '"' + String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
+  function tomlParse(text) {
+    var out = [], cur = null;
+    String(text).split(/\r?\n/).forEach(function (line) {
+      line = line.trim(); if (!line || line[0] === '#') return;
+      if (/^\[\[\s*person\s*\]\]$/.test(line)) { cur = {}; out.push(cur); return; }
+      var m = /^(email|name)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|'([^']*)')/.exec(line);
+      if (m && cur) cur[m[1]] = m[2] != null ? m[2].replace(/\\(.)/g, '$1') : m[3];
+    });
+    return out.filter(function (p) { return p.email; });
+  }
+  $('p-save').onclick = function () {
+    call(code, { accounts: { op: 'list' } }).then(function (j) {
+      var t = '# People with access to Tripoli: Open Source. Emails and names only; codes are never written down.\n# Keep this file on your own computer. Do not add it to the public repository.\n';
+      (j.people || []).forEach(function (p) { t += '\n[[person]]\nemail = ' + tomlStr(p.email) + '\nname = ' + tomlStr(p.name || '') + '\n'; });
+      var a = el('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' })); a.download = 'access.toml'; a.click(); URL.revokeObjectURL(a.href);
+    }).catch(function (e) { $('people-msg').textContent = e.message; });
+  };
+  $('p-load').onclick = function () { $('p-file').click(); };
+  $('p-file').onchange = function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    f.text().then(function (text) {
+      var want = tomlParse(text); if (!want.length) { $('people-msg').textContent = 'No people found in that file.'; return; }
+      call(code, { accounts: { op: 'list' } }).then(function (j) {
+        var have = {}; (j.people || []).forEach(function (p) { have[p.email] = 1; });
+        var fresh = want.filter(function (p) { return !have[p.email.trim().toLowerCase()]; });
+        if (!fresh.length) { $('people-msg').textContent = 'Everyone in that file already has access.'; return; }
+        if (!confirm('Add ' + fresh.length + (fresh.length === 1 ? ' person' : ' people') + ' and email each a code?')) return;
+        var done = 0, failed = [];
+        fresh.reduce(function (pr, p) {
+          return pr.then(function () { return call(code, { accounts: { op: 'add', email: p.email, name: p.name || '' } }).then(function (r) { if (r.mailed === 'sent') done++; else failed.push(p.email); people(r); }, function () { failed.push(p.email); }); });
+        }, Promise.resolve()).then(function () { $('people-msg').textContent = done + ' emailed.' + (failed.length ? ' Not emailed: ' + failed.join(', ') + '. Use "Send a new code" for them.' : ''); });
+      });
+    });
+  };
+  $('unlock').onclick = function () {
+    var msg = $('login-msg'); msg.textContent = 'Waiting for this computer…';
+    window.ATLAS_ADMIN.signIn().then(function (r) {
+      if (r.ok) return load();
+      msg.textContent = r.why === 'none' ? 'No computer is enrolled yet. Enrol this one from the map\'s start screen (Admin).' : r.why === 'unsupported' ? 'This browser cannot do that.' : r.why === 'locked' ? 'Too many tries. Wait 15 minutes.' : 'This computer was not recognised.';
+    });
+  };
   $('login').addEventListener('submit', function (e) { e.preventDefault(); code = $('code').value.trim(); if (code) load(); });
   document.querySelectorAll('[data-days]').forEach(function (b) { b.onclick = function () { days = +b.dataset.days; set(DKEY, String(days)); load(); }; });
   $('reload').onclick = load;

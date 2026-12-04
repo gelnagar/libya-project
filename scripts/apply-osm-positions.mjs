@@ -5,7 +5,7 @@
 // The record is archive/model/positions-osm.json. A match is kept only when
 //   - its feature is in archive/model/osm-places/<region>.tsv (scripts/osm-places.mjs): the position is that line's, never the reader's;
 //   - the words it quotes are in the entry's text, a source title, or what its documents say (archive/review/positions-inputs.json);
-//   - the reader put its chance at 50 in 100 or more.
+//   - the reader put its chance at 50 in 100 or more, with a margin of 6 km or less (a wider one says no more than the town does).
 // A match the reader inferred from the kind of event, or put below 70, is marked as estimated and says so on the map.
 // The matches were made by a machine reading in the session and have not been checked by a person: the entry text says that too.
 // zz-positions.js is loaded after the other region files and moves the matched entries; the entry files are not rewritten, so
@@ -35,11 +35,11 @@ if (i >= 0) {
     const p = (places[s.region] || new Map()).get(a.osm);
     const c = inputs[a.id.replace(/^c-/, '')], hay = squash([s.name, s.text, s.relevance, ...(s.sources || []).map((x) => x.t), ...(c ? (c.items || []).flatMap((x) => [x.detail, x.passage]) : [])].join(' '));
     const why = !p ? 'feature ' + a.osm + ' is not in the place list of ' + s.region : !a.quote || !hay.includes(squash(a.quote)) ? 'the quoted words are not in the entry or its documents'
-      : !(a.confidence >= 50) ? 'the reader put its chance below 50 in 100' : /^place=(city|town)$/.test(p.kind) ? 'the feature is the town itself' : null;
+      : !(a.confidence >= 50) ? 'the reader put its chance below 50 in 100' : a.r_km > 6 ? 'a margin over 6 km says no more than the town centre does' : /^place=(city|town)$/.test(p.kind) ? 'the feature is the town itself' : null;
     if (why) { console.log('refused', a.id, why); no('Match refused: ' + why + '.'); refused++; continue; }
     const est = a.basis === 'inferred' || a.confidence < 70;
     store.matched[a.id] = { region: s.region, name: s.name, osm: a.osm, osmName: p.en && p.en !== p.name ? p.en + ' (' + p.name + ')' : p.name, kind: p.kind, lat: p.lat, lon: p.lon,
-      r: est ? Math.max(a.r_km || 3, 3) : [1, 2, 3, 5].includes(a.r_km) ? a.r_km : 3, basis: est ? 'inferred' : a.basis === 'area' ? 'area' : 'named', confidence: a.confidence, quote: squash(a.quote), reason: squash(a.reason).replace(/^Estimated:\s*/i, ''), by: 'machine reading in the session, not checked by a person', date };
+      r: est ? Math.max(a.r_km || 3, 3) : a.r_km >= 1 && a.r_km <= 6 ? a.r_km : 3, basis: est ? 'inferred' : a.basis === 'area' ? 'area' : 'named', confidence: a.confidence, quote: squash(a.quote), reason: squash(a.reason).replace(/^Estimated:\s*/i, ''), by: 'machine reading in the session, not checked by a person', date };
     kept++;
   }
   const sort = (o) => Object.fromEntries(Object.entries(o).sort());

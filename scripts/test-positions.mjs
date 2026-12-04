@@ -39,7 +39,8 @@ const stacks = Object.entries(at).filter(([, g]) => g.length > MAX_STACK && new 
 ok(!stacks.length, `no more than ${MAX_STACK} site-level pins with different position sources share one point`, stacks.map(([k, g]) => k + ' x' + g.length).join('; '));
 
 // a site-level pin on a town centre is allowed only when the town itself is the subject (its source is the town's article)
-const onTown = site.filter((s) => (towns[s.region] || []).some((t) => near(s, t) && (!s.posSrc || s.posSrc.u !== t.source)));
+// (a square matched in OpenStreetMap may lie within 200 m of the centre: that is its own point, checked further down)
+const onTown = site.filter((s) => !/openstreetmap\.org\//.test((s.posSrc || {}).u || '') && (towns[s.region] || []).some((t) => near(s, t) && (!s.posSrc || s.posSrc.u !== t.source)));
 ok(!onTown.length, 'no site-level pin sits on a town centre unless the town is its subject', onTown.map((s) => s.id).join(', '));
 
 // every approved position is one the locator listed for that entry (no position typed in by hand), and is applied

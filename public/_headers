@@ -1,5 +1,4 @@
 /*
-  X-Robots-Tag: noindex, nofollow, noarchive
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -7,3 +6,34 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), payment=(), usb=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; child-src blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+
+# Owner and form pages stay out of search results; the map and place pages may be indexed (worker.js, robots.txt).
+/stats
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/stats.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/requests
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/requests.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/review
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/review.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/analytics
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/analytics.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/corrections
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/corrections.html
+  X-Robots-Tag: noindex, nofollow, noarchive

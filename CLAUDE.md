@@ -106,7 +106,7 @@ Old spy-satellite film (Feb 1966 GAMBIT; Nov 1972, 1976 north and south, 1983 HE
 - Evidence rule 8 (two independent publishers for a documented killing): `node scripts/check-evidence.mjs` lists the entries that break it.
 - Start screen (`openGate` in app.js, styles at the end of `intel.css`): Visitor, Survivor, Admin, once per browser session; a link to one place skips it. Survivor is the family sign-in. Admin is a passkey: `public/admin.js` and `passkey` in the Worker. A device is enrolled once with the owner password; after that it signs a challenge and gets an owner token for 12 hours (`X-Owner-Token`, accepted wherever `X-Owner-Code` is), and the Admin row opens `stats.html`. The Worker stores only credential ids and public keys (KV `owner:passkeys`); `{passkey:{op:'forget'}}` with the owner password removes them.
 - Classes of regional entry: `node scripts/apply-icons.mjs [--list]` writes `public/data/regions/zz-icons.js` (rules on the entry's name, then hand overrides); drawings in `public/layer-icons.js`. The class decides only the drawing inside the marker.
-- Worker tests: `node scripts/test-worker.mjs` (116 checks; run before any push that touches worker/worker.js). New family reports are held (`held: true`) until the owner approves them on requests.html. This, the corrections route and the daily AI ceiling went live with the push of 19 Nov 2026.
+- Worker tests: `node scripts/test-worker.mjs` (119 checks; run before any push that touches worker/worker.js). New family reports are held (`held: true`) until the owner approves them on requests.html. This, the corrections route and the daily AI ceiling went live with the push of 19 Nov 2026.
 
 ## People with access (email and a code)
 
@@ -116,3 +116,14 @@ person signs in at `/login` with their email and code. "Send a new code" replace
 access at once. The shared `FAMILY_CODE` works only while the list is empty. The list can be downloaded or loaded as a TOML file
 of emails and names (never codes); that file stays on the owner's computer and must not be committed, because the repository is
 public. The board unlocks with the owner's passkey ("Unlock with this computer"). Tests: `accounts:` in `scripts/test-worker.mjs`.
+
+## Search engines
+
+The public map may be indexed at `tripoli.gordonelnagar.dev` (owner decision, 4 Dec 2026); crawlers that collect for AI
+training are asked to stay out. `robots.txt` is written by `robotsTxt` in worker/worker.js (AI crawlers listed in
+`AI_CRAWLERS`; every other host of the Worker answers `Disallow: /`). Owner and form pages (stats, requests, review,
+analytics, corrections) carry `X-Robots-Tag: noindex` in `public/_headers`. Because the map is one address and its place
+links sit after the `#`, `node scripts/build-pages.mjs` writes one plain page per entry (`public/place/<id>.html`, the
+entry's own text, date, evidence level and sources, word for word, with a link that opens it on the map), a list
+(`public/place/index.html`) and `public/sitemap.xml`. Rerun it after any change to the entries; preflight fails when the
+pages are out of date. The link preview picture is `public/img/share.png`. Tests: `robots:` in `scripts/test-worker.mjs`.

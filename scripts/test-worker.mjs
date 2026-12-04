@@ -290,4 +290,14 @@ ok('undoing a decision removes its time', (await rv({ id: 'c1', verdict: 'clear'
   ok('accounts: with the list emptied the shared password works again', (await acc({ op: 'list' })).j.people.length === 0 && (await login(FAMILY, '10.12.0.10')).status === 303);
 }
 
+/* robots.txt: search engines in at the site's own address, AI-training crawlers and every other address out */
+{
+  const robots = async (host) => (await W.fetch(new Request('https://' + host + '/robots.txt'), env, ctx)).text();
+  const own = await robots('tripoli.gordonelnagar.dev'), other = await robots('tripoli-atlas-ai.gsea2020.workers.dev');
+  const block = (txt, bot) => { const g = txt.split(/\n\n/).find((x) => new RegExp('^User-agent: ' + bot + '$', 'm').test(x)) || ''; return /^Disallow: \/$/m.test(g); };
+  ok('robots: the site address lets search engines read the map and names the sitemap', /User-agent: \*\n[^]*Allow: \/\n/.test(own) && !block(own, '\\*') && /Sitemap: https:\/\/tripoli\.gordonelnagar\.dev\/sitemap\.xml/.test(own) && /Disallow: \/api/.test(own));
+  ok('robots: AI-training crawlers are told to stay out, Google search is not', block(own, 'GPTBot') && block(own, 'CCBot') && block(own, 'ClaudeBot') && block(own, 'Google-Extended') && !block(own, 'Googlebot') && /ai-train=no/.test(own));
+  ok('robots: any other address of the Worker stays closed to every crawler', other === 'User-agent: *\nDisallow: /\n');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

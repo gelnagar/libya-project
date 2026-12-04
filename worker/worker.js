@@ -844,6 +844,20 @@ async function serveTile(m, request, ctx) {
   return out;
 }
 
+/* Search engines may read the public map at its own address (owner decision, 4 Dec 2026); crawlers that collect for AI
+   training are asked to stay out, as this project itself stays out of sites that ask the same. robots.txt is a request,
+   not a lock: Cloudflare's "Block AI bots" setting enforces it. Owner pages carry noindex in public/_headers. Every other
+   address of this Worker (the workers.dev one) stays closed, so search engines see one copy of the site. */
+const SITE_HOST = 'tripoli.gordonelnagar.dev';
+const AI_CRAWLERS = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Claude-Web', 'CCBot', 'Google-Extended', 'Applebot-Extended', 'PerplexityBot', 'Bytespider',
+  'meta-externalagent', 'FacebookBot', 'Amazonbot', 'cohere-ai', 'cohere-training-data-crawler', 'Diffbot', 'ImagesiftBot', 'Omgilibot', 'Timpibot', 'AI2Bot', 'Ai2Bot-Dolma', 'YouBot', 'PanguBot'];
+function robotsTxt(url) {
+  if (url.hostname !== SITE_HOST) return 'User-agent: *\nDisallow: /\n';
+  return AI_CRAWLERS.map((b) => 'User-agent: ' + b).join('\n') + '\nDisallow: /\n\n'
+    + 'User-agent: *\nContent-Signal: search=yes, ai-train=no\nDisallow: /api\nDisallow: /login\nDisallow: /logout\nAllow: /\n\n'
+    + 'Sitemap: https://' + SITE_HOST + '/sitemap.xml\n';
+}
+
 const ICONS = new Set(['/favicon.svg', '/favicon-32.png', '/favicon.ico', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png']);
 
 export default {
@@ -855,7 +869,7 @@ export default {
     if (env.RELAY_TO && (path === '/login' || path === '/logout' || path === '/api' || request.method === 'POST' || request.method === 'OPTIONS')) return relay(request, env, url);
     if (path !== '/api' && request.method !== 'POST' && request.method !== 'OPTIONS') later(ctx, countRequest(env, path === '/login' || path === '/logout' ? path.slice(1) : 'page'));
 
-    if (path === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { ...SECURITY, 'Content-Type': 'text/plain' } });
+    if (path === '/robots.txt') return new Response(robotsTxt(url), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
     if (path === '/login') { if (request.method === 'POST') later(ctx, countRequest(env, 'login')); return handleLogin(request, env); }
     if (path === '/logout') {
       const h = new Headers({ ...SECURITY, Location: '/', 'Cache-Control': 'no-store' });

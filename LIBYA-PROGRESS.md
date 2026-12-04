@@ -196,3 +196,12 @@ person signs in at `/login` with their email and code. "Send a new code" replace
 access at once. The shared `FAMILY_CODE` works only while the list is empty. The list can be downloaded or loaded as a TOML file
 of emails and names (never codes); that file stays on the owner's computer and must not be committed, because the repository is
 public. The board unlocks with the owner's passkey ("Unlock with this computer"). Tests: `accounts:` in `scripts/test-worker.mjs`.
+
+The public map may be indexed at `tripoli.gordonelnagar.dev` (owner decision, 4 Dec 2026); crawlers that collect for AI
+training are asked to stay out. `robots.txt` is written by `robotsTxt` in worker/worker.js (AI crawlers listed in
+`AI_CRAWLERS`; every other host of the Worker answers `Disallow: /`). Owner and form pages (stats, requests, review,
+analytics, corrections) carry `X-Robots-Tag: noindex` in `public/_headers`. Because the map is one address and its place
+links sit after the `#`, `node scripts/build-pages.mjs` writes one plain page per entry (`public/place/<id>.html`, the
+entry's own text, date, evidence level and sources, word for word, with a link that opens it on the map), a list
+(`public/place/index.html`) and `public/sitemap.xml`. Rerun it after any change to the entries; preflight fails when the
+pages are out of date. The link preview picture is `public/img/share.png`. Tests: `robots:` in `scripts/test-worker.mjs`.

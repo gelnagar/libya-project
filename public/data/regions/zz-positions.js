@@ -3,6 +3,42 @@
    it moves each matched entry from its town centre to the feature and says in the entry text how the position was found. */
 (function () {
   var P = {
+ "bn-1977-hangings": {
+  "lat": 32.114932,
+  "lon": 20.062782,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 3 km margin. The sources say the main square of Benghazi, in front of the Socialist Union; Maydan al-Shajara and the neighbouring old-centre squares fall within the margin. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-04866ac1754a": {
+  "lat": 32.07281,
+  "lon": 23.97616,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Tobruk’s Bay (خليج طبرق)",
+   "u": "https://www.openstreetmap.org/node/4446667592"
+  },
+  "beside": 0,
+  "where": "Estimated position: Tobruk’s Bay (خليج طبرق), as mapped by OpenStreetMap, 4 km margin. The Tobruk naval base is not on the list, but it lies on Tobruk harbour, so the bay marks the area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-05accf1aa4b9": {
+  "lat": 32.11674,
+  "lon": 20.057358,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
+   "u": "https://www.openstreetmap.org/way/839784345"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The headline puts the press conference in Benghazi but no venue is named; the sea-front palace and hotel area is the likeliest. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
  "c-060e34c6509f": {
   "lat": 32.11458,
   "lon": 20.06095,
@@ -12,7 +48,20 @@
    "t": "OpenStreetMap: Local Culture Theater (المسرح الشعبي)",
    "u": "https://www.openstreetmap.org/way/101324698"
   },
+  "beside": 0,
   "where": "Estimated position: Local Culture Theater (المسرح الشعبي), as mapped by OpenStreetMap, 3 km margin. The report says the congress met at the people's theatre; this is the Benghazi People's Theatre (المسرح الشعبي) in the city centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-0a9b5b196c5b": {
+  "lat": 32.10092,
+  "lon": 20.27497,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Benina International Airport (مطار بنينا الدولي)",
+   "u": "https://www.openstreetmap.org/relation/10736637"
+  },
+  "beside": 0,
+  "where": "Estimated position: Benina International Airport (مطار بنينا الدولي), as mapped by OpenStreetMap, 5 km margin. A visitor arriving in Benghazi came by air, so he most likely landed at Benina airport. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-0d264be6cafb": {
   "lat": 24.16026,
@@ -23,7 +72,20 @@
    "t": "OpenStreetMap: Kufra Agricultural Project",
    "u": "https://www.openstreetmap.org/relation/13109734"
   },
+  "beside": 0,
   "where": "Mapped at Kufra Agricultural Project, as mapped by OpenStreetMap, 2 km margin. The report says Castro's delegation visited the Kufra agricultural project, which is mapped as Kufra Agricultural Project. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-1ae8504b375a": {
+  "lat": 32.117116,
+  "lon": 20.058686,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
+   "u": "https://www.openstreetmap.org/way/839784345"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The press conference was held in Benghazi with no venue named; the sea-front palace and hotel area is the likeliest. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-1b4fe075b0b2": {
   "lat": 32.10506,
@@ -34,7 +96,151 @@
    "t": "OpenStreetMap: شارع 23 يوليو",
    "u": "https://www.openstreetmap.org/relation/7411688"
   },
+  "beside": 0,
   "where": "Mapped at شارع 23 يوليو, as mapped by OpenStreetMap, 3 km margin. The rally was held on 23 July Avenue, matched to the street now listed as 23 July Street. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-1e4d241606e6": {
+  "lat": 32.089282,
+  "lon": 20.082872,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر)",
+   "u": "https://www.openstreetmap.org/way/100636294"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر), as mapped by OpenStreetMap, 5 km margin. A coup attempt in Benghazi with no site named; the Katiba compound, Gaddafi's Benghazi base, is the centre of the likeliest area. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-22b8249f03a1": {
+  "lat": 27.027002,
+  "lon": 14.456027,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: City Sport (المدينة الرياضية سبها)",
+   "u": "https://www.openstreetmap.org/way/330471130"
+  },
+  "beside": 1,
+  "where": "Estimated position: City Sport (المدينة الرياضية سبها), as mapped by OpenStreetMap, 3 km margin. A large rally in Sabha with no site named, most likely at the Sports City ground. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-2338a30e9cb9": {
+  "lat": 32.115993,
+  "lon": 20.061887,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The Square of the Popular Congress is not on the list; Maydan al-Shajara is the likeliest main rally square, and other central squares are within the margin. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-237568286890": {
+  "lat": 24.177412,
+  "lon": 23.314229,
+  "r": 6,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Kufra International Airport (مطار الكفرة الدولي)",
+   "u": "https://www.openstreetmap.org/way/105142249"
+  },
+  "beside": 1,
+  "where": "Estimated position: Kufra International Airport (مطار الكفرة الدولي), as mapped by OpenStreetMap, 6 km margin. The Kufra military storage area was seen alongside aircraft, so it lies at or near the airfield, within 6 km of the airport. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-2569f427ee24": {
+  "lat": 31.75531,
+  "lon": 14.02165,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Fatih Street (شارع الفاتح)",
+   "u": "https://www.openstreetmap.org/way/39690252"
+  },
+  "beside": 0,
+  "where": "Estimated position: Al Fatih Street (شارع الفاتح), as mapped by OpenStreetMap, 3 km margin. A town-wide student demonstration in small Bani Walid most likely passed along the main street, Al Fatih Street, in the centre; the site itself is not named. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-26b10860d953": {
+  "lat": 32.117764,
+  "lon": 20.058493,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
+   "u": "https://www.openstreetmap.org/way/839784345"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The treaty was signed in Benghazi at an unnamed site; the sea-front guest palace area is the likeliest. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-27e16dcd3eaf": {
+  "lat": 32.116197,
+  "lon": 20.056909,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
+   "u": "https://www.openstreetmap.org/way/839784345"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The ministers met in Benghazi with no venue named; the sea-front guest palace and hotel area is the likeliest. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-2bf7e33e7d6f": {
+  "lat": 32.114737,
+  "lon": 20.061339,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. A mass rally in Benghazi with no site named, most likely in the old centre around Maydan al-Shajara. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-34a0cc76ab3e": {
+  "lat": 32.116304,
+  "lon": 20.062923,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. This is the speech at the 8 May 1986 Benghazi rally, whose site is not named; the old centre is the likeliest. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-34b6a5692cdb": {
+  "lat": 32.93179,
+  "lon": 12.08669,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: حديقة وارقيلة وملعب",
+   "u": "https://www.openstreetmap.org/node/5412085829"
+  },
+  "beside": 0,
+  "where": "Estimated position: حديقة وارقيلة وملعب, as mapped by OpenStreetMap, 3 km margin. The same April 1973 speech at Zuwarah with no venue named; the park and ground by the municipality is proposed, with a margin covering the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-36410b4bca1c": {
+  "lat": 27.027912,
+  "lon": 14.438307,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: AFRICA Hotel -Sabha (فندق افريقيا -سبها)",
+   "u": "https://www.openstreetmap.org/way/330839235"
+  },
+  "beside": 1,
+  "where": "Estimated position: AFRICA Hotel -Sabha (فندق افريقيا -سبها), as mapped by OpenStreetMap, 3 km margin. A press conference for a visiting head of government in Sabha, most likely at a central hotel such as the Africa Hotel. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-3a419bf6bbc3": {
+  "lat": 32.360892,
+  "lon": 15.072715,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Tripoli Street (today Ramadan al-Swehli Street) (شارع رمضان السويحلي)",
+   "u": "https://www.openstreetmap.org/way/176587077"
+  },
+  "where": "Estimated position: on Tripoli Street (today Ramadan al-Swehli Street), the main street of Misrata and its usual route for processions, as mapped by OpenStreetMap, 5 km margin. The documents place this demonstration in the streets of Misrata and name no street, so this is a best estimate; it is drawn at its own point along the street so that entries do not sit on top of each other. The estimate was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-3a5061c0a3d8": {
   "lat": 32.05793,
@@ -45,7 +251,140 @@
    "t": "OpenStreetMap: University Of Benghazi (جامعة بنغازي)",
    "u": "https://www.openstreetmap.org/relation/5161341"
   },
+  "beside": 0,
   "where": "Mapped at University Of Benghazi (جامعة بنغازي), as mapped by OpenStreetMap, 2 km margin. The report says the demonstration was by students at the University of Benghazi (the former Garyounis University campus). The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-3a757372e265": {
+  "lat": 32.114434,
+  "lon": 20.062294,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The French consulate is not on the list; consulates and city demonstrations were in the old centre, within the margin. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-3becec266dbe": {
+  "lat": 31.20497,
+  "lon": 16.58864,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Green Square (ⵜⴰⵙⴰⵃⵜ ⵜⴰⵣⴳⵣⴰⵡⵜ ⵙⵔⵜ الساحة الخضراء - سرت)",
+   "u": "https://www.openstreetmap.org/way/491364820"
+  },
+  "beside": 0,
+  "where": "Estimated position: Green Square (ⵜⴰⵙⴰⵃⵜ ⵜⴰⵣⴳⵣⴰⵡⵜ ⵙⵔⵜ الساحة الخضراء - سرت), as mapped by OpenStreetMap, 5 km margin. A rally in Surt with no site named, placed at the Green Square in the middle of town; most town venues lie within 5 km of it. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-3bf387a16f18": {
+  "lat": 32.31493,
+  "lon": 15.05839,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: LARAF academy",
+   "u": "https://www.openstreetmap.org/way/798041508"
+  },
+  "beside": 0,
+  "where": "Estimated position: LARAF academy, as mapped by OpenStreetMap, 3 km margin. A lecture to students and officers attended by the armed forces commander points to the Air Academy beside Misrata airport, the only military college there. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-3c309879d1e0": {
+  "lat": 27.020337,
+  "lon": 14.447925,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/128637172"
+  },
+  "beside": 1,
+  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. A revolutionary committees meeting in Sabha, most likely at the Hall of the People. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-499989ddc9d5": {
+  "lat": 32.92089,
+  "lon": 12.11454,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: محطة ميناء زوارة البحري 30 ك ف",
+   "u": "https://www.openstreetmap.org/way/233814133"
+  },
+  "beside": 0,
+  "where": "Estimated position: محطة ميناء زوارة البحري 30 ك ف, as mapped by OpenStreetMap, 3 km margin. The fishing port itself is not in the list; its power substation lies at the harbour next to Al Marsa Road, so it marks the port area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-49de0c71f362": {
+  "lat": 32.37485,
+  "lon": 15.09303,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Municipality Council",
+   "u": "https://www.openstreetmap.org/node/1219540080"
+  },
+  "beside": 0,
+  "where": "Estimated position: Municipality Council, as mapped by OpenStreetMap, 3 km margin. The 20 February 2011 protests in Misrata gathered in the centre, and the municipality and courthouse area is the best guess. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-4b6d976c1593": {
+  "lat": 32.11528,
+  "lon": 20.061788,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The PLO office's address is not given; it was most likely in the central city. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-4d1500bf2de5": {
+  "lat": 32.37737,
+  "lon": 15.09151,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Piazza (ساحة الحوت)",
+   "u": "https://www.openstreetmap.org/way/265308102"
+  },
+  "beside": 0,
+  "where": "Estimated position: Piazza (ساحة الحوت), as mapped by OpenStreetMap, 5 km margin. A public speech in Misrata is placed at the old central piazza; the margin also reaches the Sports City stadium. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-4d786801defa": {
+  "lat": 32.114973,
+  "lon": 20.063589,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The march went through the city's main streets to the Turkish Consulate, whose address is not on the list; the old centre is used. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-518459d3a3bd": {
+  "lat": 27.01368,
+  "lon": 14.45426,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Fares Camp (كتيبة فارس)",
+   "u": "https://www.openstreetmap.org/way/330467032"
+  },
+  "beside": 0,
+  "where": "Estimated position: Fares Camp (كتيبة فارس), as mapped by OpenStreetMap, 3 km margin. The Sebha army barracks is most likely Fares Camp beside Sabha Castle, the only named army compound near the town. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-519f048ec34b": {
+  "lat": 32.76911,
+  "lon": 22.64711,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Court of Darna (محكمة درنة)",
+   "u": "https://www.openstreetmap.org/node/4539374989"
+  },
+  "beside": 0,
+  "where": "Estimated position: Court of Darna (محكمة درنة), as mapped by OpenStreetMap, 3 km margin. A popular demonstration in Darnah was most likely in the old centre, near the government buildings, within about 3 km of the court. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-51e21ab48481": {
   "lat": 32.11943,
@@ -56,7 +395,44 @@
    "t": "OpenStreetMap: ضريح عمر المختار",
    "u": "https://www.openstreetmap.org/way/821497582"
   },
+  "beside": 0,
   "where": "Estimated position: ضريح عمر المختار, as mapped by OpenStreetMap, 3 km margin. Castro visited several sites in Benghazi; the report names the Umar al-Mukhtar mausoleum as one stop, which is mapped here. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-529a84b5b669": {
+  "lat": 32.102076,
+  "lon": 20.069866,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: City Sports (المدينة الرياضية)",
+   "u": "https://www.openstreetmap.org/way/101324705"
+  },
+  "beside": 1,
+  "where": "Estimated position: City Sports (المدينة الرياضية), as mapped by OpenStreetMap, 5 km margin. The hall is not named; the central sports complex stands for the city with a wide margin. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-52a3f4b903a7": {
+  "lat": 32.11669,
+  "lon": 20.05803,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
+   "u": "https://www.openstreetmap.org/way/839784345"
+  },
+  "beside": 0,
+  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. Qadhdhafi met the bank governors in Benghazi with no venue named; the guest palace and hotel area on the sea front is the likeliest, within the margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-52a45f3afddd": {
+  "lat": 32.76396,
+  "lon": 21.74983,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: شارع الجماهيرية",
+   "u": "https://www.openstreetmap.org/way/199412806"
+  },
+  "beside": 0,
+  "where": "Estimated position: شارع الجماهيرية, as mapped by OpenStreetMap, 3 km margin. 7 April Square is a central Bayda square not on the list, so the town's main street marks the likely area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-57a97d07feaa": {
   "lat": 27.02083,
@@ -67,7 +443,67 @@
    "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
    "u": "https://www.openstreetmap.org/way/128637172"
   },
+  "beside": 0,
   "where": "Mapped at Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 1 km margin. The report says the closed session was held at the People's Hall at Sabha, matched to Sabha's Hall of the People. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-59a98f0c7c16": {
+  "lat": 32.116392,
+  "lon": 20.058352,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
+   "u": "https://www.openstreetmap.org/way/839784345"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The guest palace is not named; Al Manar, the former royal palace on the sea front, is the best candidate and other palaces fall within the margin. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-5aa1cce3520f": {
+  "lat": 32.115772,
+  "lon": 20.061093,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 5 km margin. The arrest site is not given; the central city, where the protests followed, is used with a wide margin. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-60e0f9bea355": {
+  "lat": 27.02735,
+  "lon": 14.455081,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: City Sport (المدينة الرياضية سبها)",
+   "u": "https://www.openstreetmap.org/way/330471130"
+  },
+  "beside": 1,
+  "where": "Estimated position: City Sport (المدينة الرياضية سبها), as mapped by OpenStreetMap, 3 km margin. A rally in Sabha with no site named, most likely at the Sports City ground. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-611562da81ac": {
+  "lat": 27.021593,
+  "lon": 14.448445,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/128637172"
+  },
+  "beside": 1,
+  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. A street demonstration in Sabha, placed at the Hall of the People near the town centre. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-63dfe4d39338": {
+  "lat": 32.113617,
+  "lon": 20.065653,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Jamal Abdel Nasser Street (شارع جمال عبد الناصر)",
+   "u": "https://www.openstreetmap.org/way/100317612"
+  },
+  "where": "Estimated position: on Jamal Abdel Nasser Street, the main boulevard of central Benghazi, running from Maydan al-Shajara, as mapped by OpenStreetMap, 4 km margin. The documents place this demonstration in the streets of Benghazi and name no street, so this is a best estimate; it is drawn at its own point along the street so that entries do not sit on top of each other. The estimate was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-66ab310a5f13": {
   "lat": 32.78336,
@@ -78,18 +514,80 @@
    "t": "OpenStreetMap: Az Zawiya Oil Refining Company (شركة الزاوية لتكرير النفط)",
    "u": "https://www.openstreetmap.org/way/126082243"
   },
+  "beside": 0,
   "where": "Mapped at Az Zawiya Oil Refining Company (شركة الزاوية لتكرير النفط), as mapped by OpenStreetMap, 2 km margin. The documents name the Az Zawiyah refinery, matched to the refinery complex in OpenStreetMap. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
+ "c-68ea9b1058b6": {
+  "lat": 32.117453,
+  "lon": 20.057457,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
+   "u": "https://www.openstreetmap.org/way/839784345"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. A reception in Benghazi with no venue named; the sea-front palace area is the likeliest. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-6fd606d1b778": {
+  "lat": 32.101352,
+  "lon": 20.069532,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: City Sports (المدينة الرياضية)",
+   "u": "https://www.openstreetmap.org/way/101324705"
+  },
+  "beside": 1,
+  "where": "Estimated position: City Sports (المدينة الرياضية), as mapped by OpenStreetMap, 4 km margin. The show's ground is not named; the central sports complex is the likeliest large venue. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-6ff2c0cb2d43": {
+  "lat": 27.020532,
+  "lon": 14.449297,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/128637172"
+  },
+  "beside": 1,
+  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The 1977 General People's Congress session was held in Sabha, most likely at the Hall of the People, the town's congress hall. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-717e64a46c9f": {
+  "lat": 32.115894,
+  "lon": 20.057864,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
+   "u": "https://www.openstreetmap.org/way/839784345"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The meeting was held in Benghazi with no venue named; the sea-front guest palace area is the likeliest. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-77b53ad3a247": {
+  "lat": 32.079982,
+  "lon": 23.977732,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: ميدان الشهداء",
+   "u": "https://www.openstreetmap.org/node/4466069718"
+  },
+  "beside": 1,
+  "where": "Estimated position: ميدان الشهداء, as mapped by OpenStreetMap, 3 km margin. The anniversary celebration at Tobruk was most likely held in the central town, near Martyrs' Square. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
  "c-7b8443a57651": {
-  "lat": 32.05793,
-  "lon": 20.05116,
+  "lat": 32.05798,
+  "lon": 20.050488,
   "r": 3,
   "basis": "inferred",
   "posSrc": {
    "t": "OpenStreetMap: University Of Benghazi (جامعة بنغازي)",
    "u": "https://www.openstreetmap.org/relation/5161341"
   },
-  "where": "Estimated position: University Of Benghazi (جامعة بنغازي), as mapped by OpenStreetMap, 3 km margin. The speech was to Benghazi University students and staff; Estimated to have been held at the university campus itself. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+  "beside": 1,
+  "where": "Estimated position: University Of Benghazi (جامعة بنغازي), as mapped by OpenStreetMap, 3 km margin. The speech was to Benghazi University students and staff; Estimated to have been held at the university campus itself. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-7d8c78ea3e23": {
   "lat": 32.05793,
@@ -100,6 +598,7 @@
    "t": "OpenStreetMap: University Of Benghazi (جامعة بنغازي)",
    "u": "https://www.openstreetmap.org/relation/5161341"
   },
+  "beside": 0,
   "where": "Mapped at University Of Benghazi (جامعة بنغازي), as mapped by OpenStreetMap, 2 km margin. The report says the session met at Qar Yunis (Garyounis) University, now the University of Benghazi. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-7f8541606267": {
@@ -111,7 +610,91 @@
    "t": "OpenStreetMap: Euesperides (برنيتشي)",
    "u": "https://www.openstreetmap.org/way/100146122"
   },
+  "beside": 0,
   "where": "Mapped at Euesperides (برنيتشي), as mapped by OpenStreetMap, 2 km margin. The text names the ancient Greek city Euhesperides, whose archaeological site at Sidi Khrebish is in the list. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-8194f48b580f": {
+  "lat": 32.65068,
+  "lon": 14.26758,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: ميدان الإسلام",
+   "u": "https://www.openstreetmap.org/way/101312953"
+  },
+  "beside": 0,
+  "where": "Estimated position: ميدان الإسلام, as mapped by OpenStreetMap, 3 km margin. Demonstrations in Khoms with no site named are placed at the central square by the municipality, with a margin covering the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-8344da7030eb": {
+  "lat": 27.021904,
+  "lon": 14.44943,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/128637172"
+  },
+  "beside": 1,
+  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. Street demonstrations in Sabha, placed at the Hall of the People near the town centre. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-868958ab0af3": {
+  "lat": 27.019709,
+  "lon": 14.449509,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/128637172"
+  },
+  "beside": 1,
+  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The 1987 General People's Congress session was held in Sabha, most likely at the Hall of the People. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-874cc3c084ca": {
+  "lat": 27.02826,
+  "lon": 14.437361,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: AFRICA Hotel -Sabha (فندق افريقيا -سبها)",
+   "u": "https://www.openstreetmap.org/way/330839235"
+  },
+  "beside": 1,
+  "where": "Estimated position: AFRICA Hotel -Sabha (فندق افريقيا -سبها), as mapped by OpenStreetMap, 4 km margin. The statement was issued in Sabha after the meeting; no venue is named, so a central hotel is used with a wider margin. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-8b1f951d8cd4": {
+  "lat": 31.19947,
+  "lon": 16.59221,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Civil Registry (السجل المدني - سرت)",
+   "u": "https://www.openstreetmap.org/node/4739529821"
+  },
+  "beside": 0,
+  "where": "Estimated position: Civil Registry (السجل المدني - سرت), as mapped by OpenStreetMap, 3 km margin. The listed Civil Registry office carries the alternative name 'Administrative Complex - Sirte', in the town's administrative core; whether it is the same 1979 building is not certain. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-8c257eb87768": {
+  "lat": 32.931492,
+  "lon": 12.087015,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: حديقة وارقيلة وملعب",
+   "u": "https://www.openstreetmap.org/node/5412085829"
+  },
+  "beside": 1,
+  "where": "Estimated position: حديقة وارقيلة وملعب, as mapped by OpenStreetMap, 3 km margin. The same April 1973 Zuwara speech with no venue named; the park and ground by the municipality is proposed, with a margin covering the town centre. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-8f4edb804ab7": {
+  "lat": 32.358324,
+  "lon": 15.06664,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Tripoli Street (today Ramadan al-Swehli Street) (شارع رمضان السويحلي)",
+   "u": "https://www.openstreetmap.org/way/176587077"
+  },
+  "where": "Estimated position: on Tripoli Street (today Ramadan al-Swehli Street), the main street of Misrata and its usual route for processions, as mapped by OpenStreetMap, 5 km margin. The documents place this demonstration in the streets of Misrata and name no street, so this is a best estimate; it is drawn at its own point along the street so that entries do not sit on top of each other. The estimate was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-90e41725f793": {
   "lat": 32.10506,
@@ -122,18 +705,233 @@
    "t": "OpenStreetMap: شارع 23 يوليو",
    "u": "https://www.openstreetmap.org/relation/7411688"
   },
+  "beside": 0,
   "where": "Mapped at شارع 23 يوليو, as mapped by OpenStreetMap, 3 km margin. The anniversary rally was held on 23 July Avenue, matched to the street now listed as 23 July Street. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
+ "c-92085ba25e3d": {
+  "lat": 30.76144,
+  "lon": 20.21927,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: جزيرة الفاتح سابقا",
+   "u": "https://www.openstreetmap.org/way/33175005"
+  },
+  "beside": 0,
+  "where": "Estimated position: جزيرة الفاتح سابقا, as mapped by OpenStreetMap, 3 km margin. A tribal rally in the town of Ajdabiya, which is compact, so it was most likely within 3 km of the central Al-Fatih roundabout. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-998745872d38": {
+  "lat": 32.08963,
+  "lon": 20.081878,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر)",
+   "u": "https://www.openstreetmap.org/way/100636294"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر), as mapped by OpenStreetMap, 3 km margin. Qadhafi's Benghazi camp is taken to be the Katiba (Fadheel Bo Omar barracks) compound; that identification is likely but not certain. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-9eed01386367": {
+  "lat": 32.11523,
+  "lon": 20.06246,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 0,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 5 km margin. The meeting was with the US Embassy Branch Office in Benghazi, whose 1969 address is not on the list, so the old centre is used with a city-wide margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
  "c-a213475a7729": {
-  "lat": 32.10092,
-  "lon": 20.27497,
+  "lat": 32.100622,
+  "lon": 20.275292,
   "r": 5,
   "basis": "inferred",
   "posSrc": {
    "t": "OpenStreetMap: Benina International Airport (مطار بنينا الدولي)",
    "u": "https://www.openstreetmap.org/relation/10736637"
   },
-  "where": "Estimated position: Benina International Airport (مطار بنينا الدولي), as mapped by OpenStreetMap, 5 km margin. A visiting foreign minister arriving in Benghazi most likely came through Benina airport. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+  "beside": 1,
+  "where": "Estimated position: Benina International Airport (مطار بنينا الدولي), as mapped by OpenStreetMap, 5 km margin. A visiting foreign minister arriving in Benghazi most likely came through Benina airport. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-a91d983cddee": {
+  "lat": 32.08028,
+  "lon": 23.97741,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: ميدان الشهداء",
+   "u": "https://www.openstreetmap.org/node/4466069718"
+  },
+  "beside": 0,
+  "where": "Estimated position: ميدان الشهداء, as mapped by OpenStreetMap, 3 km margin. Anniversary celebrations in Tobruk were most likely held in the central town, near Martyrs' Square. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-aa541c270153": {
+  "lat": 32.08958,
+  "lon": 20.08255,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر)",
+   "u": "https://www.openstreetmap.org/way/100636294"
+  },
+  "beside": 0,
+  "where": "Estimated position: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر), as mapped by OpenStreetMap, 5 km margin. A Benghazi guard commander and his officers were arrested somewhere in the city; the Katiba compound, Gaddafi's Benghazi base, is the likeliest centre of the area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-ac57651fb925": {
+  "lat": 27.020573,
+  "lon": 14.450063,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/128637172"
+  },
+  "beside": 1,
+  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 5 km margin. A rally in Sabha whose exact ground is not named; placed centrally with a 5 km margin that also covers the Fezzan school. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-ad2dba2dbbf4": {
+  "lat": 27.04266,
+  "lon": 14.42375,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: LIBYAN ARAB AIRLINES-Sabha (الخطوط الجوية العربية الليبية - سبها)",
+   "u": "https://www.openstreetmap.org/way/331119911"
+  },
+  "beside": 0,
+  "where": "Estimated position: LIBYAN ARAB AIRLINES-Sabha (الخطوط الجوية العربية الليبية - سبها), as mapped by OpenStreetMap, 3 km margin. The seized sites, including the Libyan Airlines branch, were in Sabha town; the airline office is a central listed one. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-afe2927a9169": {
+  "lat": 27.01949,
+  "lon": 14.44906,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Island Hall of the People (جزيره قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/193796230"
+  },
+  "beside": 0,
+  "where": "Estimated position: Island Hall of the People (جزيره قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The annual anniversary speech was given in Sabha; the open junction at the Hall of the People is a plausible rally ground and the margin covers the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-b164a246a5a4": {
+  "lat": 32.115656,
+  "lon": 20.063116,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. A mass rally in Benghazi with no site named, most likely in the old centre around Maydan al-Shajara. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-b4c932233fe5": {
+  "lat": 32.366847,
+  "lon": 15.080343,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Tripoli Street (today Ramadan al-Swehli Street) (شارع رمضان السويحلي)",
+   "u": "https://www.openstreetmap.org/way/176587077"
+  },
+  "where": "Estimated position: on Tripoli Street (today Ramadan al-Swehli Street), the main street of Misrata and its usual route for processions, as mapped by OpenStreetMap, 5 km margin. The documents place this demonstration in the streets of Misrata and name no street, so this is a best estimate; it is drawn at its own point along the street so that entries do not sit on top of each other. The estimate was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-b7690e02dbc2": {
+  "lat": 32.057632,
+  "lon": 20.051482,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: University Of Benghazi (جامعة بنغازي)",
+   "u": "https://www.openstreetmap.org/relation/5161341"
+  },
+  "beside": 1,
+  "where": "Estimated position: University Of Benghazi (جامعة بنغازي), as mapped by OpenStreetMap, 5 km margin. A student rally with a speech was most likely held on the Garyounis University campus, the usual venue for student gatherings. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-b9726dc702d7": {
+  "lat": 27.0273,
+  "lon": 14.45572,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: City Sport (المدينة الرياضية سبها)",
+   "u": "https://www.openstreetmap.org/way/330471130"
+  },
+  "beside": 0,
+  "where": "Estimated position: City Sport (المدينة الرياضية سبها), as mapped by OpenStreetMap, 3 km margin. A mass rally in Sabha with no site named, most likely at the Sports City ground; any ground in the town lies within 3 km. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-ba531243cbe4": {
+  "lat": 32.114008,
+  "lon": 20.06498,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Jamal Abdel Nasser Street (شارع جمال عبد الناصر)",
+   "u": "https://www.openstreetmap.org/way/100317612"
+  },
+  "where": "Estimated position: on Jamal Abdel Nasser Street, the main boulevard of central Benghazi, running from Maydan al-Shajara, as mapped by OpenStreetMap, 4 km margin. The documents place this demonstration in the streets of Benghazi and name no street, so this is a best estimate; it is drawn at its own point along the street so that entries do not sit on top of each other. The estimate was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-c62ac047bff1": {
+  "lat": 32.10165,
+  "lon": 20.06921,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: City Sports (المدينة الرياضية)",
+   "u": "https://www.openstreetmap.org/way/101324705"
+  },
+  "beside": 0,
+  "where": "Estimated position: City Sports (المدينة الرياضية), as mapped by OpenStreetMap, 4 km margin. The festival ground is not named; the sports complex is central and the likeliest large public site, with the old centre inside the margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-c979d781a223": {
+  "lat": 30.3149,
+  "lon": 19.69236,
+  "r": 2,
+  "basis": "named",
+  "posSrc": {
+   "t": "OpenStreetMap: Great Man Made River Pipe Production Plant (مصنع انابيب النهر)",
+   "u": "https://www.openstreetmap.org/way/102542873"
+  },
+  "beside": 0,
+  "where": "Mapped at Great Man Made River Pipe Production Plant (مصنع انابيب النهر), as mapped by OpenStreetMap, 2 km margin. The event names the Brega pipe-making plant, which is the Great Man-Made River pipe production plant south of Brega. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-cb31c7f3d4ca": {
+  "lat": 32.76293,
+  "lon": 12.74749,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: 7th of April University (جامعة السابع من ابريل -الزاوية)",
+   "u": "https://www.openstreetmap.org/way/126187282"
+  },
+  "beside": 0,
+  "where": "Estimated position: 7th of April University (جامعة السابع من ابريل -الزاوية), as mapped by OpenStreetMap, 3 km margin. A national students' congress in Zawiya is most likely at the university campus, the 7th of April University. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-cc474c39eb5d": {
+  "lat": 32.114258,
+  "lon": 20.064535,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Jamal Abdel Nasser Street (شارع جمال عبد الناصر)",
+   "u": "https://www.openstreetmap.org/way/100317612"
+  },
+  "where": "Estimated position: on Jamal Abdel Nasser Street, the main boulevard of central Benghazi, running from Maydan al-Shajara, as mapped by OpenStreetMap, 4 km margin. The documents place this demonstration in the streets of Benghazi and name no street, so this is a best estimate; it is drawn at its own point along the street so that entries do not sit on top of each other. The estimate was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-cc8f7a166e40": {
+  "lat": 27.02821,
+  "lon": 14.438,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: AFRICA Hotel -Sabha (فندق افريقيا -سبها)",
+   "u": "https://www.openstreetmap.org/way/330839235"
+  },
+  "beside": 0,
+  "where": "Estimated position: AFRICA Hotel -Sabha (فندق افريقيا -سبها), as mapped by OpenStreetMap, 3 km margin. A press conference in Sabha, most likely at a central hotel such as the Africa Hotel; the venue is not named. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-ccfd8db49f05": {
   "lat": 30.76011,
@@ -144,7 +942,104 @@
    "t": "OpenStreetMap: مدرسة الشعلة",
    "u": "https://www.openstreetmap.org/node/4587678007"
   },
+  "beside": 0,
   "where": "Estimated position: مدرسة الشعلة, as mapped by OpenStreetMap, 3 km margin. The report names the Al Shouala school in Ajdabiya; the school of that name (Al Shuala) is mapped here, though the 1980 building is not certain to be the same one. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-d1fc8da63002": {
+  "lat": 32.43481,
+  "lon": 13.6354,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: ⵜⴰⵙⴰⵃⵜ ⵏ ⵍⵎⵙⵊⴷ ⵍⵄⵜⵉⵇ ساحة المسجد العتيق",
+   "u": "https://www.openstreetmap.org/way/968744377"
+  },
+  "beside": 0,
+  "where": "Estimated position: ⵜⴰⵙⴰⵃⵜ ⵏ ⵍⵎⵙⵊⴷ ⵍⵄⵜⵉⵇ ساحة المسجد العتيق, as mapped by OpenStreetMap, 3 km margin. The 1977 rally was held in Tarhuna with no site named, so the square of the old mosque in the town centre is proposed, with a margin covering the small town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-d32b9c438c99": {
+  "lat": 32.114109,
+  "lon": 20.063006,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
+   "u": "https://www.openstreetmap.org/way/325985828"
+  },
+  "beside": 1,
+  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The sentence was passed by a court in Benghazi, not at the hospital; the court is most likely in the central city. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-d4c273ba826e": {
+  "lat": 24.17771,
+  "lon": 23.31393,
+  "r": 6,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Kufra International Airport (مطار الكفرة الدولي)",
+   "u": "https://www.openstreetmap.org/way/105142249"
+  },
+  "beside": 0,
+  "where": "Estimated position: Kufra International Airport (مطار الكفرة الدولي), as mapped by OpenStreetMap, 6 km margin. The Kufra military site is most likely the airfield or the garrison in the oasis, both within 6 km of the airport. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-d81185d12b81": {
+  "lat": 27.021256,
+  "lon": 14.449614,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/128637172"
+  },
+  "beside": 1,
+  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The four-nation summit was held in Sabha; the Hall of the People is the likeliest venue and any town venue lies within 3 km. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-d94c54151d33": {
+  "lat": 32.78132,
+  "lon": 22.58747,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Derna Power Plant",
+   "u": "https://www.openstreetmap.org/way/975318955"
+  },
+  "beside": 0,
+  "where": "Estimated position: Derna Power Plant, as mapped by OpenStreetMap, 3 km margin. The speech inaugurated a new power station in Darna, and the Derna Power Plant is the only plant on the list. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-da24f4394a81": {
+  "lat": 32.08033,
+  "lon": 23.976738,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: ميدان الشهداء",
+   "u": "https://www.openstreetmap.org/node/4466069718"
+  },
+  "beside": 1,
+  "where": "Estimated position: ميدان الشهداء, as mapped by OpenStreetMap, 3 km margin. A large rally in Tobruk was most likely in the central town, near Martyrs' Square. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-dc8f2c40e5bc": {
+  "lat": 32.116433,
+  "lon": 20.059159,
+  "r": 4,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
+   "u": "https://www.openstreetmap.org/way/839784345"
+  },
+  "beside": 1,
+  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The visiting president's residence is not named; the sea-front guest palace area is the likeliest. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-dfc79f0e20c3": {
+  "lat": 27.02088,
+  "lon": 14.448351,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/128637172"
+  },
+  "beside": 1,
+  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The 1977 General People's Congress closing session was held in Sabha, most likely at the Hall of the People. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-e59cdb259b7d": {
   "lat": 32.05793,
@@ -155,7 +1050,32 @@
    "t": "OpenStreetMap: University Of Benghazi (جامعة بنغازي)",
    "u": "https://www.openstreetmap.org/relation/5161341"
   },
+  "beside": 0,
   "where": "Mapped at University Of Benghazi (جامعة بنغازي), as mapped by OpenStreetMap, 2 km margin. The shooting is reported as a struggle at Benghazi University, now the University of Benghazi. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-f1075fea89e2": {
+  "lat": 32.1017,
+  "lon": 20.068538,
+  "r": 5,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: City Sports (المدينة الرياضية)",
+   "u": "https://www.openstreetmap.org/way/101324705"
+  },
+  "beside": 1,
+  "where": "Estimated position: City Sports (المدينة الرياضية), as mapped by OpenStreetMap, 5 km margin. The schools and institutes met are in the city but their sites are not on the list; the central sports complex stands for the city with a wide margin. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+ },
+ "c-f353b3ee8145": {
+  "lat": 27.020034,
+  "lon": 14.448832,
+  "r": 3,
+  "basis": "inferred",
+  "posSrc": {
+   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
+   "u": "https://www.openstreetmap.org/way/128637172"
+  },
+  "beside": 1,
+  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The expected summit was announced for Sabha city; the Hall of the People is the likeliest venue. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-f4ec6110b6cf": {
   "lat": 30.3149,
@@ -166,6 +1086,7 @@
    "t": "OpenStreetMap: Great Man Made River Pipe Production Plant (مصنع انابيب النهر)",
    "u": "https://www.openstreetmap.org/way/102542873"
   },
+  "beside": 0,
   "where": "Mapped at Great Man Made River Pipe Production Plant (مصنع انابيب النهر), as mapped by OpenStreetMap, 2 km margin. The report says President Diouf toured the Brega pipe manufacturing plant, which matches the Great Man-Made River pipe plant near Brega. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-f9cd4c3d8fd1": {
@@ -177,810 +1098,8 @@
    "t": "OpenStreetMap: Italian Consulate (القنصلية الايطالية بنغازي)",
    "u": "https://www.openstreetmap.org/node/4164406492"
   },
+  "beside": 0,
   "where": "Mapped at Italian Consulate (القنصلية الايطالية بنغازي), as mapped by OpenStreetMap, 1 km margin. The report says the protests closed the Italian consulate in Benghazi. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "bn-1977-hangings": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 3 km margin. The sources say the main square of Benghazi, in front of the Socialist Union; Maydan al-Shajara and the neighbouring old-centre squares fall within the margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-9eed01386367": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 5 km margin. The meeting was with the US Embassy Branch Office in Benghazi, whose 1969 address is not on the list, so the old centre is used with a city-wide margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-b7690e02dbc2": {
-  "lat": 32.05793,
-  "lon": 20.05116,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: University Of Benghazi (جامعة بنغازي)",
-   "u": "https://www.openstreetmap.org/relation/5161341"
-  },
-  "where": "Estimated position: University Of Benghazi (جامعة بنغازي), as mapped by OpenStreetMap, 5 km margin. A student rally with a speech was most likely held on the Garyounis University campus, the usual venue for student gatherings. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-aa541c270153": {
-  "lat": 32.08958,
-  "lon": 20.08255,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر)",
-   "u": "https://www.openstreetmap.org/way/100636294"
-  },
-  "where": "Estimated position: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر), as mapped by OpenStreetMap, 5 km margin. A Benghazi guard commander and his officers were arrested somewhere in the city; the Katiba compound, Gaddafi's Benghazi base, is the likeliest centre of the area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-4b6d976c1593": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The PLO office's address is not given; it was most likely in the central city. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-52a3f4b903a7": {
-  "lat": 32.11669,
-  "lon": 20.05803,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
-   "u": "https://www.openstreetmap.org/way/839784345"
-  },
-  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. Qadhdhafi met the bank governors in Benghazi with no venue named; the guest palace and hotel area on the sea front is the likeliest, within the margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-59a98f0c7c16": {
-  "lat": 32.11669,
-  "lon": 20.05803,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
-   "u": "https://www.openstreetmap.org/way/839784345"
-  },
-  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The guest palace is not named; Al Manar, the former royal palace on the sea front, is the best candidate and other palaces fall within the margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-b164a246a5a4": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. A mass rally in Benghazi with no site named, most likely in the old centre around Maydan al-Shajara. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-c62ac047bff1": {
-  "lat": 32.10165,
-  "lon": 20.06921,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: City Sports (المدينة الرياضية)",
-   "u": "https://www.openstreetmap.org/way/101324705"
-  },
-  "where": "Estimated position: City Sports (المدينة الرياضية), as mapped by OpenStreetMap, 4 km margin. The festival ground is not named; the sports complex is central and the likeliest large public site, with the old centre inside the margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-05accf1aa4b9": {
-  "lat": 32.11669,
-  "lon": 20.05803,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
-   "u": "https://www.openstreetmap.org/way/839784345"
-  },
-  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The headline puts the press conference in Benghazi but no venue is named; the sea-front palace and hotel area is the likeliest. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-0a9b5b196c5b": {
-  "lat": 32.10092,
-  "lon": 20.27497,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Benina International Airport (مطار بنينا الدولي)",
-   "u": "https://www.openstreetmap.org/relation/10736637"
-  },
-  "where": "Estimated position: Benina International Airport (مطار بنينا الدولي), as mapped by OpenStreetMap, 5 km margin. A visitor arriving in Benghazi came by air, so he most likely landed at Benina airport. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-1ae8504b375a": {
-  "lat": 32.11669,
-  "lon": 20.05803,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
-   "u": "https://www.openstreetmap.org/way/839784345"
-  },
-  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The press conference was held in Benghazi with no venue named; the sea-front palace and hotel area is the likeliest. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-3a757372e265": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The French consulate is not on the list; consulates and city demonstrations were in the old centre, within the margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-717e64a46c9f": {
-  "lat": 32.11669,
-  "lon": 20.05803,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
-   "u": "https://www.openstreetmap.org/way/839784345"
-  },
-  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The meeting was held in Benghazi with no venue named; the sea-front guest palace area is the likeliest. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-2338a30e9cb9": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The Square of the Popular Congress is not on the list; Maydan al-Shajara is the likeliest main rally square, and other central squares are within the margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-4d786801defa": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The march went through the city's main streets to the Turkish Consulate, whose address is not on the list; the old centre is used. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-63dfe4d39338": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. A street demonstration in Benghazi with no route named, most likely in the old centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-68ea9b1058b6": {
-  "lat": 32.11669,
-  "lon": 20.05803,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
-   "u": "https://www.openstreetmap.org/way/839784345"
-  },
-  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. A reception in Benghazi with no venue named; the sea-front palace area is the likeliest. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-6fd606d1b778": {
-  "lat": 32.10165,
-  "lon": 20.06921,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: City Sports (المدينة الرياضية)",
-   "u": "https://www.openstreetmap.org/way/101324705"
-  },
-  "where": "Estimated position: City Sports (المدينة الرياضية), as mapped by OpenStreetMap, 4 km margin. The show's ground is not named; the central sports complex is the likeliest large venue. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-ba531243cbe4": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. A mass demonstration in Benghazi with no route named, most likely in the old centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-1e4d241606e6": {
-  "lat": 32.08958,
-  "lon": 20.08255,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر)",
-   "u": "https://www.openstreetmap.org/way/100636294"
-  },
-  "where": "Estimated position: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر), as mapped by OpenStreetMap, 5 km margin. A coup attempt in Benghazi with no site named; the Katiba compound, Gaddafi's Benghazi base, is the centre of the likeliest area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-f1075fea89e2": {
-  "lat": 32.10165,
-  "lon": 20.06921,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: City Sports (المدينة الرياضية)",
-   "u": "https://www.openstreetmap.org/way/101324705"
-  },
-  "where": "Estimated position: City Sports (المدينة الرياضية), as mapped by OpenStreetMap, 5 km margin. The schools and institutes met are in the city but their sites are not on the list; the central sports complex stands for the city with a wide margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-529a84b5b669": {
-  "lat": 32.10165,
-  "lon": 20.06921,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: City Sports (المدينة الرياضية)",
-   "u": "https://www.openstreetmap.org/way/101324705"
-  },
-  "where": "Estimated position: City Sports (المدينة الرياضية), as mapped by OpenStreetMap, 5 km margin. The hall is not named; the central sports complex stands for the city with a wide margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-cc474c39eb5d": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. A mass street demonstration in Benghazi with no route named, most likely in the old centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-2bf7e33e7d6f": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. A mass rally in Benghazi with no site named, most likely in the old centre around Maydan al-Shajara. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-34a0cc76ab3e": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. This is the speech at the 8 May 1986 Benghazi rally, whose site is not named; the old centre is the likeliest. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-dc8f2c40e5bc": {
-  "lat": 32.11669,
-  "lon": 20.05803,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
-   "u": "https://www.openstreetmap.org/way/839784345"
-  },
-  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The visiting president's residence is not named; the sea-front guest palace area is the likeliest. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-998745872d38": {
-  "lat": 32.08958,
-  "lon": 20.08255,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر)",
-   "u": "https://www.openstreetmap.org/way/100636294"
-  },
-  "where": "Estimated position: Al Fadheel Bo Omar Brigade Barracks (كتيبة الفضيل بوعمر), as mapped by OpenStreetMap, 3 km margin. Qadhafi's Benghazi camp is taken to be the Katiba (Fadheel Bo Omar barracks) compound; that identification is likely but not certain. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-27e16dcd3eaf": {
-  "lat": 32.11669,
-  "lon": 20.05803,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
-   "u": "https://www.openstreetmap.org/way/839784345"
-  },
-  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The ministers met in Benghazi with no venue named; the sea-front guest palace and hotel area is the likeliest. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-d32b9c438c99": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 4 km margin. The sentence was passed by a court in Benghazi, not at the hospital; the court is most likely in the central city. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-26b10860d953": {
-  "lat": 32.11669,
-  "lon": 20.05803,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Manar Palace (قصر المنار)",
-   "u": "https://www.openstreetmap.org/way/839784345"
-  },
-  "where": "Estimated position: Al Manar Palace (قصر المنار), as mapped by OpenStreetMap, 4 km margin. The treaty was signed in Benghazi at an unnamed site; the sea-front guest palace area is the likeliest. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-5aa1cce3520f": {
-  "lat": 32.11523,
-  "lon": 20.06246,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره)",
-   "u": "https://www.openstreetmap.org/way/325985828"
-  },
-  "where": "Estimated position: Maydan al Shajara (ⴰⵙⴰⵔⴰⴳ ⵏ ⵜⵛⵊⵔⴰ ميدان الشجره), as mapped by OpenStreetMap, 5 km margin. The arrest site is not given; the central city, where the protests followed, is used with a wide margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-92085ba25e3d": {
-  "lat": 30.76144,
-  "lon": 20.21927,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: جزيرة الفاتح سابقا",
-   "u": "https://www.openstreetmap.org/way/33175005"
-  },
-  "where": "Estimated position: جزيرة الفاتح سابقا, as mapped by OpenStreetMap, 3 km margin. A tribal rally in the town of Ajdabiya, which is compact, so it was most likely within 3 km of the central Al-Fatih roundabout. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-52a45f3afddd": {
-  "lat": 32.76396,
-  "lon": 21.74983,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: شارع الجماهيرية",
-   "u": "https://www.openstreetmap.org/way/199412806"
-  },
-  "where": "Estimated position: شارع الجماهيرية, as mapped by OpenStreetMap, 3 km margin. 7 April Square is a central Bayda square not on the list, so the town's main street marks the likely area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-d94c54151d33": {
-  "lat": 32.78132,
-  "lon": 22.58747,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Derna Power Plant",
-   "u": "https://www.openstreetmap.org/way/975318955"
-  },
-  "where": "Estimated position: Derna Power Plant, as mapped by OpenStreetMap, 3 km margin. The speech inaugurated a new power station in Darna, and the Derna Power Plant is the only plant on the list. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-519f048ec34b": {
-  "lat": 32.76911,
-  "lon": 22.64711,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Court of Darna (محكمة درنة)",
-   "u": "https://www.openstreetmap.org/node/4539374989"
-  },
-  "where": "Estimated position: Court of Darna (محكمة درنة), as mapped by OpenStreetMap, 3 km margin. A popular demonstration in Darnah was most likely in the old centre, near the government buildings, within about 3 km of the court. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-04866ac1754a": {
-  "lat": 32.07281,
-  "lon": 23.97616,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Tobruk’s Bay (خليج طبرق)",
-   "u": "https://www.openstreetmap.org/node/4446667592"
-  },
-  "where": "Estimated position: Tobruk’s Bay (خليج طبرق), as mapped by OpenStreetMap, 4 km margin. The Tobruk naval base is not on the list, but it lies on Tobruk harbour, so the bay marks the area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-a91d983cddee": {
-  "lat": 32.08028,
-  "lon": 23.97741,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: ميدان الشهداء",
-   "u": "https://www.openstreetmap.org/node/4466069718"
-  },
-  "where": "Estimated position: ميدان الشهداء, as mapped by OpenStreetMap, 3 km margin. Anniversary celebrations in Tobruk were most likely held in the central town, near Martyrs' Square. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-77b53ad3a247": {
-  "lat": 32.08028,
-  "lon": 23.97741,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: ميدان الشهداء",
-   "u": "https://www.openstreetmap.org/node/4466069718"
-  },
-  "where": "Estimated position: ميدان الشهداء, as mapped by OpenStreetMap, 3 km margin. The anniversary celebration at Tobruk was most likely held in the central town, near Martyrs' Square. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-da24f4394a81": {
-  "lat": 32.08028,
-  "lon": 23.97741,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: ميدان الشهداء",
-   "u": "https://www.openstreetmap.org/node/4466069718"
-  },
-  "where": "Estimated position: ميدان الشهداء, as mapped by OpenStreetMap, 3 km margin. A large rally in Tobruk was most likely in the central town, near Martyrs' Square. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-d4c273ba826e": {
-  "lat": 24.17771,
-  "lon": 23.31393,
-  "r": 6,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Kufra International Airport (مطار الكفرة الدولي)",
-   "u": "https://www.openstreetmap.org/way/105142249"
-  },
-  "where": "Estimated position: Kufra International Airport (مطار الكفرة الدولي), as mapped by OpenStreetMap, 6 km margin. The Kufra military site is most likely the airfield or the garrison in the oasis, both within 6 km of the airport. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-237568286890": {
-  "lat": 24.17771,
-  "lon": 23.31393,
-  "r": 6,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Kufra International Airport (مطار الكفرة الدولي)",
-   "u": "https://www.openstreetmap.org/way/105142249"
-  },
-  "where": "Estimated position: Kufra International Airport (مطار الكفرة الدولي), as mapped by OpenStreetMap, 6 km margin. The Kufra military storage area was seen alongside aircraft, so it lies at or near the airfield, within 6 km of the airport. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-b9726dc702d7": {
-  "lat": 27.0273,
-  "lon": 14.45572,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: City Sport (المدينة الرياضية سبها)",
-   "u": "https://www.openstreetmap.org/way/330471130"
-  },
-  "where": "Estimated position: City Sport (المدينة الرياضية سبها), as mapped by OpenStreetMap, 3 km margin. A mass rally in Sabha with no site named, most likely at the Sports City ground; any ground in the town lies within 3 km. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-6ff2c0cb2d43": {
-  "lat": 27.02083,
-  "lon": 14.44899,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/128637172"
-  },
-  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The 1977 General People's Congress session was held in Sabha, most likely at the Hall of the People, the town's congress hall. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-dfc79f0e20c3": {
-  "lat": 27.02083,
-  "lon": 14.44899,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/128637172"
-  },
-  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The 1977 General People's Congress closing session was held in Sabha, most likely at the Hall of the People. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-cc8f7a166e40": {
-  "lat": 27.02821,
-  "lon": 14.438,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: AFRICA Hotel -Sabha (فندق افريقيا -سبها)",
-   "u": "https://www.openstreetmap.org/way/330839235"
-  },
-  "where": "Estimated position: AFRICA Hotel -Sabha (فندق افريقيا -سبها), as mapped by OpenStreetMap, 3 km margin. A press conference in Sabha, most likely at a central hotel such as the Africa Hotel; the venue is not named. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-d81185d12b81": {
-  "lat": 27.02083,
-  "lon": 14.44899,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/128637172"
-  },
-  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The four-nation summit was held in Sabha; the Hall of the People is the likeliest venue and any town venue lies within 3 km. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-f353b3ee8145": {
-  "lat": 27.02083,
-  "lon": 14.44899,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/128637172"
-  },
-  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The expected summit was announced for Sabha city; the Hall of the People is the likeliest venue. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-ad2dba2dbbf4": {
-  "lat": 27.04266,
-  "lon": 14.42375,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: LIBYAN ARAB AIRLINES-Sabha (الخطوط الجوية العربية الليبية - سبها)",
-   "u": "https://www.openstreetmap.org/way/331119911"
-  },
-  "where": "Estimated position: LIBYAN ARAB AIRLINES-Sabha (الخطوط الجوية العربية الليبية - سبها), as mapped by OpenStreetMap, 3 km margin. The seized sites, including the Libyan Airlines branch, were in Sabha town; the airline office is a central listed one. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-22b8249f03a1": {
-  "lat": 27.0273,
-  "lon": 14.45572,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: City Sport (المدينة الرياضية سبها)",
-   "u": "https://www.openstreetmap.org/way/330471130"
-  },
-  "where": "Estimated position: City Sport (المدينة الرياضية سبها), as mapped by OpenStreetMap, 3 km margin. A large rally in Sabha with no site named, most likely at the Sports City ground. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-36410b4bca1c": {
-  "lat": 27.02821,
-  "lon": 14.438,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: AFRICA Hotel -Sabha (فندق افريقيا -سبها)",
-   "u": "https://www.openstreetmap.org/way/330839235"
-  },
-  "where": "Estimated position: AFRICA Hotel -Sabha (فندق افريقيا -سبها), as mapped by OpenStreetMap, 3 km margin. A press conference for a visiting head of government in Sabha, most likely at a central hotel such as the Africa Hotel. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-60e0f9bea355": {
-  "lat": 27.0273,
-  "lon": 14.45572,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: City Sport (المدينة الرياضية سبها)",
-   "u": "https://www.openstreetmap.org/way/330471130"
-  },
-  "where": "Estimated position: City Sport (المدينة الرياضية سبها), as mapped by OpenStreetMap, 3 km margin. A rally in Sabha with no site named, most likely at the Sports City ground. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-611562da81ac": {
-  "lat": 27.02083,
-  "lon": 14.44899,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/128637172"
-  },
-  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. A street demonstration in Sabha, placed at the Hall of the People near the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-874cc3c084ca": {
-  "lat": 27.02821,
-  "lon": 14.438,
-  "r": 4,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: AFRICA Hotel -Sabha (فندق افريقيا -سبها)",
-   "u": "https://www.openstreetmap.org/way/330839235"
-  },
-  "where": "Estimated position: AFRICA Hotel -Sabha (فندق افريقيا -سبها), as mapped by OpenStreetMap, 4 km margin. The statement was issued in Sabha after the meeting; no venue is named, so a central hotel is used with a wider margin. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-ac57651fb925": {
-  "lat": 27.02083,
-  "lon": 14.44899,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/128637172"
-  },
-  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 5 km margin. A rally in Sabha whose exact ground is not named; placed centrally with a 5 km margin that also covers the Fezzan school. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-3c309879d1e0": {
-  "lat": 27.02083,
-  "lon": 14.44899,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/128637172"
-  },
-  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. A revolutionary committees meeting in Sabha, most likely at the Hall of the People. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-8344da7030eb": {
-  "lat": 27.02083,
-  "lon": 14.44899,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/128637172"
-  },
-  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. Street demonstrations in Sabha, placed at the Hall of the People near the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-afe2927a9169": {
-  "lat": 27.01949,
-  "lon": 14.44906,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Island Hall of the People (جزيره قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/193796230"
-  },
-  "where": "Estimated position: Island Hall of the People (جزيره قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The annual anniversary speech was given in Sabha; the open junction at the Hall of the People is a plausible rally ground and the margin covers the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-868958ab0af3": {
-  "lat": 27.02083,
-  "lon": 14.44899,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Hall of the People (قاعه الشعب)",
-   "u": "https://www.openstreetmap.org/way/128637172"
-  },
-  "where": "Estimated position: Hall of the People (قاعه الشعب), as mapped by OpenStreetMap, 3 km margin. The 1987 General People's Congress session was held in Sabha, most likely at the Hall of the People. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-518459d3a3bd": {
-  "lat": 27.01368,
-  "lon": 14.45426,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Fares Camp (كتيبة فارس)",
-   "u": "https://www.openstreetmap.org/way/330467032"
-  },
-  "where": "Estimated position: Fares Camp (كتيبة فارس), as mapped by OpenStreetMap, 3 km margin. The Sebha army barracks is most likely Fares Camp beside Sabha Castle, the only named army compound near the town. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-c979d781a223": {
-  "lat": 30.3149,
-  "lon": 19.69236,
-  "r": 2,
-  "basis": "named",
-  "posSrc": {
-   "t": "OpenStreetMap: Great Man Made River Pipe Production Plant (مصنع انابيب النهر)",
-   "u": "https://www.openstreetmap.org/way/102542873"
-  },
-  "where": "Mapped at Great Man Made River Pipe Production Plant (مصنع انابيب النهر), as mapped by OpenStreetMap, 2 km margin. The event names the Brega pipe-making plant, which is the Great Man-Made River pipe production plant south of Brega. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-8b1f951d8cd4": {
-  "lat": 31.19947,
-  "lon": 16.59221,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Civil Registry (السجل المدني - سرت)",
-   "u": "https://www.openstreetmap.org/node/4739529821"
-  },
-  "where": "Estimated position: Civil Registry (السجل المدني - سرت), as mapped by OpenStreetMap, 3 km margin. The listed Civil Registry office carries the alternative name 'Administrative Complex - Sirte', in the town's administrative core; whether it is the same 1979 building is not certain. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-3becec266dbe": {
-  "lat": 31.20497,
-  "lon": 16.58864,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Green Square (ⵜⴰⵙⴰⵃⵜ ⵜⴰⵣⴳⵣⴰⵡⵜ ⵙⵔⵜ الساحة الخضراء - سرت)",
-   "u": "https://www.openstreetmap.org/way/491364820"
-  },
-  "where": "Estimated position: Green Square (ⵜⴰⵙⴰⵃⵜ ⵜⴰⵣⴳⵣⴰⵡⵜ ⵙⵔⵜ الساحة الخضراء - سرت), as mapped by OpenStreetMap, 5 km margin. A rally in Surt with no site named, placed at the Green Square in the middle of town; most town venues lie within 5 km of it. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-2569f427ee24": {
-  "lat": 31.75531,
-  "lon": 14.02165,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Al Fatih Street (شارع الفاتح)",
-   "u": "https://www.openstreetmap.org/way/39690252"
-  },
-  "where": "Estimated position: Al Fatih Street (شارع الفاتح), as mapped by OpenStreetMap, 3 km margin. A town-wide student demonstration in small Bani Walid most likely passed along the main street, Al Fatih Street, in the centre; the site itself is not named. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-8194f48b580f": {
-  "lat": 32.65068,
-  "lon": 14.26758,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: ميدان الإسلام",
-   "u": "https://www.openstreetmap.org/way/101312953"
-  },
-  "where": "Estimated position: ميدان الإسلام, as mapped by OpenStreetMap, 3 km margin. Demonstrations in Khoms with no site named are placed at the central square by the municipality, with a margin covering the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "tp-misrata-1983": {
-  "lat": 32.37737,
-  "lon": 15.09151,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Piazza (ساحة الحوت)",
-   "u": "https://www.openstreetmap.org/way/265308102"
-  },
-  "where": "Estimated position: Piazza (ساحة الحوت), as mapped by OpenStreetMap, 5 km margin. A student demonstration in Misrata with no site named is placed at the old central piazza by the municipality; the margin covers the central town and the university area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-8f4edb804ab7": {
-  "lat": 32.37737,
-  "lon": 15.09151,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Piazza (ساحة الحوت)",
-   "u": "https://www.openstreetmap.org/way/265308102"
-  },
-  "where": "Estimated position: Piazza (ساحة الحوت), as mapped by OpenStreetMap, 5 km margin. A mass march and rally in Misrata with no site named is placed at the old central piazza; the margin also reaches the Sports City stadium. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-3bf387a16f18": {
-  "lat": 32.31493,
-  "lon": 15.05839,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: LARAF academy",
-   "u": "https://www.openstreetmap.org/way/798041508"
-  },
-  "where": "Estimated position: LARAF academy, as mapped by OpenStreetMap, 3 km margin. A lecture to students and officers attended by the armed forces commander points to the Air Academy beside Misrata airport, the only military college there. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-3a419bf6bbc3": {
-  "lat": 32.37737,
-  "lon": 15.09151,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Piazza (ساحة الحوت)",
-   "u": "https://www.openstreetmap.org/way/265308102"
-  },
-  "where": "Estimated position: Piazza (ساحة الحوت), as mapped by OpenStreetMap, 5 km margin. Mass demonstrations in Misrata with no site named are placed at the old central piazza; the margin covers the central town. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-b4c932233fe5": {
-  "lat": 32.37737,
-  "lon": 15.09151,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Piazza (ساحة الحوت)",
-   "u": "https://www.openstreetmap.org/way/265308102"
-  },
-  "where": "Estimated position: Piazza (ساحة الحوت), as mapped by OpenStreetMap, 5 km margin. A demonstration in Misrata with no site named is placed at the old central piazza; the margin covers the central town. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-4d1500bf2de5": {
-  "lat": 32.37737,
-  "lon": 15.09151,
-  "r": 5,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Piazza (ساحة الحوت)",
-   "u": "https://www.openstreetmap.org/way/265308102"
-  },
-  "where": "Estimated position: Piazza (ساحة الحوت), as mapped by OpenStreetMap, 5 km margin. A public speech in Misrata is placed at the old central piazza; the margin also reaches the Sports City stadium. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-49de0c71f362": {
-  "lat": 32.37485,
-  "lon": 15.09303,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: Municipality Council",
-   "u": "https://www.openstreetmap.org/node/1219540080"
-  },
-  "where": "Estimated position: Municipality Council, as mapped by OpenStreetMap, 3 km margin. The 20 February 2011 protests in Misrata gathered in the centre, and the municipality and courthouse area is the best guess. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-d1fc8da63002": {
-  "lat": 32.43481,
-  "lon": 13.6354,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: ⵜⴰⵙⴰⵃⵜ ⵏ ⵍⵎⵙⵊⴷ ⵍⵄⵜⵉⵇ ساحة المسجد العتيق",
-   "u": "https://www.openstreetmap.org/way/968744377"
-  },
-  "where": "Estimated position: ⵜⴰⵙⴰⵃⵜ ⵏ ⵍⵎⵙⵊⴷ ⵍⵄⵜⵉⵇ ساحة المسجد العتيق, as mapped by OpenStreetMap, 3 km margin. The 1977 rally was held in Tarhuna with no site named, so the square of the old mosque in the town centre is proposed, with a margin covering the small town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "c-fb7829cc5be7": {
   "lat": 32.43501,
@@ -991,62 +1110,31 @@
    "t": "OpenStreetMap: Faculty of Education Tarhuna (كلية التربية -ترهونة)",
    "u": "https://www.openstreetmap.org/node/6356512785"
   },
+  "beside": 0,
   "where": "Estimated position: Faculty of Education Tarhuna (كلية التربية -ترهونة), as mapped by OpenStreetMap, 3 km margin. The named teachers' institute is not in the list; the Faculty of Education Tarhuna is its probable successor, and the margin covers the small town around it. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
- "c-cb31c7f3d4ca": {
-  "lat": 32.76293,
-  "lon": 12.74749,
-  "r": 3,
+ "tp-misrata-1983": {
+  "lat": 32.371066,
+  "lon": 15.086025,
+  "r": 5,
   "basis": "inferred",
   "posSrc": {
-   "t": "OpenStreetMap: 7th of April University (جامعة السابع من ابريل -الزاوية)",
-   "u": "https://www.openstreetmap.org/way/126187282"
+   "t": "OpenStreetMap: Tripoli Street (today Ramadan al-Swehli Street) (شارع رمضان السويحلي)",
+   "u": "https://www.openstreetmap.org/way/176587077"
   },
-  "where": "Estimated position: 7th of April University (جامعة السابع من ابريل -الزاوية), as mapped by OpenStreetMap, 3 km margin. A national students' congress in Zawiya is most likely at the university campus, the 7th of April University. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+  "where": "Estimated position: on Tripoli Street (today Ramadan al-Swehli Street), the main street of Misrata and its usual route for processions, as mapped by OpenStreetMap, 5 km margin. The documents place this demonstration in the streets of Misrata and name no street, so this is a best estimate; it is drawn at its own point along the street so that entries do not sit on top of each other. The estimate was made by a machine reading on 2026-12-04 and has not been checked by a person."
  },
  "tp-zuwarah-1973": {
-  "lat": 32.93179,
-  "lon": 12.08669,
+  "lat": 32.93184,
+  "lon": 12.086011,
   "r": 3,
   "basis": "inferred",
   "posSrc": {
    "t": "OpenStreetMap: حديقة وارقيلة وملعب",
    "u": "https://www.openstreetmap.org/node/5412085829"
   },
-  "where": "Estimated position: حديقة وارقيلة وملعب, as mapped by OpenStreetMap, 3 km margin. The speech was given at Zuwarah with no venue named; the park and ground by the municipality is proposed, with a margin covering the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-34b6a5692cdb": {
-  "lat": 32.93179,
-  "lon": 12.08669,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: حديقة وارقيلة وملعب",
-   "u": "https://www.openstreetmap.org/node/5412085829"
-  },
-  "where": "Estimated position: حديقة وارقيلة وملعب, as mapped by OpenStreetMap, 3 km margin. The same April 1973 speech at Zuwarah with no venue named; the park and ground by the municipality is proposed, with a margin covering the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-8c257eb87768": {
-  "lat": 32.93179,
-  "lon": 12.08669,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: حديقة وارقيلة وملعب",
-   "u": "https://www.openstreetmap.org/node/5412085829"
-  },
-  "where": "Estimated position: حديقة وارقيلة وملعب, as mapped by OpenStreetMap, 3 km margin. The same April 1973 Zuwara speech with no venue named; the park and ground by the municipality is proposed, with a margin covering the town centre. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
- },
- "c-499989ddc9d5": {
-  "lat": 32.92089,
-  "lon": 12.11454,
-  "r": 3,
-  "basis": "inferred",
-  "posSrc": {
-   "t": "OpenStreetMap: محطة ميناء زوارة البحري 30 ك ف",
-   "u": "https://www.openstreetmap.org/way/233814133"
-  },
-  "where": "Estimated position: محطة ميناء زوارة البحري 30 ك ف, as mapped by OpenStreetMap, 3 km margin. The fishing port itself is not in the list; its power substation lies at the harbour next to Al Marsa Road, so it marks the port area. The documents do not settle the site, so this is a best estimate. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
+  "beside": 1,
+  "where": "Estimated position: حديقة وارقيلة وملعب, as mapped by OpenStreetMap, 3 km margin. The speech was given at Zuwarah with no venue named; the park and ground by the municipality is proposed, with a margin covering the town centre. The documents do not settle the site, so this is a best estimate. Several entries are estimated at this place; this one is drawn a few dozen metres from it so that none covers another. The match was made by a machine reading on 2026-12-04 and has not been checked by a person."
  }
 };
   (window.ATLAS_SITES || []).forEach(function (s) {

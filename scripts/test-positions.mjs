@@ -79,11 +79,19 @@ ok(overlaps(Array.from({ length: 5 }, (_, i) => ({ id: 'x' + i, lat: 1, lon: 1 }
 // positions matched to OpenStreetMap: the point is the one in the place list, never one typed in
 if (fs.existsSync('archive/model/positions-osm.json')) {
   const M = JSON.parse(fs.readFileSync('archive/model/positions-osm.json', 'utf8')).matched || {}, byId = new Map(pins.map((s) => [s.id, s])), bad = [];
-  const list = {}; for (const f of fs.readdirSync('archive/model/osm-places')) for (const l of fs.readFileSync('archive/model/osm-places/' + f, 'utf8').split('\n')) { const c = l.split('\t'); if (c.length > 5) list[f.replace('.tsv', '') + '|' + c[0]] = [+c[3], +c[4]]; }
+  const list = {}; for (const f of fs.readdirSync('archive/model/osm-places').filter((x) => x.endsWith('.tsv'))) for (const l of fs.readFileSync('archive/model/osm-places/' + f, 'utf8').split('\n')) { const c = l.split('\t'); if (c.length > 5) list[f.replace('.tsv', '') + '|' + c[0]] = [+c[3], +c[4]]; }
+  const SE = fs.existsSync('archive/model/positions-streets.json') ? JSON.parse(fs.readFileSync('archive/model/positions-streets.json', 'utf8')).events : {}, LN = fs.existsSync('archive/model/osm-places/streets.json') ? JSON.parse(fs.readFileSync('archive/model/osm-places/streets.json', 'utf8')).streets : {};
   for (const [id, m] of Object.entries(M)) { const s = byId.get(id), p = list[m.region + '|' + m.osm];
-    if (!s || !p || p[0] !== m.lat || p[1] !== m.lon || s.lat !== m.lat || s.lon !== m.lon || s.pos !== 'site' || !/openstreetmap\.org\/(node|way|relation)\/\d+$/.test(s.posSrc.u) || !/machine reading/.test(s.text)) bad.push(id); }
-  ok(!bad.length, `${Object.keys(M).length} positions matched to OpenStreetMap are each the place list's own point, applied, and say how they were found`, bad.join(', '));
+    // drawn on the list's point, or (estimates only) within 300 m of it, or on a point of a street line listed for that entry
+    const d = s ? 111.32 * Math.hypot(s.lat - m.lat, (s.lon - m.lon) * Math.cos(m.lat * Math.PI / 180)) : 9, key = SE[id], onLine = key && LN[key] && LN[key].points.some((q) => q[0] === s.lat && q[1] === s.lon);
+    const placed = s && (onLine || (s.lat === m.lat && s.lon === m.lon) || (m.basis === 'inferred' && d < 0.3));
+    if (!s || !p || p[0] !== m.lat || p[1] !== m.lon || !placed || (key && !onLine) || s.pos !== 'site' || !/openstreetmap\.org\/(node|way|relation)\/\d+$/.test(s.posSrc.u) || !/machine reading/.test(s.text)) bad.push(id); }
+  ok(!bad.length, `${Object.keys(M).length} positions matched to OpenStreetMap rest on the place list's own point (drawn on it, beside it, or on a listed street), and say how they were found`, bad.join(', '));
 }
+
+// estimated positions are each their own point (owner, 4 Dec 2026); entries at a site their documents name, and at a town centre, may share
+{ const seen = {}, dup = []; for (const s of pins.filter((x) => x.posBasis === 'inferred')) { const k = s.lat + ',' + s.lon; if (seen[k]) dup.push(s.id); seen[k] = 1; }
+  ok(!dup.length, 'no two estimated positions are the same point', dup.join(', ')); }
 
 // self-test of the stacking rule on a made-up set, so the check cannot pass by being blind
 const fake = Array.from({ length: MAX_STACK + 1 }, (_, i) => ({ id: 'x' + i, lat: 1, lon: 1 })), fk = {};

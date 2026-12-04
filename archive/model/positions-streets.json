@@ -1,0 +1,13 @@
+{
+ "note": "Street demonstrations whose documents name the town but no street or square (owner's instruction, 4 Dec 2026: put them, spread out, on a major political street, carefully). Only towns where the venue sheet named a main street it judged probably in use in the Gaddafi years are listed. Each event listed is drawn at its own point on that street's OpenStreetMap line, in date order. scripts/osm-streets.mjs fetches the line; scripts/apply-osm-positions.mjs places the events. These are estimates and the entry text says so.",
+ "streets": {
+  "benghazi-nasser": { "region": "benghazi", "town": "Benghazi", "osm": "w100317612", "name": "شارع جمال عبد الناصر", "en": "Jamal Abdel Nasser Street", "lat": 32.1167, "lon": 20.0667,
+   "why": "the main boulevard of central Benghazi, running from Maydan al-Shajara" },
+  "misrata-tripoli": { "region": "tripolitania", "town": "Misrata", "osm": "w176587077", "name": "شارع رمضان السويحلي", "en": "Tripoli Street (today Ramadan al-Swehli Street)", "lat": 32.3775, "lon": 15.092,
+   "why": "the main street of Misrata and its usual route for processions" }
+ },
+ "events": {
+  "c-63dfe4d39338": "benghazi-nasser", "c-ba531243cbe4": "benghazi-nasser", "c-cc474c39eb5d": "benghazi-nasser",
+  "c-3a419bf6bbc3": "misrata-tripoli", "c-b4c932233fe5": "misrata-tripoli", "tp-misrata-1983": "misrata-tripoli", "c-8f4edb804ab7": "misrata-tripoli"
+ }
+}

@@ -113,7 +113,7 @@
   /* ---------- organisations, events, objects ---------- */
   var STOP = /^(of|the|and|in|for|to|a|al|el|de|on|at|from|by|des|du)$/i;
   function initials(name) {
-    var w = String(name).replace(/\(.*?\)|[.,']/g, ' ').split(/[\s\-–/]+/).filter(function (x) { return x && !STOP.test(x) && /^[A-Za-z]/.test(x); });
+    var w = String(name).replace(/['’]s\b/g, '').replace(/\(.*?\)|[.,'’]/g, ' ').split(/[\s\-–/]+/).filter(function (x) { return x && !STOP.test(x) && /^[A-Za-z]/.test(x); });
     return w.slice(0, 3).map(function (x) { return x[0].toUpperCase(); }).join('') || '?';
   }
   function org(n) {
@@ -127,7 +127,7 @@
   function thing(n, r) {   // a weapon, a vessel, a company, a country: a crate seen at an angle
     return solid('M50 14 84 30 50 46 16 30z') + solid('M16 34 48 50v38L16 72zM84 34 52 50v38l32-16z') + '<path class="dc" d="M50 18 76 30 50 42 24 30z"/>';
   }
-  var MANY = /\b(dissidents|assassins|companies|forces|officials|network|people|exiles|students)\b/i;
+  var MANY = /\b(dissidents|assassins|forces|officials|exiles|students)\b/i;   // groups of people (not "People's Bureau")
 
   function offEntry(n) {   // an entry from the map with no known site: the map's own drawing for its class
     var key = (n.off.icon || n.off.layer), ic = window.ATLAS_ICONS && (window.ATLAS_ICONS[key] || window.ATLAS_ICONS[n.off.layer]);
@@ -148,7 +148,8 @@
     return body;
   }
   function caption(n) {
-    if (n.kind === 'person' || ((n.kind === 'unknown' || n.kind === 'org') && MANY.test(n.name))) return 'Drawing, not a likeness: no free picture of this person was found.';
+    if (n.kind === 'person') return 'Drawing, not a likeness: no free picture of this person was found.';
+    if ((n.kind === 'unknown' || n.kind === 'org') && MANY.test(n.name)) return 'Drawing, not a likeness: no picture of these people was found.';
     return 'Drawing: no free picture was found.';
   }
   window.ATLAS_DRAW = { plate: draw, caption: caption };

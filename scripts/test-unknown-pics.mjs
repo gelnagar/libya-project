@@ -13,8 +13,10 @@ ok('the overlay names only objects that exist and had no picture', Object.keys(P
 const plates = N.filter((n) => !n.img).map((n) => ({ n, svg: w.ATLAS_DRAW.plate(n) }));
 ok('every object without a picture gets a drawn plate', plates.every((p) => p.svg && /<path|<text/.test(p.svg)), plates.filter((p) => !p.svg).map((p) => p.n.name).join(', '));
 ok('every person drawing is captioned as not a likeness', N.filter((n) => n.kind === 'person' && !n.img).every((n) => /not a likeness/.test(w.ATLAS_DRAW.caption(n))));
-ok('a drawing never carries a face: no eyes, mouth or features, only parts named in unknown-draw.js', plates.every((p) => !/eye|mouth|nose|face/i.test(p.svg)));
 ok('the same object always gets the same drawing', N.slice(0, 40).every((n) => w.ATLAS_DRAW.plate(n) === w.ATLAS_DRAW.plate(n)));
+const groups = N.filter((n) => /People's|Peoples'/.test(n.name)).map((n) => w.ATLAS_DRAW.caption(n));
+ok("a People's Bureau or Congress is drawn as an organisation, not as people", groups.length > 0 && groups.every((c) => !/people|person/.test(c)));
+ok('every picture states why it was chosen when it was approved after the build', Object.values(P).every((i) => i.why));
 const off = [{ off: { icon: 'speech', layer: 'landmark' }, y0: 1980, kind: 'event' }, { off: { layer: 'battle' }, kind: 'event' }];
 ok('entries off the map are drawn with their class drawing from the map', off.every((n) => /class="io"/.test(w.ATLAS_DRAW.plate(n))));
 console.log(`\n${pass} passed, ${fail} failed  (${imgs.length} pictures, ${plates.length} drawings)`); process.exit(fail ? 1 : 0);

@@ -173,3 +173,4 @@ html[data-theme] .un-pic .badge rect, html[data-theme] #unknown .iv-n .badge rec
 html[data-theme] .un-pic .badge path, html[data-theme] .un-pic .badge circle, html[data-theme] #unknown .iv-n .badge path, html[data-theme] #unknown .iv-n .badge circle { fill: var(--pb); fill-rule: evenodd; stroke: none; }
 html[data-theme] #unknown .iv-n .pl .frame { stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
 html[data-theme] .un-pic.drawn .frame { stroke-width: 5; }
+html[data-theme] .un-pic .paper, html[data-theme] #unknown .iv-n .paper { fill: #f6f7f9; }

@@ -45,7 +45,15 @@
 
   /* a drawn plate when no free picture was found (unknown-draw.js): the drawing, the hard frame, and the type glyph as a
      corner badge so the legend still reads. Legend chips (no kind) keep the bare glyph. */
-  function drawable(n) { return !n.img && (n.kind || n.off) && window.ATLAS_DRAW; }
+  function drawable(n) { return (!n.img || n.imgFailed) && (n.kind || n.off) && window.ATLAS_DRAW; }
+  function hasImg(n) { return n.img && !n.imgFailed; }
+  // a logo, flag, map or plan is shown whole on light paper (it may be transparent, or wide); a photograph fills its square
+  function isArt(n) { return !!(n.img && (n.img.art || /\.svg/i.test(n.img.thumb))); }
+  function photo(n, x, w) {
+    var u = n.img.thumb.replace(/"/g, '&quot;');
+    return isArt(n) ? '<rect class="paper" x="' + x + '" y="' + x + '" width="' + w + '" height="' + w + '"/><image class="ph art" href="' + u + '" x="' + (x + w * 0.06) + '" y="' + (x + w * 0.06) + '" width="' + w * 0.88 + '" height="' + w * 0.88 + '" preserveAspectRatio="xMidYMid meet"/>'
+      : '<image class="ph" href="' + u + '" x="' + x + '" y="' + x + '" width="' + w + '" height="' + w + '" preserveAspectRatio="xMidYMin slice"/>';
+  }
   function plate(n, p) {
     return '<rect class="pbg" x="6" y="6" width="88" height="88"/><g class="dr">' + window.ATLAS_DRAW.plate(n) + '</g><rect class="frame" x="6" y="6" width="88" height="88"/>'
       + '<g class="badge"><rect x="70" y="70" width="24" height="24"/><g transform="translate(72.5 72.5) scale(0.95)">' + glyphOf(p) + '</g></g>';
@@ -54,10 +62,11 @@
   var clipN = 0;
   function picSvg(n, px) {
     var p = picOf(n), f = famOf(p), id = 'unc' + (++clipN);
-    var body = n.img
-      ? '<image class="ph" href="' + n.img.thumb.replace(/"/g, '&quot;') + '" x="6" y="6" width="88" height="88" preserveAspectRatio="xMidYMin slice"/><rect class="frame" x="6" y="6" width="88" height="88"/>'
+    var body = hasImg(n)
+      ? photo(n, 6, 88) + '<rect class="frame" x="6" y="6" width="88" height="88"/>'
       : drawable(n) ? plate(n, p) : '<g class="gl" transform="translate(8 8) scale(4.2)">' + glyphOf(p) + '</g>';
-    return '<svg class="un-pic t-' + f + (n.img ? ' real' : drawable(n) ? ' drawn' : '') + '" viewBox="0 0 100 100" width="' + px + '" height="' + px + '" aria-hidden="true">' + body + '</svg>';
+    var ni = D && D.nodes ? D.nodes.indexOf(n) : -1;
+    return '<svg class="un-pic t-' + f + (hasImg(n) ? ' real' : drawable(n) ? ' drawn' : '') + '"' + (ni >= 0 ? ' data-i="' + ni + '"' : '') + ' viewBox="0 0 100 100" width="' + px + '" height="' + px + '" aria-hidden="true">' + body + '</svg>';
   }
   function el(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
 
@@ -193,9 +202,9 @@
     });
     D.nodes.forEach(function (n, i) {
       var r = size(n), p = picOf(n), f = famOf(p), short = n.off ? 30 : 34;
-      var g = el('g', { class: 'iv-n t-' + f + (n.n >= 4 ? ' big' : '') + (n.n >= 12 ? ' top' : '') + (n.hub ? ' hub' : '') + (n.img ? ' photo' : drawable(n) ? ' drawn' : ''), transform: 'translate(' + n.x + ' ' + n.y + ')', tabindex: '0', role: 'button', 'aria-label': n.name + ', ' + PIC_LABEL[p] });
+      var g = el('g', { class: 'iv-n t-' + f + (n.n >= 4 ? ' big' : '') + (n.n >= 12 ? ' top' : '') + (n.hub ? ' hub' : '') + (hasImg(n) ? ' photo' : drawable(n) ? ' drawn' : ''), 'data-i': i, transform: 'translate(' + n.x + ' ' + n.y + ')', tabindex: '0', role: 'button', 'aria-label': n.name + ', ' + PIC_LABEL[p] });
       g.innerHTML = '<rect class="halo" x="' + (-r - 5) + '" y="' + (-r - 5) + '" width="' + (r * 2 + 10) + '" height="' + (r * 2 + 10) + '"/><rect class="hitbox" x="' + (-r) + '" y="' + (-r) + '" width="' + r * 2 + '" height="' + r * 2 + '"/>' +
-        (n.img ? '<image class="ph" href="' + n.img.thumb.replace(/"/g, '&quot;') + '" x="' + (-r) + '" y="' + (-r) + '" width="' + r * 2 + '" height="' + r * 2 + '" preserveAspectRatio="xMidYMin slice"/><rect class="frame" x="' + (-r) + '" y="' + (-r) + '" width="' + r * 2 + '" height="' + r * 2 + '"/>'
+        (hasImg(n) ? photo(n, -r, r * 2) + '<rect class="frame" x="' + (-r) + '" y="' + (-r) + '" width="' + r * 2 + '" height="' + r * 2 + '"/>'
           : drawable(n) ? '<g class="pl" transform="translate(' + (-r) + ' ' + (-r) + ') scale(' + (r * 0.02).toFixed(4) + ')">' + plate(n, p) + '</g>'
           : '<g class="gl" transform="translate(' + (-r) + ' ' + (-r) + ') scale(' + (r * 0.1).toFixed(3) + ')">' + glyphOf(p) + '</g>') +
         '<g transform="translate(0 ' + (r + 5) + ')"><g class="iv-lab"><text class="nm" y="0"></text></g></g>';
@@ -400,9 +409,10 @@
       body.appendChild(API.facts([['Object type', n.hub ? 'Town' : PIC_LABEL[p]], ['Roles', n.hub ? '' : (n.roles || []).join('; ')], ['Aliases', (n.aka || []).join(', ')],
         [n.hub ? 'Entries' : 'Documents', n.n], ['Date range', years(n)], ['Links', n.hub ? '' : links.length], ['Object ID', caseNo(i)]]));
       if (drawable(n)) body.appendChild(h('p', { class: 'un-credit', text: window.ATLAS_DRAW.caption(n) }));
-      if (n.img || n.wiki) body.appendChild(h('p', { class: 'un-credit' }, [
-        n.img ? h('span', { text: 'Picture: ' + n.img.artist + ', ' + n.img.lic + ', ' }) : null, n.img ? h('a', { href: n.img.url, target: '_blank', rel: 'noopener', text: 'Wikimedia Commons' }) : null,
-        n.img && n.wiki ? h('span', { text: '. ' }) : null, n.wiki ? h('a', { href: n.wiki, target: '_blank', rel: 'noopener', text: 'Wikipedia article' }) : null]));
+      if (hasImg(n) || n.wiki) body.appendChild(h('p', { class: 'un-credit' }, [
+        hasImg(n) && n.img.why ? h('span', { text: n.img.why + ' ' }) : null,
+        hasImg(n) ? h('span', { text: 'Picture: ' + n.img.artist + ', ' + n.img.lic + ', ' }) : null, hasImg(n) ? h('a', { href: n.img.url, target: '_blank', rel: 'noopener', text: 'Wikimedia Commons' }) : null,
+        hasImg(n) && n.wiki ? h('span', { text: '. ' }) : null, n.wiki ? h('a', { href: n.wiki, target: '_blank', rel: 'noopener', text: 'Wikipedia article' }) : null]));
       if (n.hub) body.appendChild(h('p', { class: 'd-text', text: 'These entries happened in or near ' + n.name + ', but their documents name the town and not the site. They have no place of their own to be drawn at, so they are kept here and not on the map.' }));
       if (n.hub) body.appendChild(h('div', { class: 'row-btns' }, [h('button', { class: 'btn primary', text: 'Show ' + n.name + ' on the map', onclick: function () { townOnMap(n.grp); } }),
         n.grp.twin != null ? h('button', { class: 'btn', text: 'Its links in the files', onclick: function () { select(n.grp.twin, true); } }) : null]));
@@ -454,7 +464,27 @@
     API.markBase(null);
   }
   // If a picture cannot load (offline, blocked), fall back to the drawn stand-in underneath it.
-  document.addEventListener('error', function (ev) { var t = ev.target; if (t && t.tagName && t.tagName.toLowerCase() === 'image' && t.closest && t.closest('.un-pic')) t.remove(); }, true);
+  // a picture that does not load (Wikimedia down or refusing) is replaced by the object's drawing, never left as an empty frame
+  document.addEventListener('error', function (ev) {
+    var t = ev.target; if (!t || !t.tagName || t.tagName.toLowerCase() !== 'image' || !t.closest) return;
+    var host = t.closest('.iv-n') || t.closest('.un-pic'); if (!host || !D) return;
+    var n = D.nodes[+host.getAttribute('data-i')]; if (!n) { t.remove(); return; }
+    // Wikimedia refuses bursts of requests; one retry a few seconds later, at a slightly different address, usually loads
+    if (!t.getAttribute('data-retry')) {
+      t.setAttribute('data-retry', '1');
+      var u = t.getAttribute('href'), again = u.replace(/\?utm_[^#]*$/, '') + (/\?utm_/.test(u) ? '' : '?retry=1');
+      setTimeout(function () { t.setAttribute('href', again); }, 2500 + Math.random() * 3000);
+      return;
+    }
+    n.imgFailed = true;
+    var p = picOf(n);
+    if (host.classList.contains('iv-n')) {
+      var r = size(n); ['.frame', '.paper'].forEach(function (q) { var x = host.querySelector(q); if (x) x.remove(); }); t.remove();
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'pl'); g.setAttribute('transform', 'translate(' + (-r) + ' ' + (-r) + ') scale(' + (r * 0.02).toFixed(4) + ')');
+      g.innerHTML = plate(n, p); host.insertBefore(g, host.querySelector('.hitbox').nextSibling);
+      host.classList.remove('photo'); host.classList.add('drawn');
+    } else { host.innerHTML = plate(n, p); host.classList.remove('real'); host.classList.add('drawn'); }
+  }, true);
   window.ATLAS_UNKNOWN_PIC = picSvg;
   window.ATLAS_UNKNOWN_OPEN = open;
   window.ATLAS_UNKNOWN_CLOSE = close;

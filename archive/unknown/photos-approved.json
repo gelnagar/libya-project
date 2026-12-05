@@ -1,0 +1,367 @@
+{
+ "_note": "Pictures for the Intelligence view approved by eye after scripts/unknown-photos-more.mjs (5 Dec 2026). Each was checked against its Commons description; every person picture shows that person. scripts/apply-unknown-pics.mjs writes public/data/unknown-pics.js from this file.",
+ "pics": {
+  "kufra": {
+   "name": "Kufra Oasis",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Kufra_Oasis.jpg/500px-Kufra_Oasis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Kufra_Oasis.jpg",
+   "lic": "Public domain",
+   "artist": "NASA",
+   "page": "https://en.wikipedia.org/wiki/Kufra"
+  },
+  "omar muhayshi": {
+   "name": "Umar Abdullah Muhayshi",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/69/Umar_Miyaishi.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "url": "https://commons.wikimedia.org/wiki/File:Umar_Miyaishi.png",
+   "lic": "CC BY-SA 4.0",
+   "artist": "Libyan People",
+   "page": "https://en.wikipedia.org/wiki/Umar_Muhayshi",
+   "why": "Commons description names him"
+  },
+  "misrata": {
+   "name": "Misratah",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Misurata_%28Libia%29_-_fontana.jpg/500px-Misurata_%28Libia%29_-_fontana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Misurata_(Libia)_-_fontana.jpg",
+   "lic": "CC SA 1.0",
+   "artist": "vedi Fonte",
+   "page": "https://en.wikipedia.org/wiki/Misrata"
+  },
+  "libya-chad conflict": {
+   "name": "Libya-Chad conflict",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Map_of_Aouzou_stip_chad-svg.svg/500px-Map_of_Aouzou_stip_chad-svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Map_of_Aouzou_stip_chad-svg.svg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Mohammedbas",
+   "page": "https://en.wikipedia.org/wiki/Chadian%E2%80%93Libyan_War",
+   "why": "map of the Aouzou Strip, the land fought over"
+  },
+  "carlos the jackal": {
+   "name": "Carlos (the Jackal)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Carlos_the_Jackal_%28fake_Peruvian_passport_photo_-_%22Carlos_Andres_Martinez_Torres%22%29.jpg/500px-Carlos_the_Jackal_%28fake_Peruvian_passport_photo_-_%22Carlos_Andres_Martinez_Torres%22%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Carlos_the_Jackal_(fake_Peruvian_passport_photo_-_%22Carlos_Andres_Martinez_Torres%22).jpg",
+   "lic": "Public domain",
+   "artist": "AnonymousUnknown author",
+   "page": "https://en.wikipedia.org/wiki/Carlos_the_Jackal",
+   "why": "his fake Peruvian passport photo"
+  },
+  "al bayda": {
+   "name": "Al Bayda",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Neighborhood_of_Al_Akhdar_%28Bayda%2C_Libya%2C2011-08-23%29.jpg/500px-Neighborhood_of_Al_Akhdar_%28Bayda%2C_Libya%2C2011-08-23%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Neighborhood_of_Al_Akhdar_(Bayda,_Libya,2011-08-23).jpg",
+   "lic": "CC0",
+   "artist": "ليبي صح",
+   "page": "https://en.wikipedia.org/wiki/Bayda,_Libya"
+  },
+  "abeche": {
+   "name": "Abeche",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Abech%C3%A91.jpg/500px-Abech%C3%A91.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Abech%C3%A91.jpg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Dans",
+   "page": "https://en.wikipedia.org/wiki/Ab%C3%A9ch%C3%A9"
+  },
+  "brega": {
+   "name": "Brega",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Brega_oil_complex.jpg/500px-Brega_oil_complex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Brega_oil_complex.jpg",
+   "lic": "CC BY-SA 2.0",
+   "artist": "Al Jazeera English",
+   "page": "https://en.wikipedia.org/wiki/Brega"
+  },
+  "us airstrikes april 1986": {
+   "name": "US airstrikes April 1986",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/USF-111_Libya1986.JPG/500px-USF-111_Libya1986.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:USF-111_Libya1986.JPG",
+   "lic": "Public domain",
+   "artist": "SSGT Woodward",
+   "why": "an F-111 of the 48th Tactical Fighter Wing, the unit that flew the raid"
+  },
+  "gabes": {
+   "name": "Gabes",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%D9%85%D9%8A%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B5%D9%8A%D8%AF_%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A_-_%D9%82%D8%A7%D8%A8%D8%B3.JPG/500px-%D9%85%D9%8A%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B5%D9%8A%D8%AF_%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A_-_%D9%82%D8%A7%D8%A8%D8%B3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%8A%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B5%D9%8A%D8%AF_%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A_-_%D9%82%D8%A7%D8%A8%D8%B3.JPG",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Ala Hachaichi",
+   "page": "https://en.wikipedia.org/wiki/Gab%C3%A8s"
+  },
+  "aozou": {
+   "name": "Aozou",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Map_of_Aouzou_stip_chad-svg.svg/500px-Map_of_Aouzou_stip_chad-svg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Map_of_Aouzou_stip_chad-svg.svg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Mohammedbas",
+   "page": "https://en.wikipedia.org/wiki/Aouzou_Strip"
+  },
+  "tripoli city square": {
+   "name": "Tripoli city square",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Green_Square_Tripoli.jpg/500px-Green_Square_Tripoli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Green_Square_Tripoli.jpg",
+   "lic": "CC BY-SA 2.0",
+   "artist": "David Holt",
+   "page": "https://en.wikipedia.org/wiki/Martyrs%27_Square,_Tripoli",
+   "why": "Martyrs’ Square, called Green Square under Gaddafi"
+  },
+  "djerba declaration": {
+   "name": "Djerba Declaration",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Drapeau_de_la_R%C3%A9publique_Arabe_Islamique_%28Union_tuniso-libyenne%29.svg/500px-Drapeau_de_la_R%C3%A9publique_Arabe_Islamique_%28Union_tuniso-libyenne%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Drapeau_de_la_R%C3%A9publique_Arabe_Islamique_(Union_tuniso-libyenne).svg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "historicair 16:39, 1 May 2007 (UTC)",
+   "page": "https://en.wikipedia.org/wiki/Arab_Islamic_Republic",
+   "why": "flag of the union the declaration proclaimed"
+  },
+  "kufra airfield": {
+   "name": "Kufra Airfield",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%D9%85%D8%B7%D8%A7%D8%B1_%D8%A7%D9%84%D9%83%D9%81%D8%B1%D8%A9.jpg/500px-%D9%85%D8%B7%D8%A7%D8%B1_%D8%A7%D9%84%D9%83%D9%81%D8%B1%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B7%D8%A7%D8%B1_%D8%A7%D9%84%D9%83%D9%81%D8%B1%D8%A9.jpg",
+   "lic": "CC0",
+   "artist": "مريم محمد الروادي",
+   "page": "https://en.wikipedia.org/wiki/Kufra_Airport"
+  },
+  "ghurdabiyah airfield": {
+   "name": "Ghurdabiyah airfield",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Ghardabiya_Airfield_-_Damaged_Aircraft_Shelters_-_Operation_Odyssey_Dawn.jpg/500px-Ghardabiya_Airfield_-_Damaged_Aircraft_Shelters_-_Operation_Odyssey_Dawn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Ghardabiya_Airfield_-_Damaged_Aircraft_Shelters_-_Operation_Odyssey_Dawn.jpg",
+   "lic": "Public domain",
+   "artist": "U.S. Department of Defense, Office of the Assistant Secretary of Defense (Public Affairs)",
+   "page": "https://en.wikipedia.org/wiki/Ghardabiya_Airbase",
+   "why": "US Defense Department image of the airfield, 2011"
+  },
+  "bouri oilfield": {
+   "name": "Bouri oilfield",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Bouri_NC_41_DP4_platform.jpg/500px-Bouri_NC_41_DP4_platform.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Bouri_NC_41_DP4_platform.jpg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Cipiota",
+   "page": "https://en.wikipedia.org/wiki/Bouri_Field"
+  },
+  "mers el kebir naval base and shipyard": {
+   "name": "Mers El Kebir Naval Base and Shipyard",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/MOts_Murdjajou_surplombant_Oran_%2813%29.jpg/500px-MOts_Murdjajou_surplombant_Oran_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:MOts_Murdjajou_surplombant_Oran_(13).jpg",
+   "lic": "CC BY-SA 4.0",
+   "artist": "Bachounda",
+   "page": "https://en.wikipedia.org/wiki/Mers_El_K%C3%A9bir"
+  },
+  "derna": {
+   "name": "Darnah",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Derna_Valley.jpg/500px-Derna_Valley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Derna_Valley.jpg",
+   "lic": "Public domain",
+   "artist": "not mentioned",
+   "page": "https://en.wikipedia.org/wiki/Derna,_Libya"
+  },
+  "ali treiki": {
+   "name": "Ali A. Treiki",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ali_Treki.JPG/500px-Ali_Treki.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Ali_Treki.JPG",
+   "lic": "CC BY 3.0 br",
+   "artist": "Wilson Dias/ABr",
+   "page": "https://en.wikipedia.org/wiki/Ali_Treki"
+  },
+  "mellaha lake circuit": {
+   "name": "Mellaha Lake circuit",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Circuit_Mellaha.svg/500px-Circuit_Mellaha.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Circuit_Mellaha.svg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Topilataupe",
+   "page": "https://en.wikipedia.org/wiki/Tripoli_Grand_Prix",
+   "why": "plan of the Mellaha circuit"
+  },
+  "az-zintan": {
+   "name": "Az-Zintan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/%D8%A7%D9%84%D8%B2%D9%86%D8%AA%D8%A7%D9%86.jpg/500px-%D8%A7%D9%84%D8%B2%D9%86%D8%AA%D8%A7%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B2%D9%86%D8%AA%D8%A7%D9%86.jpg",
+   "lic": "CC BY 3.0",
+   "artist": "أبو محمد الجزراوي تقبله الله",
+   "page": "https://en.wikipedia.org/wiki/Zintan"
+  },
+  "bakkush assassination attempt": {
+   "name": "Bakkush assassination attempt",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Abdul_Hamid_al-Bakkoush.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "url": "https://commons.wikimedia.org/wiki/File:Abdul_Hamid_al-Bakkoush.JPG",
+   "lic": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://en.wikipedia.org/wiki/Abdul_Hamid_al-Bakkoush",
+   "why": "the man the attempt was made on"
+  },
+  "ghariyan": {
+   "name": "Ghariyan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Gharian_Old_Town.jpg/500px-Gharian_Old_Town.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Gharian_Old_Town.jpg",
+   "lic": "Public domain",
+   "artist": "not mentioned",
+   "page": "https://en.wikipedia.org/wiki/Gharyan"
+  },
+  "benina air base": {
+   "name": "Benina air base",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/BENINA_CONTROL_TOWER.BENGHAZI_-_panoramio.jpg/500px-BENINA_CONTROL_TOWER.BENGHAZI_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:BENINA_CONTROL_TOWER.BENGHAZI_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Kayhan ERTUGRUL",
+   "page": "https://en.wikipedia.org/wiki/Benina_International_Airport"
+  },
+  "ghurdabiyah air base": {
+   "name": "Ghurdabiyah Air Base",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Ghardabiya_Airfield_-_Damaged_Aircraft_Shelters_-_Operation_Odyssey_Dawn.jpg/500px-Ghardabiya_Airfield_-_Damaged_Aircraft_Shelters_-_Operation_Odyssey_Dawn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Ghardabiya_Airfield_-_Damaged_Aircraft_Shelters_-_Operation_Odyssey_Dawn.jpg",
+   "lic": "Public domain",
+   "artist": "U.S. Department of Defense, Office of the Assistant Secretary of Defense (Public Affairs)",
+   "page": "https://en.wikipedia.org/wiki/Ghardabiya_Airbase"
+  },
+  "libya territorial waters claim": {
+   "name": "Libya territorial waters claim",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gulf_of_Sirte_tmo_2007238_lrg.jpg/500px-Gulf_of_Sirte_tmo_2007238_lrg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Gulf_of_Sirte_tmo_2007238_lrg.jpg",
+   "lic": "Public domain",
+   "artist": "Jesse Allen",
+   "page": "https://en.wikipedia.org/wiki/Gulf_of_Sidra"
+  },
+  "labraq airfield": {
+   "name": "Labraq Airfield",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/La_Abraq_Airport_%28Bayda%2C_Libya%2C2010-04-22%29.jpg/500px-La_Abraq_Airport_%28Bayda%2C_Libya%2C2010-04-22%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:La_Abraq_Airport_(Bayda,_Libya,2010-04-22).jpg",
+   "lic": "Public domain",
+   "artist": "ليبي صح",
+   "page": "https://en.wikipedia.org/wiki/Al_Abraq_International_Airport"
+  },
+  "muhammad al-magrif": {
+   "name": "Muhammad al-Magrif",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/89/Megariaf_cropped_GNC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "url": "https://commons.wikimedia.org/wiki/File:Megariaf_cropped_GNC.jpg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "The original uploader was Smurfy at English Wikipedia.",
+   "page": "https://en.wikipedia.org/wiki/Mohammed_Magariaf"
+  },
+  "goukouni oueddei state visit": {
+   "name": "Goukouni Oueddei state visit",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Goukouni_Oueddei.png/500px-Goukouni_Oueddei.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Goukouni_Oueddei.png",
+   "lic": "CC BY 4.0",
+   "artist": "Ya235",
+   "page": "https://en.wikipedia.org/wiki/Goukouni_Oueddei",
+   "why": "the visiting head of state"
+  },
+  "benina airfield": {
+   "name": "Benina airfield",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/BENINA_CONTROL_TOWER.BENGHAZI_-_panoramio.jpg/500px-BENINA_CONTROL_TOWER.BENGHAZI_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:BENINA_CONTROL_TOWER.BENGHAZI_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Kayhan ERTUGRUL",
+   "page": "https://en.wikipedia.org/wiki/Benina_International_Airport"
+  },
+  "abd al-fattah yunis": {
+   "name": "Maj. Abd al-Fattah Yunis",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/21/Abdul_Fatah_Younis_%28cropped_2%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "url": "https://commons.wikimedia.org/wiki/File:Abdul_Fatah_Younis_(cropped_2).png",
+   "lic": "CC BY-SA 3.0",
+   "artist": "M.husseiny1",
+   "page": "https://en.wikipedia.org/wiki/Abdul_Fatah_Younis"
+  },
+  "libyan closure line at 32 30'": {
+   "name": "Libyan closure line at 32°30'",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gulf_of_Sirte_tmo_2007238_lrg.jpg/500px-Gulf_of_Sirte_tmo_2007238_lrg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Gulf_of_Sirte_tmo_2007238_lrg.jpg",
+   "lic": "Public domain",
+   "artist": "Jesse Allen",
+   "page": "https://en.wikipedia.org/wiki/Gulf_of_Sidra"
+  },
+  "jifarah plain": {
+   "name": "Jifarah Plain",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gasr_Al-Hajj_-_inside.jpg/500px-Gasr_Al-Hajj_-_inside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Gasr_Al-Hajj_-_inside.jpg",
+   "lic": "CC BY 2.0",
+   "artist": "David Stanley",
+   "page": "https://en.wikipedia.org/wiki/Jafara",
+   "why": "a granary on the Jafara plain"
+  },
+  "fada airfield": {
+   "name": "Fada airfield",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Colonial_Fort_in_Fada_%2823722145664%29.jpg/500px-Colonial_Fort_in_Fada_%2823722145664%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Colonial_Fort_in_Fada_(23722145664).jpg",
+   "lic": "CC BY 2.0",
+   "artist": "David Stanley from Nanaimo, Canada",
+   "page": "https://en.wikipedia.org/wiki/Fada,_Chad"
+  },
+  "banina airport": {
+   "name": "Banina airport",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/BENINA_CONTROL_TOWER.BENGHAZI_-_panoramio.jpg/500px-BENINA_CONTROL_TOWER.BENGHAZI_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:BENINA_CONTROL_TOWER.BENGHAZI_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Kayhan ERTUGRUL",
+   "page": "https://en.wikipedia.org/wiki/Benina_International_Airport"
+  },
+  "abu ghazala": {
+   "name": "Abu Ghazala",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Abu-Ghazala.jpg/500px-Abu-Ghazala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Abu-Ghazala.jpg",
+   "lic": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://en.wikipedia.org/wiki/Abd_Al-Halim_Abu-Ghazala"
+  },
+  "sa-6 regiment": {
+   "name": "SA-6 regiment",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/2P25_VS_2.jpg/500px-2P25_VS_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:2P25_VS_2.jpg",
+   "lic": "CC BY-SA 3.0",
+   "artist": "Srđan Popović",
+   "page": "https://en.wikipedia.org/wiki/2K12_Kub"
+  },
+  "operation bright star": {
+   "name": "Operation Bright Star",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Jets_over_pyramids.JPEG/500px-Jets_over_pyramids.JPEG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Jets_over_pyramids.JPEG",
+   "lic": "Public domain",
+   "artist": "Joint Service Audiovisual Team",
+   "page": "https://en.wikipedia.org/wiki/Exercise_Bright_Star"
+  },
+  "suriname": {
+   "name": "Suriname",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Flag_of_Suriname.svg/500px-Flag_of_Suriname.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Suriname.svg",
+   "lic": "Public domain",
+   "artist": "See File history below for details.",
+   "page": "https://en.wikipedia.org/wiki/Suriname"
+  },
+  "glock 17 pistols": {
+   "name": "Glock 17 pistols",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Glock_17_%286825676904%29_%D0%B1%D0%B5%D0%B7_%D1%84%D0%BE%D0%BD%D0%B0.jpg/500px-Glock_17_%286825676904%29_%D0%B1%D0%B5%D0%B7_%D1%84%D0%BE%D0%BD%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Glock_17_(6825676904)_%D0%B1%D0%B5%D0%B7_%D1%84%D0%BE%D0%BD%D0%B0.jpg",
+   "lic": "CC BY 2.0",
+   "artist": "Askild Antonsen",
+   "page": "https://en.wikipedia.org/wiki/Glock"
+  },
+  "lockheed": {
+   "name": "Lockheed",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/81/Lockheed-logo_Winnie-Mae.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "url": "https://commons.wikimedia.org/wiki/File:Lockheed-logo_Winnie-Mae.png",
+   "lic": "Public domain",
+   "artist": "Photographed and prepared for Wikipedia by Willy Logan.",
+   "page": "https://en.wikipedia.org/wiki/Lockheed_Corporation"
+  },
+  "1986 us strike": {
+   "name": "1986 US strike",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/USF-111_Libya1986.JPG/500px-USF-111_Libya1986.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:USF-111_Libya1986.JPG",
+   "lic": "Public domain",
+   "artist": "SSGT Woodward",
+   "why": "an F-111 of the 48th Tactical Fighter Wing, the unit that flew the raid"
+  },
+  "1986 air attack on tripoli and benghazi": {
+   "name": "1986 U.S. air attack on Tripoli and Benghazi",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/USF-111_Libya1986.JPG/500px-USF-111_Libya1986.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:USF-111_Libya1986.JPG",
+   "lic": "Public domain",
+   "artist": "SSGT Woodward",
+   "why": "an F-111 of the 48th Tactical Fighter Wing, the unit that flew the raid"
+  },
+  "government of libya": {
+   "name": "Government of Libya",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Coat_of_arms_of_Libya_%281977%E2%80%932011%29.svg/500px-Coat_of_arms_of_Libya_%281977%E2%80%932011%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Libya_(1977%E2%80%932011).svg",
+   "lic": "Public domain",
+   "artist": "Tonyjeff, based on national symbol, with the help of AnonMoos.",
+   "why": "coat of arms of Libya, 1977–2011"
+  }
+ }
+}

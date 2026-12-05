@@ -157,3 +157,19 @@ html[data-theme] .gate-list + .gate-foot, html[data-theme] .gate-stat:empty + .g
 html[data-theme] .gate-link { height: auto; min-height: 0; padding: 0; background: none; border: 0; color: var(--text-muted); font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: underline; cursor: pointer; }
 html[data-theme] .gate-link:hover { color: var(--text); }
 @media (max-width: 560px) { html[data-theme] .gate { padding: 12px; } html[data-theme] .gate h1 { font-size: 24px; } html[data-theme] .gate-top span:last-child { display: none; } }
+
+/* Drawn plates (unknown-draw.js): flat ink on the paper colour, the same hard frame as a photograph, type glyph as a corner badge. */
+html[data-theme] .un-pic, html[data-theme] .un-pic.drawn { --pb: var(--bg-panel); }
+html[data-theme] #unknown .iv-n { --pb: var(--bg-app); }
+html[data-theme] .un-pic .pbg, html[data-theme] #unknown .iv-n .pbg { fill: var(--pb); }
+html[data-theme] .un-pic .dw, html[data-theme] #unknown .iv-n .dw { fill: var(--text); fill-rule: nonzero; stroke: none; }
+html[data-theme] .un-pic .dw.eo, html[data-theme] #unknown .iv-n .dw.eo { fill-rule: evenodd; }
+html[data-theme] .un-pic .dw.sep, html[data-theme] #unknown .iv-n .dw.sep { stroke: var(--pb); stroke-width: 5; paint-order: stroke; }
+html[data-theme] .un-pic .dc, html[data-theme] #unknown .iv-n .dc { fill: var(--pb); }
+html[data-theme] .un-pic .dl, html[data-theme] #unknown .iv-n .dl { fill: none; stroke: var(--text); stroke-linecap: square; stroke-linejoin: miter; }
+html[data-theme] .un-pic .io *, html[data-theme] #unknown .iv-n .io * { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+html[data-theme] .un-pic .dt, html[data-theme] #unknown .iv-n .dt { fill: var(--text); font-family: var(--f-mono); font-weight: 700; letter-spacing: .02em; }
+html[data-theme] .un-pic .badge rect, html[data-theme] #unknown .iv-n .badge rect { fill: var(--text); }
+html[data-theme] .un-pic .badge path, html[data-theme] .un-pic .badge circle, html[data-theme] #unknown .iv-n .badge path, html[data-theme] #unknown .iv-n .badge circle { fill: var(--pb); fill-rule: evenodd; stroke: none; }
+html[data-theme] #unknown .iv-n .pl .frame { stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+html[data-theme] .un-pic.drawn .frame { stroke-width: 5; }

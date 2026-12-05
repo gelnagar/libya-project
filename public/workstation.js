@@ -435,7 +435,7 @@
 (function () {
   var A = window.ATLAS_API; if (!A || !('serviceWorker' in navigator) || location.protocol === 'file:') return;
   var sb = document.getElementById('statusbar'); if (!sb) return;
-  var LAZY = ['data/quotes.js', 'data/records.js', 'data/connection-notes.js', 'data/unknown.js', 'data/buildings/index.json'];
+  var LAZY = ['data/quotes.js', 'data/records.js', 'data/connection-notes.js', 'data/unknown.js', 'data/unknown-pics.js', 'data/buildings/index.json'];
   function abs(u) { return new URL(u, location.href).href; }
   function urls() {
     var set = {}; var add = function (u) { if (u) set[abs(u)] = 1; };

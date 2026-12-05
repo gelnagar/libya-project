@@ -205,3 +205,15 @@ links sit after the `#`, `node scripts/build-pages.mjs` writes one plain page pe
 entry's own text, date, evidence level and sources, word for word, with a link that opens it on the map), a list
 (`public/place/index.html`) and `public/sitemap.xml`. Rerun it after any change to the entries; preflight fails when the
 pages are out of date. The link preview picture is `public/img/share.png`. Tests: `robots:` in `scripts/test-worker.mjs`.
+
+## Intelligence pictures
+
+Every object in the Intelligence view shows a free picture or a drawing (owner, 5 Dec 2026). Pictures: free Wikimedia
+Commons files only. `public/data/unknown.js` carries those found when it was built; later finds go through
+`node scripts/unknown-photos-more.mjs` (proposals in `archive/unknown/photos-candidates.json`, hand-given article titles in
+`archive/unknown/photos-titles.json`), are checked by eye against the file's Commons description (a person's picture must
+show that person) and copied into `archive/unknown/photos-approved.json`, then `node scripts/apply-unknown-pics.mjs` writes
+`public/data/unknown-pics.js`, loaded right after the data. Private individuals with no Wikipedia article get no photo
+hunt. Everything else gets a drawn plate from `public/unknown-draw.js`: people as a solid bust with no face, marked only by
+role, captioned "Drawing, not a likeness"; places by kind; organisations by initials; events by year; off-map entries by
+their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).

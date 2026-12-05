@@ -1,5 +1,5 @@
 /* Intelligence: a link-analysis graph of the people, groups and outside places that the declassified files connect.
-   Data: data/unknown.js (scripts/build-unknown.py). Each object is a disc with its type's glyph (or a free photograph); never a likeness.
+   Data: data/unknown.js (scripts/build-unknown.py). Each object shows a free photograph (data/unknown.js, data/unknown-pics.js) or a drawn plate (unknown-draw.js); never a likeness.
    Regional entries whose documents name only the town (window.ATLAS_OFFMAP, set by data/regions/zz-positions.js) are not on the
    map; they are drawn here, one ring of entries per town. Styles: intel.css. */
 (function () {
@@ -43,14 +43,21 @@
   };
   function glyphOf(p) { return GLYPH[{ leader: 'official', person: 'dissident' }[p] || p] || GLYPH.unknown; }
 
+  /* a drawn plate when no free picture was found (unknown-draw.js): the drawing, the hard frame, and the type glyph as a
+     corner badge so the legend still reads. Legend chips (no kind) keep the bare glyph. */
+  function drawable(n) { return !n.img && (n.kind || n.off) && window.ATLAS_DRAW; }
+  function plate(n, p) {
+    return '<rect class="pbg" x="6" y="6" width="88" height="88"/><g class="dr">' + window.ATLAS_DRAW.plate(n) + '</g><rect class="frame" x="6" y="6" width="88" height="88"/>'
+      + '<g class="badge"><rect x="70" y="70" width="24" height="24"/><g transform="translate(72.5 72.5) scale(0.95)">' + glyphOf(p) + '</g></g>';
+  }
   /* a small picture for lists, legend chips and the panel header: the type disc, or the free photograph in the disc */
   var clipN = 0;
   function picSvg(n, px) {
     var p = picOf(n), f = famOf(p), id = 'unc' + (++clipN);
     var body = n.img
       ? '<image class="ph" href="' + n.img.thumb.replace(/"/g, '&quot;') + '" x="6" y="6" width="88" height="88" preserveAspectRatio="xMidYMin slice"/><rect class="frame" x="6" y="6" width="88" height="88"/>'
-      : '<g class="gl" transform="translate(8 8) scale(4.2)">' + glyphOf(p) + '</g>';
-    return '<svg class="un-pic t-' + f + (n.img ? ' real' : '') + '" viewBox="0 0 100 100" width="' + px + '" height="' + px + '" aria-hidden="true">' + body + '</svg>';
+      : drawable(n) ? plate(n, p) : '<g class="gl" transform="translate(8 8) scale(4.2)">' + glyphOf(p) + '</g>';
+    return '<svg class="un-pic t-' + f + (n.img ? ' real' : drawable(n) ? ' drawn' : '') + '" viewBox="0 0 100 100" width="' + px + '" height="' + px + '" aria-hidden="true">' + body + '</svg>';
   }
   function el(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
 
@@ -186,9 +193,10 @@
     });
     D.nodes.forEach(function (n, i) {
       var r = size(n), p = picOf(n), f = famOf(p), short = n.off ? 30 : 34;
-      var g = el('g', { class: 'iv-n t-' + f + (n.n >= 4 ? ' big' : '') + (n.n >= 12 ? ' top' : '') + (n.hub ? ' hub' : '') + (n.img ? ' photo' : ''), transform: 'translate(' + n.x + ' ' + n.y + ')', tabindex: '0', role: 'button', 'aria-label': n.name + ', ' + PIC_LABEL[p] });
+      var g = el('g', { class: 'iv-n t-' + f + (n.n >= 4 ? ' big' : '') + (n.n >= 12 ? ' top' : '') + (n.hub ? ' hub' : '') + (n.img ? ' photo' : drawable(n) ? ' drawn' : ''), transform: 'translate(' + n.x + ' ' + n.y + ')', tabindex: '0', role: 'button', 'aria-label': n.name + ', ' + PIC_LABEL[p] });
       g.innerHTML = '<rect class="halo" x="' + (-r - 5) + '" y="' + (-r - 5) + '" width="' + (r * 2 + 10) + '" height="' + (r * 2 + 10) + '"/><rect class="hitbox" x="' + (-r) + '" y="' + (-r) + '" width="' + r * 2 + '" height="' + r * 2 + '"/>' +
         (n.img ? '<image class="ph" href="' + n.img.thumb.replace(/"/g, '&quot;') + '" x="' + (-r) + '" y="' + (-r) + '" width="' + r * 2 + '" height="' + r * 2 + '" preserveAspectRatio="xMidYMin slice"/><rect class="frame" x="' + (-r) + '" y="' + (-r) + '" width="' + r * 2 + '" height="' + r * 2 + '"/>'
+          : drawable(n) ? '<g class="pl" transform="translate(' + (-r) + ' ' + (-r) + ') scale(' + (r * 0.02).toFixed(4) + ')">' + plate(n, p) + '</g>'
           : '<g class="gl" transform="translate(' + (-r) + ' ' + (-r) + ') scale(' + (r * 0.1).toFixed(3) + ')">' + glyphOf(p) + '</g>') +
         '<g transform="translate(0 ' + (r + 5) + ')"><g class="iv-lab"><text class="nm" y="0"></text></g></g>';
       g.querySelector('.nm').textContent = n.name.length > short ? n.name.slice(0, short - 2) + '…' : n.name;
@@ -391,6 +399,7 @@
       body.appendChild(h('div', { class: 'un-portrait', html: picSvg(n, 132) }, [h('span', { class: 'un-case', text: caseNo(i) })]));
       body.appendChild(API.facts([['Object type', n.hub ? 'Town' : PIC_LABEL[p]], ['Roles', n.hub ? '' : (n.roles || []).join('; ')], ['Aliases', (n.aka || []).join(', ')],
         [n.hub ? 'Entries' : 'Documents', n.n], ['Date range', years(n)], ['Links', n.hub ? '' : links.length], ['Object ID', caseNo(i)]]));
+      if (drawable(n)) body.appendChild(h('p', { class: 'un-credit', text: window.ATLAS_DRAW.caption(n) }));
       if (n.img || n.wiki) body.appendChild(h('p', { class: 'un-credit' }, [
         n.img ? h('span', { text: 'Picture: ' + n.img.artist + ', ' + n.img.lic + ', ' }) : null, n.img ? h('a', { href: n.img.url, target: '_blank', rel: 'noopener', text: 'Wikimedia Commons' }) : null,
         n.img && n.wiki ? h('span', { text: '. ' }) : null, n.wiki ? h('a', { href: n.wiki, target: '_blank', rel: 'noopener', text: 'Wikipedia article' }) : null]));
@@ -421,7 +430,12 @@
   function load() {
     if (window.ATLAS_UNKNOWN) return Promise.resolve();
     if (loading) return loading;
-    loading = new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = 'data/unknown.js'; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+    var add = function (src) { return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); };
+    // pictures found after the data was built (data/unknown-pics.js, scripts/apply-unknown-pics.mjs); a missing file costs nothing
+    loading = add('data/unknown.js').then(function () { return add('data/unknown-pics.js').catch(function () {}); }).then(function () {
+      var P = window.ATLAS_UNKNOWN_PICS || {};
+      (window.ATLAS_UNKNOWN.nodes || []).forEach(function (n) { if (!n.img && P[n.id]) n.img = P[n.id]; });
+    });
     return loading;
   }
   function open() {

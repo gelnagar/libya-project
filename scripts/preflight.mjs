@@ -58,6 +58,10 @@ say(tpm && tpm[2] === '0' && tp.ok ? 'PASS' : 'FAIL', 'regional positions: ' + (
 const bp = run(['scripts/build-pages.mjs', '--check']), bpm = bp.out.match(/(\d+) expected, (\d+) differ, (\d+) stale/);
 say(bp.ok && bpm ? 'PASS' : 'FAIL', `place pages for search engines: ${bpm ? bpm[1] + ' expected, ' + bpm[2] + ' differ, ' + bpm[3] + ' stale' : 'did not run'}`, bp.ok ? '' : 'run: node scripts/build-pages.mjs');
 
+const tu = run(['scripts/test-unknown-pics.mjs']), tum = tu.out.match(/(\d+) passed, (\d+) failed\s+\((\d+) pictures, (\d+) drawings\)/);
+say(tu.ok && tum ? 'PASS' : 'FAIL', `Intelligence pictures: ${tum ? tum[1] + ' passed, ' + tum[2] + ' failed (' + tum[3] + ' free pictures, ' + tum[4] + ' drawings)' : 'did not run'}`, tu.ok ? '' : tu.out.split('\n').filter((l) => l.startsWith('FAIL')).join('; '));
+const ap = run(['scripts/apply-unknown-pics.mjs', '--check']); say(ap.ok ? 'PASS' : 'FAIL', 'public/data/unknown-pics.js matches the approved pictures', ap.ok ? '' : 'run: node scripts/apply-unknown-pics.mjs');
+
 const tw = run(['scripts/test-sw.mjs']), twm = tw.out.match(/(\d+) passed, (\d+) failed/);
 say(twm && twm[2] === '0' && tw.ok ? 'PASS' : 'FAIL', `offline worker: ${twm ? twm[1] + ' passed, ' + twm[2] + ' failed' : 'did not run'} (simulated; a real browser still needs a hand check)`);
 

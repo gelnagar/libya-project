@@ -62,6 +62,10 @@ const tu = run(['scripts/test-unknown-pics.mjs']), tum = tu.out.match(/(\d+) pas
 say(tu.ok && tum ? 'PASS' : 'FAIL', `Intelligence pictures: ${tum ? tum[1] + ' passed, ' + tum[2] + ' failed (' + tum[3] + ' free pictures, ' + tum[4] + ' drawings)' : 'did not run'}`, tu.ok ? '' : tu.out.split('\n').filter((l) => l.startsWith('FAIL')).join('; '));
 const ap = run(['scripts/apply-unknown-pics.mjs', '--check']); say(ap.ok ? 'PASS' : 'FAIL', 'public/data/unknown-pics.js matches the approved pictures', ap.ok ? '' : 'run: node scripts/apply-unknown-pics.mjs');
 
+const al = run(['scripts/apply-unknown-links.mjs', '--check']); say(al.ok ? 'PASS' : 'FAIL', 'public/data/unknown-links.js matches the approved merges and map links', al.ok ? '' : 'run: node scripts/apply-unknown-links.mjs');
+const tl = run(['scripts/test-unknown-links.mjs']), tlm = tl.out.match(/(\d+) passed, (\d+) failed/);
+say(tl.ok && tlm ? 'PASS' : 'FAIL', `Intelligence links: ${tlm ? tlm[1] + ' passed, ' + tlm[2] + ' failed' : 'did not run'} (proposals are never applied without approval)`, tl.ok ? '' : tl.out.split('\n').filter((l) => l.startsWith('FAIL')).join('; '));
+
 const tw = run(['scripts/test-sw.mjs']), twm = tw.out.match(/(\d+) passed, (\d+) failed/);
 say(twm && twm[2] === '0' && tw.ok ? 'PASS' : 'FAIL', `offline worker: ${twm ? twm[1] + ' passed, ' + twm[2] + ' failed' : 'did not run'} (simulated; a real browser still needs a hand check)`);
 

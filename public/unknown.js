@@ -442,9 +442,12 @@
     if (loading) return loading;
     var add = function (src) { return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); };
     // pictures found after the data was built (data/unknown-pics.js, scripts/apply-unknown-pics.mjs); a missing file costs nothing
-    loading = add('data/unknown.js').then(function () { return add('data/unknown-pics.js').catch(function () {}); }).then(function () {
+    // and the merges and map links a person approved (data/unknown-links.js, unknown-merge.js); also optional
+    var opt = function (src) { return function () { return add(src).catch(function () {}); }; };
+    loading = add('data/unknown.js').then(opt('data/unknown-pics.js')).then(opt('data/unknown-links.js')).then(opt('unknown-merge.js')).then(function () {
       var P = window.ATLAS_UNKNOWN_PICS || {};
       (window.ATLAS_UNKNOWN.nodes || []).forEach(function (n) { if (!n.img && P[n.id]) n.img = P[n.id]; });
+      if (window.ATLAS_UNKNOWN_MERGE && window.ATLAS_UNKNOWN_LINKS) window.ATLAS_UNKNOWN_MERGE(window.ATLAS_UNKNOWN, window.ATLAS_UNKNOWN_LINKS);
     });
     return loading;
   }

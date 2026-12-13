@@ -1,0 +1,455 @@
+{
+ "note": "Proposals only. Nothing here is shown on the site until a person approves it in archive/unknown/links-approved.json.",
+ "duplicates": [
+  {
+   "id": "aozou | aozou strip",
+   "keep": "aozou",
+   "drop": "aozou strip",
+   "names": [
+    "Aozou",
+    "Aozou Strip"
+   ],
+   "kind": "place",
+   "how": "same words",
+   "mentions": [
+    1,
+    1
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "libyan people's bureau | libyan people's bureau ankara",
+   "keep": "libyan people's bureau",
+   "drop": "libyan people's bureau ankara",
+   "names": [
+    "Libyan People's Bureau",
+    "Libyan People's Bureau (Ankara)"
+   ],
+   "kind": "org",
+   "how": "same words",
+   "mentions": [
+    6,
+    2
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "maatan as sarra | matan as sarra",
+   "keep": "matan as sarra",
+   "drop": "maatan as sarra",
+   "names": [
+    "Matan as Sarra",
+    "Maatan as Sarra"
+   ],
+   "kind": "place",
+   "how": "same words",
+   "mentions": [
+    1,
+    1
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "bin ghashir | map:qasr-ben-ghashir",
+   "keep": "bin ghashir",
+   "drop": "map:qasr-ben-ghashir",
+   "names": [
+    "Bin Ghashir",
+    "Qasr bin Ghashir"
+   ],
+   "kind": "place",
+   "how": "one extra word",
+   "mentions": [
+    3,
+    2
+   ],
+   "alreadyConnected": true
+  },
+  {
+   "id": "libyan arab people's bureau | libyan people's bureau",
+   "keep": "libyan people's bureau",
+   "drop": "libyan arab people's bureau",
+   "names": [
+    "Libyan People's Bureau",
+    "Libyan Arab People's Bureau"
+   ],
+   "kind": "org",
+   "how": "one extra word",
+   "mentions": [
+    6,
+    1
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "libyan arab people's bureau | libyan people's bureau ankara",
+   "keep": "libyan people's bureau ankara",
+   "drop": "libyan arab people's bureau",
+   "names": [
+    "Libyan People's Bureau (Ankara)",
+    "Libyan Arab People's Bureau"
+   ],
+   "kind": "org",
+   "how": "one extra word",
+   "mentions": [
+    2,
+    1
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "libyan embassy | libyan people's bureau london",
+   "keep": "libyan people's bureau london",
+   "drop": "libyan embassy",
+   "names": [
+    "Libyan People's Bureau, London",
+    "Libyan Embassy"
+   ],
+   "kind": "org",
+   "how": "one extra word",
+   "mentions": [
+    4,
+    1
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "libyan people's bureau | libyan people's bureau london",
+   "keep": "libyan people's bureau",
+   "drop": "libyan people's bureau london",
+   "names": [
+    "Libyan People's Bureau",
+    "Libyan People's Bureau, London"
+   ],
+   "kind": "org",
+   "how": "one extra word",
+   "mentions": [
+    6,
+    4
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "libyan people's bureau | libyan people's bureau washington",
+   "keep": "libyan people's bureau",
+   "drop": "libyan people's bureau washington",
+   "names": [
+    "Libyan People's Bureau",
+    "Libyan People's Bureau, Washington"
+   ],
+   "kind": "org",
+   "how": "one extra word",
+   "mentions": [
+    6,
+    4
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "libyan people's bureau ankara | libyan people's bureau london",
+   "keep": "libyan people's bureau london",
+   "drop": "libyan people's bureau ankara",
+   "names": [
+    "Libyan People's Bureau, London",
+    "Libyan People's Bureau (Ankara)"
+   ],
+   "kind": "org",
+   "how": "one extra word",
+   "mentions": [
+    4,
+    2
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "libyan people's bureau ankara | libyan people's bureau washington",
+   "keep": "libyan people's bureau washington",
+   "drop": "libyan people's bureau ankara",
+   "names": [
+    "Libyan People's Bureau, Washington",
+    "Libyan People's Bureau (Ankara)"
+   ],
+   "kind": "org",
+   "how": "one extra word",
+   "mentions": [
+    4,
+    2
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "maatan as sarra | matan as sarra airfield",
+   "keep": "matan as sarra airfield",
+   "drop": "maatan as sarra",
+   "names": [
+    "Matan as Sarra airfield",
+    "Maatan as Sarra"
+   ],
+   "kind": "place",
+   "how": "one extra word",
+   "mentions": [
+    3,
+    1
+   ],
+   "alreadyConnected": false
+  },
+  {
+   "id": "matan as sarra | matan as sarra airfield",
+   "keep": "matan as sarra airfield",
+   "drop": "matan as sarra",
+   "names": [
+    "Matan as Sarra airfield",
+    "Matan as Sarra"
+   ],
+   "kind": "place",
+   "how": "one extra word",
+   "mentions": [
+    3,
+    1
+   ],
+   "alreadyConnected": false
+  }
+ ],
+ "mapLinks": [
+  {
+   "id": "al jufrah airfield > npic-al-jufrah-airfield",
+   "node": "al jufrah airfield",
+   "name": "Al Jufrah airfield",
+   "mentions": 2,
+   "map": "npic-al-jufrah-airfield",
+   "set": "area",
+   "mapName": "Al Jufrah airfield",
+   "region": "tripoli",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "al wigh airfield > npic-al-wigh-airfield",
+   "node": "al wigh airfield",
+   "name": "Al Wigh airfield",
+   "mentions": 1,
+   "map": "npic-al-wigh-airfield",
+   "set": "area",
+   "mapName": "Al Wigh airfield",
+   "region": "tripoli",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "al' azizyah > wp-el-ezeizia-site-k",
+   "node": "al' azizyah",
+   "name": "Al' Azizyah",
+   "mentions": 1,
+   "map": "wp-el-ezeizia-site-k",
+   "set": "area",
+   "mapName": "El Ezeizia (Site K), construction-materials store",
+   "region": "tripoli",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "az-zintan > c-c3fb0df7cf66",
+   "node": "az-zintan",
+   "name": "Az-Zintan",
+   "mentions": 1,
+   "map": "c-c3fb0df7cf66",
+   "set": "site",
+   "mapName": "Az-Zintan",
+   "region": "tripolitania",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "bin ghashir > wp-bin-ghashir-scud-facility",
+   "node": "bin ghashir",
+   "name": "Bin Ghashir",
+   "mentions": 3,
+   "map": "wp-bin-ghashir-scud-facility",
+   "set": "area",
+   "mapName": "Bin Ghashir tactical missile (Scud and FROG) facility",
+   "region": "tripoli",
+   "how": "same words",
+   "choices": 3
+  },
+  {
+   "id": "ghurdabiyah airfield > npic-ghurdabiyah-airfield",
+   "node": "ghurdabiyah airfield",
+   "name": "Ghurdabiyah airfield",
+   "mentions": 4,
+   "map": "npic-ghurdabiyah-airfield",
+   "set": "area",
+   "mapName": "Ghurdabiyah airfield",
+   "region": "tripoli",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "kufra airfield > fz-kufra-airfield",
+   "node": "kufra airfield",
+   "name": "Kufra Airfield",
+   "mentions": 6,
+   "map": "fz-kufra-airfield",
+   "set": "site",
+   "mapName": "Kufra airfield",
+   "region": "fezzan",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "misratah port > c-c30e2231eab9",
+   "node": "misratah port",
+   "name": "Misratah port transshipment facility",
+   "mentions": 2,
+   "map": "c-c30e2231eab9",
+   "set": "site",
+   "mapName": "Misratah port",
+   "region": "tripolitania",
+   "how": "same words",
+   "choices": 2
+  },
+  {
+   "id": "rabta > wp-rabta-pharma-150-chemical-plant",
+   "node": "rabta",
+   "name": "Rabta Technology Center",
+   "mentions": 3,
+   "map": "wp-rabta-pharma-150-chemical-plant",
+   "set": "area",
+   "mapName": "Rabta chemical plant (Pharma 150)",
+   "region": "tripoli",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "sebha airfield > npic-sebha-airfield",
+   "node": "sebha airfield",
+   "name": "Sebha airfield",
+   "mentions": 7,
+   "map": "npic-sebha-airfield",
+   "set": "area",
+   "mapName": "Sebha airfield",
+   "region": "tripoli",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "tarhuna > wp-tarhuna-underground-facility",
+   "node": "tarhuna",
+   "name": "Tarhunah",
+   "mentions": 5,
+   "map": "wp-tarhuna-underground-facility",
+   "set": "area",
+   "mapName": "Tarhuna (Tarhunah) underground facility",
+   "region": "tripoli",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "tobruk > c-ef4bd8ecb59a",
+   "node": "tobruk",
+   "name": "Tubruq port (Tobruk)",
+   "mentions": 6,
+   "map": "c-ef4bd8ecb59a",
+   "set": "site",
+   "mapName": "Tubruq port (Tobruk)",
+   "region": "cyrenaica",
+   "how": "same words",
+   "choices": 1
+  },
+  {
+   "id": "kufra > c-3a7820216de9",
+   "node": "kufra",
+   "name": "Kufra Oasis",
+   "mentions": 8,
+   "map": "c-3a7820216de9",
+   "set": "site",
+   "mapName": "al-Kufrah oasis",
+   "region": "fezzan",
+   "how": "one spelling apart",
+   "choices": 1
+  },
+  {
+   "id": "bin ghashir > bab-ben-ghashir",
+   "node": "bin ghashir",
+   "name": "Bin Ghashir",
+   "mentions": 3,
+   "map": "bab-ben-ghashir",
+   "set": "area",
+   "mapName": "Bab Ben Ghashir",
+   "region": "tripoli",
+   "how": "one extra word",
+   "choices": 3
+  },
+  {
+   "id": "bin ghashir > qasr-ben-ghashir",
+   "node": "bin ghashir",
+   "name": "Bin Ghashir",
+   "mentions": 3,
+   "map": "qasr-ben-ghashir",
+   "set": "area",
+   "mapName": "Qasr bin Ghashir",
+   "region": "tripoli",
+   "how": "one extra word",
+   "choices": 3
+  },
+  {
+   "id": "jamal 'abd an-nasir base > c-c6910e1b3964",
+   "node": "jamal 'abd an-nasir base",
+   "name": "Jamal 'Abd an-Nasir Base",
+   "mentions": 1,
+   "map": "c-c6910e1b3964",
+   "set": "site",
+   "mapName": "Jamal 'Abd an-Nasir base, Tobruk",
+   "region": "cyrenaica",
+   "how": "one extra word",
+   "choices": 1
+  },
+  {
+   "id": "mellaha lake circuit > lh-mellaha-grand-prix-circuit",
+   "node": "mellaha lake circuit",
+   "name": "Mellaha Lake circuit",
+   "mentions": 1,
+   "map": "lh-mellaha-grand-prix-circuit",
+   "set": "area",
+   "mapName": "Mellaha Lake Grand Prix Circuit",
+   "region": "tripoli",
+   "how": "one extra word",
+   "choices": 1
+  },
+  {
+   "id": "misratah port > npic-misratah-port-facility",
+   "node": "misratah port",
+   "name": "Misratah port transshipment facility",
+   "mentions": 2,
+   "map": "npic-misratah-port-facility",
+   "set": "area",
+   "mapName": "Misratah port facility",
+   "region": "tripoli",
+   "how": "one extra word",
+   "choices": 2
+  },
+  {
+   "id": "sebha sam site > sam-site",
+   "node": "sebha sam site",
+   "name": "Sebha SAM site",
+   "mentions": 1,
+   "map": "sam-site",
+   "set": "area",
+   "mapName": "Air-defence missile site",
+   "region": "tripoli",
+   "how": "one extra word",
+   "choices": 1
+  },
+  {
+   "id": "sebha training facility east > npic-sebha-training-facility-east",
+   "node": "sebha training facility east",
+   "name": "Sebha training facility (East)",
+   "mentions": 2,
+   "map": "npic-sebha-training-facility-east",
+   "set": "area",
+   "mapName": "Sebha training facility east",
+   "region": "tripoli",
+   "how": "one extra word",
+   "choices": 1
+  }
+ ]
+}

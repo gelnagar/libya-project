@@ -1,6 +1,7 @@
 // Collects (1) Libya sections of JPRS "Near East/North Africa Report" volumes on the Internet Archive,
 // (2) Reagan Library NSC "Terrorism and Libya" PDFs, (3) the digitised Bush 41 Library Libya/Pan Am 103 PDFs.
 // All are U.S. government works. Output: archive/gov/*.txt and archive/gov/catalog.json
+import './lib/runlog.mjs'; // leaves a run record for the owner's health card (counts only)
 import { writeFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 const UA = 'Mozilla/5.0 (research archive; github.com/gelnagar/libya-project)';

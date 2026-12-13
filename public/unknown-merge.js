@@ -19,6 +19,8 @@ window.ATLAS_UNKNOWN_MERGE = function (D, L) {
   });
   if (Object.keys(gone).length) {
     var idx = [], nodes = []; D.nodes.forEach(function (n, i) { if (!gone[i]) { idx[i] = nodes.length; nodes.push(n); } });
+    // a connection keeps the key its written note was stored under (data/connection-notes.js: 'u:<id>|<id>'), whichever entry it now belongs to
+    D.edges.forEach(function (e) { if (!e.k && D.nodes[e.s] && D.nodes[e.t]) e.k = 'u:' + D.nodes[e.s].id + '|' + D.nodes[e.t].id; });
     var pair = {}, edges = [];
     D.edges.forEach(function (e) {
       var s = idx[to[e.s]], t = idx[to[e.t]]; if (s == null || t == null || s === t) return;

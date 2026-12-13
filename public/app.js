@@ -1967,10 +1967,13 @@
     var words = fold(q).split(' ').filter(function (w) { return w.length > 1; }), out = [];
     if (termSource) {
       termSource.p.forEach(function (e) {
-        var site = e[0] !== 'a' && BY_ID[e[1]], area = e[0] === 'a' && AREA_BY_ID[e[1]];
-        out.push({ k: site ? 'place' : area ? 'area' : 'doc', tag: SRC_KIND[e[0]], d: '', t: e[2], sub: site ? site.relevance || '' : area ? area.summary || '' : 'Search for this entry',
-          go: site ? function () { closeTerm(); focusSite(site); } : area ? function () { closeTerm(); openArea(area); map.flyTo([area.lat, area.lon], area.kind === 'town' ? 13 : 15, { duration: 0.8 }); }
-            : function () { termSource = null; setTermKind('all'); $('term-q').value = e[2].split(' ↔ ')[0]; runTerm(); } });
+        // a place or area opens; a connection opens its first place, where the connection is listed; an item whose sources
+        // name no site, or one shown only in the Intelligence view, has nowhere on the map to open, so its row is not a button
+        var site = e[0] !== 'a' && BY_ID[e[1]], area = !site && AREA_BY_ID[e[1]], conn = e[0] === 'c';
+        var openIt = site ? function () { closeTerm(); focusSite(site); } : area ? function () { closeTerm(); openArea(area); map.flyTo([area.lat, area.lon], area.kind === 'town' ? 13 : 15, { duration: 0.8 }); } : null;
+        out.push({ k: e[0] === 'a' ? 'area' : e[0] === 's' ? 'place' : 'doc', tag: SRC_KIND[e[0]], d: '', t: e[2],
+          sub: conn ? (openIt ? 'Opens the first place; the connection is listed there.' : 'A connection between entries that are not on the map.') : site ? site.relevance || '' : area ? area.summary || '' : e[0] === 'u' ? 'Not on the map: its sources name no site.' : 'Not on the map: shown in the Intelligence view.',
+          go: openIt });
       });
       return out;
     }
@@ -2053,7 +2056,7 @@
         if (termSource.w) links.push(h('a', { class: 'btn', href: termSource.w, target: '_blank', rel: 'noopener noreferrer', text: 'Saved copy' }));
         list.appendChild(h('div', { class: 'term-source' }, [h('b', { text: termSource.t }), h('div', { class: 'row-btns' }, links)]));
       } else $('term-meta').textContent = q ? sr.length + ' sources found for “' + q + '”' : SOURCES.length.toLocaleString() + ' cited sources, the most used first. Type a publisher, a title or a place.';
-      sr.slice(0, 200).forEach(function (x) { list.appendChild(h('button', { class: 'trow k-' + x.k, onclick: x.go }, [h('span', { class: 'tk', text: x.tag }), h('span', { class: 'td', text: x.d || '' }), h('span', { class: 'tt' }, [h('b', { text: x.t }), h('small', { text: x.sub })])])); });
+      sr.slice(0, 200).forEach(function (x) { list.appendChild(h(x.go ? 'button' : 'div', x.go ? { class: 'trow k-' + x.k, onclick: x.go } : { class: 'trow trow-static k-' + x.k }, [h('span', { class: 'tk', text: x.tag }), h('span', { class: 'td', text: x.d || '' }), h('span', { class: 'tt' }, [h('b', { text: x.t }), h('small', { text: x.sub })])])); });
       if (sr.length > 200) list.appendChild(h('p', { class: 'd-text muted', text: 'Showing the first 200 of ' + sr.length + '. Type a word to narrow it down.' }));
       return;
     }

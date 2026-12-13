@@ -1,6 +1,7 @@
 // Finds dated historical maps of Tripoli on Wikimedia Commons and the Library of Congress,
 // records their licence, and downloads those that are public domain or openly licensed.
 // Output: archive/maps/catalog.json and archive/maps/images/<id>.<ext>
+import './lib/runlog.mjs'; // leaves a run record for the owner's health card (counts only)
 import { writeFile, mkdir } from 'node:fs/promises';
 const UA = 'TripoliOpenSourceArchive/1.0 (github.com/gelnagar/libya-project; research)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

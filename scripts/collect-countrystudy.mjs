@@ -1,5 +1,6 @@
 // Downloads "Libya: A Country Study" (Library of Congress, Federal Research Division, 1987/1989).
 // A U.S. government work: public domain. Saved as plain text per section in archive/countrystudy/.
+import './lib/runlog.mjs'; // leaves a run record for the owner's health card (counts only)
 import { writeFile, mkdir } from 'node:fs/promises';
 const UA = 'TripoliOpenSourceArchive/1.0 (github.com/gelnagar/libya-project; research)';
 const strip = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '').replace(/<br\s*\/?>|<\/p>|<\/h\d>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n').trim();

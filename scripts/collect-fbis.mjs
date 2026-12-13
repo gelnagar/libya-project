@@ -1,6 +1,7 @@
 // Pulls the LIBYA section out of every FBIS Daily Report (Middle East & Africa), 1978–1987, on the Internet Archive.
 // FBIS translated Libyan radio, the JANA news agency and the Libyan press for the U.S. government: public domain.
 // Output: archive/fbis/<yyyy-mm-dd>.txt (Libya section only) and archive/fbis/catalog.json
+import './lib/runlog.mjs'; // leaves a run record for the owner's health card (counts only)
 import { writeFile, mkdir, readFile, access } from 'node:fs/promises';
 const UA = 'TripoliOpenSourceArchive/1.0 (github.com/gelnagar/libya-project; research; contact via GitHub)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

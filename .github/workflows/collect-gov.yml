@@ -17,5 +17,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/runs 2>/dev/null || true   # the run record for the owner's health card; absent when nothing was fetched
           git add archive/gov
           if git diff --cached --quiet; then echo "No changes"; else git commit -m "Collect government documents" && git pull --rebase && git push; fi

@@ -1,5 +1,6 @@
 // Fetch OCR text for Libya-relevant CREST + JPRS items from archive.org's mirror.
 // Resumable (skips ids already in docs.jsonl.gz), 3 concurrent, polite, dedupes by text hash.
+import './lib/runlog.mjs'; // leaves a run record for the owner's health card (counts only)
 import fs from 'node:fs'; import zlib from 'node:zlib'; import crypto from 'node:crypto';
 const UA = 'TripoliOpenSource-research/1.0 (historical research; github.com/gelnagar/libya-project)';
 const DIR = 'archive/crest', OUT = `${DIR}/docs.jsonl.gz`, T0 = Date.now(), BUDGET = 5.3 * 3600e3;

@@ -88,6 +88,8 @@
     'Type the family password first. You only need to do this once.': 'اكتب كلمة سر العائلة أولًا. تحتاج إلى ذلك مرة واحدة فقط.',
     // encyclopedia
     'Places, neighbourhoods, buildings, documents and events': 'أماكن وأحياء ومبانٍ ووثائق وأحداث', 'Look up a place, person, year or topic…': 'ابحث عن مكان أو شخص أو سنة أو موضوع…',
+    'Connection': 'صلة', 'No known site': 'موقع غير معروف', '← All sources': '→ كل المصادر', 'Open the source': 'افتح المصدر', 'Saved copy': 'نسخة محفوظة', 'Loading the sources…': 'جارٍ تحميل المصادر…',
+    'Not on the map: its sources name no site.': 'ليس على الخريطة: مصادره لا تذكر موقعًا.', 'Not on the map: shown in the Intelligence view.': 'ليس على الخريطة: يظهر في عرض الاستخبارات.', 'Opens the first place; the connection is listed there.': 'يفتح المكان الأول، والصلة مذكورة فيه.', 'A connection between entries that are not on the map.': 'صلة بين مدخلين ليسا على الخريطة.',
     'All': 'الكل', 'Places': 'أماكن', 'Areas': 'مناطق', 'Documents': 'وثائق', 'Events': 'أحداث',
     'Prison': 'سجن', 'Security': 'أمن', 'Base': 'قاعدة', 'Airstrike': 'غارة', 'Fighting': 'قتال', 'Killing': 'قتل', 'Landmark': 'معلم', 'Event': 'حدث', 'Area': 'منطقة', 'Document': 'وثيقة', 'Place': 'مكان',
     // memorial

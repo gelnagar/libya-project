@@ -2,6 +2,7 @@
 // Wikipedia text is CC BY-SA 4.0: keep the title and link with anything derived from it.
 // Input: archive/wikipedia/sources.txt — lines "en|Title", "ar|Title", "en|search:query", "en|category:Name".
 // Output: archive/wikipedia/<lang>/<title>.json  { title, lang, url, coords, text, revid, fetched }
+import './lib/runlog.mjs'; // leaves a run record for the owner's health card (counts only)
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 
 const UA = 'TripoliOpenSourceArchive/1.0 (github.com/gelnagar/libya-project; research)';

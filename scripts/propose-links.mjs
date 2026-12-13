@@ -14,14 +14,15 @@ const settled = new Set([...done.merge.flatMap((m) => m.drop.map((d) => [m.keep,
 // words that say what kind of thing it is, not which one: two names that differ only by these are the same candidate
 const GENERIC = new Set('the of al el a an in at near and air airfield airbase airport base field strip military camp complex facility site plant factory centre center prison barracks port harbour harbor town city village oasis area region province district headquarters hq building office compound installation'.split(' '));
 const CLASS = { person: 'person', org: 'org', state: 'org', place: 'place', mapped: 'place', event: 'event', unknown: 'thing' };
-const words = (s) => fold(String(s).replace(/\(.*?\)/g, ' ').replace(/[’']s\b/g, '').replace(/s[’']/g, 's ').replace(/\bno\.?\s*\d+/gi, ' ')).split(/[^a-z0-9؀-ۿ]+/).filter(Boolean);
-const core = (s) => words(s).filter((w) => !GENERIC.has(w)).map((w) => w.replace(/^(.)\1/, '$1')); // Maatan = Matan
-const key = (s) => core(s).sort().join(' ');
+const words = (s, keepBrackets) => fold(String(s).replace(keepBrackets ? /[()]/g : /\(.*?\)/g, ' ').replace(/[’']s\b/g, '').replace(/s[’']/g, 's ').replace(/\bno\.?\s*\d+/gi, ' ')).split(/[^a-z0-9؀-ۿ]+/).filter(Boolean);
+const core = (s, kb) => words(s, kb).filter((w) => !GENERIC.has(w)).map((w) => w.replace(/^(.)\1/, '$1')); // Maatan = Matan
+const key = (s, kb) => core(s, kb).sort().join(' ');
 const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
 /** how alike two names are: 'same words', 'one spelling apart', 'one extra word', or null */
-function alike(a, b) {
-  const ka = key(a), kb = key(b); if (!ka || !kb) return null;
+// keepBrackets: words in brackets count ("People's Bureau (Ankara)" is not "People's Bureau"); used when comparing two Intelligence entries
+function alike(a, b, keepBrackets) {
+  const ka = key(a, keepBrackets), kb = key(b, keepBrackets); if (!ka || !kb) return null;
   if (ka === kb) return 'same words';
   if (ka.length >= 7 && kb.length >= 7 && lev(ka, kb) === 1 && !/\d/.test(ka + kb)) return 'one spelling apart';
   const A = new Set(ka.split(' ')), B = new Set(kb.split(' ')), [S, L] = A.size <= B.size ? [A, B] : [B, A];
@@ -35,9 +36,11 @@ const linked = (i, j) => E.some((e) => (e.s === i && e.t === j) || (e.s === j &&
 const dup = [];
 for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
   const a = N[i], b = N[j]; if (CLASS[a.kind] !== CLASS[b.kind] || a.kind === 'event') continue;
-  let how = null; for (const x of [a.name, ...(a.aka || [])]) { for (const y of [b.name, ...(b.aka || [])]) { how = alike(x, y); if (how) break; } if (how) break; }
+  let how = null; for (const x of [a.name, ...(a.aka || [])]) { for (const y of [b.name, ...(b.aka || [])]) { how = alike(x, y, true); if (how) break; } if (how) break; }
   if (!how) continue;
-  const [keep, drop] = (a.map ? 1 : 0) - (b.map ? 1 : 0) || a.n - b.n || deg[i] - deg[j] >= 0 ? [a, b] : [b, a];
+  // keep the one already linked to the map, else the one mentioned more, else the one with more connections, else the first
+  const pref = ((a.map ? 1 : 0) - (b.map ? 1 : 0)) || (a.n - b.n) || (deg[i] - deg[j]);
+  const [keep, drop] = pref >= 0 ? [a, b] : [b, a];
   const id = [keep.id, drop.id].sort().join(' | '); if (settled.has(id)) continue;
   dup.push({ id, keep: keep.id, drop: drop.id, names: [keep.name, drop.name], kind: CLASS[a.kind], how, mentions: [keep.n, drop.n], alreadyConnected: linked(i, j) });
 }
@@ -54,7 +57,7 @@ const rank = { 'same words': 0, 'one spelling apart': 1, 'one extra word': 2 };
 dup.sort((a, b) => rank[a.how] - rank[b.how] || a.id.localeCompare(b.id)); link.sort((a, b) => rank[a.how] - rank[b.how] || a.id.localeCompare(b.id));
 
 const out = { note: 'Proposals only. Nothing here is shown on the site until a person approves it in archive/unknown/links-approved.json.', duplicates: dup, mapLinks: link };
-const md = ['# Link proposals', '', 'Made by `scripts/propose-links.mjs`. Nothing here is live. To approve one, tell the assistant its number; it moves to', '`archive/unknown/links-approved.json`. To refuse one for good, say so and it will not be proposed again.', '',
+const md = ['# Link proposals', '', 'Made by `scripts/propose-links.mjs`. Nothing here is live. To approve one, name the two entries (the numbers change as proposals are settled); it moves to', '`archive/unknown/links-approved.json`. To refuse one for good, say so and it will not be proposed again.', '',
   `## The same thing twice in the Intelligence view (${dup.length})`, '', '| # | Keep | Fold into it | Kind | Why proposed | Mentions |', '|---|---|---|---|---|---|',
   ...dup.map((d, i) => `| D${i + 1} | ${d.names[0]} | ${d.names[1]} | ${d.kind} | ${d.how} | ${d.mentions.join(' + ')} |`), '',
   `## Intelligence places that look like a place on the map (${link.length})`, '', '| # | Intelligence entry | Map entry | Region | Why proposed |', '|---|---|---|---|---|',

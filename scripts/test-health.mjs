@@ -18,6 +18,7 @@ r = H.rows(good, now);
 ok('all good: every line is Fine', r.every((x) => x.state === 'ok')); ok('all good: summary', H.summary(r) === 'Everything is working');
 ok('only the newest run of a job counts', st(r, 'Find declassified') === 'ok');
 ok('the collector line gives the new documents', /12 new documents/.test(r.find((x) => /collect-cables/.test(x.what)).detail));
+ok('a collector with no counted store does not claim "0 new documents"', !/new documents/.test(H.rows({ ...good, records: [{ last: { script: 'collect-gov', at: iso(1), requests: 9, failed: 0, exit: 0, stores: {} } }] }, now).find((x) => /collect-gov/.test(x.what)).detail));
 // failures
 const bad = JSON.parse(JSON.stringify(good));
 bad.runs.unshift(run('Haiku extraction (CREST/JPRS)', 0, 'failure')); bad.runs = bad.runs.filter((x) => x.name !== 'Refresh OpenStreetMap data').concat([run('Refresh OpenStreetMap data', 60)]);

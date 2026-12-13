@@ -1,25 +1,23 @@
 # Link proposals
 
-Made by `scripts/propose-links.mjs`. Nothing here is live. To approve one, tell the assistant its number; it moves to
+Made by `scripts/propose-links.mjs`. Nothing here is live. To approve one, name the two entries (the numbers change as proposals are settled); it moves to
 `archive/unknown/links-approved.json`. To refuse one for good, say so and it will not be proposed again.
 
-## The same thing twice in the Intelligence view (13)
+## The same thing twice in the Intelligence view (11)
 
 | # | Keep | Fold into it | Kind | Why proposed | Mentions |
 |---|---|---|---|---|---|
 | D1 | Aozou | Aozou Strip | place | same words | 1 + 1 |
-| D2 | Libyan People's Bureau | Libyan People's Bureau (Ankara) | org | same words | 6 + 2 |
-| D3 | Matan as Sarra | Maatan as Sarra | place | same words | 1 + 1 |
-| D4 | Bin Ghashir | Qasr bin Ghashir | place | one extra word | 3 + 2 |
+| D2 | Matan as Sarra | Maatan as Sarra | place | same words | 1 + 1 |
+| D3 | Qasr bin Ghashir | Bin Ghashir | place | one extra word | 2 + 3 |
+| D4 | Tripoli Prison | Gragur prison (Tripoli) | place | one extra word | 3 + 1 |
 | D5 | Libyan People's Bureau | Libyan Arab People's Bureau | org | one extra word | 6 + 1 |
-| D6 | Libyan People's Bureau (Ankara) | Libyan Arab People's Bureau | org | one extra word | 2 + 1 |
-| D7 | Libyan People's Bureau, London | Libyan Embassy | org | one extra word | 4 + 1 |
+| D6 | Libyan People's Bureau, London | Libyan Embassy | org | one extra word | 4 + 1 |
+| D7 | Libyan People's Bureau | Libyan People's Bureau (Ankara) | org | one extra word | 6 + 2 |
 | D8 | Libyan People's Bureau | Libyan People's Bureau, London | org | one extra word | 6 + 4 |
 | D9 | Libyan People's Bureau | Libyan People's Bureau, Washington | org | one extra word | 6 + 4 |
-| D10 | Libyan People's Bureau, London | Libyan People's Bureau (Ankara) | org | one extra word | 4 + 2 |
-| D11 | Libyan People's Bureau, Washington | Libyan People's Bureau (Ankara) | org | one extra word | 4 + 2 |
-| D12 | Matan as Sarra airfield | Maatan as Sarra | place | one extra word | 3 + 1 |
-| D13 | Matan as Sarra airfield | Matan as Sarra | place | one extra word | 3 + 1 |
+| D10 | Matan as Sarra airfield | Maatan as Sarra | place | one extra word | 3 + 1 |
+| D11 | Matan as Sarra airfield | Matan as Sarra | place | one extra word | 3 + 1 |
 
 ## Intelligence places that look like a place on the map (20)
 

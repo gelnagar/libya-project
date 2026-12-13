@@ -144,7 +144,7 @@ their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
 
 - **Link proposals.** `node scripts/propose-links.mjs` writes `archive/review/link-proposals.{json,md}`: Intelligence
   entries that look like the same thing twice, and Intelligence places that look like a map place. It only proposes. The
-  owner approves by number; approved ones go in `archive/unknown/links-approved.json` (`merge`, `map`, `refused`), then
+  owner approves by naming the two entries (the numbers shift); approved ones go in `archive/unknown/links-approved.json` (`merge`, `map`, `refused`), then
   `node scripts/apply-unknown-links.mjs` writes `public/data/unknown-links.js`, which `public/unknown-merge.js` lays over
   the data when the Intelligence view opens. Never put a proposal in the approved file without the owner's word. Tests:
   `node scripts/test-unknown-links.mjs` (in preflight).
@@ -157,7 +157,9 @@ their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
   their allowed gap are the `EVERY` table in `health.js`: add a job there when it gets a timetable. Tests:
   `node scripts/test-health.mjs`.
 - **Run records.** Any script that fetches through `scripts/lib/fetcher.mjs` leaves `archive/runs/<script>.json` when it
-  ends (counts only; no addresses, no text). Commit them with the run. Tests: `node scripts/test-runlog.mjs`.
+  ends (counts only; no addresses, no text). Collectors that use plain `fetch` get the same with one line,
+  `import './lib/runlog.mjs';` (never in a script that also uses the fetcher's `get`). The collecting workflows commit
+  `archive/runs`; after a run by hand, commit it yourself. Tests: `node scripts/test-runlog.mjs`.
 - **Backup.** `bash scripts/backup-sources.sh "<folder>"` on the owner's computer packs the git-ignored source texts into
   one encrypted file, opens it again to check, and writes `archive/backup.json` (date, count, checksum; commit it). The
   passphrase is the owner's and is never stored in the repository.

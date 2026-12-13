@@ -373,7 +373,7 @@
   function why(ei) {
     var e = D.edges[ei], a = D.nodes[e.s], b = D.nodes[e.t];
     sel = null; hover = null; paint(); edgeEls.forEach(function (x, k) { x.classList.toggle('on', k === ei); });
-    API.conn({ key: 'u:' + a.id + '|' + b.id, kicker: 'Link', ends: [{ name: a.name, pic: picSvg(a, 64), open: function () { select(e.s, true); } }, { name: b.name, pic: picSvg(b, 64), open: function () { select(e.t, true); } }],
+    API.conn({ key: e.k || 'u:' + a.id + '|' + b.id, kicker: 'Link', ends: [{ name: a.name, pic: picSvg(a, 64), open: function () { select(e.s, true); } }, { name: b.name, pic: picSvg(b, 64), open: function () { select(e.t, true); } }],
       level: e.n + ' document' + (e.n === 1 ? '' : 's'), why: e.why, docs: e.docs, same: 'person' });
   }
 

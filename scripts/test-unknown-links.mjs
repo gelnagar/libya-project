@@ -18,6 +18,7 @@ const k = D.nodes[id(pick.keep)], d = D.nodes[id(pick.drop)], sum = k.n + d.n, d
 const deg = (i) => D.edges.filter((e) => e.s === i || e.t === i).length;
 const nb = new Set(); D.edges.forEach((e) => { for (const [a, b] of [[e.s, e.t], [e.t, e.s]]) if (D.nodes[a].id === pick.keep || D.nodes[a].id === pick.drop) nb.add(D.nodes[b].id); }); nb.delete(pick.keep); nb.delete(pick.drop);
 const docs0 = new Set(D.edges.flatMap((e) => e.docs.map((x) => x.id)));
+const keys0 = new Set(D.edges.map((e) => 'u:' + D.nodes[e.s].id + '|' + D.nodes[e.t].id));
 w.ATLAS_UNKNOWN_MERGE(D, { merge: { [pick.drop]: pick.keep, 'no such entry': pick.keep }, map: { [pick.keep]: 'abusalim', 'nothing': 'abusalim' } });
 const K = D.nodes[id(kid)];
 ok('merge: one entry fewer', D.nodes.length === N0 - 1 && id(pick.drop) === -1);
@@ -26,6 +27,7 @@ ok('merge: the folded name is kept as another name', K.aka.includes(dn));
 ok('merge: every connection of either entry is still there, once', deg(id(kid)) === nb.size && [...nb].every((o) => D.edges.some((e) => (e.s === id(kid) && D.nodes[e.t].id === o) || (e.t === id(kid) && D.nodes[e.s].id === o))));
 ok('merge: no connection points at a missing entry or at itself', D.edges.every((e) => D.nodes[e.s] && D.nodes[e.t] && e.s !== e.t));
 ok('merge: no document is lost unless it only joined the two merged entries', [...docs0].filter((x) => !D.edges.some((e) => e.docs.some((y) => y.id === x))).length <= (P.duplicates[0] && P.duplicates[0].alreadyConnected ? 99 : 0));
+ok('merge: every connection still carries the key its written note is stored under', D.edges.every((e) => e.k && keys0.has(e.k)));
 ok('map link: the entry opens the map place', K.map === 'abusalim' || !!k.map);
 ok('a decision naming a missing entry is skipped, and a second run changes nothing', (() => { const s = JSON.stringify(D); w.ATLAS_UNKNOWN_MERGE(D, { merge: { [kid]: D.nodes[0].id } }); return JSON.stringify(D) === s; })());
 console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

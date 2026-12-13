@@ -44,7 +44,8 @@
     else if (!d.records.length) out.push(row('unknown', 'Collections run by hand', 'No run recorded yet. The next time a collector runs it leaves a record here.'));
     else d.records.forEach(function (x) {
       var r = x.last || {}, added = Object.keys(r.stores || {}).reduce(function (a, k) { return a + (r.stores[k].added || 0); }, 0), w = r.at ? ago(Date.parse(r.at), now) : 'at an unknown time';
-      var text = 'Last ran ' + w + ': ' + (r.requests || 0) + ' requests, ' + added + ' new documents' + (r.failed ? ', ' + r.failed + ' failed' : '') + '.';
+      var counted = Object.keys(r.stores || {}).some(function (k) { return r.stores[k].added != null; });
+      var text = 'Last ran ' + w + ': ' + (r.requests || 0) + ' requests' + (counted ? ', ' + added + ' new documents' : '') + (r.failed ? ', ' + r.failed + ' failed' : '') + '.';
       out.push(row(r.exit ? 'bad' : r.failed ? 'warn' : 'ok', 'Collector: ' + (r.script || '?'), r.exit ? 'Stopped with an error. ' + text : text));
     });
     // 4. backup of the source texts

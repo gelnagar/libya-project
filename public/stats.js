@@ -109,6 +109,7 @@
   function render(j) {
     last = j;
     $('dash-msg').textContent = j.error || '';
+    if (window.ATLAS_HEALTH) window.ATLAS_HEALTH.show(j, $('health'), $('health-sum')).catch(function () { $('health-sum').textContent = 'Could not check just now.'; });
     var tot = j.totals || {}, cost = j.cost || {}, label = days === 1 ? 'today' : 'last ' + days + ' days';
     var opens = (j.opensDaily || []).reduce(function (a, r) { return a + r.n; }, 0);
     var t = $('tiles'); t.innerHTML = '';

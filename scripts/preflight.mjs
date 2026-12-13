@@ -66,6 +66,9 @@ const al = run(['scripts/apply-unknown-links.mjs', '--check']); say(al.ok ? 'PAS
 const tl = run(['scripts/test-unknown-links.mjs']), tlm = tl.out.match(/(\d+) passed, (\d+) failed/);
 say(tl.ok && tlm ? 'PASS' : 'FAIL', `Intelligence links: ${tlm ? tlm[1] + ' passed, ' + tlm[2] + ' failed' : 'did not run'} (proposals are never applied without approval)`, tl.ok ? '' : tl.out.split('\n').filter((l) => l.startsWith('FAIL')).join('; '));
 
+for (const [f, what] of [['scripts/test-health.mjs', 'owner health card'], ['scripts/test-runlog.mjs', 'collector run records']]) { const t = run([f]), m = t.out.match(/(\d+) passed, (\d+) failed/);
+  say(t.ok && m ? 'PASS' : 'FAIL', `${what}: ${m ? m[1] + ' passed, ' + m[2] + ' failed' : 'did not run'}`, t.ok ? '' : t.out.split('\n').filter((l) => l.startsWith('FAIL')).join('; ')); }
+
 const tw = run(['scripts/test-sw.mjs']), twm = tw.out.match(/(\d+) passed, (\d+) failed/);
 say(twm && twm[2] === '0' && tw.ok ? 'PASS' : 'FAIL', `offline worker: ${twm ? twm[1] + ' passed, ' + twm[2] + ' failed' : 'did not run'} (simulated; a real browser still needs a hand check)`);
 

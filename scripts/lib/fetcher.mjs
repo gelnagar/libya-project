@@ -67,12 +67,31 @@ export function record({ id, src, title, date = '', url, text, rights, extra = {
   text = String(text || '').replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{4,}/g, '\n\n\n').trim();
   return { id, src, title: String(title || '').replace(/\s+/g, ' ').trim(), date, url, fetched: new Date().toISOString(), sha256: checksum(text), chars: text.length, rights, ...extra, text };
 }
+/* Run record: every script that fetched something through this file leaves archive/runs/<script>.json when it ends: when it
+   ran, how many requests it made, how many failed, and how many documents each store held before and after. No addresses and
+   no text. The owner's health card (public/stats.html) reads these. Set ATLAS_NO_RUNLOG=1 to switch it off. */
+const run = { started: Date.now(), stores: {} };
+export function runRecord(script = process.argv[1] || 'unknown', now = Date.now()) {
+  const name = String(script).replace(/^.*[\\/]/, '').replace(/\.[a-z]+$/, '').replace(/[^A-Za-z0-9_-]/g, '') || 'unknown';
+  const stores = Object.fromEntries(Object.entries(run.stores).map(([f, v]) => [f.replace(/^.*[\\/]archive[\\/]/, 'archive/'), { before: v.before ?? null, after: v.after ?? v.before ?? null, added: v.after != null && v.before != null ? v.after - v.before : null }]));
+  return { script: name, at: new Date(now).toISOString(), seconds: Math.round((now - run.started) / 1000), ...stats, stores };
+}
+export function writeRun(dir = process.env.ATLAS_RUNS_DIR || 'archive/runs', rec = runRecord()) {
+  fs.mkdirSync(dir, { recursive: true }); const file = `${dir}/${rec.script}.json`;
+  let hist = []; try { hist = JSON.parse(fs.readFileSync(file, 'utf8')).history || []; } catch {}
+  fs.writeFileSync(file, JSON.stringify({ last: rec, history: [rec, ...hist].slice(0, 20) }, null, 1) + '\n'); return file;
+}
+process.on('exit', (code) => { if (stats.requests > 0 && !process.env.ATLAS_NO_RUNLOG) { try { writeRun(undefined, { ...runRecord(), exit: code }); } catch {} } });
+
 export function loadDocs(file) {
+  (run.stores[file] ||= {}).before ??= 0;
   const m = new Map(); if (!fs.existsSync(file)) return m;
   for (const l of zlib.gunzipSync(fs.readFileSync(file)).toString().split('\n')) { if (!l) continue; try { const d = JSON.parse(l); m.set(d.id, d); } catch {} }
+  run.stores[file].before = m.size;
   return m;
 }
 export function saveDocs(file, map) {
+  (run.stores[file] ||= {}).after = map.size;
   fs.mkdirSync(file.replace(/[\\/][^\\/]+$/, ''), { recursive: true });
   fs.writeFileSync(file, zlib.gzipSync([...map.values()].map((d) => JSON.stringify(d)).join('\n') + '\n'));
 }

@@ -458,6 +458,7 @@
       root.hidden = false; root.classList.remove('intro'); void root.offsetWidth; root.classList.add('intro');
       document.body.classList.add('unknown-on');
       API.markBase('unknown'); API.closeDrawer();
+      if (API.closeSheet) API.closeSheet();   // a place left open on the map would sit over this view with nothing to do with it
       fit(false, true);
     });
   }

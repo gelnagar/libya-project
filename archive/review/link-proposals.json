@@ -216,18 +216,6 @@
    "choices": 1
   },
   {
-   "id": "az-zintan > c-c3fb0df7cf66",
-   "node": "az-zintan",
-   "name": "Az-Zintan",
-   "mentions": 1,
-   "map": "c-c3fb0df7cf66",
-   "set": "site",
-   "mapName": "Az-Zintan",
-   "region": "tripolitania",
-   "how": "same words",
-   "choices": 1
-  },
-  {
    "id": "bin ghashir > wp-bin-ghashir-scud-facility",
    "node": "bin ghashir",
    "name": "Bin Ghashir",
@@ -321,18 +309,6 @@
    "mapName": "Tubruq port (Tobruk)",
    "region": "cyrenaica",
    "how": "same words",
-   "choices": 1
-  },
-  {
-   "id": "kufra > c-3a7820216de9",
-   "node": "kufra",
-   "name": "Kufra Oasis",
-   "mentions": 8,
-   "map": "c-3a7820216de9",
-   "set": "site",
-   "mapName": "al-Kufrah oasis",
-   "region": "fezzan",
-   "how": "one spelling apart",
    "choices": 1
   },
   {

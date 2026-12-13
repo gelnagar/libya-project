@@ -45,7 +45,11 @@ for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
   dup.push({ id, keep: keep.id, drop: drop.id, names: [keep.name, drop.name], kind: CLASS[a.kind], how, mentions: [keep.n, drop.n], alreadyConnected: linked(i, j) });
 }
 // 2. an Intelligence place that is on the map
-const onMap = names.filter((n) => n.from === 'map' && /^(site|area):/.test(n.id));
+// only places "Open on map" can open: not the entries with no known site (those are shown in the Intelligence view itself)
+const pw = {}; const pc = vm.createContext({ window: pw });
+for (const f of ['public/data/sites.js', 'public/data/areas.js', ...fs.readdirSync('public/data/regions').filter((f) => /\.js$/.test(f) && !f.startsWith('_')).sort().map((f) => 'public/data/regions/' + f)]) vm.runInContext(fs.readFileSync(f, 'utf8'), pc);
+const offMap = new Set((pw.ATLAS_OFFMAP || []).map((x) => x.id)), openable = new Set([...(pw.ATLAS_SITES || []), ...(pw.ATLAS_AREAS || [])].map((x) => x.id).filter((id) => !offMap.has(id)));
+const onMap = names.filter((n) => n.from === 'map' && /^(site|area):/.test(n.id) && openable.has(n.id.split(':')[1]));
 const link = [];
 N.forEach((n) => {
   if (CLASS[n.kind] !== 'place' || n.map) return;

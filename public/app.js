@@ -3877,6 +3877,7 @@
     recordExists: function (id) { return loadRecords().then(function () { return !!REC_BY_ID[id]; }); },
     openRecordById: function (id) { loadRecords().then(function () { if (REC_BY_ID[id]) openRecord(REC_BY_ID[id]); }); },
     closeDrawer: function () { closePanel('drawer'); },
+    closeSheet: function () { closePanel('sheet'); },
     openPerson: function (name) { var pp = (window.ATLAS_PEOPLE || []).filter(function (x) { return x.name === name; })[0]; if (pp) openPerson(pp); },
     startStory: startStory, showYear: showYear, openDoor: openDoor, openGate: openGate,
     profIcons: function () { return [['Government site', PROF_SVG, '#6f5f45'], ['Prison (researched)', PRISON_SVG, '#6f5f45'], ['Other researched place', MISC_SVG, MISC_C, true]]; },

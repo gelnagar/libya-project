@@ -1922,7 +1922,7 @@
   }
 
   /* ---------- search terminal ---------- */
-  var TERM_KINDS = [['all', 'All'], ['place', 'Places'], ['area', 'Areas'], ['people', 'People'], ['doc', 'Documents'], ['event', 'Events'], ['overview', 'What the archive covers']];
+  var TERM_KINDS = [['all', 'All'], ['place', 'Places'], ['area', 'Areas'], ['people', 'People'], ['doc', 'Documents'], ['event', 'Events'], ['source', 'Sources'], ['overview', 'What the archive covers']];
   var TERM_SRCS = [['all', 'All sources'], ['us', 'US diplomatic papers'], ['radio', 'Libyan radio & press (translated)'], ['cia', 'CIA files'], ['decl', 'Presidential & declassified files'], ['rights', 'Human rights & UN'], ['law', 'Libyan laws'], ['ref', 'Reference & encyclopedias']];
   var termSrc = 'all';
   function srcGroup(r) {
@@ -1936,6 +1936,42 @@
     return 'rights';
   }
   var termKind = 'all';
+  /* Sources tab: every cited source and what on the map relies on it (data/sources.js, built from the claim model; loaded on first use) */
+  var SOURCES = null, sourcesWaiting = null, termSource = null;
+  function loadSources() {
+    if (SOURCES) return Promise.resolve(SOURCES);
+    if (sourcesWaiting) return sourcesWaiting;
+    sourcesWaiting = new Promise(function (ok) {
+      var sc = document.createElement('script'); sc.src = 'data/sources.js';
+      sc.onload = function () { SOURCES = window.ATLAS_SOURCES || []; ok(SOURCES); };
+      sc.onerror = function () { sourcesWaiting = null; ok([]); };
+      document.head.appendChild(sc);
+    });
+    return sourcesWaiting;
+  }
+  var SRC_KIND = { s: 'Place', a: 'Area', c: 'Connection', u: 'No known site' };
+  function sourceResults(q) {
+    var words = fold(q).split(' ').filter(function (w) { return w.length > 1; }), out = [];
+    if (termSource) {
+      termSource.p.forEach(function (e) {
+        var site = e[0] !== 'a' && BY_ID[e[1]], area = e[0] === 'a' && AREA_BY_ID[e[1]];
+        out.push({ k: site ? 'place' : area ? 'area' : 'doc', tag: SRC_KIND[e[0]], d: '', t: e[2], sub: site ? site.relevance || '' : area ? area.summary || '' : 'Search for this entry',
+          go: site ? function () { closeTerm(); focusSite(site); } : area ? function () { closeTerm(); openArea(area); map.flyTo([area.lat, area.lon], area.kind === 'town' ? 13 : 15, { duration: 0.8 }); }
+            : function () { termSource = null; setTermKind('all'); $('term-q').value = e[2].split(' ↔ ')[0]; runTerm(); } });
+      });
+      return out;
+    }
+    (SOURCES || []).forEach(function (x) {
+      var names = x.p.map(function (e) { return e[2]; });
+      if (words.length) { var t = fold(x.t + ' ' + x.o + ' ' + names.join(' ')); if (!words.every(function (w) { return t.indexOf(w) >= 0; })) return; }
+      var tt = fold(x.t + ' ' + x.o), sc = 0; words.forEach(function (w) { if (tt.indexOf(w) >= 0) sc += 3; });
+      out.push({ k: 'doc', tag: 'Source', sc: sc, n: x.p.length, d: x.o, t: x.t, sub: 'Supports ' + x.p.length + (x.p.length === 1 ? ' entry: ' : ' entries: ') + names.slice(0, 4).join(' · ') + (names.length > 4 ? ' …' : '') + (x.q ? ' · ' + x.q + ' quoted' : ''),
+        go: function () { termSource = x; runTerm(); } });
+    });
+    out.sort(function (a, b) { return b.sc - a.sc || b.n - a.n || a.t.localeCompare(b.t); });
+    return out;
+  }
+  function setTermKind(k) { termKind = k; document.querySelectorAll('#term-kinds button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === termKind ? 'true' : 'false'); }); $('term-src').hidden = termKind !== 'doc'; }
   function openTerm(q) {
     $('term').hidden = false;
     if (q != null) $('term-q').value = q;
@@ -1994,6 +2030,20 @@
   function runTerm() {
     var q = $('term-q').value.trim(), list = $('term-list');
     if (termKind === 'overview') { archiveOverview(list); return; }
+    if (termKind === 'source') {
+      if (!SOURCES) { list.innerHTML = ''; $('term-meta').textContent = 'Loading the sources…'; loadSources().then(function (S) { if (termKind !== 'source') return; if (S.length) runTerm(); else $('term-meta').textContent = 'The list of sources could not be loaded. Check the connection and try again.'; }); return; }
+      var sr = sourceResults(q); list.innerHTML = '';
+      if (termSource) {
+        $('term-meta').textContent = sr.length + (sr.length === 1 ? ' entry relies' : ' entries rely') + ' on this source.';
+        var links = [h('button', { class: 'btn', text: '← All sources', onclick: function () { termSource = null; runTerm(); } })];
+        if (termSource.u) links.push(h('a', { class: 'btn', href: termSource.u, target: '_blank', rel: 'noopener noreferrer', text: 'Open the source' }));
+        if (termSource.w) links.push(h('a', { class: 'btn', href: termSource.w, target: '_blank', rel: 'noopener noreferrer', text: 'Saved copy' }));
+        list.appendChild(h('div', { class: 'term-source' }, [h('b', { text: termSource.t }), h('div', { class: 'row-btns' }, links)]));
+      } else $('term-meta').textContent = q ? sr.length + ' sources found for “' + q + '”' : SOURCES.length.toLocaleString() + ' cited sources, the most used first. Type a publisher, a title or a place.';
+      sr.slice(0, 200).forEach(function (x) { list.appendChild(h('button', { class: 'trow k-' + x.k, onclick: x.go }, [h('span', { class: 'tk', text: x.tag }), h('span', { class: 'td', text: x.d || '' }), h('span', { class: 'tt' }, [h('b', { text: x.t }), h('small', { text: x.sub })])])); });
+      if (sr.length > 200) list.appendChild(h('p', { class: 'd-text muted', text: 'Showing the first 200 of ' + sr.length + '. Type a word to narrow it down.' }));
+      return;
+    }
     var res = termResults(q);
     list.innerHTML = '';
     $('term-meta').textContent = (RECORDS ? '' : 'Loading the archive… ') + (q ? res.length + ' found for “' + q + '”' + (termLoose && res.length ? ' (no exact match, so showing names with the same consonants)' : '') : 'Gaddafi years (1969–2011) first. Type a name, place or year to search ' + (RECORDS ? RECORDS.length.toLocaleString() + ' documents' : 'everything') + '.');
@@ -2004,14 +2054,14 @@
   }
   TERM_KINDS.forEach(function (k) {
     $('term-kinds').appendChild(h('button', { 'aria-pressed': k[0] === termKind ? 'true' : 'false', 'data-k': k[0], text: k[1], onclick: function () {
-      termKind = k[0]; document.querySelectorAll('#term-kinds button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === termKind ? 'true' : 'false'); }); $('term-src').hidden = termKind !== 'doc'; runTerm(); } }));
+      termSource = null; setTermKind(k[0]); runTerm(); } }));
   });
   TERM_SRCS.forEach(function (k) {
     $('term-src').appendChild(h('button', { 'aria-pressed': k[0] === termSrc ? 'true' : 'false', 'data-k': k[0], text: k[1], onclick: function () {
       termSrc = k[0]; document.querySelectorAll('#term-src button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === termSrc ? 'true' : 'false'); }); runTerm(); } }));
   });
   var termTimer;
-  $('term-q').addEventListener('input', function () { clearTimeout(termTimer); termTimer = setTimeout(runTerm, 120); });
+  $('term-q').addEventListener('input', function () { termSource = null; clearTimeout(termTimer); termTimer = setTimeout(runTerm, 120); });
   $('term-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var f = $('term-list').querySelector('button'); if (f) f.click(); } });
   $('term-close').onclick = closeTerm;
   $('term').addEventListener('click', function (e) { if (e.target.id === 'term') closeTerm(); });

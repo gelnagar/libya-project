@@ -611,6 +611,8 @@ html[data-theme] .no-qr { display: block; font-size: 11px; color: var(--text-mut
    rows were squeezed to their 24px minimum and their text ran over the next row. */
 html[data-theme] .term-list > * { flex: none; }
 html[data-theme] .trow { align-items: start; }
+/* phones: the date column is hidden (index.html), so the name takes the rest of the row instead of the date's narrow column */
+@media (max-width: 600px) { html[data-theme] .trow { grid-template-columns: 64px 1fr; } }
 html[data-theme] .trow .tt { min-width: 0; overflow-wrap: anywhere; }
 
 #places [hidden] { display: none !important; }

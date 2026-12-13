@@ -1963,6 +1963,27 @@
     return sourcesWaiting;
   }
   var SRC_KIND = { s: 'Place', a: 'Area', c: 'Connection', u: 'No known site' };
+  /* What each entry takes from the open source, read from the claim database through the Worker ({ claims: { source } }):
+     the grade given to the source for that entry and the words quoted from it. If the database is not loaded, the Worker
+     cannot be reached, or the page is offline, the list simply stays as the file gave it. */
+  var sourceClaims = {};   // source id -> { uid: [claims] } once answered, or false when there is no answer to use
+  function loadSourceClaims(x) {
+    if (!x.i || !CFG.aiEndpoint || sourceClaims[x.i] !== undefined) return;
+    sourceClaims[x.i] = null;
+    relay(store.get('code', ''), { claims: { source: x.i } }).then(function (j) {
+      if (!j || !j.ready || !Array.isArray(j.claims)) { sourceClaims[x.i] = false; return; }
+      var by = {}; j.claims.forEach(function (c) { (by[c.subject] = by[c.subject] || []).push(c); }); sourceClaims[x.i] = by;
+      if (termKind === 'source' && termSource === x) runTerm();
+    }).catch(function () { sourceClaims[x.i] = false; });
+  }
+  function claimLine(list) {
+    if (!list || !list.length) return '';
+    var c = list.filter(function (k) { return k.passage; })[0] || list.filter(function (k) { return k.statement; })[0] || list[0], out = [];
+    if (c.reliability && c.credibility != null) out.push('Graded ' + c.reliability + c.credibility);
+    if (c.passage) out.push('“' + String(c.passage).replace(/\s+/g, ' ').slice(0, 220) + (c.passage.length > 220 ? '…' : '') + '”');
+    else if (c.statement) out.push(String(c.statement).slice(0, 220));
+    return out.join(' · ');
+  }
   function sourceResults(q) {
     var words = fold(q).split(' ').filter(function (w) { return w.length > 1; }), out = [];
     if (termSource) {
@@ -1973,8 +1994,10 @@
         var openIt = site ? function () { closeTerm(); focusSite(site); } : area ? function () { closeTerm(); openArea(area); map.flyTo([area.lat, area.lon], area.kind === 'town' ? 13 : 15, { duration: 0.8 }); } : null;
         out.push({ k: e[0] === 'a' ? 'area' : e[0] === 's' ? 'place' : 'doc', tag: SRC_KIND[e[0]], d: '', t: e[2],
           sub: conn ? (openIt ? 'Opens the first place; the connection is listed there.' : 'A connection between entries that are not on the map.') : site ? site.relevance || '' : area ? area.summary || '' : e[0] === 'u' ? 'Not on the map: its sources name no site.' : 'Not on the map: shown in the Intelligence view.',
-          go: openIt });
+          go: openIt, uid: e[3] });
       });
+      var got = termSource.i && sourceClaims[termSource.i];
+      if (got) out.forEach(function (r) { var line = claimLine(got[r.uid]); if (line) r.sub = line + (r.go ? '' : ' · ' + r.sub); });
       return out;
     }
     (SOURCES || []).forEach(function (x) {
@@ -2050,7 +2073,8 @@
       if (!SOURCES) { list.innerHTML = ''; $('term-meta').textContent = 'Loading the sources…'; loadSources().then(function (S) { if (termKind !== 'source') return; if (S.length) runTerm(); else $('term-meta').textContent = 'The list of sources could not be loaded. Check the connection and try again.'; }); return; }
       var sr = sourceResults(q); list.innerHTML = '';
       if (termSource) {
-        $('term-meta').textContent = sr.length + (sr.length === 1 ? ' entry relies' : ' entries rely') + ' on this source.';
+        loadSourceClaims(termSource);
+        $('term-meta').textContent = sr.length + (sr.length === 1 ? ' entry relies' : ' entries rely') + ' on this source.' + (sourceClaims[termSource.i] ? ' Grades and quoted words are from the claim database.' : '');
         var links = [h('button', { class: 'btn', text: '← All sources', onclick: function () { termSource = null; runTerm(); } })];
         if (termSource.u) links.push(h('a', { class: 'btn', href: termSource.u, target: '_blank', rel: 'noopener noreferrer', text: 'Open the source' }));
         if (termSource.w) links.push(h('a', { class: 'btn', href: termSource.w, target: '_blank', rel: 'noopener noreferrer', text: 'Saved copy' }));

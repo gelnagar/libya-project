@@ -57,6 +57,14 @@
     if (d.emailSetUp === false) out.push(row('bad', 'Emails (sign-in codes and alerts)', 'Not set up: no email can be sent until the email key is added in Cloudflare.'));
     else if (!d.email) out.push(row('unknown', 'Emails (sign-in codes and alerts)', d.emailSetUp ? 'Set up, but no email has been sent yet, so it is not known whether sending works.' : 'Not known.'));
     else out.push(row(d.email.ok ? 'ok' : 'bad', 'Emails (sign-in codes and alerts)', 'The last email (' + ago(d.email.ts, now) + ') ' + (d.email.ok ? 'was sent.' : 'failed: ' + (d.email.info || 'no reason given') + '.')));
+    // 6. the claim database behind the Sources search
+    var m = d.model;
+    if (!m || !m.expected) out.push(row('unknown', 'Claim database', 'Not known: the site\u2019s model file or the database could not be read.'));
+    else if (!m.loaded) out.push(Object.assign(row('warn', 'Claim database', 'Not loaded yet. The Sources search works from its file meanwhile, without grades and quoted words.'), { action: 'model' }));
+    else if (m.loaded.v !== m.expected.v) out.push(Object.assign(row('warn', 'Claim database', 'Holds an older version than the site (loaded ' + ago(m.loaded.at, now) + '). Load it again to bring it up to date.'), { action: 'model' }));
+    else { var lc = m.loaded.counts || {}, ec = m.expected.counts || {}, full = lc.subjects === ec.subjects && lc.sources === ec.sources && lc.claims === ec.claims;
+      out.push(full ? row('ok', 'Claim database', 'Up to date: ' + (lc.claims || 0).toLocaleString() + ' claims, ' + (lc.sources || 0).toLocaleString() + ' sources, ' + (lc.subjects || 0).toLocaleString() + ' entries, loaded ' + ago(m.loaded.at, now) + '.')
+        : Object.assign(row('bad', 'Claim database', 'The row counts do not match the site\u2019s file. Load it again.'), { action: 'model' })); }
     return out;
   }
   function summary(list) {
@@ -72,9 +80,10 @@
       safe(getJson(API + '/commits/main').then(function (c) { return getJson(API + '/commits/' + c.sha + '/check-runs').then(function (x) { return { at: c.commit && c.commit.committer && c.commit.committer.date, runs: x.check_runs || [] }; }); })),
       safe(getJson(API + '/contents/archive/runs?ref=main').then(function (x) { if (x.__missing) return []; return Promise.all(x.filter(function (f) { return /\.json$/.test(f.name); }).slice(0, 20).map(function (f) { return getJson(RAW + 'archive/runs/' + f.name); })); })),
       safe(getJson(RAW + 'archive/backup.json').then(function (x) { return x.__missing ? null : x; }))
-    ]).then(function (r) { return { runs: r[0], checks: r[1], records: r[2] === undefined ? null : r[2], backup: r[3], email: j && j.lastEmail, emailSetUp: j && j.email ? !!j.email.configured : undefined }; });
+    ]).then(function (r) { return { runs: r[0], checks: r[1], records: r[2] === undefined ? null : r[2], backup: r[3], email: j && j.lastEmail, emailSetUp: j && j.email ? !!j.email.configured : undefined, model: j && j.model }; });
   }
   var LABEL = { ok: 'Fine', warn: 'Look', bad: 'Broken', unknown: 'Not known' };
+  var actions = {};   // name -> function (button), set by the page (stats.js)
   function draw(box, head, list) {
     box.innerHTML = ''; head.textContent = summary(list);
     var order = { bad: 0, warn: 1, unknown: 2, ok: 3 };
@@ -84,15 +93,16 @@
       var b = document.createElement('b'); b.textContent = r.what;
       var p = document.createElement('span'); p.className = 'h-detail'; p.textContent = r.detail;
       li.appendChild(tag); li.appendChild(b); li.appendChild(p);
+      if (r.action && actions[r.action]) { var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = 'Load it now'; bt.onclick = function () { actions[r.action](bt, p); }; li.appendChild(bt); }
       if (r.link) { var a = document.createElement('a'); a.href = r.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Details'; li.appendChild(a); }
       box.appendChild(li);
     });
   }
   var cache = null, cacheAt = 0;
   function show(j, box, head) {
-    if (cache && Date.now() - cacheAt < 5 * 60000) { cache.email = j && j.lastEmail; draw(box, head, rows(cache, Date.now())); return Promise.resolve(); }
+    if (cache && Date.now() - cacheAt < 5 * 60000) { cache.email = j && j.lastEmail; cache.model = j && j.model; draw(box, head, rows(cache, Date.now())); return Promise.resolve(); }
     head.textContent = 'Checking…';
     return gather(j).then(function (d) { cache = d; cacheAt = Date.now(); draw(box, head, rows(d, Date.now())); });
   }
-  window.ATLAS_HEALTH = { rows: rows, summary: summary, show: show };
+  window.ATLAS_HEALTH = { rows: rows, summary: summary, show: show, actions: actions };
 })();

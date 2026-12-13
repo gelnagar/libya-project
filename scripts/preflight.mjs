@@ -80,6 +80,7 @@ say(!em ? 'FAIL' : +em[3] ? 'NOTE' : 'PASS', em ? `evidence rule 8: ${em[1]} doc
 
 // 5. data and model
 const p = run(['scripts/check-panels.mjs']); say(p.ok ? 'PASS' : 'FAIL', 'panels: footnotes are in each pin\'s source list, timelines in date order', p.ok ? '' : p.out.split('\n').slice(0, 3).join(' | '));
+const mf = run(['scripts/build-model-file.mjs', '--check']); say(mf.ok ? 'PASS' : 'FAIL', 'public/data/model.json (what the Worker loads into its database) matches the claim model', mf.ok ? '' : 'run: node scripts/build-model-file.mjs');
 const si = run(['scripts/build-sources-index.mjs', '--check']); say(si.ok ? 'PASS' : 'FAIL', 'public/data/sources.js (the Sources search) matches the claim model', si.ok ? '' : 'run: node scripts/build-sources-index.mjs');
 const bc = run(['scripts/build-claims.mjs', '--check']), diff = (bc.out.match(/(\d+) differ/) || [])[1];
 say(bc.ok && diff === '0' ? 'PASS' : 'FAIL', `claim model: public/data rebuilt from the model with ${diff == null ? '?' : diff} difference(s)`);

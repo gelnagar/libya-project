@@ -228,3 +228,12 @@ Built on the working branch from the team plan the owner asked for; spend: $0 (c
 - Old-map pictures can be served from a file store (`tileBase`), off by default.
 - Nine one-off probe jobs removed from `.github/workflows` (their scripts and results stay).
 - Waiting for the owner: say which link proposals to approve; run the backup script on the computer that holds the texts; decide on a file store for the map pictures.
+
+## 13 Dec 2026 (later): claim model in the database; link proposals checked against their documents
+
+- The Worker now holds the claim model in its database, loaded by the owner from the health card ("Load it now"), read by
+  the Sources search for grades and quoted words. Tested against SQLite and the real Worker code in a browser; the first
+  load on Cloudflare happens after the push.
+- All link proposals were checked against the documents behind them. 3 merges and 11 map links hold up and were tried
+  together in a browser (every "Open on map" opens the right place). None is applied until the owner says so.
+- Reopening the Intelligence view no longer leaves a map place's panel lying over it.

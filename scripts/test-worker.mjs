@@ -300,4 +300,57 @@ ok('undoing a decision removes its time', (await rv({ id: 'c1', verdict: 'clear'
   ok('robots: any other address of the Worker stays closed to every crawler', other === 'User-agent: *\nDisallow: /\n');
 }
 
+/* the claim model in the database: loaded by the owner in parts, read by anyone, never half-visible */
+{
+  const real = JSON.parse(fs.readFileSync('public/data/model.json', 'utf8')); let file = real;
+  const menv = { ...env, DAILY_AI_LIMIT_USD: '1000', ASSETS: { fetch: async (r) => (new URL(r.url).pathname === '/data/model.json' && file ? new Response(JSON.stringify(file)) : new Response('no', { status: 404 })) } };
+  const call = async (body, headers = {}, ip = '10.20.0.1') => { const r = await W.fetch(new Request(U + '/api', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: U, 'CF-Connecting-IP': ip, ...headers }, body: JSON.stringify(body) }), menv, ctx); const j = await r.json().catch(() => ({})); while (pending.length) await pending.shift(); return { s: r.status, j }; };
+  const count = (t, v) => sql.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE v = ?`).get(v).n, total = (t) => sql.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n;
+  const src = real.claims.find((c) => c[3])[3], subj = real.claims[0][1];
+  const loadAll = async (skip = -1) => { let part = 0, v, r, calls = 0; do { if (part === skip) part++; r = await call({ owner: true, model: { op: 'load', part, v } }, own); if (r.s !== 200) return r; v = r.j.v; part = r.j.part; calls++; } while (!r.j.done && calls < 100); return r; };
+
+  ok('model: before any load a lookup says it is not ready', (await call({ claims: { source: src } })).j.ready === false && (await call({ claims: { status: true } })).j.ready === false);
+  const visitor = await call({ model: { op: 'load', part: 0 } }), family = await call({ model: { op: 'load', part: 0 } }, fam), wrong = await call({ owner: true, model: { op: 'load', part: 0 } }, { 'X-Owner-Code': 'nope' }, '10.20.0.9');
+  ok('model: a visitor, a family member and a wrong owner password cannot load it', visitor.s === 403 && !family.j.part && wrong.s === 401 && total('m_claim') === 0, [visitor.s, family.s, wrong.s, total('m_claim')].join(' '));
+  const one = await call({ owner: true, model: { op: 'load', part: 0 } }, own);
+  ok('model: the owner loads one part per call', one.s === 200 && one.j.part === 1 && one.j.parts === Math.ceil((real.subjects.length + real.sources.length + real.claims.length) / 250) && one.j.done === false && count('m_subject', real.v) === 250);
+  ok('model: a load in progress is not shown to readers', (await call({ claims: { subject: subj } })).j.ready === false);
+  const bad = await loadAll(3);
+  ok('model: a load with a part missing is refused and nothing is switched', bad.s === 400 && /incomplete/.test(bad.j.error) && (await call({ claims: { status: true } })).j.ready === false, JSON.stringify(bad.j).slice(0, 200));
+  const done = await loadAll();
+  ok('model: a full load ends with every row counted', done.s === 200 && done.j.done === true && count('m_subject', real.v) === real.subjects.length && count('m_source', real.v) === real.sources.length && count('m_claim', real.v) === real.claims.length, JSON.stringify(done.j).slice(0, 200));
+  const st = (await call({ claims: { status: true } })).j, ost = (await call({ owner: true, model: { op: 'status' } }, own)).j;
+  ok('model: status names the version and the counts', st.ready === true && st.v === real.v && st.counts.claims === real.claims.length && ost.loaded.v === real.v);
+  const bySrc = (await call({ claims: { source: src } })).j, want = real.claims.filter((c) => c[3] === src);
+  ok('model: the claims resting on a source come back with the entry each is about', bySrc.ready && bySrc.claims.length === want.length && bySrc.claims.every((c) => c.name && c.subject && c.source === src), bySrc.claims && bySrc.claims.length + ' of ' + want.length);
+  const bySub = (await call({ claims: { subject: subj } })).j, wantS = real.claims.filter((c) => c[1] === subj);
+  ok('model: the claims about an entry come back with their sources', bySub.claims.length === wantS.length && bySub.claims.filter((c) => c.source).every((c) => c.title != null));
+  const withP = real.claims.find((c) => c[8]); const gotP = (await call({ claims: { subject: withP[1] } })).j.claims.find((c) => c.id === withP[0]);
+  ok('model: a quoted passage with quotes and line breaks survives the load exactly', gotP && gotP.passage === withP[8] && real.claims.some((c) => c[8] && /["'\n]/.test(c[8])));
+  const inj = await call({ claims: { source: "x' OR '1'='1" } });
+  ok('model: a made-up or hostile source name finds nothing and breaks nothing', inj.s === 200 && inj.j.claims.length === 0 && total('m_claim') === real.claims.length && (await call({ claims: {} })).s === 400);
+  ok('model: loading the same version again changes nothing', (await loadAll()).j.done === true && total('m_claim') === real.claims.length && total('m_subject') === real.subjects.length);
+  // a new version of the file
+  const v2 = { ...real, v: 'a'.repeat(16), claims: real.claims.slice(0, 500) }; file = v2;
+  await call({ owner: true, model: { op: 'load', part: 0 } }, own);
+  ok('model: while a new version loads, readers keep the old one', (await call({ claims: { status: true } })).j.v === real.v && (await call({ claims: { source: src } })).j.claims.length === want.length);
+  file = real; const changed = await call({ owner: true, model: { op: 'load', part: 1, v: v2.v } }, own); file = v2;
+  ok('model: if the file changes mid-load the owner is told to start again', changed.s === 400 && /Start again/.test(changed.j.error));
+  const d2 = await loadAll();
+  ok('model: when the new version is complete readers switch and the old rows are removed', d2.j.done && (await call({ claims: { status: true } })).j.v === v2.v && count('m_claim', real.v) === 0 && total('m_claim') === 500 && total('m_subject') === real.subjects.length);
+  file = { v: 'zz', subjects: [] }; const broken = await call({ owner: true, model: { op: 'load', part: 0 } }, own); file = null; const missing = await call({ owner: true, model: { op: 'load', part: 0 } }, own);
+  ok('model: a damaged or missing file is refused and the version in use stays', broken.s === 400 && missing.s === 400 && (await call({ claims: { status: true } })).j.v === v2.v);
+  file = real; await loadAll();
+  let last; for (let i = 0; i < 45; i++) last = await call({ claims: { status: true } }, {}, '10.20.5.5');
+  ok('model: lookups are limited per address', last.s === 429 && (await call({ claims: { status: true } }, {}, '10.20.5.6')).s === 200);
+  const before = aiCalls; await call({ claims: { source: src } }, fam, '10.20.0.3');
+  ok('model: a lookup never reaches the paid AI', aiCalls === before);
+  // through the relay (the public address has no database of its own)
+  const K = 'k'.repeat(40), OLD = 'https://old-worker.test', NEWU = 'https://tripoli.example', prevFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => (String(u).startsWith(OLD) ? W.fetch(new Request(String(u), o), { ...menv, RELAY_KEY: K }, ctx) : prevFetch(u, o));
+  const rr = await W.fetch(new Request(NEWU + '/api', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: NEWU, 'CF-Connecting-IP': '10.20.7.7' }, body: JSON.stringify({ claims: { source: src } }) }), { RELAY_TO: OLD, RELAY_KEY: K, ASSETS: { fetch: async () => new Response('site file') } }, ctx);
+  const rj = await rr.json().catch(() => ({})); while (pending.length) await pending.shift(); globalThis.fetch = prevFetch;
+  ok('model: a lookup from the public address is answered through the relay', rr.status === 200 && rj.ready === true && rj.claims.length === want.length, rr.status + ' ' + JSON.stringify(rj).slice(0, 120));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

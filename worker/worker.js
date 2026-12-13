@@ -207,7 +207,14 @@ const STATS_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS fails_who ON fails(who, at)`,
   // correction and removal requests from anyone (public/corrections.html); "who" is a keyed hash, only for the daily limit
   `CREATE TABLE IF NOT EXISTS corrections (id TEXT PRIMARY KEY, at INTEGER NOT NULL, kind TEXT NOT NULL, item TEXT, name TEXT, text TEXT, contact TEXT, who TEXT, done INTEGER DEFAULT 0)`,
-  `CREATE INDEX IF NOT EXISTS corrections_who ON corrections(who, at)`
+  `CREATE INDEX IF NOT EXISTS corrections_who ON corrections(who, at)`,
+  // the claim model (archive/model): loaded by the owner from public/data/model.json, read by anyone. Every row carries the
+  // version it was loaded as; readers use only the version named in meta('model'), so a half-finished load is never seen
+  `CREATE TABLE IF NOT EXISTS m_subject (v TEXT NOT NULL, uid TEXT NOT NULL, id TEXT, class TEXT, region TEXT, name TEXT, lat REAL, lon REAL, r REAL, y0 INTEGER, y1 INTEGER, level TEXT, grp TEXT, PRIMARY KEY (v, uid))`,
+  `CREATE TABLE IF NOT EXISTS m_source (v TEXT NOT NULL, id TEXT NOT NULL, url TEXT, title TEXT, origin TEXT, fetched TEXT, archived TEXT, PRIMARY KEY (v, id))`,
+  `CREATE TABLE IF NOT EXISTS m_claim (v TEXT NOT NULL, id TEXT NOT NULL, subject TEXT NOT NULL, field TEXT, source TEXT, cite TEXT, statement TEXT, date TEXT, level TEXT, passage TEXT, reliability TEXT, credibility INTEGER, reviewed TEXT, PRIMARY KEY (v, id))`,
+  `CREATE INDEX IF NOT EXISTS m_claim_subject ON m_claim(v, subject)`,
+  `CREATE INDEX IF NOT EXISTS m_claim_source ON m_claim(v, source)`
 ];
 let statsReady = null;
 async function statsDb(env) {
@@ -890,6 +897,71 @@ export default {
   }
 };
 
+/* ---------- the claim model in the database ----------
+   public/data/model.json (scripts/build-model-file.mjs, from archive/model) holds every subject, source and claim. The owner
+   loads it from the admin board, a part at a time: each call writes one batch and is safe to repeat. When every part is in,
+   the row counts are checked against the file and only then does meta('model') name the new version; older rows are deleted
+   after that. Until a first load finishes, lookups answer { ready: false } and the page uses its own file instead. */
+const MODEL_PART = 250;   // rows per call: one batch, far inside D1's per-request limits
+const MODEL_TABLES = [['m_subject', 'subjects', 13], ['m_source', 'sources', 7], ['m_claim', 'claims', 13]];
+async function modelFile(env, origin) {
+  if (!env.ASSETS) throw new Error('Site files are not connected');
+  const r = await env.ASSETS.fetch(new Request(origin + '/data/model.json'));
+  if (!r.ok) throw new Error('The model file is missing from the site (' + r.status + ')');
+  const f = await r.json();
+  if (!f || !/^[0-9a-f]{16}$/.test(String(f.v)) || !Array.isArray(f.subjects) || !Array.isArray(f.sources) || !Array.isArray(f.claims)) throw new Error('The model file is not in the expected shape');
+  return f;
+}
+async function modelStatus(db) {
+  let cur = null; try { const m = await db.prepare("SELECT v FROM meta WHERE k = 'model'").first(); cur = m ? JSON.parse(m.v) : null; } catch {}
+  return cur && cur.v ? cur : null;
+}
+async function ownerModel(env, q, origin) {
+  const db = await statsDb(env); if (!db) return { error: 'The database is not connected' };
+  const op = String((q && q.op) || 'status');
+  if (op === 'status') return { loaded: await modelStatus(db) };
+  if (op !== 'load') return { error: 'Unknown request' };
+  let f; try { f = await modelFile(env, origin); } catch (e) { return { error: String(e.message || e) }; }
+  if (q.v && q.v !== f.v) return { error: 'The model file changed while loading. Start again.', v: f.v };
+  const rows = [];
+  for (const [table, key, cols] of MODEL_TABLES) for (const r of f[key]) { if (!Array.isArray(r) || r.length !== cols - 1) return { error: 'A row in ' + key + ' is not in the expected shape' }; rows.push([table, cols, r]); }
+  const parts = Math.ceil(rows.length / MODEL_PART), part = Math.max(0, Math.min(parts, parseInt(q.part, 10) || 0));
+  if (part < parts) {
+    const stmt = {}; for (const [table, , cols] of MODEL_TABLES) stmt[table] = db.prepare(`INSERT OR REPLACE INTO ${table} VALUES (${Array(cols).fill('?').join(', ')})`);
+    await db.batch(rows.slice(part * MODEL_PART, (part + 1) * MODEL_PART).map(([table, , r]) => stmt[table].bind(f.v, ...r.map((x) => (x === undefined ? null : x)))));
+    return { v: f.v, part: part + 1, parts, done: false };
+  }
+  // every part is in: count what the database holds for this version before anyone is pointed at it
+  const got = {}; for (const [table, key] of MODEL_TABLES) got[key] = ((await db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE v = ?`).bind(f.v).first()) || {}).n || 0;
+  const want = { subjects: f.subjects.length, sources: f.sources.length, claims: f.claims.length };
+  if (MODEL_TABLES.some(([, key]) => got[key] !== want[key])) return { error: 'The load is incomplete (' + MODEL_TABLES.map(([, k]) => k + ' ' + got[k] + ' of ' + want[k]).join(', ') + '). The version in use was not changed. Start again.', v: f.v };
+  const loaded = { v: f.v, counts: want, at: Date.now() };
+  await db.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('model', ?)").bind(JSON.stringify(loaded)).run();
+  await db.batch(MODEL_TABLES.map(([table]) => db.prepare(`DELETE FROM ${table} WHERE v <> ?`).bind(f.v)));
+  return { v: f.v, part: parts, parts, done: true, loaded };
+}
+const claimHits = new Map();
+/** Anyone may read: the claims resting on one source, or the claims about one subject, each with its source. Indexed lookups only. */
+async function publicClaims(env, q, ip) {
+  const now = Date.now(), seen = (claimHits.get(ip) || []).filter((x) => now - x < 60000);
+  if (seen.length >= 40) return { status: 429, body: { error: 'Too many lookups. Wait a minute.' } };
+  seen.push(now); claimHits.set(ip, seen); if (claimHits.size > 5000) claimHits.clear();
+  const db = await statsDb(env).catch(() => null); if (!db) return { status: 200, body: { ready: false } };
+  const cur = await modelStatus(db); if (!cur) return { status: 200, body: { ready: false } };
+  q = q && typeof q === 'object' ? q : {};
+  if (q.status) return { status: 200, body: { ready: true, v: cur.v, counts: cur.counts, at: cur.at } };
+  const C = 'c.id, c.subject, c.field, c.source, c.cite, c.statement, c.date, c.level, c.passage, c.reliability, c.credibility, c.reviewed';
+  if (q.source) {
+    const r = await db.prepare(`SELECT ${C}, s.id AS sid, s.class, s.region, s.name, s.grp FROM m_claim c JOIN m_subject s ON s.v = c.v AND s.uid = c.subject WHERE c.v = ? AND c.source = ? ORDER BY s.name LIMIT 400`).bind(cur.v, clip(q.source, 40)).all();
+    return { status: 200, body: { ready: true, v: cur.v, claims: r.results || [] } };
+  }
+  if (q.subject) {
+    const r = await db.prepare(`SELECT ${C}, o.url, o.title, o.origin, o.fetched, o.archived FROM m_claim c LEFT JOIN m_source o ON o.v = c.v AND o.id = c.source WHERE c.v = ? AND c.subject = ? LIMIT 400`).bind(cur.v, clip(q.subject, 80)).all();
+    return { status: 200, body: { ready: true, v: cur.v, claims: r.results || [] } };
+  }
+  return { status: 400, body: { error: 'Name a source or a subject.' } };
+}
+
 /* ---------- the AI and requests API ---------- */
 async function api(request, env, url, ctx) {
   const allowed = [url.origin].concat((env.ALLOWED_ORIGINS || 'https://gelnagar.github.io').split(',').map((s) => s.trim()).filter(Boolean));
@@ -913,11 +985,14 @@ async function api(request, env, url, ctx) {
   let body;
   try { const raw = await request.text(); if (raw.length > 4500000) return json({ error: 'Too large' }, 413, cors); body = JSON.parse(raw); } catch { return json({ error: 'Bad request' }, 400, cors); }
   body = body && typeof body === 'object' ? body : {};
-  const REQ_KINDS = ['publicStats', 'track', 'passkey', 'correction', 'review', 'approveReport', 'owner', 'agent', 'report', 'reportDelete', 'reports', 'mediaPut', 'mediaGet', 'request', 'status'];
+  const REQ_KINDS = ['publicStats', 'claims', 'track', 'passkey', 'correction', 'review', 'approveReport', 'owner', 'agent', 'report', 'reportDelete', 'reports', 'mediaPut', 'mediaGet', 'request', 'status'];
   later(ctx, countRequest(env, 'api:' + (REQ_KINDS.find((k) => body[k]) || 'question')));
 
   /* ----- the public analytics page: aggregate counts, no sign-in ----- */
   if (body.publicStats) return json(await publicStats(env), 200, { ...cors, 'Cache-Control': 'public, max-age=300' });
+
+  /* ----- the claim model: read-only lookups for anyone (no AI, no KV, no sign-in) ----- */
+  if (body.claims) { const r = await publicClaims(env, body.claims, clientIp(request, env) || 'unknown'); return json(r.body, r.status, cors); }
 
   /* ----- visitor statistics: a small batch of events from the map (anyone; no AI, no KV) ----- */
   if (body.track) {
@@ -991,6 +1066,7 @@ async function api(request, env, url, ctx) {
     if (body.stats) return json(await ownerStats(env, body), 200, cors);
     if (body.accounts) { const r = await ownerAccounts(env, body.accounts, new URL(request.url).origin); return json(r, r.error ? 400 : 200, cors); }
     if (body.review) return json(await ownerReview(env, body.review), 200, cors);
+    if (body.model) { const r = await ownerModel(env, body.model, new URL(request.url).origin); return json(r, r.error ? 400 : 200, cors); }
     if (body.correctionDone) { const db = await statsDb(env); await db.prepare('UPDATE corrections SET done = ? WHERE id = ?').bind(body.reopen ? 0 : 1, String(body.correctionDone)).run(); return json({ ok: true }, 200, cors); }
     if (body.done) { await env.ATLAS_KV.delete(String(body.done)); return json({ ok: true }, 200, cors); }
     if (body.approveReport) { // release a held family report to visitors (or hold it again with hold: true)

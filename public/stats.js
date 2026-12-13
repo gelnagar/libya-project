@@ -109,7 +109,27 @@
   function render(j) {
     last = j;
     $('dash-msg').textContent = j.error || '';
-    if (window.ATLAS_HEALTH) window.ATLAS_HEALTH.show(j, $('health'), $('health-sum')).catch(function () { $('health-sum').textContent = 'Could not check just now.'; });
+    if (window.ATLAS_HEALTH) {
+      var showHealth = function () { return window.ATLAS_HEALTH.show(j, $('health'), $('health-sum')).catch(function () { $('health-sum').textContent = 'Could not check just now.'; }); };
+      // the claim database: what the site's file says it should hold, and what the database holds
+      var modelState = function () {
+        return Promise.all([fetch('data/model-version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+          call(get(KEY), { model: { op: 'status' } }).catch(function () { return null; })]).then(function (r) { j.model = r[0] && r[1] ? { expected: r[0], loaded: r[1].loaded || null } : null; });
+      };
+      // "Load it now": one part per call until the Worker says every row is in and counted; any error stops it and says so
+      window.ATLAS_HEALTH.actions.model = function (btn, note) {
+        btn.disabled = true;
+        var step = function (part, v) {
+          return call(get(KEY), { model: { op: 'load', part: part, v: v } }).then(function (r) {
+            if (r.done) return r;
+            note.textContent = 'Loading: part ' + r.part + ' of ' + r.parts + '\u2026';
+            return step(r.part, r.v);
+          });
+        };
+        step(0).then(function () { return modelState(); }).then(showHealth).catch(function (e) { note.textContent = 'The load stopped: ' + (e.message || e) + ' Nothing was switched; press the button to try again.'; btn.disabled = false; });
+      };
+      modelState().then(showHealth);
+    }
     var tot = j.totals || {}, cost = j.cost || {}, label = days === 1 ? 'today' : 'last ' + days + ' days';
     var opens = (j.opensDaily || []).reduce(function (a, r) { return a + r.n; }, 0);
     var t = $('tiles'); t.innerHTML = '';

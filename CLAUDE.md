@@ -106,7 +106,7 @@ Old spy-satellite film (Feb 1966 GAMBIT; Nov 1972, 1976 north and south, 1983 HE
 - Evidence rule 8 (two independent publishers for a documented killing): `node scripts/check-evidence.mjs` lists the entries that break it.
 - Start screen (`openGate` in app.js, styles at the end of `intel.css`): Visitor, Survivor, Admin, once per browser session; a link to one place skips it. Survivor is the family sign-in. Admin is a passkey: `public/admin.js` and `passkey` in the Worker. A device is enrolled once with the owner password; after that it signs a challenge and gets an owner token for 12 hours (`X-Owner-Token`, accepted wherever `X-Owner-Code` is), and the Admin row opens `stats.html`. The Worker stores only credential ids and public keys (KV `owner:passkeys`); `{passkey:{op:'forget'}}` with the owner password removes them.
 - Classes of regional entry: `node scripts/apply-icons.mjs [--list]` writes `public/data/regions/zz-icons.js` (rules on the entry's name, then hand overrides); drawings in `public/layer-icons.js`. The class decides only the drawing inside the marker.
-- Worker tests: `node scripts/test-worker.mjs` (119 checks; run before any push that touches worker/worker.js). New family reports are held (`held: true`) until the owner approves them on requests.html. This, the corrections route and the daily AI ceiling went live with the push of 19 Nov 2026.
+- Worker tests: `node scripts/test-worker.mjs` (138 checks; run before any push that touches worker/worker.js). New family reports are held (`held: true`) until the owner approves them on requests.html. This, the corrections route and the daily AI ceiling went live with the push of 19 Nov 2026.
 
 ## People with access (email and a code)
 
@@ -151,6 +151,15 @@ their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
 - **Sources search.** The search has a Sources tab: every cited source and what relies on it. `public/data/sources.js` is
   built from the claim model by `node scripts/build-sources-index.mjs` and loaded on first use. A static file, not the
   database, so it also works on the GitHub Pages copy. Rebuild it after `archive/model` changes (preflight checks).
+- **Claim model in the database.** `node scripts/build-model-file.mjs` writes `public/data/model.json` (every subject,
+  source and claim) and `model-version.json`. The owner presses "Load it now" on the health card; the Worker (`ownerModel`)
+  loads it into D1 tables `m_subject`, `m_source`, `m_claim`, 250 rows per call, counts the rows, and only then points
+  `meta('model')` at the new version, so readers never see a half load. Anyone may read `{ claims: { source } }` or
+  `{ claims: { subject } }` (`publicClaims`, indexed lookups, 40 a minute per address, never the AI). Only the first
+  account's database holds it; the public address reaches it through the relay. After `archive/model` changes: rebuild
+  both files, push, press "Load it now" again (the card says when the database is behind). Fallback if the button ever
+  fails: `wrangler d1 execute tripoli-atlas-stats --remote --file archive/model/model.sql` loads the older-shaped tables,
+  which the Worker does not read, so prefer fixing the button.
 - **Health card.** "Is everything working?" on `stats.html` (`public/health.js`). It reads GitHub's public record of this
   repository (job runs, deploy checks of the latest change), `archive/runs/*.json`, `archive/backup.json`, and the
   Worker's email log. A line with no data says "Not known"; it must never show "Fine" without data. Timetabled jobs and

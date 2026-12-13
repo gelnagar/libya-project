@@ -63,8 +63,8 @@ say(tu.ok && tum ? 'PASS' : 'FAIL', `Intelligence pictures: ${tum ? tum[1] + ' p
 const ap = run(['scripts/apply-unknown-pics.mjs', '--check']); say(ap.ok ? 'PASS' : 'FAIL', 'public/data/unknown-pics.js matches the approved pictures', ap.ok ? '' : 'run: node scripts/apply-unknown-pics.mjs');
 
 const al = run(['scripts/apply-unknown-links.mjs', '--check']); say(al.ok ? 'PASS' : 'FAIL', 'public/data/unknown-links.js matches the approved merges and map links', al.ok ? '' : 'run: node scripts/apply-unknown-links.mjs');
-const tl = run(['scripts/test-unknown-links.mjs']), tlm = tl.out.match(/(\d+) passed, (\d+) failed/);
-say(tl.ok && tlm ? 'PASS' : 'FAIL', `Intelligence links: ${tlm ? tlm[1] + ' passed, ' + tlm[2] + ' failed' : 'did not run'} (proposals are never applied without approval)`, tl.ok ? '' : tl.out.split('\n').filter((l) => l.startsWith('FAIL')).join('; '));
+const tul = run(['scripts/test-unknown-links.mjs']), tulm = tul.out.match(/(\d+) passed, (\d+) failed/);
+say(tul.ok && tulm ? 'PASS' : 'FAIL', `Intelligence links: ${tulm ? tulm[1] + ' passed, ' + tulm[2] + ' failed' : 'did not run'} (proposals are never applied without approval)`, tul.ok ? '' : tul.out.split('\n').filter((l) => l.startsWith('FAIL')).join('; '));
 
 for (const [f, what] of [['scripts/test-health.mjs', 'owner health card'], ['scripts/test-runlog.mjs', 'collector run records']]) { const t = run([f]), m = t.out.match(/(\d+) passed, (\d+) failed/);
   say(t.ok && m ? 'PASS' : 'FAIL', `${what}: ${m ? m[1] + ' passed, ' + m[2] + ' failed' : 'did not run'}`, t.ok ? '' : t.out.split('\n').filter((l) => l.startsWith('FAIL')).join('; ')); }

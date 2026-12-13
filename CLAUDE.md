@@ -139,3 +139,32 @@ show that person) and copied into `archive/unknown/photos-approved.json`, then `
 hunt. Everything else gets a drawn plate from `public/unknown-draw.js`: people as a solid bust with no face, marked only by
 role, captioned "Drawing, not a likeness"; places by kind; organisations by initials; events by year; off-map entries by
 their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
+
+## Linking, sources search, health card, backup, map pictures (13 Dec 2026)
+
+- **Link proposals.** `node scripts/propose-links.mjs` writes `archive/review/link-proposals.{json,md}`: Intelligence
+  entries that look like the same thing twice, and Intelligence places that look like a map place. It only proposes. The
+  owner approves by number; approved ones go in `archive/unknown/links-approved.json` (`merge`, `map`, `refused`), then
+  `node scripts/apply-unknown-links.mjs` writes `public/data/unknown-links.js`, which `public/unknown-merge.js` lays over
+  the data when the Intelligence view opens. Never put a proposal in the approved file without the owner's word. Tests:
+  `node scripts/test-unknown-links.mjs` (in preflight).
+- **Sources search.** The search has a Sources tab: every cited source and what relies on it. `public/data/sources.js` is
+  built from the claim model by `node scripts/build-sources-index.mjs` and loaded on first use. A static file, not the
+  database, so it also works on the GitHub Pages copy. Rebuild it after `archive/model` changes (preflight checks).
+- **Health card.** "Is everything working?" on `stats.html` (`public/health.js`). It reads GitHub's public record of this
+  repository (job runs, deploy checks of the latest change), `archive/runs/*.json`, `archive/backup.json`, and the
+  Worker's email log. A line with no data says "Not known"; it must never show "Fine" without data. Timetabled jobs and
+  their allowed gap are the `EVERY` table in `health.js`: add a job there when it gets a timetable. Tests:
+  `node scripts/test-health.mjs`.
+- **Run records.** Any script that fetches through `scripts/lib/fetcher.mjs` leaves `archive/runs/<script>.json` when it
+  ends (counts only; no addresses, no text). Commit them with the run. Tests: `node scripts/test-runlog.mjs`.
+- **Backup.** `bash scripts/backup-sources.sh "<folder>"` on the owner's computer packs the git-ignored source texts into
+  one encrypted file, opens it again to check, and writes `archive/backup.json` (date, count, checksum; commit it). The
+  passphrase is the owner's and is never stored in the repository.
+- **Map pictures from a file store.** `tileBase` in `public/data/config.js` (empty by default) makes the old-map layers
+  load from another address holding the same `maps/` folder; a picture the store cannot give is asked for again from the
+  site's own folder. `public/maps` stays in the repository until a store is proven on all three addresses. The site is at
+  about 12,000 of the 20,000 files Cloudflare's free plan allows per Worker.
+- **Measured and left alone.** First load on a phone is about 2 s and 1.1 MB (13 Dec 2026). Loading region data on
+  demand would save about 50 KB and splitting `app.js` nothing a visitor would notice; both risk broken links from place
+  pages, so neither was done. Long-lived caching needs versioned file names; not done for the same reason.

@@ -422,12 +422,25 @@
     onRemove: function (m) { m.removeLayer(this._hi); L.TileLayer.prototype.onRemove.call(this, m); },
     setOpacity: function (v) { L.TileLayer.prototype.setOpacity.call(this, v); this._hi.setOpacity(v); }
   });
+  /* The old-map pictures can be served from a file store instead of the site's own folder: set tileBase in data/config.js to
+     its address (docs: CLAUDE.md, "Map pictures"). Empty, the default, means the site's own maps/ folder, as before. A picture the
+     store cannot give is asked for once more from the site's own folder, so a store with gaps never blanks the map. */
+  var TILE_BASE = String((window.ATLAS_CONFIG || {}).tileBase || '').replace(/\/+$/, '');
+  function tileUrl(u) { return TILE_BASE && /^maps\//.test(u) ? TILE_BASE + '/' + u : u; }
+  function tileFallback(layer) {
+    if (!TILE_BASE) return;
+    layer.on('tileerror', function (e) {
+      if (!e.tile || e.tile._local) return; var u = layer.getTileUrl(e.coords);
+      if (u.indexOf(TILE_BASE + '/') === 0) { e.tile._local = 1; e.tile.src = u.slice(TILE_BASE.length + 1); }
+    });
+  }
   function setOverlay(id, on) {
     var o = OVERLAYS.filter(function (x) { return x.id === id; })[0]; if (!o) return false;
     overlayOn[id] = !!on; store.set('omaps', overlayOn);
     if (!overlayLayers[id]) {
       var lopt = { bounds: L.latLngBounds(o.bounds), minZoom: 9, maxNativeZoom: o.maxZoom, maxZoom: 19, opacity: overlayOpacity[id] != null ? overlayOpacity[id] : 0.85, attribution: o.attribution, zIndex: 50, tileSize: o.tileSize || 256, zoomOffset: o.zoomOffset || 0 };   // 512 px tiles: tile zoom = map zoom - 1
-      overlayLayers[id] = o.tilesHi ? new HiLayer(o.tiles, o.tilesHi, lopt) : L.tileLayer(o.tiles, lopt);
+      overlayLayers[id] = o.tilesHi ? new HiLayer(tileUrl(o.tiles), tileUrl(o.tilesHi), lopt) : L.tileLayer(tileUrl(o.tiles), lopt);
+      tileFallback(overlayLayers[id]); if (overlayLayers[id]._hi) tileFallback(overlayLayers[id]._hi);
     }
     if (on) overlayLayers[id].addTo(map); else map.removeLayer(overlayLayers[id]);
     if (inputs['om-' + id]) inputs['om-' + id].checked = !!on;

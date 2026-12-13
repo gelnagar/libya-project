@@ -217,3 +217,14 @@ show that person) and copied into `archive/unknown/photos-approved.json`, then `
 hunt. Everything else gets a drawn plate from `public/unknown-draw.js`: people as a solid bust with no face, marked only by
 role, captioned "Drawing, not a likeness"; places by kind; organisations by initials; events by year; off-map entries by
 their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
+
+## 13 Dec 2026: linking proposals, Sources search, health card, backup script
+
+Built on the working branch from the team plan the owner asked for; spend: $0 (cap was $10; the paid reading pass was not run).
+- Link proposals for the Intelligence view (13 possible duplicates, 20 possible map links), applied only when approved.
+- Search: a Sources tab (745 sources and what relies on each); search rows on phones use the full width (they were squeezed into the date column).
+- Owner's board: "Is everything working?" card, read live from GitHub and the site's log.
+- Collectors leave run records; `scripts/backup-sources.sh` makes a checked, encrypted backup and a dated marker.
+- Old-map pictures can be served from a file store (`tileBase`), off by default.
+- Nine one-off probe jobs removed from `.github/workflows` (their scripts and results stay).
+- Waiting for the owner: say which link proposals to approve; run the backup script on the computer that holds the texts; decide on a file store for the map pictures.

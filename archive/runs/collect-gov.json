@@ -1,0 +1,26 @@
+{
+ "last": {
+  "script": "collect-gov",
+  "at": "2026-12-14T14:39:24.413Z",
+  "seconds": 4717,
+  "requests": 2352,
+  "blocked": 0,
+  "retried": 0,
+  "failed": 27,
+  "stores": {},
+  "exit": 0
+ },
+ "history": [
+  {
+   "script": "collect-gov",
+   "at": "2026-12-14T14:39:24.413Z",
+   "seconds": 4717,
+   "requests": 2352,
+   "blocked": 0,
+   "retried": 0,
+   "failed": 27,
+   "stores": {},
+   "exit": 0
+  }
+ ]
+}

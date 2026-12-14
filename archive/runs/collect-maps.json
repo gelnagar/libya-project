@@ -1,0 +1,26 @@
+{
+ "last": {
+  "script": "collect-maps",
+  "at": "2026-12-14T13:49:10.848Z",
+  "seconds": 11,
+  "requests": 11,
+  "blocked": 0,
+  "retried": 0,
+  "failed": 1,
+  "stores": {},
+  "exit": 1
+ },
+ "history": [
+  {
+   "script": "collect-maps",
+   "at": "2026-12-14T13:49:10.848Z",
+   "seconds": 11,
+   "requests": 11,
+   "blocked": 0,
+   "retried": 0,
+   "failed": 1,
+   "stores": {},
+   "exit": 1
+  }
+ ]
+}

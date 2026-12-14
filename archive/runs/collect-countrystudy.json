@@ -1,0 +1,26 @@
+{
+ "last": {
+  "script": "collect-countrystudy",
+  "at": "2026-12-14T13:48:59.796Z",
+  "seconds": 55,
+  "requests": 120,
+  "blocked": 0,
+  "retried": 0,
+  "failed": 0,
+  "stores": {},
+  "exit": 0
+ },
+ "history": [
+  {
+   "script": "collect-countrystudy",
+   "at": "2026-12-14T13:48:59.796Z",
+   "seconds": 55,
+   "requests": 120,
+   "blocked": 0,
+   "retried": 0,
+   "failed": 0,
+   "stores": {},
+   "exit": 0
+  }
+ ]
+}

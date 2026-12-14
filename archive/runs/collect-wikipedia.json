@@ -1,0 +1,26 @@
+{
+ "last": {
+  "script": "collect-wikipedia",
+  "at": "2026-12-14T13:48:04.516Z",
+  "seconds": 1643,
+  "requests": 1052,
+  "blocked": 0,
+  "retried": 0,
+  "failed": 775,
+  "stores": {},
+  "exit": 0
+ },
+ "history": [
+  {
+   "script": "collect-wikipedia",
+   "at": "2026-12-14T13:48:04.516Z",
+   "seconds": 1643,
+   "requests": 1052,
+   "blocked": 0,
+   "retried": 0,
+   "failed": 775,
+   "stores": {},
+   "exit": 0
+  }
+ ]
+}

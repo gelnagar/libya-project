@@ -24,7 +24,10 @@ import { loadCues, buildAss, writeSrt } from './lib/demo-captions.ts';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const W = 1920, H = 1080, FPS = 60;
+// VERTICAL=1: the same drawings at 1080x1920 for the vertical social cut (libya-intro-vertical.mp4, libya-outro-vertical.mp4;
+// clips only, never joined). The globe and brackets are drawn at 0.5625 scale so they fit the narrower frame.
+const VERT = !!process.env.VERTICAL, SUF = VERT ? '-vertical' : '';
+const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FPS = 60;
 const INTRO_DUR = 12.8, OUTRO_DUR = 7.0;
 // The walkthrough is lengthened by STRETCH without new recording: each caption scene (and the closing hold) gets exactly
 // STRETCH times its length, the extra time added inside a moment where the screen is already still, so pans, scrubs and
@@ -62,7 +65,7 @@ html,body{margin:0;background:#000}canvas{display:block}</style></head>
 }
 
 const DRAW_JS = String.raw`
-const W = ${W}, H = ${H};
+const W = ${W}, H = ${H}, VK = ${VERT ? 0.5625 : 1};
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 let GEO = null, LBY = null;
 const rad = Math.PI / 180;
@@ -84,7 +87,7 @@ function proj(cam) {
   return (lon, lat) => {
     const l = lon * rad - l0, p = lat * rad, cp = Math.cos(p), sp = Math.sin(p), cl = Math.cos(l);
     const cosc = sp0 * sp + cp0 * cp * cl;
-    return [W / 2 + cam.R * cp * Math.sin(l), cam.cy - cam.R * (cp0 * sp - sp0 * cp * cl), cosc > 0.02];
+    return [W / 2 + cam.R * VK * cp * Math.sin(l), cam.cy - cam.R * VK * (cp0 * sp - sp0 * cp * cl), cosc > 0.02];
   };
 }
 function line(P, pts, close) {
@@ -152,7 +155,7 @@ window.drawIntro = function (t, frame, total) {
   const cam = camera(Math.min(t, 3.35)), P = proj(cam);
   // the globe: limb, graticule and land, then finer detail as the camera comes down
   const globeA = 1 - smooth(seg(cam.R, 1600, 5000));
-  if (globeA > 0) { g.save(); g.globalAlpha = globeA; g.strokeStyle = '#333'; g.lineWidth = 1; g.beginPath(); g.arc(W / 2, cam.cy, cam.R, 0, 2 * Math.PI); g.stroke(); g.restore(); }
+  if (globeA > 0) { g.save(); g.globalAlpha = globeA; g.strokeStyle = '#333'; g.lineWidth = 1; g.beginPath(); g.arc(W / 2, cam.cy, cam.R * VK, 0, 2 * Math.PI); g.stroke(); g.restore(); }
   graticule(P, 10, '#333', 1 - smooth(seg(cam.R, 4000, 9000)));
   fineGraticule(P, cam, 1, '#262626', smooth(seg(cam.R, 3500, 9000)));
   strokeRings(P, GEO.land110, '#888', 1, 1 - smooth(seg(cam.R, 900, 1700)));
@@ -218,7 +221,7 @@ window.drawOutro = function (t) {
   // equirectangular with the cosine of Libya's mid-latitude: true shape at this size
   const k = Math.cos(26.3 * rad), xs = LBY[0].map((p) => p[0] * k), ys = LBY[0].map((p) => p[1]);
   const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
-  const S = 560 / (maxy - miny), cx = W / 2, cy = 470, mx = (minx + maxx) / 2, my = (miny + maxy) / 2;
+  const S = (H > W ? 640 : 560) / (maxy - miny), cx = W / 2, cy = H > W ? H / 2 - 120 : 470, mx = (minx + maxx) / 2, my = (miny + maxy) / 2;
   const u = seg(t, 0.8, 2.2), sc = lerp(0.95, 1, snap(u));
   const pt = (lon, lat) => [cx + (lon * k - mx) * S * sc, cy - (lat - my) * S * sc];
   const pts = LBY[0].map(([lon, lat]) => pt(lon, lat));
@@ -251,7 +254,7 @@ window.setData = (geo, ly) => { GEO = geo; LBY = ly; };
 `;
 
 async function render(kind: 'intro' | 'outro', page: any) {
-  const dir = path.join(ROOT, kind === 'intro' ? 'tmp-intro-frames' : 'tmp-outro-frames'), out = path.join(ROOT, `libya-${kind}.mp4`);
+  const dir = path.join(ROOT, (kind === 'intro' ? 'tmp-intro-frames' : 'tmp-outro-frames') + SUF), out = path.join(ROOT, `libya-${kind}${SUF}.mp4`);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const dur = kind === 'intro' ? INTRO_DUR : OUTRO_DUR, n = Math.round(dur * FPS);
   for (let f = 0; f < n; f++) {
@@ -292,7 +295,7 @@ export function stretchPlan(clean: string, cues: { start: number; end: number; t
 }
 
 async function main() {
-  const join = !process.argv.includes('--no-join');
+  const join = !process.argv.includes('--no-join') && !VERT;
   const clean = path.join(ROOT, 'libya-demo-clean.mp4'), demo = path.join(ROOT, 'libya-demo.mp4'), final = path.join(ROOT, 'libya-demo-final.mp4');
   if (join) {
     const d = fs.existsSync(clean) ? probe(clean) : null;
@@ -301,7 +304,7 @@ async function main() {
   }
   const geo = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/intro-geo.json'), 'utf8'));
   const ly = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/libya-outline.json'), 'utf8'));
-  const html = path.join(ROOT, 'tmp-intro-frames.html');
+  const html = path.join(ROOT, `tmp-intro-frames${SUF}.html`);
   fs.writeFileSync(html, pageHtml());
   const browser = await chromium.launch();
   const made: string[] = [html];

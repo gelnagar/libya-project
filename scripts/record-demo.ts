@@ -60,6 +60,9 @@ const CAPTIONS = [
   'Survivors can ask in plain English or Arabic. The guide answers from the archive’s own records, with a summary and the places on the map.',
   'We must bring justice for this history of silence: documenting as precisely as possible with sources anyone can check is essential.',
 ];
+// On phones the site has no timeline bar (it is hidden below 900 px), so beats 4 and 5 show the Date range in the Layers
+// sheet; their captions say so (approved by the owner, 20 December 2026). The other lines are the same.
+const PHONE_CAPTIONS = CAPTIONS.map((t, i) => (i === 3 ? 'The date range runs from 1911 to today. Widen it to see every record across the century.' : i === 4 ? 'Drag the sliders to show only that period. Here the map narrows to Gaddafi’s rule, from 1969 to 2011.' : t));
 type Cue = { start: number; end: number; tag: string; text: string; panel: boolean; chat: boolean };
 const cues: Cue[] = [];
 let frame = 0;
@@ -335,14 +338,14 @@ async function tourMobile() {
     await glide(360, 640, 40);
     await drag(230, 380, 2.0);
   });
-  await block(8, 'NAVIGATE // TIMELINE', CAPTIONS[3], async () => {
+  await block(8, 'NAVIGATE // TIMELINE', PHONE_CAPTIONS[3], async () => {
     await click('#btn-layers');
     await hold(0.6);
     await tapIn('#drawer button:text-is("All years")');
     await hold(1.0);
     await glide(270, 505, 40);
   });
-  await block(8, 'NAVIGATE // 1969 — 2011', CAPTIONS[4], async () => {
+  await block(8, 'NAVIGATE // 1969 — 2011', PHONE_CAPTIONS[4], async () => {
     await slider(0, 1969, 1.4);
     await slider(1, 2011, 1.2);
   });

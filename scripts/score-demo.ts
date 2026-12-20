@@ -1,92 +1,97 @@
-// Scores the demo video: a music bed cut from background.mp3 across the three acts, plus synthesized telemetry accents.
+// Scores the demo video: one continuous pass of background.mp3 under a smooth volume curve, plus quiet telemetry accents.
 //
 //   node scripts/score-demo.ts [--in libya-demo-final.mp4] [--music background.mp3] [--out libya-demo-scored.mp4]
+//                              [--lufs -26] [--intro 10] [--outro 7] [--ticks 2.2,4.2,6.2] [--replace]
 //
-// Timeline (measured from the video, not assumed): intro 0–7 s, walkthrough 7 s to T−7 s, outro the last 7 s.
-//   - three lock-on ticks (1400 Hz + 900 Hz, 25 ms, −24 dBFS) at 1.6, 2.9 and 4.2 s, where each target bracket snaps
-//     (the snap curve moves fastest at its start, so that is the visible hit)
-//   - a 65 Hz sub pulse (−20 dBFS, decaying over 0.8 s) 0.8 s into the outro, when the Libya outline starts to draw
-//   - bed, intro: the quiet opening of the track (0:00), volume 0.10, fading in over 0.8 s
-//   - bed, walkthrough: from 0:35, where the track fills out, volume 0.16, 0.5 s crossfade in. The track is 125 s, so the
-//     106 s walkthrough cannot run from 0:35 to its end: at T−39 s it loops back to 0:09 with a 2 s crossfade
-//   - bed, outro: the track's low sustained tail (from 1:52), 0.5 s crossfade, exponential fade to silence over the last 3.5 s
-// The mix is peak-limited at −1 dBFS so nothing clips; the video stream is copied untouched (-c:v copy).
-// Verified after muxing: same video stream (checksum), audio as long as the video, clean decode, and the ticks and the
-// pulse found in the mixed audio at the planned times.
+// The video stream is copied untouched (-c:v copy); only the audio is built:
+//   - one unbroken stream of the track from 0 to T. If the track is shorter than the video it is joined to itself with
+//     a 4 s crossfade (acrossfade=d=4); nothing is cut out or jumped between sections. A gentle lowpass at 3.5 kHz.
+//   - one continuous volume curve (smooth s-shaped ramps, evaluated every 256 samples so there are no steps):
+//       fade in over 3 s to 0.045 (intro) -> ramp over 3 s after the intro to 0.065 (overview) ->
+//       swell over 4 s to 0.095 where the memorial scenes begin (first MEMORIAL caption; else T/2) ->
+//       hold, then fade to silence over the last 5.5 s
+//   - lock-on ticks (1400 + 900 Hz, 25 ms, peak -27 dBFS) at the intro's bracket snaps, and a 65 Hz pulse (peak -26 dBFS,
+//     0.8 s decay) 0.8 s into the outro, when the Libya outline starts to draw
+//   - the bed is set to the target loudness (-26 LUFS) before the accents go on, so they stay at their quiet levels; a
+//     limiter at -1 dBFS guards the peaks. Verified: loudness, no clipping, the video stream unchanged, audio as long as
+//     the video, clean decode, accents in place. With --replace the input is overwritten with the scored file afterwards.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const IN = arg('--in', 'libya-demo-final.mp4'), MUSIC = arg('--music', 'background.mp3'), OUT = arg('--out', 'libya-demo-scored.mp4');
-const INTRO = 7.0, OUTRO = 7.0, SR = 48000, TARGET = +arg('--lufs', '-23');   // gentle normalization: EBU R128 broadcast loudness
+const TARGET = +arg('--lufs', '-26'), INTRO = +arg('--intro', '10'), OUTRO = +arg('--outro', '7');
+const TICKS = arg('--ticks', '2.2,4.2,6.2').split(',').map(Number), SR = 48000;
 const run = (args: string[], cmd = 'ffmpeg') => { const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 28 }); return { ok: r.status === 0, out: (r.stdout || '') + (r.stderr || '') }; };
-const dur = (f: string, sel = 'format=duration') => +run(['-v', 'error', '-show_entries', sel, '-of', 'csv=p=0', f], 'ffprobe').out.trim().split('\n')[0];
+const probeDur = (f: string, sel: string) => +run(['-v', 'error', ...sel.split(' '), '-of', 'csv=p=0', f], 'ffprobe').out.trim().split('\n')[0];
+const ebur = (f: string) => { const o = run(['-v', 'info', '-i', f, '-map', '0:a', '-af', 'ebur128=peak=true', '-f', 'null', '-']).out;
+  const tail = o.slice(o.lastIndexOf('Summary'));
+  const num = (re: RegExp) => +((tail.match(re) || [])[1] ?? NaN); return { I: num(/I:\s+(-?[\d.]+) LUFS/), peak: num(/Peak:\s+(-?[\d.]+) dBFS/) }; };
+const pcm = (f: string, af = 'anull') => { const b = spawnSync('ffmpeg', ['-v', 'error', '-i', f, '-af', af, '-ac', '1', '-ar', String(SR), '-f', 's16le', '-'], { maxBuffer: 1 << 30 }).stdout as Buffer; return new Int16Array(b.buffer, b.byteOffset, b.length / 2); };
+
+/** The first memorial caption's start in captions.srt (already on the final timeline), else the middle of the video. */
+function swellAt(T: number) {
+  try {
+    const blocks = fs.readFileSync('captions.srt', 'utf8').trim().split(/\n\s*\n/);
+    const tags = JSON.parse(fs.readFileSync('captions.json', 'utf8')).cues.map((c: { tag: string }) => c.tag);
+    const i = tags.findIndex((t: string) => /^MEMORIAL/.test(t)); if (i < 0 || !blocks[i]) return T / 2;
+    const m = blocks[i].split('\n')[1].match(/(\d+):(\d+):(\d+),(\d+)/)!; return +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000;
+  } catch { return T / 2; }
+}
 
 function main() {
   for (const f of [IN, MUSIC]) if (!fs.existsSync(f)) throw new Error(`${f} is missing`);
-  const T = dur(IN), M = dur(MUSIC);                                   // 1. the exact length of the video
-  console.log(`video ${IN}: ${T.toFixed(3)} s; music ${MUSIC}: ${M.toFixed(3)} s`);
-  const WALK0 = INTRO, OUT0 = T - OUTRO, LOOP = OUT0 - 32;             // act boundaries on the video's timeline
-  const TICKS = [1.6, 2.9, 4.2], PULSE = OUT0 + 0.8;
-  if (M < 35 + (LOOP - WALK0) + 1 || M < 112 + OUTRO) throw new Error('the music is too short for this plan');
+  const T = probeDur(IN, '-show_entries format=duration'), M = probeDur(MUSIC, '-show_entries format=duration');
+  const SWELL = swellAt(T), PULSE = T - OUTRO + 0.8;
+  console.log(`video ${IN}: T = ${T.toFixed(3)} s; music ${M.toFixed(3)} s; intro ${INTRO} s, swell at ${SWELL.toFixed(2)} s, outro from ${(T - OUTRO).toFixed(2)} s`);
 
-  // one bed segment: music [from, from+len) placed at `at`, with its own volume and fades (crossfades overlap neighbours)
-  type Seg = { at: number; from: number; len: number; vol: number; fin: number; fout: number; curveOut?: string };
-  const segs: Seg[] = [
-    { at: 0, from: 0, len: WALK0 + 0.25, vol: 0.10, fin: 0.8, fout: 0.5 },                                        // intro drone
-    { at: WALK0 - 0.25, from: 35 - 0.25, len: LOOP + 1 - (WALK0 - 0.25), vol: 0.16, fin: 0.5, fout: 2 },          // walkthrough, from 0:35
-    { at: LOOP - 1, from: 9, len: OUT0 + 0.25 - (LOOP - 1), vol: 0.16, fin: 2, fout: 0.5 },                         // loops back to 0:09
-    { at: OUT0 - 0.25, from: 112 - 0.25, len: T - (OUT0 - 0.25), vol: 0.16, fin: 0.5, fout: 3.5, curveOut: 'exp' }, // outro tail, from 1:52
-  ];
-  const inputs: string[] = ['-i', MUSIC], parts: string[] = [], labels: string[] = [];
-  segs.forEach((s, i) => {
-    parts.push(`[0:a]atrim=start=${s.from.toFixed(3)}:duration=${s.len.toFixed(3)},asetpts=PTS-STARTPTS,aresample=${SR},aformat=channel_layouts=stereo,volume=${s.vol},`
-      + `afade=t=in:st=0:d=${s.fin}:curve=qsin,afade=t=out:st=${(s.len - s.fout).toFixed(3)}:d=${s.fout}:curve=${s.curveOut || 'qsin'},adelay=${Math.round(s.at * 1000)}:all=1[b${i}]`);
-    labels.push(`[b${i}]`);
-  });
-  // 2. synthesized accents: ticks (two sines, 1.5 ms attack, fast decay) and the sub pulse (10 ms attack, 0.8 s decay)
-  const tick = (a: number) => `aevalsrc=exprs='${a}*(0.5*sin(2*PI*1400*t)+0.5*sin(2*PI*900*t))*min(1\\,t/0.0015)*exp(-t/0.007)':s=${SR}:d=0.025:c=stereo`;
+  // 1. the continuous bed: the whole track, joined to itself with a 4 s crossfade as many times as T needs
+  const copies = Math.max(1, Math.ceil((T + 1 - 4) / (M - 4)));
+  const inputs: string[] = []; for (let i = 0; i < copies; i++) inputs.push('-i', MUSIC);
+  let chain = '', last = '[0:a]';
+  for (let i = 1; i < copies; i++) { chain += `${last}[${i}:a]acrossfade=d=4:c1=qsin:c2=qsin[x${i}];`; last = `[x${i}]`; }
+  // 2. one continuous volume curve (s-shaped ramps; S(x) = smoothstep)
+  const S = (x: string) => `(clip(${x},0,1)*clip(${x},0,1)*(3-2*clip(${x},0,1)))`;
+  const vol = [`0.045*${S('t/3')}`,                                    // fade in over 3 s to 0.045
+    `+0.020*${S(`(t-${INTRO})/3`)}`,                                   // to 0.065 over 3 s after the intro
+    `+0.030*${S(`(t-${SWELL.toFixed(3)})/4`)}`].join('');              // to 0.095 over 4 s from the memorial scenes
+  const fadeOut = `(1-${S(`(t-${(T - 5.5).toFixed(3)})/5.5`)})`;       // to silence over the last 5.5 s
+  const bed = `${chain}${last}aresample=${SR},aformat=channel_layouts=stereo,atrim=end=${T.toFixed(3)},lowpass=f=3500,asetnsamples=n=256,volume='(${vol})*${fadeOut}':eval=frame[bed]`;
+  const bedWav = 'tmp-score-bed.wav';
+  let r = run(['-y', '-v', 'error', ...inputs, '-filter_complex', bed, '-map', '[bed]', '-c:a', 'pcm_s24le', bedWav]);
+  if (!r.ok) throw new Error('bed failed: ' + r.out.slice(0, 800));
+  // 3. the bed to the target loudness (one uniform gain, so the curve's shape is kept)
+  const b0 = ebur(bedWav), gain = TARGET - b0.I;
+  console.log(`bed (${copies} pass${copies > 1 ? 'es joined with 4 s crossfades' : ''}): ${b0.I.toFixed(1)} LUFS, peak ${b0.peak.toFixed(1)} dBFS -> gain ${gain.toFixed(1)} dB`);
+  // 4. accents at fixed quiet levels on the leveled bed; a limiter guards peaks at -1 dBFS
   const amp = (db: number) => Math.pow(10, db / 20).toFixed(5);
-  TICKS.forEach((t, i) => { parts.push(`${tick(+amp(-24))},adelay=${Math.round(t * 1000)}:all=1[t${i}]`); labels.push(`[t${i}]`); });
-  parts.push(`aevalsrc=exprs='${amp(-20)}*sin(2*PI*65*t)*min(1\\,t/0.01)*exp(-t/0.2)':s=${SR}:d=0.8:c=stereo,afade=t=out:st=0.7:d=0.1,adelay=${Math.round(PULSE * 1000)}:all=1[p]`);
-  labels.push('[p]');
-  // 3+4. mix without amix's level division, pad/trim to exactly T, then a limiter so peaks stay under −1 dBFS
-  parts.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0:dropout_transition=0,apad,atrim=end=${T.toFixed(3)},alimiter=limit=0.891:attack=5:release=80:level=false[mix]`);
+  const parts = [`[0:a]volume=${gain.toFixed(2)}dB[b]`]; const labels = ['[b]'];
+  TICKS.forEach((t, i) => { parts.push(`aevalsrc=exprs='${amp(-27)}*(0.5*sin(2*PI*1400*t)+0.5*sin(2*PI*900*t))*min(1\\,t/0.0015)*exp(-t/0.007)':s=${SR}:d=0.025:c=stereo,adelay=${Math.round(t * 1000)}:all=1[t${i}]`); labels.push(`[t${i}]`); });
+  parts.push(`aevalsrc=exprs='${amp(-26)}*sin(2*PI*65*t)*min(1\\,t/0.01)*exp(-t/0.2)':s=${SR}:d=0.8:c=stereo,afade=t=out:st=0.7:d=0.1,adelay=${Math.round(PULSE * 1000)}:all=1[p]`); labels.push('[p]');
+  parts.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0:dropout_transition=0,atrim=end=${T.toFixed(3)},alimiter=limit=0.891:attack=5:release=80:level=false[mix]`);
   const wav = 'tmp-score.wav';
-  const mix = run(['-y', '-v', 'error', ...inputs, '-filter_complex', parts.join(';'), '-map', '[mix]', '-c:a', 'pcm_s16le', wav]);
-  if (!mix.ok) throw new Error('mix failed: ' + mix.out.slice(0, 800));
-  // gentle normalization: one uniform gain to the target loudness (every level relation above is kept), never past −1 dBFS
-  const loud = run(['-v', 'info', '-i', wav, '-af', 'ebur128=peak=true', '-f', 'null', '-']).out;
-  const I = +(loud.match(/I:\s+(-?[\d.]+) LUFS/g) || ['I: -70 LUFS']).pop()!.match(/-?[\d.]+/)![0];
-  const P = +(loud.match(/Peak:\s+(-?[\d.]+) dBFS/g) || ['Peak: 0 dBFS']).pop()!.match(/-?[\d.]+/)![0];
-  const gain = Math.min(TARGET - I, -1 - P);
-  const wav2 = 'tmp-score-norm.wav';
-  const norm = run(['-y', '-v', 'error', '-i', wav, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.891:attack=5:release=80:level=false`, '-c:a', 'pcm_s16le', wav2]);
-  if (!norm.ok) throw new Error('normalization failed: ' + norm.out.slice(0, 400));
-  fs.renameSync(wav2, wav);
-  console.log(`loudness ${I.toFixed(1)} LUFS (peak ${P.toFixed(1)} dBFS) raised by ${gain.toFixed(1)} dB toward ${TARGET} LUFS`);
+  r = run(['-y', '-v', 'error', '-i', bedWav, '-filter_complex', parts.join(';'), '-map', '[mix]', '-c:a', 'pcm_s24le', wav]);
+  if (!r.ok) throw new Error('mix failed: ' + r.out.slice(0, 800));
 
-  // check the planned accents are where they should be, in the mixed audio itself
-  const pcm = spawnSync('ffmpeg', ['-v', 'error', '-i', wav, '-ac', '1', '-f', 's16le', '-'], { maxBuffer: 1 << 30 }).stdout as Buffer;
-  const s = new Int16Array(pcm.buffer, pcm.byteOffset, pcm.length / 2);
-  // the ticks are the only content above ~800 Hz that starts this sharply: find the sharpest rise near each planned time
-  const near = (t: number, w = 0.15) => { let best = -1, at = t; for (let i = Math.floor((t - w) * SR); i < (t + w) * SR - 1; i++) { const d = Math.abs(s[i + 1] - s[i]); if (d > best) { best = d; at = i / SR; } } return at; };
-  const found = TICKS.map((t) => near(t));
-  let peak = 0; for (const v of s) peak = Math.max(peak, Math.abs(v));
-  const lows = (() => { let e0 = 0, e1 = 0; for (let i = Math.floor((PULSE - 0.3) * SR); i < (PULSE - 0.05) * SR; i++) e0 += s[i] * s[i]; for (let i = Math.floor(PULSE * SR); i < (PULSE + 0.25) * SR; i++) e1 += s[i] * s[i]; return 10 * Math.log10((e1 + 1) / (e0 + 1)); })();
-  console.log(`mix: peak ${(20 * Math.log10(peak / 32768)).toFixed(2)} dBFS; ticks at ${found.map((x) => x.toFixed(3)).join(', ')} s (planned ${TICKS.join(', ')}); sub pulse adds ${lows.toFixed(1)} dB at ${PULSE.toFixed(2)} s`);
-  const accentsOk = found.every((x, i) => Math.abs(x - TICKS[i]) < 0.02) && lows > 1 && peak < 32768 * 0.95;
+  // the accents in the mixed audio, each measured in its own band (as the ear separates them): ticks around 1.1–1.8 kHz,
+  // the pulse below 110 Hz, against the bed in the same band just before
+  const rise = (s: Int16Array, t: number, len: number) => { const pk = (a: number, b: number) => { let m = 0; for (let i = Math.max(0, Math.floor(a * SR)); i < Math.min(s.length, b * SR); i++) m = Math.max(m, Math.abs(s[i])); return 20 * Math.log10(m + 1); }; return pk(t, t + len) - pk(t - 0.5, t - 0.05); };
+  const hi = pcm(wav, 'highpass=f=1100,lowpass=f=1800'), lo = pcm(wav, 'lowpass=f=110');
+  const tickRise = TICKS.map((t) => rise(hi, t, 0.05)), pulseRise = rise(lo, PULSE, 0.3);
+  console.log(`accents (in their own bands): ticks ${tickRise.map((x) => '+' + x.toFixed(1) + ' dB').join(', ')} over the bed; pulse +${pulseRise.toFixed(1)} dB at ${PULSE.toFixed(2)} s`);
 
-  // mux: video copied, audio AAC 192k
-  const mux = run(['-y', '-v', 'error', '-i', IN, '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT]);
-  if (!mux.ok) throw new Error('mux failed: ' + mux.out.slice(0, 800));
-  const md5 = (f: string) => run(['-v', 'error', '-i', f, '-map', '0:v:0', '-c', 'copy', '-f', 'md5', '-'], 'ffmpeg').out.trim();
+  // mux, video copied
+  r = run(['-y', '-v', 'error', '-i', IN, '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT]);
+  if (!r.ok) throw new Error('mux failed: ' + r.out.slice(0, 800));
+  const md5 = (f: string) => run(['-v', 'error', '-i', f, '-map', '0:v:0', '-c', 'copy', '-f', 'md5', '-']).out.trim();
   const vSame = md5(IN) === md5(OUT);
-  const vDur = +run(['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', OUT], 'ffprobe').out.trim();
-  const aDur = +run(['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', OUT], 'ffprobe').out.trim();
-  const dec = run(['-v', 'error', '-i', OUT, '-f', 'null', '-']);
-  const ok = vSame && Math.abs(vDur - T) < 0.02 && Math.abs(aDur - T) < 0.05 && dec.ok && !dec.out.trim() && accentsOk;
-  console.log(ok ? `verified ${OUT}: video ${vDur.toFixed(3)} s (stream identical to ${IN}), audio ${aDur.toFixed(3)} s, decodes cleanly` : `NOT verified: video same ${vSame}, video ${vDur}, audio ${aDur}, accents ${accentsOk}, ${dec.out.slice(0, 400)}`);
-  if (ok) fs.rmSync(wav, { force: true }); else process.exitCode = 1;
+  const vDur = probeDur(OUT, '-select_streams v:0 -show_entries stream=duration'), aDur = probeDur(OUT, '-select_streams a:0 -show_entries stream=duration');
+  const L = ebur(OUT), dec = run(['-v', 'error', '-i', OUT, '-f', 'null', '-']);
+  const ok = vSame && Math.abs(vDur - T) < 0.02 && Math.abs(aDur - T) < 0.05 && Math.abs(L.I - TARGET) <= 0.7 && L.peak < -1 && dec.ok && !dec.out.trim()
+    && tickRise.every((x) => x > 6) && pulseRise > 6;
+  console.log(`${ok ? 'verified' : 'NOT verified'} ${OUT}: loudness ${L.I.toFixed(1)} LUFS (target ${TARGET}), peak ${L.peak.toFixed(1)} dBFS, video ${vDur.toFixed(3)} s ${vSame ? '(stream unchanged)' : '(STREAM CHANGED)'}, audio ${aDur.toFixed(3)} s${dec.out.trim() ? ', decode errors' : ', decodes cleanly'}`);
+  if (!ok) { process.exitCode = 1; return; }
+  for (const f of [bedWav, wav]) fs.rmSync(f, { force: true });
+  if (process.argv.includes('--replace')) { fs.copyFileSync(OUT, IN); console.log(`${IN} overwritten with the scored cut`); }
 }
 main();

@@ -188,13 +188,16 @@ their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
   `libya-demo-clean.mp4` (uncaptioned master), `libya-demo.mp4` (plain subtitles burned in), `captions.srt`, `captions.json`
   (cue frames and tag lines). About 35–40 minutes on a 4-core cloud machine. CSS transitions are switched off while filming
   (they run on the wall clock); the zoom-control press is shown with a flyTo for the same reason.
-- `node scripts/render-bookends.ts`: draws the 7 s intro (globe, three nested target brackets, Tripoli lock) and 7 s outro
+- `node scripts/render-bookends.ts`: draws the 10 s intro (globe, three nested target brackets, Tripoli lock) and 7 s outro
   (Libya outline; beats in INTRO_BEATS, outro timings in drawOutro) from Natural Earth data in `scripts/data/`, builds `captions.ass` (lower-third box, tag line, word-by-word
   reveal; `scripts/lib/demo-captions.ts`) on the final timeline (shifted by the intro's length), joins intro + clean walkthrough + outro, burns
   the captions over the joined timeline in one encode, verifies, and replaces `libya-demo.mp4`. `--no-join` renders only
   the two clips. Everything it makes is git-ignored.
 - The tour's selectors come from inspecting the live page at 1920x1080; if the toolbar, drawer, timeline, memorial or
   dossier markup changes, re-check them (positions are read from the page at run time, not hard-coded).
-- `node scripts/score-demo.ts` scores `libya-demo-final.mp4` with `background.mp3` (not in the repo; the owner's track,
-  "Dark Ambient Drone" by liecio) into `libya-demo-scored.mp4`: bed cut across the three acts, lock-on ticks at 1.6 / 2.9 /
-  4.2 s, a 65 Hz pulse 0.8 s into the outro, normalized to −23 LUFS with peaks under −1 dBFS, video stream copied untouched.
+- `node scripts/score-demo.ts --replace` scores `libya-demo-final.mp4` with `background.mp3` (not in the repo; the owner's
+  track, "Dark Ambient Drone" by liecio): one continuous pass of the track (looped once with a 4 s crossfade), lowpass
+  3.5 kHz, a smooth volume curve (0.045 intro, 0.065 overview, 0.095 from the first MEMORIAL caption, 5.5 s fade-out),
+  ticks at the intro's bracket snaps (2.2/4.2/6.2 s, −27 dBFS) and a 65 Hz pulse 0.8 s into the outro (−26 dBFS),
+  −26 LUFS; the video stream is copied untouched. The walkthrough is lengthened 1.3x in render-bookends.ts (STRETCH) by
+  holding still frames longer, never by repeating moving frames.

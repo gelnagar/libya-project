@@ -5,7 +5,7 @@
 //                                              replace libya-demo.mp4 with it, shift captions.srt by the intro's length, clean up
 //   node scripts/render-bookends.ts --no-join  only render the two clips (for checking them)
 //
-// Intro (7 s, beats in INTRO_BEATS): an orthographic wireframe globe over the Mediterranean and Africa, then three nested target brackets
+// Intro (10 s, beats in INTRO_BEATS): an orthographic wireframe globe over the Mediterranean and Africa, then three nested target brackets
 // (North Africa, then Libya, then Tripoli) with a zoom at each lock, the title, a short hold and a 0.3 s fade to black.
 // Outro (7 s): 0.8 s black, the outline of Libya draws itself (0.8–2.2 s), the title fades in (2.2–3.2 s), then a steady hold.
 // Monochrome on #000000, 1 px lines, no glow and no shadows. The look is inspired by austere data-platform interfaces;
@@ -25,10 +25,15 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const W = 1920, H = 1080, FPS = 60;
-const INTRO_DUR = 7.0, OUTRO_DUR = 7.0;
-// Intro beats (seconds of the clip -> the drawing's own 4.5 s timeline): globe hold 0–1.6, bracket 1 (North Africa)
-// 1.6–2.9, bracket 2 (Libya) 2.9–4.2, bracket 3 (Tripoli) and title 4.2–5.6, still hold 5.6–6.6, fade to black 6.6–7.0.
-const INTRO_BEATS: [number, number][] = [[0, 0], [1.6, 1.0], [2.9, 1.8], [4.2, 2.6], [5.6, 3.6], [6.6, 4.2], [7.0, 4.5]];
+const INTRO_DUR = 10.0, OUTRO_DUR = 7.0;
+// The walkthrough is lengthened by STRETCH without new recording: each caption scene (and the closing hold) gets exactly
+// STRETCH times its length, the extra time added inside a moment where the screen is already still, so pans, scrubs and
+// scrolls keep their native frame-by-frame motion (a plain setpts stretch would repeat every third frame and judder).
+const STRETCH = +(process.env.STRETCH || 1.3);
+// Intro beats (seconds of the clip -> the drawing's own 4.5 s timeline): globe 0–2.2, bracket 1 (North Africa) 2.2–4.2,
+// bracket 2 (Libya) 4.2–6.2, bracket 3 (Tripoli) and title 6.2–8.2, still hold 8.2–9.6, fade to black 9.6–10.0.
+const INTRO_BEATS: [number, number][] = [[0, 0], [2.2, 1.0], [4.2, 1.8], [6.2, 2.6], [8.2, 3.6], [9.6, 4.2], [10.0, 4.5]];
+export const INTRO_TICKS = [2.2, 4.2, 6.2];   // where the three brackets snap (scripts/score-demo.ts puts its ticks here)
 function introTime(t: number) {
   for (let i = 1; i < INTRO_BEATS.length; i++) { const [a, x] = INTRO_BEATS[i - 1], [b, y] = INTRO_BEATS[i]; if (t <= b) return x + (y - x) * (t - a) / (b - a); }
   return INTRO_BEATS[INTRO_BEATS.length - 1][1];
@@ -261,6 +266,31 @@ async function render(kind: 'intro' | 'outro', page: any) {
   return dir;
 }
 
+/** Where to add each scene's extra time: inside its longest run of still frames (after the 1.6 s caption reveal), in the
+ *  middle of that run, so the added frames repeat a picture that was not moving anyway. Returns the loop filters (one per
+ *  scene, frame indices adjusted for the frames added before it) and the captions mapped onto the stretched timeline. */
+export function stretchPlan(clean: string, cues: { start: number; end: number; tag: string; text: string; panel?: boolean }[]) {
+  const out = run('ffmpeg', ['-v', 'error', '-i', clean, '-vf', 'tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-f', 'null', '-']).out;
+  const d = [0, ...[...out.matchAll(/YAVG=([\d.]+)/g)].map((m) => +m[1])];        // d[i]: change from frame i-1 to frame i
+  const srcFrames = d.length;
+  const scenes = cues.map((c) => [c.start, c.end] as [number, number]);
+  const last = scenes[scenes.length - 1][1]; if (last < srcFrames) scenes.push([last, srcFrames]);   // the closing hold
+  const holds: { at: number; extra: number }[] = [];
+  for (const [s, e] of scenes) {
+    const extra = Math.round((e - s) * (STRETCH - 1));
+    let best = [-1, 0], i = Math.min(e - 1, s + Math.round(1.6 * FPS));
+    while (i < e) { if (d[i] < 0.02) { let j = i; while (j < e && d[j] < 0.02) j++; if (j - i > best[1]) best = [i, j - i]; i = j; } else i++; }
+    let at = best[0] >= 0 ? best[0] + Math.floor(best[1] / 2) : s;
+    if (best[0] < 0) { let m = Infinity; for (let k = s + 1; k < e; k++) if (d[k] < m) { m = d[k]; at = k; } }
+    holds.push({ at, extra });
+  }
+  let added = 0; const filters: string[] = [];
+  for (const h of holds) { if (h.extra > 0) filters.push(`loop=loop=${h.extra}:size=1:start=${h.at + added},`); added += h.extra; }
+  const shift = (f: number) => f + holds.filter((h) => h.at < f).reduce((a, h) => a + h.extra, 0);   // a frame's new index
+  const mapped = cues.map((c) => ({ ...c, start: shift(c.start), end: shift(c.end) }));
+  return { filter: filters.join(''), cues: mapped, srcFrames, outFrames: srcFrames + added, holds };
+}
+
 async function main() {
   const join = !process.argv.includes('--no-join');
   const clean = path.join(ROOT, 'libya-demo-clean.mp4'), demo = path.join(ROOT, 'libya-demo.mp4'), final = path.join(ROOT, 'libya-demo-final.mp4');
@@ -287,7 +317,9 @@ async function main() {
   if (!join) { for (const m of made) if (m.endsWith('.html')) fs.rmSync(m, { force: true }); console.log('clips rendered; not joined (--no-join)'); return; }
 
   // captions on the final timeline: the walkthrough starts after the intro, so every caption moves by its length
-  const cues = loadCues(ROOT, FPS), ass = path.join(ROOT, 'captions.ass');
+  const raw = loadCues(ROOT, FPS), ass = path.join(ROOT, 'captions.ass');
+  const plan = stretchPlan(clean, raw), cues = plan.cues;
+  console.log(`walkthrough stretched ${STRETCH}x: ${plan.srcFrames} -> ${plan.outFrames} frames (${(plan.outFrames / FPS).toFixed(2)} s), extra time added at ${plan.holds.map((h) => (h.at / FPS).toFixed(1) + ' s').join(', ')}`);
   fs.writeFileSync(ass, buildAss(cues, INTRO_DUR, FPS));
   writeSrt(cues, INTRO_DUR, path.join(ROOT, 'captions.srt'), FPS);
   console.log(`captions.ass and captions.srt written: ${cues.length} captions, shifted +${INTRO_DUR.toFixed(3)} s`);
@@ -296,13 +328,13 @@ async function main() {
   const intro = path.join(ROOT, 'libya-intro.mp4'), outro = path.join(ROOT, 'libya-outro.mp4');
   const parts = [intro, clean, outro].map(probe);
   if (parts.some((p) => !p || p.w !== W || p.h !== H || p.rate !== '60/1')) throw new Error('a part is not 1920x1080 at 60 fps: ' + JSON.stringify(parts));
-  const r = run('ffmpeg', ['-y', '-v', 'error', '-i', intro, '-i', clean, '-i', outro, '-filter_complex', `[0:v][1:v][2:v]concat=n=3:v=1:a=0,ass=${path.basename(ass)},format=yuv420p[v]`, '-map', '[v]', ...ENC, '-metadata', `comment=${TAG}`, final], );
-  const want = parts.reduce((s, p) => s + p!.frames, 0), got = r.ok ? probe(final) : null;
+  const r = run('ffmpeg', ['-y', '-v', 'error', '-i', intro, '-i', clean, '-i', outro, '-filter_complex', `[1:v]${plan.filter}setpts=N/${FPS}/TB[w];[0:v][w][2:v]concat=n=3:v=1:a=0,ass=${path.basename(ass)},format=yuv420p[v]`, '-map', '[v]', ...ENC, '-metadata', `comment=${TAG}`, final], );
+  const want = parts[0]!.frames + plan.outFrames + parts[2]!.frames, got = r.ok ? probe(final) : null;
   // the last caption must end before the outro starts, the first must start after the intro
-  const firstStart = cues[0].start / FPS + INTRO_DUR, lastEnd = cues[cues.length - 1].end / FPS + INTRO_DUR, outroAt = INTRO_DUR + parts[1]!.dur;
+  const firstStart = cues[0].start / FPS + INTRO_DUR, lastEnd = cues[cues.length - 1].end / FPS + INTRO_DUR, outroAt = INTRO_DUR + plan.outFrames / FPS;
   const timingOk = firstStart >= INTRO_DUR - 1e-6 && lastEnd <= outroAt + 1e-6;
   const ok = !!got && got.frames === want && Math.abs(got.dur - want / FPS) < 2 / FPS && got.comment === TAG && timingOk && decodesCleanly(final);
-  console.log(ok ? `verified ${final}: ${got!.dur.toFixed(3)} s = intro ${parts[0]!.dur.toFixed(2)} + walkthrough ${parts[1]!.dur.toFixed(2)} + outro ${parts[2]!.dur.toFixed(2)}, ${got!.frames} frames; captions ${firstStart.toFixed(2)}–${lastEnd.toFixed(2)} s, outro at ${outroAt.toFixed(2)} s; decodes cleanly` : `join NOT verified: ${r.out.slice(0, 600)} ${JSON.stringify(got)} timing ${timingOk}`);
+  console.log(ok ? `verified ${final}: ${got!.dur.toFixed(3)} s = intro ${parts[0]!.dur.toFixed(2)} + walkthrough ${(plan.outFrames / FPS).toFixed(2)} (from ${parts[1]!.dur.toFixed(2)}) + outro ${parts[2]!.dur.toFixed(2)}, ${got!.frames} frames; captions ${firstStart.toFixed(2)}–${lastEnd.toFixed(2)} s, outro at ${outroAt.toFixed(2)} s; decodes cleanly` : `join NOT verified: ${r.out.slice(0, 600)} ${JSON.stringify(got)} timing ${timingOk}`);
   if (!ok) { process.exitCode = 1; return; }
   // readability check frames: one per caption, after it has fully streamed in (kept only if KEEP_CHECKS=1)
   if (process.env.KEEP_CHECKS) for (const [i, c] of cues.entries()) run('ffmpeg', ['-y', '-v', 'error', '-ss', ((c.start / FPS) + INTRO_DUR + 2.2).toFixed(2), '-i', final, '-frames:v', '1', path.join(ROOT, `check-caption-${String(i + 1).padStart(2, '0')}.png`)]);
@@ -310,4 +342,4 @@ async function main() {
   for (const m of [...made, intro, outro]) fs.rmSync(m, { recursive: true, force: true });
   console.log('libya-demo-final.mp4 kept and copied over libya-demo.mp4; temporary intro, outro and frame files removed (libya-demo-clean.mp4 kept as the uncaptioned master)');
 }
-await main();
+if (process.argv[1] && /render-bookends\.ts$/.test(process.argv[1])) await main();   // importable for checks

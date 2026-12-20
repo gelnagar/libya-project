@@ -5,7 +5,9 @@
 //
 // The video stream is copied untouched (-c:v copy); only the audio is built:
 //   - one unbroken stream of the track from 0 to T. If the track is shorter than the video it is joined to itself with
-//     a 4 s crossfade (acrossfade=d=4); nothing is cut out or jumped between sections. A gentle lowpass at 3.5 kHz.
+//     a 4 s crossfade (acrossfade=d=4). The join is made inside the track's full-level body: the first pass ends just
+//     before the track's own fade-out and the next begins just after its own fade-in, so the crossfade never passes
+//     through two quiet fades at once (that made a ~10 dB dip). A gentle lowpass at 3.5 kHz.
 //   - one continuous volume curve (smooth s-shaped ramps, evaluated every 256 samples so there are no steps):
 //       fade in over 3 s to 0.045 (intro) -> ramp over 3 s after the intro to 0.065 (overview) ->
 //       swell over 4 s to 0.095 where the memorial scenes begin (first MEMORIAL caption; else T/2) ->
@@ -45,11 +47,23 @@ function main() {
   const SWELL = swellAt(T), PULSE = T - OUTRO + 0.8;
   console.log(`video ${IN}: T = ${T.toFixed(3)} s; music ${M.toFixed(3)} s; intro ${INTRO} s, swell at ${SWELL.toFixed(2)} s, outro from ${(T - OUTRO).toFixed(2)} s`);
 
-  // 1. the continuous bed: the whole track, joined to itself with a 4 s crossfade as many times as T needs
-  const copies = Math.max(1, Math.ceil((T + 1 - 4) / (M - 4)));
-  const inputs: string[] = []; for (let i = 0; i < copies; i++) inputs.push('-i', MUSIC);
-  let chain = '', last = '[0:a]';
-  for (let i = 1; i < copies; i++) { chain += `${last}[${i}:a]acrossfade=d=4:c1=qsin:c2=qsin[x${i}];`; last = `[x${i}]`; }
+  // 1. the continuous bed. Where the track's own fades are: the first and last half-second within 6 dB of its median level
+  const m = pcm(MUSIC), H = SR / 2, lev: number[] = [];
+  for (let i = 0; i + H <= m.length; i += H) { let e = 0; for (let k = i; k < i + H; k++) e += m[k] * m[k]; lev.push(10 * Math.log10(e / H + 1)); }
+  const med = [...lev].sort((a, b) => a - b)[Math.floor(lev.length / 2)];
+  const head = lev.findIndex((x) => x > med - 6) * 0.5, tail = (lev.length - [...lev].reverse().findIndex((x) => x > med - 6)) * 0.5;
+  // passes: the first from 0 (its quiet opening suits the intro) to the tail; later ones from the head; the last runs on
+  const passes: [number, number][] = [[0, tail]];
+  let total = tail;
+  while (total < T + 1) { const last = total - 4 + (M - head) >= T + 1; const p: [number, number] = [head, last ? M : tail]; passes.push(p); total += (p[1] - p[0]) - 4; }
+  if (passes.length === 1) passes[0] = [0, M];
+  const inputs: string[] = ['-i', MUSIC];
+  let chain = `[0:a]asplit=${passes.length}${passes.map((_, i) => `[s${i}]`).join('')};`;
+  passes.forEach(([a, b], i) => { chain += `[s${i}]atrim=start=${a.toFixed(3)}:end=${b.toFixed(3)},asetpts=PTS-STARTPTS[p${i}];`; });
+  let last = '[p0]';
+  for (let i = 1; i < passes.length; i++) { chain += `${last}[p${i}]acrossfade=d=4:c1=qsin:c2=qsin[x${i}];`; last = `[x${i}]`; }
+  const copies = passes.length;
+  console.log(`track body ${head.toFixed(1)}–${tail.toFixed(1)} s; passes ${passes.map(([a, b]) => a.toFixed(1) + '–' + b.toFixed(1)).join(' + ')} (4 s crossfades)`);
   // 2. one continuous volume curve (s-shaped ramps; S(x) = smoothstep)
   const S = (x: string) => `(clip(${x},0,1)*clip(${x},0,1)*(3-2*clip(${x},0,1)))`;
   const vol = [`0.045*${S('t/3')}`,                                    // fade in over 3 s to 0.045

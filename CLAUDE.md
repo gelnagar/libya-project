@@ -195,3 +195,6 @@ their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
   the two clips. Everything it makes is git-ignored.
 - The tour's selectors come from inspecting the live page at 1920x1080; if the toolbar, drawer, timeline, memorial or
   dossier markup changes, re-check them (positions are read from the page at run time, not hard-coded).
+- `node scripts/score-demo.ts` scores `libya-demo-final.mp4` with `background.mp3` (not in the repo; the owner's track,
+  "Dark Ambient Drone" by liecio) into `libya-demo-scored.mp4`: bed cut across the three acts, lock-on ticks at 1.6 / 2.9 /
+  4.2 s, a 65 Hz pulse 0.8 s into the outro, normalized to −23 LUFS with peaks under −1 dBFS, video stream copied untouched.

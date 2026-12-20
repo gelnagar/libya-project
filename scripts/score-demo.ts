@@ -13,8 +13,8 @@
 //       fade in over 3 s to 0.045 (intro) -> ramp over 3 s after the intro to 0.065 (overview) ->
 //       swell over 4 s to 0.095 where the memorial scenes begin (first MEMORIAL caption; else T/2) ->
 //       hold, then fade to silence over the last 5.5 s
-//   - lock-on ticks (1400 + 900 Hz, 25 ms, peak -27 dBFS) at the intro's bracket snaps, and a 65 Hz pulse (peak -26 dBFS,
-//     0.8 s decay) 0.8 s into the outro, when the Libya outline starts to draw
+//   - lock-on ticks (1400 + 900 Hz, 25 ms, peak -27 dBFS at -26 LUFS) at the intro's bracket snaps, and a 65 Hz pulse
+//     (peak -26 dBFS at -26 LUFS, 0.8 s decay) 0.8 s into the outro; both move with --lufs so the balance stays the same
 //   - the bed is set to the target loudness (-26 LUFS) before the accents go on, so they stay at their quiet levels; a
 //     limiter at -1 dBFS guards the peaks. Verified: loudness, no clipping, the video stream unchanged, audio as long as
 //     the video, clean decode, accents in place. With --replace the input is overwritten with the scored file afterwards.
@@ -79,7 +79,7 @@ function main() {
   const b0 = ebur(bedWav), gain = TARGET - b0.I;
   console.log(`bed (${copies} pass${copies > 1 ? 'es joined with 4 s crossfades' : ''}): ${b0.I.toFixed(1)} LUFS, peak ${b0.peak.toFixed(1)} dBFS -> gain ${gain.toFixed(1)} dB`);
   // 4. accents at fixed quiet levels on the leveled bed; a limiter guards peaks at -1 dBFS
-  const amp = (db: number) => Math.pow(10, db / 20).toFixed(5);
+  const amp = (db: number) => Math.pow(10, (db + TARGET + 26) / 20).toFixed(5);   // accent levels follow the target
   const parts = [`[0:a]volume=${gain.toFixed(2)}dB[b]`]; const labels = ['[b]'];
   TICKS.forEach((t, i) => { parts.push(`aevalsrc=exprs='${amp(-27)}*(0.5*sin(2*PI*1400*t)+0.5*sin(2*PI*900*t))*min(1\\,t/0.0015)*exp(-t/0.007)':s=${SR}:d=0.025:c=stereo,adelay=${Math.round(t * 1000)}:all=1[t${i}]`); labels.push(`[t${i}]`); });
   parts.push(`aevalsrc=exprs='${amp(-26)}*sin(2*PI*65*t)*min(1\\,t/0.01)*exp(-t/0.2)':s=${SR}:d=0.8:c=stereo,afade=t=out:st=0.7:d=0.1,adelay=${Math.round(PULSE * 1000)}:all=1[p]`); labels.push('[p]');

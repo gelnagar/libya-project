@@ -102,6 +102,18 @@ async function clickAt(x: number, y: number) {
   await shot();
 }
 const click = async (sel: string) => { const [x, y] = await centre(sel); await clickAt(x, y); };
+/** Click the part of an element that is really on top (another element can cover its centre: the chat's resize handle
+ *  lies over the middle of its Close button). */
+async function clickFree(sel: string) {
+  await page.locator(sel).first().waitFor({ state: 'visible' });
+  const pt: [number, number] | null = await page.evaluate((s: string) => {
+    const e = document.querySelector(s)!, r = e.getBoundingClientRect();
+    for (const fy of [0.5, 0.75, 0.25, 0.9, 0.1]) for (const fx of [0.5, 0.3, 0.7, 0.15, 0.85]) { const x = r.left + r.width * fx, y = r.top + r.height * fy, t = document.elementFromPoint(x, y); if (t && (t === e || e.contains(t))) return [x, y]; }
+    return null;
+  }, sel);
+  if (!pt) throw new Error(`${sel} is covered everywhere`);
+  await clickAt(pt[0], pt[1]);
+}
 /** Drag with the mouse button held, eased, one step per frame. */
 async function drag(x1: number, y1: number, seconds: number, x0 = cursor.x, y0 = cursor.y) {
   await page.mouse.move(x0, y0); await page.mouse.down();
@@ -281,7 +293,8 @@ async function tour() {
   });
   // 18 Close: back out to the whole city
   await block(8, 'MEMORY // WHY IT MATTERS', CAPTIONS[17], async () => {
-    if (await page.locator('body.chat-open').count()) await click('#chat-close');
+    if (await page.locator('body.chat-open').count()) await clickFree('#chat-close');
+    if (await page.locator('body.chat-open').count()) throw new Error('The chat did not close.');
     if (await page.locator('#sheet.open').count()) await click('#sheet-close');
     await click('#btn-home');
     await hold(1.0);

@@ -1,8 +1,10 @@
 // Records a narrated demo of the map as libya-demo.mp4 (1920x1080, 60 fps, burned-in subtitles from captions.srt).
 //
-//   1. serve the site at http://localhost:3000 (e.g. `cd public && python3 -m http.server 3000`)
-//   2. node scripts/record-demo.ts            (Node 22+ runs TypeScript directly; Playwright and ffmpeg must be installed)
-//      DEMO_URL=http://localhost:3000/ to point elsewhere
+//   FAMILY_CODE=… node scripts/record-demo.ts   (Node 22+ runs TypeScript directly; Playwright and ffmpeg must be installed)
+//   It films the live site (DEMO_URL to point elsewhere), signed in so the AI guide works: FAMILY_CODE is the family password,
+//   read from the environment only (never put it in a file). Block 17 asks the guide one real question (a few cents) and
+//   writes the answer to demo-ai-answer.txt for review. DRY=1 rehearses the tour unfilmed with a 15 s limit per step
+//   (add DRY_AI=1 to include the question).
 //
 // How it stays smooth: the page's clock is installed before the site loads and then paused, so time inside the page only
 // moves when this script advances it: exactly 16 ms per video frame (one animation frame each). Every frame is captured
@@ -23,12 +25,35 @@ import { spawnSync } from 'node:child_process';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
-const URL_ = process.env.DEMO_URL || 'http://localhost:3000/';
+// the live site, signed in (the AI guide needs the family sign-in; FAMILY_CODE is read from the environment, never stored)
+const URL_ = process.env.DEMO_URL || 'https://tripoli.gordonelnagar.dev/';
+const DRY = !!process.env.DRY;     // DRY=1: the unfilmed pass only, with a 15 s limit on every step (a rehearsal)
 const FRAMES = 'tmp-frames', OUT = 'libya-demo.mp4', CLEAN = 'libya-demo-clean.mp4', SRT = 'captions.srt', JSON_ = 'captions.json';
 const FPS = 60, STEP = 16, W = 1920, H = 1080;
 const ABU_SALIM: [number, number] = [32.8333, 13.1739];
 
-type Cue = { start: number; end: number; tag: string; text: string; panel: boolean };
+// The narration, as approved by the owner (20 December 2026), one line per block of the tour
+const CAPTIONS = [
+  'Since 1911, Tripoli has endured through conquest, revolution, and war, much of what happened never being openly discussed.',
+  'The map holds the surviving evidence so that what happened to whom can be checked, remembered, and answered for.',
+  'Drag to move and use the zoom controls to go from the whole city down to single streets. Every marker sits where a source places it.',
+  'The timeline along the bottom runs from 1911 to today. Hover over it to see how many records fall in each year.',
+  'Drag across a span of years to show only that period. Here the map narrows to Gaddafi’s rule, from 1969 to 2011.',
+  'The Layers panel filters by kind of event. Choosing prisons and security leaves the network of sites that held political prisoners.',
+  'The same records reach beyond the capital: switching region carries the map and its evidence to Benghazi and the east.',
+  'Click any marker to open its record: what happened, when, how certain it is, and which documents say so.',
+  'Each record keeps its sources and says plainly where they disagree, so readers can judge the evidence for themselves.',
+  'The memorial gathers the people behind the records: about 1,200 men killed in Abu Salim prison in a single day in 1996, and many more.',
+  'Each dark dot is one person counted; the paler dots stand for those no record names. Closing it returns you to the map.',
+  'The Intelligence view turns declassified files into a web of people, organisations and places, linked wherever the documents connect them.',
+  'Filtering by type isolates a single thread, here the agents and covert operators who appear in the files.',
+  'Search finds a single figure and lights up everything tied to him: Edwin Wilson, a former CIA officer indicted for selling explosives to Libya.',
+  'Every link can explain itself: a short note on why two entries are connected, with the documents behind it.',
+  'Where a file names a mapped place, one click carries you back to it, joining the intelligence record to the ground.',
+  'Survivors can ask in plain English or Arabic. The guide answers from the archive’s own records, with a summary and the places on the map.',
+  'We must bring justice for this history of silence: documenting as precisely as possible with sources anyone can check is essential.',
+];
+type Cue = { start: number; end: number; tag: string; text: string; panel: boolean; chat: boolean };
 const cues: Cue[] = [];
 let frame = 0;
 let filming = false;
@@ -111,82 +136,155 @@ async function timelineX(year: number): Promise<[number, number]> {
 /** A caption block: the actions run, then the shot holds until the block has lasted exactly `seconds`. */
 async function block(seconds: number, tag: string, text: string, actions: () => Promise<void>) {
   const start = frame;
+  console.log(`${filming ? 'filming' : 'warm-up'}: ${tag}`);
   await actions();
   const want = start + Math.round(seconds * FPS);
   if (filming) { while (frame < want) await shot(); } else await page.clock.runFor(Math.max(0, want - frame) * STEP);
-  if (filming) { cues.push({ start, end: frame, tag, text, panel: (await page.locator('#sheet.open').count()) > 0 });   // the caption box moves left while the dossier panel is open
+  if (filming) { cues.push({ start, end: frame, tag, text, panel: (await page.locator('#sheet.open').count()) > 0, chat: (await page.locator('body.chat-open').count()) > 0 });   // the caption box moves clear of the dossier panel and the chat
     log('block done:', text.slice(0, 50)); }
   else await page.waitForLoadState('networkidle');     // warm-up pass: let every tile of this shot reach the cache
 }
 
+// The question put to the AI guide in block 17 (asked once, in the filmed pass only: the warm-up pass skips it)
+const QUESTION = process.env.DEMO_QUESTION || 'Which places in Tripoli were hit in the 1986 American air raid?';
+/** Type into the focused field, one character every few frames. */
+async function typeText(text: string, seconds: number) {
+  const per = Math.max(1, Math.round(seconds * FPS / text.length));
+  for (const ch of text) { await page.keyboard.type(ch); for (let i = 0; i < per; i++) await shot(); }
+}
+/** Ask the AI guide for real: a short filmed "Thinking…" beat, then the wait goes unfilmed (the page clock keeps stepping, so
+ *  map moves the guide makes still run), and filming resumes on the answer, scrolled to its first line. */
+async function askGuide(q: string) {
+  await click('#chat-input');
+  await typeText(q, 1.8);
+  await click('#chat-send');
+  await hold(1.0);
+  const was = filming; filming = false;
+  const t0 = Date.now();
+  while (await page.locator('#chat-log .wait').count()) {
+    await page.clock.runFor(STEP);
+    if (Date.now() - t0 > 180000) throw new Error('The AI guide did not answer within 3 minutes.');
+    if (!/^https?:\/\/[^/]+\/(\?|#|$)/.test(page.url())) throw new Error('The page left the map (signed out?): ' + page.url());
+  }
+  if (await page.locator('#chat-log .msg.err').count()) throw new Error('The AI guide answered with an error: ' + await page.locator('#chat-log .msg.err').last().innerText());
+  await page.clock.runFor(1500);                        // let any map move the guide started finish
+  const answer: string = await page.locator('#chat-log .msg.bot').last().innerText();
+  fs.writeFileSync('demo-ai-answer.txt', `Q: ${q}\n\n${answer}\n`);
+  log('AI answer:', answer.slice(0, 160).replace(/\n/g, ' '));
+  await page.evaluate(() => { const l = document.getElementById('chat-log')!, m = [...l.querySelectorAll('.msg.me')].pop() as HTMLElement; l.scrollTop = Math.max(0, m.offsetTop - 8); });
+  filming = was;
+}
+
 async function tour() {
-  // 3-second buffer of frames before the first action, then a slow look across the city
-  await block(8, '1911 — PRESENT // TRIPOLI', 'Tripoli has been occupied, bombarded and remade many times since 1911. This map gathers what the documents say happened, and exactly where.', async () => {
+  // 1–2 Why this exists: a 3-second buffer, a slow look across the city, then a push toward the old city
+  await block(8, 'WHY THIS EXISTS // 1911 — PRESENT', CAPTIONS[0], async () => {
     await hold(3);
     await glide(1000, 470, 90);
   });
-  await block(7.5, 'TRIPOLI // STREET LEVEL', 'Up close, history becomes addresses. Each marker sits only where a source puts it, and a faint ring admits when the place is uncertain.', async () => {
+  await block(8, 'WHY THIS EXISTS // EVIDENCE', CAPTIONS[1], async () => {
+    await fly(32.885, 13.180, 13, 4.5); await hold(4.6);
+  });
+  // 3–9 Navigating the map
+  await block(8, 'NAVIGATE // PAN & ZOOM', CAPTIONS[2], async () => {
     const [zx, zy] = await centre('.leaflet-control-zoom-in');
     await glide(zx, zy); cursor.press = 8; await shot();
     // the zoom control's own CSS animation runs on the wall clock, so the same one-level zoom is flown on the page clock
-    await fly(32.846, 13.190, 14, 1.4); await hold(1.5);
+    await fly(32.866, 13.180, 14, 1.2); await hold(1.3);
+    await glide(1250, 640, 40);
+    await drag(1000, 330, 2.0);
   });
-  await block(7.5, 'ABU SALIM — HADBA // SOUTHERN DISTRICTS', 'South of the old city, places of detention stood only minutes from ordinary family homes, a geography of fear hidden in plain sight.', async () => {
-    await glide(1250, 640, 50);
-    await drag(1000, 300, 2.2);
-    await hold(1);
-  });
-  await block(8, '1969 — 2011 // DETENTION NETWORK', 'Seen on their own, the prisons and security offices trace a network: the system that held thousands without charge or trial for decades.', async () => {
-    await click('#btn-layers');
-    await hold(0.2);
-    await click('#drawer button:text-is("Prisons & security")');
-  });
-  await block(8, '1911 — PRESENT // A CENTURY OF RECORDS', 'Across more than a century the record moves from Italian conquest to monarchy, revolution and war, and its densest stretch falls under one man.', async () => {
-    await click('#drawer button:text-is("All types")');
-    await click('#btn-layers');
+  await block(8, 'NAVIGATE // TIMELINE', CAPTIONS[3], async () => {
     const [x0, y0] = await timelineX(1911), [x1] = await timelineX(2025);
     await glide(x0, y0);
-    const n = Math.round(4 * FPS);
+    const n = Math.round(4.5 * FPS);
     for (let i = 1; i <= n; i++) { cursor.x = x0 + (x1 - x0) * ease(i / n); cursor.dirty = true; if (filming || i === n) await page.mouse.move(cursor.x, y0); await shot(); }
   });
-  await block(8, '1969 — 2011 // THE GADDAFI YEARS', 'In Gaddafi’s forty-two years, ordinary streets, campuses and courtyards became stages for arrest, public hanging and disappearance.', async () => {
+  await block(8, 'NAVIGATE // 1969 — 2011', CAPTIONS[4], async () => {
     const [x0, y0] = await timelineX(1969), [x1] = await timelineX(2011);
     await glide(x0, y0);
     await drag(x1, y0, 2.2, x0, y0);
   });
-  await block(8, 'MEMORIAL // IN MEMORY', 'Behind every marker are people. About 1,200 men died in Abu Salim prison in a single day; students were hanged in public.', async () => {
+  await block(8, 'NAVIGATE // LAYERS', CAPTIONS[5], async () => {
+    await click('#btn-layers');
+    await hold(0.4);
+    await click('#drawer button:text-is("Prisons & security")');
+  });
+  await block(8, 'NAVIGATE // REGIONS', CAPTIONS[6], async () => {
+    await click('#drawer button:text-is("All types")');
+    await click('#btn-layers');
+    await fly(31.5, 16.5, 6, 1.2); await hold(1.3);        // out to the whole country: one marker per region
+    await click('.leaflet-marker-icon:has(.region b:text-is("Benghazi"))');
+    await hold(2.0);
+  });
+  await block(8, 'NAVIGATE // OPEN A RECORD', CAPTIONS[7], async () => {
+    await fly(ABU_SALIM[0] + 0.004, ABU_SALIM[1] + 0.012, 15, 1.6); await hold(1.8);   // back to Tripoli: the region follows the map
+    await click('.leaflet-marker-icon[title="Abu Salim prison massacre"]');
+  });
+  await block(8, 'NAVIGATE // READ THE EVIDENCE', CAPTIONS[8], async () => {
+    await glide(1720, 520, 40);
+    const top: number = await page.evaluate(() => { const b = document.getElementById('sheet-body')!, h = [...b.querySelectorAll('h3, summary, .sec-h, h2')].find((x) => /Conflicting/i.test(x.textContent || '')); return h ? Math.max(0, (h as HTMLElement).getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - 140) : 600; });
+    await scrollTo('#sheet-body', top, 3);
+    await hold(1.6);
+    await click('#sheet-close');
+  });
+  await block(8, 'MEMORIAL // IN MEMORY', CAPTIONS[9], async () => {
     await click('#btn-memorial');
     await hold(0.5);
     await glide(960, 400, 60);
   });
-  await block(8, 'MEMORIAL // THE UNCOUNTED', 'Each dark dot is one person counted, about 1,839 in all. The paler dots that follow stand for those no record will ever name.', async () => {
+  await block(8, 'MEMORIAL // THE UNCOUNTED', CAPTIONS[10], async () => {
     const max: number = await page.evaluate(() => { const e = document.getElementById('mem-body')!; return e.scrollHeight - e.clientHeight; });
-    await scrollTo('#mem-body', max, 6);
+    await scrollTo('#mem-body', max, 4.5);
+    await hold(0.8);
+    await click('#mem-close');
   });
-  await block(8, 'MEMORIAL // ABU SALIM · 28–29 JUNE 1996', 'The Abu Salim dossier rebuilds those two days hour by hour, from a dinner-tray uprising to the gunfire in the courtyards.', async () => {
-    await click('#mem-body li:has-text("The men of Abu Salim") button:has-text("Where")');
-    await hold(0.2);
-    await glide(1720, 520, 60);
+  // 12–16 Intelligence
+  await block(8, 'INTELLIGENCE // ENTITY GRAPH', CAPTIONS[11], async () => {
+    await click('#btn-intel');
+    await hold(1.0);
+    await glide(1150, 560, 90);
   });
-  await block(8, 'DOSSIER // WHERE ACCOUNTS DIFFER', 'Accounts of that night disagree on dates and on the dead, and the record keeps each version visible instead of choosing a convenient one.', async () => {
-    const top: number = await page.evaluate(() => { const b = document.getElementById('sheet-body')!, h = [...b.querySelectorAll('h3, summary')].find((x) => /Conflicting|Reporting/.test(x.textContent || '')); return h ? Math.max(0, (h as HTMLElement).getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - 140) : 600; });
-    await scrollTo('#sheet-body', top, 3);
+  await block(8, 'INTELLIGENCE // FILTER BY TYPE', CAPTIONS[12], async () => {
+    await click('.iv-legend button:has-text("Covert work")');
+    await hold(3.5);
   });
-  await block(8, 'DOSSIER // EVIDENCE TRAIL', 'Every line traces back to a source, and each source to a saved copy, so the memory survives even when the original pages vanish.', async () => {
-    const top: number = await page.evaluate(() => { const b = document.getElementById('sheet-body')!, h = [...b.querySelectorAll('h3, summary')].find((x) => /^Sources/.test((x.textContent || '').trim())); return h ? Math.min(b.scrollHeight - b.clientHeight, (h as HTMLElement).getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - 40) : 1500; });
-    await scrollTo('#sheet-body', top, 4);
+  await block(8, 'INTELLIGENCE // CROSS-REFERENCE', CAPTIONS[13], async () => {
+    await click('.iv-legend button:has-text("Covert work")');        // filter off again, so every link shows
+    await click('#un-q');
+    await typeText('Wilson', 1.0);
+    await hold(0.5);
+    await page.keyboard.press('Enter'); await shot();
+    await hold(1.5);
   });
-  await block(8, '1983 // DECLASSIFIED IMAGERY', 'A declassified 1983 satellite frame shows the prison standing thirteen years before the massacre, already woven into the city.', async () => {
-    await scrollTo('#sheet-body', 0, 1.5);
-    await click('#sheet button:has-text("Then and now")');
-    await hold(1.4);
+  await block(8, 'INTELLIGENCE // WHY THEY CONNECT', CAPTIONS[14], async () => {
+    await click('#sheet .un-why');
+    await hold(1.5);
+    await glide(1720, 560, 40);
+    await scrollTo('#sheet-body', 260, 2.5);
   });
-  await block(8, '1983 — TODAY // MEMORY', 'The city has grown around this site since 1983. Remembering who was held here, precisely and by name, is why this archive exists.', async () => {
-    const [sx, sy] = await centre('.swipe');
-    await glide(sx, sy);
-    const [mx] = await mapPoint(...ABU_SALIM);
-    await drag(Math.max(140, mx - 260), sy, 1.6, sx, sy);
-    await drag(Math.min(1500, mx + 220), sy, 2.0);
+  await block(8, 'INTELLIGENCE // BACK TO THE GROUND', CAPTIONS[15], async () => {
+    await click('#un-q');
+    await page.evaluate(() => { const q = document.getElementById('un-q') as HTMLInputElement; q.select(); }); await shot();
+    await page.keyboard.press('Backspace'); await shot();
+    await typeText('Tripoli military airport', 1.4);
+    await page.keyboard.press('Enter'); await shot();
+    await hold(1.0);
+    await click('#sheet button:text-is("Open on map")');
+    await hold(1.5);
+  });
+  // 17 The AI guide, asked for real (12 s: the answer needs time to read)
+  await block(12, 'AI GUIDE // ASK THE ARCHIVE', CAPTIONS[16], async () => {
+    if (filming || process.env.DRY_AI) await askGuide(QUESTION);
+    await hold(0.6);
+    const max: number = await page.evaluate(() => { const l = document.getElementById('chat-log')!; return Math.min(l.scrollHeight - l.clientHeight, l.scrollTop + 260); });
+    await scrollTo('#chat-log', max, 3);
+  });
+  // 18 Close: back out to the whole city
+  await block(8, 'MEMORY // WHY IT MATTERS', CAPTIONS[17], async () => {
+    if (await page.locator('body.chat-open').count()) await click('#chat-close');
+    if (await page.locator('#sheet.open').count()) await click('#sheet-close');
+    await click('#btn-home');
+    await hold(1.0);
   });
   // 3-second buffer after the final action
   await hold(3);
@@ -196,7 +294,8 @@ async function prepare() {
   await page.goto(URL_, { waitUntil: 'load' });
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(2000);                     // let the map tiles and markers settle (clock still running freely)
-  if (await page.locator('#gate-visitor').isVisible()) { await page.click('#gate-visitor'); await page.waitForLoadState('networkidle'); }
+  // the start screen: signed in, "Survivor" opens the map with the AI guide on
+  if (await page.locator('#gate-visitor').isVisible()) { await page.locator('#gate button:has-text("Survivor")').click(); await page.waitForLoadState('networkidle'); }
   // the 1911–present timeline bar is a layer setting ("Timeline bar"); switch it on if it is off
   await page.evaluate(() => { const cb = document.getElementById('tg-timeline') as HTMLInputElement | null; if (cb && !cb.checked) (cb.closest('label') as HTMLElement).click(); const d = document.body; if (d.classList.contains('drawer-open')) (document.getElementById('btn-layers') as HTMLElement).click(); });
   await page.waitForLoadState('networkidle');
@@ -222,11 +321,16 @@ async function main() {
   let failure: unknown = null, browser: any;
   try {
     const ping = await fetch(URL_).catch(() => null);
-    if (!ping || !ping.ok) throw new Error(`Nothing is answering at ${URL_}. Start the site first (cd public && python3 -m http.server 3000).`);
+    if (!ping || !ping.ok) throw new Error(`Nothing is answering at ${URL_}.`);
     browser = await chromium.launch({ args: ['--enable-webgl', '--ignore-gpu-blocklist'], slowMo: 100 });
     const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
     page = await ctx.newPage();
-    page.setDefaultTimeout(0); page.setDefaultNavigationTimeout(0);
+    page.setDefaultTimeout(DRY ? 15000 : 120000); page.setDefaultNavigationTimeout(DRY ? 60000 : 120000);   // a wrong selector fails the run instead of hanging it
+    // sign in off camera (the password comes from the environment and is sent only to the site's own /login)
+    if (process.env.FAMILY_CODE) {
+      const r = await ctx.request.post(new URL('/login', URL_).href, { form: { code: process.env.FAMILY_CODE, next: '/' }, maxRedirects: 0 });
+      if (r.status() !== 303) throw new Error(`Sign-in was refused (HTTP ${r.status()}).`);
+    } else console.warn('FAMILY_CODE is not set: recording as a visitor, so the AI guide block will fail.');
     const today = new Date().toISOString().slice(0, 10);
     await ctx.addInitScript((day: string) => {
       try { localStorage.setItem('atlas.tipSeen', 'true'); localStorage.setItem('atlas.otdSeen', JSON.stringify(day)); } catch (e) {}
@@ -251,6 +355,7 @@ async function main() {
     await page.clock.resume();
     await page.evaluate(() => { try { localStorage.clear(); } catch (e) {} });
 
+    if (DRY) { console.log('rehearsal done'); return; }
     console.log('filmed pass');
     frame = 0; cues.length = 0;
     await prepare();

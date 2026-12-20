@@ -1,18 +1,22 @@
 // Scores the demo video: one continuous pass of background.mp3 under a smooth volume curve, plus quiet telemetry accents.
 //
 //   node scripts/score-demo.ts [--in libya-demo-final.mp4] [--music background.mp3] [--out libya-demo-scored.mp4]
-//                              [--lufs -26] [--lowpass 1500] [--intro 10] [--outro 7] [--ticks 2.2,4.2,6.2] [--replace]
+//                              [--lufs -24] [--lowpass 1500] [--intro 12.8] [--outro 7] [--fadein 2] [--fadeout 3]
+//                              [--ticks 2.2,4.2,6.2] [--replace]
+//
+// Music: "Dark Documentary" by Sub_Clair (Pixabay Content License; see AUDIO_CREDITS.md). Copy it to background.mp3
+// (git-ignored: the licence does not allow sharing the file on its own).
 //
 // The video stream is copied untouched (-c:v copy); only the audio is built:
 //   - one unbroken stream of the track from 0 to T. If the track is shorter than the video it is joined to itself with
 //     a 4 s crossfade (acrossfade=d=4). The join is made inside the track's full-level body: the first pass ends just
 //     before the track's own fade-out and the next begins just after its own fade-in, so the crossfade never passes
-//     through two quiet fades at once (that made a ~10 dB dip). A low-pass (default 1.5 kHz) over the whole mix keeps
-//     it a warm, distant underscore.
+//     through two quiet fades at once (that made a ~10 dB dip). A track longer than the video is simply trimmed. A
+//     low-pass (default 1.5 kHz) on the music keeps it a warm, distant underscore; the accents stay unfiltered and crisp.
 //   - one continuous volume curve (smooth s-shaped ramps, evaluated every 256 samples so there are no steps):
-//       fade in over 3 s to 0.045 (intro) -> ramp over 3 s after the intro to 0.065 (overview) ->
+//       fade in over --fadein s (2) to 0.045 (intro) -> ramp over 3 s after the intro to 0.065 (overview) ->
 //       swell over 4 s to 0.095 where the memorial scenes begin (first MEMORIAL caption; else T/2) ->
-//       hold, then fade to silence over the last 5.5 s
+//       hold, then fade to silence over the last --fadeout s (3)
 //   - lock-on ticks (1400 + 900 Hz, 25 ms, peak -27 dBFS at -26 LUFS) at the intro's bracket snaps, and a 65 Hz pulse
 //     (peak -26 dBFS at -26 LUFS, 0.8 s decay) 0.8 s into the outro; both move with --lufs so the balance stays the same
 //   - the bed is set to the target loudness (-26 LUFS) before the accents go on, so they stay at their quiet levels; a
@@ -23,7 +27,8 @@ import { spawnSync } from 'node:child_process';
 
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const IN = arg('--in', 'libya-demo-final.mp4'), MUSIC = arg('--music', 'background.mp3'), OUT = arg('--out', 'libya-demo-scored.mp4');
-const TARGET = +arg('--lufs', '-26'), LOWPASS = +arg('--lowpass', '1500'), INTRO = +arg('--intro', '10'), OUTRO = +arg('--outro', '7');
+const TARGET = +arg('--lufs', '-24'), LOWPASS = +arg('--lowpass', '1500'), INTRO = +arg('--intro', '12.8'), OUTRO = +arg('--outro', '7');
+const FADEIN = +arg('--fadein', '2'), FADEOUT = +arg('--fadeout', '3');
 const TICKS = arg('--ticks', '2.2,4.2,6.2').split(',').map(Number), SR = 48000;
 const run = (args: string[], cmd = 'ffmpeg') => { const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 28 }); return { ok: r.status === 0, out: (r.stdout || '') + (r.stderr || '') }; };
 const probeDur = (f: string, sel: string) => +run(['-v', 'error', ...sel.split(' '), '-of', 'csv=p=0', f], 'ffprobe').out.trim().split('\n')[0];
@@ -67,10 +72,10 @@ function main() {
   console.log(`track body ${head.toFixed(1)}–${tail.toFixed(1)} s; passes ${passes.map(([a, b]) => a.toFixed(1) + '–' + b.toFixed(1)).join(' + ')} (4 s crossfades)`);
   // 2. one continuous volume curve (s-shaped ramps; S(x) = smoothstep)
   const S = (x: string) => `(clip(${x},0,1)*clip(${x},0,1)*(3-2*clip(${x},0,1)))`;
-  const vol = [`0.045*${S('t/3')}`,                                    // fade in over 3 s to 0.045
+  const vol = [`0.045*${S(`t/${FADEIN}`)}`,                            // fade in to 0.045
     `+0.020*${S(`(t-${INTRO})/3`)}`,                                   // to 0.065 over 3 s after the intro
     `+0.030*${S(`(t-${SWELL.toFixed(3)})/4`)}`].join('');              // to 0.095 over 4 s from the memorial scenes
-  const fadeOut = `(1-${S(`(t-${(T - 5.5).toFixed(3)})/5.5`)})`;       // to silence over the last 5.5 s
+  const fadeOut = `(1-${S(`(t-${(T - FADEOUT).toFixed(3)})/${FADEOUT}`)})`;   // to silence over the last FADEOUT s
   const bed = `${chain}${last}aresample=${SR},aformat=channel_layouts=stereo,atrim=end=${T.toFixed(3)},lowpass=f=${LOWPASS},asetnsamples=n=256,volume='(${vol})*${fadeOut}':eval=frame[bed]`;
   const bedWav = 'tmp-score-bed.wav';
   let r = run(['-y', '-v', 'error', ...inputs, '-filter_complex', bed, '-map', '[bed]', '-c:a', 'pcm_s24le', bedWav]);
@@ -83,7 +88,7 @@ function main() {
   const parts = [`[0:a]volume=${gain.toFixed(2)}dB[b]`]; const labels = ['[b]'];
   TICKS.forEach((t, i) => { parts.push(`aevalsrc=exprs='${amp(-27)}*(0.5*sin(2*PI*1400*t)+0.5*sin(2*PI*900*t))*min(1\\,t/0.0015)*exp(-t/0.007)':s=${SR}:d=0.025:c=stereo,adelay=${Math.round(t * 1000)}:all=1[t${i}]`); labels.push(`[t${i}]`); });
   parts.push(`aevalsrc=exprs='${amp(-26)}*sin(2*PI*65*t)*min(1\\,t/0.01)*exp(-t/0.2)':s=${SR}:d=0.8:c=stereo,afade=t=out:st=0.7:d=0.1,adelay=${Math.round(PULSE * 1000)}:all=1[p]`); labels.push('[p]');
-  parts.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0:dropout_transition=0,atrim=end=${T.toFixed(3)},lowpass=f=${LOWPASS},alimiter=limit=0.891:attack=5:release=80:level=false[mix]`);
+  parts.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0:dropout_transition=0,atrim=end=${T.toFixed(3)},alimiter=limit=0.891:attack=5:release=80:level=false[mix]`);
   const wav = 'tmp-score.wav';
   r = run(['-y', '-v', 'error', '-i', bedWav, '-filter_complex', parts.join(';'), '-map', '[mix]', '-c:a', 'pcm_s24le', wav]);
   if (!r.ok) throw new Error('mix failed: ' + r.out.slice(0, 800));

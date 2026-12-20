@@ -180,23 +180,29 @@ their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
   demand would save about 50 KB and splitting `app.js` nothing a visitor would notice; both risk broken links from place
   pages, so neither was done. Long-lived caching needs versioned file names; not done for the same reason.
 
-## Demo video (scripts/record-demo.ts, scripts/render-bookends.ts)
+## Demo video (scripts/record-demo.ts, scripts/render-bookends.ts, scripts/score-demo.ts)
 
-- `cd public && python3 -m http.server 3000`, then `node scripts/record-demo.ts` (Node 22+ runs the TypeScript directly).
-  Frame by frame: the page clock is installed before the site loads, paused, and advanced 16 ms per frame, so map
-  motion cannot stutter however slow a capture is; an unfilmed first pass fills the tile cache. Writes
-  `libya-demo-clean.mp4` (uncaptioned master), `libya-demo.mp4` (plain subtitles burned in), `captions.srt`, `captions.json`
-  (cue frames and tag lines). About 35–40 minutes on a 4-core cloud machine. CSS transitions are switched off while filming
-  (they run on the wall clock); the zoom-control press is shown with a flyTo for the same reason.
-- `node scripts/render-bookends.ts`: draws the 10 s intro (globe, three nested target brackets, Tripoli lock) and 7 s outro
-  (Libya outline; beats in INTRO_BEATS, outro timings in drawOutro) from Natural Earth data in `scripts/data/`, builds `captions.ass` (lower-third box, tag line, word-by-word
-  reveal; `scripts/lib/demo-captions.ts`) on the final timeline (shifted by the intro's length), joins intro + clean walkthrough + outro, burns
-  the captions over the joined timeline in one encode, verifies, and replaces `libya-demo.mp4`. `--no-join` renders only
-  the two clips. Everything it makes is git-ignored.
-- The tour's selectors come from inspecting the live page at 1920x1080; if the toolbar, drawer, timeline, memorial or
-  dossier markup changes, re-check them (positions are read from the page at run time, not hard-coded).
-- `node scripts/score-demo.ts --replace` scores `libya-demo-final.mp4` with `background.mp3` (not in the repo; the owner's
-  track, "Dark Ambient Drone" by liecio): one continuous pass of the track (looped once with a 4 s crossfade inside the track's full-level body, not across its own fades), lowpass 1.5 kHz over the whole mix, a smooth volume curve (0.045 intro, 0.065 overview, 0.095 from the first MEMORIAL caption, 5.5 s fade-out),
-  ticks at the intro's bracket snaps (2.2/4.2/6.2 s, −27 dBFS) and a 65 Hz pulse 0.8 s into the outro (−26 dBFS),
-  −38 LUFS (owner's choice, two halvings below the earlier −26 mix; accents follow the target); the video stream is copied untouched. The walkthrough is lengthened 1.3x in render-bookends.ts (STRETCH) by
-  holding still frames longer, never by repeating moving frames.
+- `FAMILY_CODE=… node scripts/record-demo.ts` (Node 22+ runs the TypeScript directly) films the live site signed in, so
+  the AI guide works; the family password comes from the environment only, never a file. 18 blocks, one per approved
+  caption (the narration is the CAPTIONS list in the script, approved by the owner on 20 December 2026); block 17 asks the
+  guide one real question (a few cents) in the filmed pass only and saves the answer to `demo-ai-answer.txt` for review.
+  `DRY=1` rehearses unfilmed with a 15 s limit per step (`DRY_AI=1` adds the question); in a real run a step fails after
+  2 minutes instead of hanging. Frame by frame: the page clock is installed before the site loads, paused, and advanced
+  16 ms per frame, so map motion cannot stutter however slow a capture is; an unfilmed first pass fills the tile cache.
+  Writes `libya-demo-clean.mp4` (uncaptioned master), `libya-demo.mp4` (plain subtitles burned in), `captions.srt`,
+  `captions.json` (cue frames, tag lines, and whether the record panel or chat is open). About 25–30 minutes. CSS
+  transitions are switched off while filming (they run on the wall clock); the zoom-control press is shown with a flyTo.
+- `node scripts/render-bookends.ts`: draws the 12.8 s intro (globe, three nested target brackets, Tripoli lock, title held
+  8.2–12.4 s) and 7 s outro (Libya outline; beats in INTRO_BEATS, outro timings in drawOutro) from Natural Earth data in
+  `scripts/data/`, builds `captions.ass` (lower-third box, tag line, word-by-word reveal; `scripts/lib/demo-captions.ts`;
+  the box moves clear of the record panel and narrows between the chat and the panel) on the final timeline, joins intro
+  + clean walkthrough + outro, burns the captions in one encode, verifies, and replaces `libya-demo.mp4`. `--no-join`
+  renders only the two clips. STRETCH (default 1) can still lengthen the walkthrough by holding still frames. Everything
+  it makes is git-ignored.
+- The tour's selectors come from inspecting the live page at 1920x1080; if the toolbar, drawer, timeline, memorial,
+  dossier, Intelligence or chat markup changes, re-check them (positions are read from the page at run time).
+- `node scripts/score-demo.ts --replace` scores `libya-demo-final.mp4` with `background.mp3` (not in the repo: "Dark
+  Documentary" by Sub_Clair, Pixabay Content License, see `AUDIO_CREDITS.md`). The track is longer than the film, so it is
+  trimmed; low-pass 1.5 kHz on the music only; a smooth volume curve (0.045 intro, 0.065 overview, 0.095 from the first
+  MEMORIAL caption), 2 s fade-in and 3 s fade-out; crisp ticks at the intro's bracket snaps (2.2/4.2/6.2 s) and a 65 Hz
+  pulse 0.8 s into the outro; −24 LUFS (owner's choice, December 2026). The video stream is copied untouched.

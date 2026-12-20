@@ -5,7 +5,7 @@
 //                                              replace libya-demo.mp4 with it, shift captions.srt by the intro's length, clean up
 //   node scripts/render-bookends.ts --no-join  only render the two clips (for checking them)
 //
-// Intro (10 s, beats in INTRO_BEATS): an orthographic wireframe globe over the Mediterranean and Africa, then three nested target brackets
+// Intro (12.8 s, beats in INTRO_BEATS): an orthographic wireframe globe over the Mediterranean and Africa, then three nested target brackets
 // (North Africa, then Libya, then Tripoli) with a zoom at each lock, the title, a short hold and a 0.3 s fade to black.
 // Outro (7 s): 0.8 s black, the outline of Libya draws itself (0.8–2.2 s), the title fades in (2.2–3.2 s), then a steady hold.
 // Monochrome on #000000, 1 px lines, no glow and no shadows. The look is inspired by austere data-platform interfaces;
@@ -25,14 +25,14 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const W = 1920, H = 1080, FPS = 60;
-const INTRO_DUR = 10.0, OUTRO_DUR = 7.0;
+const INTRO_DUR = 12.8, OUTRO_DUR = 7.0;
 // The walkthrough is lengthened by STRETCH without new recording: each caption scene (and the closing hold) gets exactly
 // STRETCH times its length, the extra time added inside a moment where the screen is already still, so pans, scrubs and
 // scrolls keep their native frame-by-frame motion (a plain setpts stretch would repeat every third frame and judder).
-const STRETCH = +(process.env.STRETCH || 1.3);
+const STRETCH = +(process.env.STRETCH || 1);   // 1: the December 2026 walkthrough is recorded at its final pace
 // Intro beats (seconds of the clip -> the drawing's own 4.5 s timeline): globe 0–2.2, bracket 1 (North Africa) 2.2–4.2,
-// bracket 2 (Libya) 4.2–6.2, bracket 3 (Tripoli) and title 6.2–8.2, still hold 8.2–9.6, fade to black 9.6–10.0.
-const INTRO_BEATS: [number, number][] = [[0, 0], [2.2, 1.0], [4.2, 1.8], [6.2, 2.6], [8.2, 3.6], [9.6, 4.2], [10.0, 4.5]];
+// bracket 2 (Libya) 4.2–6.2, bracket 3 (Tripoli) and title 6.2–8.2, still hold 8.2–12.4, fade to black 12.4–12.8.
+const INTRO_BEATS: [number, number][] = [[0, 0], [2.2, 1.0], [4.2, 1.8], [6.2, 2.6], [8.2, 3.6], [12.4, 4.2], [12.8, 4.5]];
 export const INTRO_TICKS = [2.2, 4.2, 6.2];   // where the three brackets snap (scripts/score-demo.ts puts its ticks here)
 function introTime(t: number) {
   for (let i = 1; i < INTRO_BEATS.length; i++) { const [a, x] = INTRO_BEATS[i - 1], [b, y] = INTRO_BEATS[i]; if (t <= b) return x + (y - x) * (t - a) / (b - a); }

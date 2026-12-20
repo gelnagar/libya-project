@@ -28,8 +28,15 @@ const { chromium } = require('playwright');
 // the live site, signed in (the AI guide needs the family sign-in; FAMILY_CODE is read from the environment, never stored)
 const URL_ = process.env.DEMO_URL || 'https://tripoli.gordonelnagar.dev/';
 const DRY = !!process.env.DRY;     // DRY=1: the unfilmed pass only, with a 15 s limit on every step (a rehearsal)
-const FRAMES = 'tmp-frames', OUT = 'libya-demo.mp4', CLEAN = 'libya-demo-clean.mp4', SRT = 'captions.srt', JSON_ = 'captions.json';
-const FPS = 60, STEP = 16, W = 1920, H = 1080;
+// MOBILE=1: film the site's own phone layout natively (540x960 CSS pixels at 2x, so every frame is 1080x1920) for the
+// vertical social cut. It writes only its own files (tmp-frames-vertical/, libya-demo-vertical-clean.mp4,
+// captions-vertical.json, …), never the landscape film's.
+const MOBILE = !!process.env.MOBILE, SUF = MOBILE ? '-vertical' : '';
+const FRAMES = 'tmp-frames' + SUF, OUT = MOBILE ? 'libya-demo-vertical-subs.mp4' : 'libya-demo.mp4', CLEAN = `libya-demo${SUF}-clean.mp4`, SRT = `captions${SUF}.srt`, JSON_ = `captions${SUF}.json`;
+const FPS = 60, STEP = 16, W = MOBILE ? 540 : 1920, H = MOBILE ? 960 : 1080, FW = MOBILE ? 1080 : W, FH = MOBILE ? 1920 : H;
+// MOBILE: when a sheet rises from the bottom of the screen (Layers, a record, the chat), sampled every 6 frames, so the
+// vertical captions can move up out of its way
+const bottom: boolean[] = [];
 const ABU_SALIM: [number, number] = [32.8333, 13.1739];
 
 // The narration, as approved by the owner (20 December 2026), one line per block of the tour
@@ -68,10 +75,11 @@ async function shot() {
   await page.clock.runFor(STEP);
   if (!filming) return;
   if (cursor.dirty || cursor.press > 0) {
-    await page.evaluate(([x, y, s]: number[]) => { const c = document.getElementById('__demo_cursor'); if (c) c.style.transform = `translate(${x - 3}px,${y - 2}px) scale(${s})`; }, [cursor.x, cursor.y, cursor.press > 0 ? 0.82 : 1]);
+    await page.evaluate(([x, y, s, m]: number[]) => { const c = document.getElementById('__demo_cursor'); if (c) c.style.transform = m ? `translate(${x - 17}px,${y - 17}px) scale(${s})` : `translate(${x - 3}px,${y - 2}px) scale(${s})`; }, [cursor.x, cursor.y, cursor.press > 0 ? (MOBILE ? 0.72 : 0.82) : 1, MOBILE ? 1 : 0]);
     cursor.dirty = false; if (cursor.press > 0) cursor.press--;
   }
-  await page.screenshot({ path: `${FRAMES}/f${String(frame).padStart(6, '0')}.png`, scale: 'css', caret: 'hide' });
+  if (MOBILE && frame % 6 === 0) bottom[frame / 6] = await page.evaluate(() => !!document.querySelector('#sheet.open') || document.body.classList.contains('drawer-open') || document.body.classList.contains('chat-open'));
+  await page.screenshot({ path: `${FRAMES}/f${String(frame).padStart(6, '0')}.png`, scale: MOBILE ? 'device' : 'css', caret: 'hide' });
   frame++;
 }
 async function hold(seconds: number) {
@@ -303,6 +311,123 @@ async function tour() {
   await hold(3);
 }
 
+/** The same eighteen beats, filmed in the site's phone layout (540x960). The tool row sits under the title bar; Layers,
+ *  records and the chat rise from the bottom; the desktop timeline bar does not exist on phones (the site hides it below
+ *  900 px), so beats 4 and 5 use the Date range in the Layers sheet instead. */
+async function tourMobile() {
+  const tapIn = async (sel: string) => { await page.locator(sel).first().scrollIntoViewIfNeeded(); await click(sel); };
+  const slider = async (i: number, year: number, seconds: number) => {      // drag a Date range thumb to a year
+    const loc = page.locator('#drawer input[type=range]').nth(i), b = await loc.boundingBox(), v = +(await loc.inputValue());
+    const x = (y: number) => b.x + 8 + (b.width - 16) * (y - 1905) / (2026 - 1905), cy = b.y + b.height / 2;
+    await glide(x(v), cy, 30); await drag(x(year), cy, seconds, x(v), cy);
+  };
+  await block(8, 'WHY THIS EXISTS // 1911 — PRESENT', CAPTIONS[0], async () => {
+    await hold(3);
+    await glide(300, 420, 90);
+  });
+  await block(8, 'WHY THIS EXISTS // EVIDENCE', CAPTIONS[1], async () => {
+    await fly(32.885, 13.180, 13, 4.5); await hold(4.6);
+  });
+  await block(8, 'NAVIGATE // PAN & ZOOM', CAPTIONS[2], async () => {
+    const [zx, zy] = await centre('.leaflet-control-zoom-in');
+    await glide(zx, zy); cursor.press = 8; await shot();
+    await fly(32.866, 13.180, 14, 1.2); await hold(1.3);
+    await glide(360, 640, 40);
+    await drag(230, 380, 2.0);
+  });
+  await block(8, 'NAVIGATE // TIMELINE', CAPTIONS[3], async () => {
+    await click('#btn-layers');
+    await hold(0.6);
+    await tapIn('#drawer button:text-is("All years")');
+    await hold(1.0);
+    await glide(270, 505, 40);
+  });
+  await block(8, 'NAVIGATE // 1969 — 2011', CAPTIONS[4], async () => {
+    await slider(0, 1969, 1.4);
+    await slider(1, 2011, 1.2);
+  });
+  await block(8, 'NAVIGATE // LAYERS', CAPTIONS[5], async () => {
+    await tapIn('#drawer button:text-is("Prisons & security")');
+  });
+  await block(8, 'NAVIGATE // REGIONS', CAPTIONS[6], async () => {
+    await tapIn('#drawer button:text-is("All types")');
+    await click('#drawer-close');
+    await fly(30.5, 17.0, 5, 1.2); await hold(1.3);        // out to the whole country: one marker per region
+    await click('.leaflet-marker-icon:has(.region b:text-is("Benghazi"))');
+    await hold(2.0);
+  });
+  await block(8, 'NAVIGATE // OPEN A RECORD', CAPTIONS[7], async () => {
+    await fly(ABU_SALIM[0] - 0.009, ABU_SALIM[1], 15, 1.6); await hold(1.8);   // the marker in the upper half, clear of the sheet
+    await click('.leaflet-marker-icon[title="Abu Salim prison massacre"]');
+  });
+  await block(8, 'NAVIGATE // READ THE EVIDENCE', CAPTIONS[8], async () => {
+    await glide(300, 620, 40);
+    const top: number = await page.evaluate(() => { const b = document.getElementById('sheet-body')!, h = [...b.querySelectorAll('h3, summary, .sec-h, h2')].find((x) => /Conflicting/i.test(x.textContent || '')); return h ? Math.max(0, (h as HTMLElement).getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - 60) : 600; });
+    await scrollTo('#sheet-body', top, 3);
+    await hold(1.6);
+    await click('#sheet-close');
+  }, true);
+  await block(8, 'MEMORIAL // IN MEMORY', CAPTIONS[9], async () => {
+    await click('#btn-memorial');
+    await hold(0.5);
+    await glide(270, 330, 60);
+  });
+  await block(8, 'MEMORIAL // THE UNCOUNTED', CAPTIONS[10], async () => {
+    const max: number = await page.evaluate(() => { const e = document.getElementById('mem-body')!; return e.scrollHeight - e.clientHeight; });
+    await scrollTo('#mem-body', max, 4.5);
+    await hold(0.8);
+    await click('#mem-close');
+  });
+  await block(8, 'INTELLIGENCE // ENTITY GRAPH', CAPTIONS[11], async () => {
+    await click('#btn-intel');
+    await hold(1.0);
+    await glide(300, 480, 90);
+  });
+  await block(8, 'INTELLIGENCE // FILTER BY TYPE', CAPTIONS[12], async () => {
+    await click('.iv-legend button:has-text("Covert work")');
+    await hold(3.5);
+  });
+  await block(8, 'INTELLIGENCE // CROSS-REFERENCE', CAPTIONS[13], async () => {
+    await click('.iv-legend button:has-text("Covert work")');
+    await click('#un-q');
+    await typeText('Wilson', 1.0);
+    await hold(0.5);
+    await page.keyboard.press('Enter'); await shot();
+    await hold(1.5);
+  });
+  await block(8, 'INTELLIGENCE // WHY THEY CONNECT', CAPTIONS[14], async () => {
+    await tapIn('#sheet .un-why');
+    await hold(1.5);
+    await glide(300, 700, 40);
+    await scrollTo('#sheet-body', 260, 2.5);
+  });
+  await block(8, 'INTELLIGENCE // BACK TO THE GROUND', CAPTIONS[15], async () => {
+    await click('#un-q');
+    await page.evaluate(() => { (document.getElementById('un-q') as HTMLInputElement).select(); }); await shot();
+    await page.keyboard.press('Backspace'); await shot();
+    await typeText('Tripoli military airport', 1.4);
+    await page.keyboard.press('Enter'); await shot();
+    await hold(1.0);
+    await tapIn('#sheet button:text-is("Open on map")');
+    await hold(1.5);
+  });
+  await block(12, 'AI GUIDE // ASK THE ARCHIVE', CAPTIONS[16], async () => {
+    if (await page.locator('#sheet.open').count()) await click('#sheet-close');
+    if (filming || process.env.DRY_AI) await askGuide(QUESTION);
+    await hold(0.6);
+    const max: number = await page.evaluate(() => { const l = document.getElementById('chat-log')!; return Math.min(l.scrollHeight - l.clientHeight, l.scrollTop + 260); });
+    await scrollTo('#chat-log', max, 3);
+  });
+  await block(8, 'MEMORY // WHY IT MATTERS', CAPTIONS[17], async () => {
+    if (await page.locator('body.chat-open').count()) await clickFree('#chat-close');
+    if (await page.locator('body.chat-open').count()) throw new Error('The chat did not close.');
+    if (await page.locator('#sheet.open').count()) await click('#sheet-close');
+    await click('#btn-home');
+    await hold(1.0);
+  });
+  await hold(3);
+}
+
 async function prepare() {
   await page.goto(URL_, { waitUntil: 'load' });
   await page.waitForLoadState('networkidle');
@@ -310,7 +435,7 @@ async function prepare() {
   // the start screen: signed in, "Survivor" opens the map with the AI guide on
   if (await page.locator('#gate-visitor').isVisible()) { await page.locator('#gate button:has-text("Survivor")').click(); await page.waitForLoadState('networkidle'); }
   // the 1911–present timeline bar is a layer setting ("Timeline bar"); switch it on if it is off
-  await page.evaluate(() => { const cb = document.getElementById('tg-timeline') as HTMLInputElement | null; if (cb && !cb.checked) (cb.closest('label') as HTMLElement).click(); const d = document.body; if (d.classList.contains('drawer-open')) (document.getElementById('btn-layers') as HTMLElement).click(); });
+  if (!MOBILE) await page.evaluate(() => { const cb = document.getElementById('tg-timeline') as HTMLInputElement | null; if (cb && !cb.checked) (cb.closest('label') as HTMLElement).click(); const d = document.body; if (d.classList.contains('drawer-open')) (document.getElementById('btn-layers') as HTMLElement).click(); });
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(2000);
   const now: number = await page.evaluate(() => Date.now());
@@ -323,7 +448,7 @@ function srtTime(f: number) { const ms = Math.round((f / FPS) * 1000), p = (n: n
 function wrap(t: string, max = 82) { const out: string[] = []; let line = ''; for (const w of t.split(' ')) { if ((line + ' ' + w).trim().length > max) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); } if (line) out.push(line); return out.join('\n'); }
 function writeSrt(total: number) {
   // captions.json: the same captions with their tag lines and exact frames (scripts/render-bookends.ts builds captions.ass from it)
-  fs.writeFileSync(JSON_, JSON.stringify({ fps: FPS, frames: total, cues: cues.filter((c) => c.start < total).map((c) => ({ ...c, end: Math.min(c.end, total) })) }, null, 1) + '\n');
+  fs.writeFileSync(JSON_, JSON.stringify({ fps: FPS, frames: total, cues: cues.filter((c) => c.start < total).map((c) => ({ ...c, end: Math.min(c.end, total) })), ...(MOBILE ? { bottomEvery: 6, bottom: bottom.map((b) => (b ? 1 : 0)).join('') } : {}) }, null, 1) + '\n');
   const body = cues.filter((c) => c.start < total).map((c, i) => `${i + 1}\n${srtTime(c.start)} --> ${srtTime(Math.min(c.end, total) - 1)}\n${wrap(c.text)}\n`).join('\n');
   fs.writeFileSync(SRT, body);
 }
@@ -345,35 +470,36 @@ async function main() {
       if (r.status() !== 303) throw new Error(`Sign-in was refused (HTTP ${r.status()}).`);
     } else console.warn('FAMILY_CODE is not set: recording as a visitor, so the AI guide block will fail.');
     const today = new Date().toISOString().slice(0, 10);
-    await ctx.addInitScript((day: string) => {
+    await ctx.addInitScript(([day, mobile]: [string, boolean]) => {
       try { localStorage.setItem('atlas.tipSeen', 'true'); localStorage.setItem('atlas.otdSeen', JSON.stringify(day)); } catch (e) {}
       const boot = () => {
         if (document.getElementById('__demo_cursor')) return;
         const st = document.createElement('style');
         st.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}'
-          + '#__demo_cursor{position:fixed;left:0;top:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;transform-origin:3px 2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}';
+          + (mobile ? '#__demo_cursor{position:fixed;left:0;top:0;width:34px;height:34px;z-index:2147483647;pointer-events:none;transform-origin:17px 17px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(17,20,24,.75);box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.35)}'
+            : '#__demo_cursor{position:fixed;left:0;top:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;transform-origin:3px 2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}');
         document.head.appendChild(st);
         const c = document.createElement('div'); c.id = '__demo_cursor';
-        c.innerHTML = '<svg viewBox="0 0 26 26" width="28" height="28"><path d="M3 2 L3 21 L8 16.5 L11.5 24 L14.6 22.6 L11.2 15.3 L18 15.3 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+        if (!mobile) c.innerHTML = '<svg viewBox="0 0 26 26" width="28" height="28"><path d="M3 2 L3 21 L8 16.5 L11.5 24 L14.6 22.6 L11.2 15.3 L18 15.3 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';
         document.body.appendChild(c);
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-    }, today);
+    }, [today, MOBILE]);
     // the clock goes in before the site loads, so the map library binds to the controllable animation frames
     await page.clock.install({ time: new Date() });
 
     console.log('warm-up pass (not filmed): filling the tile cache');
     await prepare();
-    filming = false; await tour();
+    filming = false; await (MOBILE ? tourMobile() : tour());
     await page.clock.resume();
     await page.evaluate(() => { try { localStorage.clear(); } catch (e) {} });
 
     if (DRY) { console.log('rehearsal done'); return; }
     console.log('filmed pass');
-    frame = 0; cues.length = 0;
+    frame = 0; cues.length = 0; bottom.length = 0;
     await prepare();
     filming = true;
-    await tour();
+    await (MOBILE ? tourMobile() : tour());
   } catch (e) {
     failure = e; console.error('The tour stopped early:', e);
   } finally {
@@ -395,7 +521,7 @@ async function main() {
       const probe = run('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames,width,height,avg_frame_rate:format=duration', '-of', 'json', OUT]);
       let ok = enc.ok && probe.ok && fs.existsSync(OUT);
       let info: any = {};
-      if (ok) { info = JSON.parse(probe.out); const d = +info.format.duration, n = +info.streams[0].nb_read_frames; ok = d > 0 && Math.abs(d - expected) < 2 / FPS && n === frame && info.streams[0].width === W && info.streams[0].height === H && +cleanProbe.out.trim() === frame; }
+      if (ok) { info = JSON.parse(probe.out); const d = +info.format.duration, n = +info.streams[0].nb_read_frames; ok = d > 0 && Math.abs(d - expected) < 2 / FPS && n === frame && info.streams[0].width === FW && info.streams[0].height === FH && +cleanProbe.out.trim() === frame; }
       const decode = ok ? run('ffmpeg', ['-v', 'error', '-i', OUT, '-f', 'null', '-']) : { ok: false, out: '' };
       ok = ok && decode.ok && !decode.out.trim();
       console.log(ok ? `verified ${OUT}: ${(+info.format.duration).toFixed(3)} s (expected ${expected.toFixed(3)} s), ${frame} frames, ${W}x${H}, decodes cleanly` : `NOT verified; frames kept in ./${FRAMES}/ for another try. ${enc.out}${probe.out}${decode.out}`.slice(0, 2000));

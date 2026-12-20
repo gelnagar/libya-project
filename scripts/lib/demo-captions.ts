@@ -4,10 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 // ---------------------------------------------------------------- captions
-export type Cue = { start: number; end: number; tag: string; text: string };   // frames on the walkthrough's own timeline
-export const TAGS = ['OVERVIEW // TRIPOLI · 1911 — PRESENT', 'GEOSPATIAL // ZOOM · STREET SCALE', 'GEOSPATIAL // PAN · ABU SALIM — HADBA', 'LAYER FILTER // PRISONS & SECURITY',
-  'TIMELINE // 1911 — PRESENT', 'TIMELINE // 1969 — 2011 · GADDAFI ERA', 'MEMORIAL // IN MEMORY', 'MEMORIAL // THE COUNTED AND THE UNCOUNTED',
-  'DOSSIER // ABU SALIM MASSACRE · 28–29 JUNE 1996', 'DOSSIER // CONFLICTING REPORTING', 'DOSSIER // SOURCES & PROVENANCE', 'IMAGERY // DECLASSIFIED FRAME · 1983', 'IMAGERY // THEN AND NOW'];
+export type Cue = { start: number; end: number; tag: string; text: string; panel?: boolean };   // panel: the dossier panel is open on the right   // frames on the walkthrough's own timeline
+export const TAGS = ['1911 — PRESENT // TRIPOLI', 'TRIPOLI // STREET LEVEL', 'ABU SALIM — HADBA // SOUTHERN DISTRICTS', '1969 — 2011 // DETENTION NETWORK', '1911 — PRESENT // A CENTURY OF RECORDS', '1969 — 2011 // THE GADDAFI YEARS', 'MEMORIAL // IN MEMORY', 'MEMORIAL // THE UNCOUNTED', 'MEMORIAL // ABU SALIM · 28–29 JUNE 1996', 'DOSSIER // WHERE ACCOUNTS DIFFER', 'DOSSIER // EVIDENCE TRAIL', '1983 // DECLASSIFIED IMAGERY', '1983 — TODAY // MEMORY'];
 const msOf = (s: string) => { const [h, m, rest] = s.split(':'), [sec, milli] = rest.split(','); return ((+h * 60 + +m) * 60 + +sec) * 1000 + +milli; };
 /** The captions on the walkthrough's timeline: captions.json (written by record-demo.ts), or, for a recording made before it
  *  existed, captions.srt read once (still unshifted) and saved as captions.json, so a second run never shifts twice. */
@@ -16,7 +14,7 @@ export function loadCues(ROOT: string, FPS: number): Cue[] {
   if (fs.existsSync(j)) return JSON.parse(fs.readFileSync(j, 'utf8')).cues;
   const srt = fs.readFileSync(path.join(ROOT, 'captions.srt'), 'utf8');
   const cues = srt.trim().split(/\n\s*\n/).map((b, i) => { const l = b.split('\n'), m = l[1].match(/(\S+) --> (\S+)/)!;
-    return { start: Math.round(msOf(m[1]) / 1000 * FPS), end: Math.round(msOf(m[2]) / 1000 * FPS) + 1, tag: TAGS[i] || 'ONTOLOGY // HISTORICAL RECORD', text: l.slice(2).join(' ') }; });
+    return { start: Math.round(msOf(m[1]) / 1000 * FPS), end: Math.round(msOf(m[2]) / 1000 * FPS) + 1, tag: TAGS[i] || 'ONTOLOGY // HISTORICAL RECORD', text: l.slice(2).join(' '), panel: i >= 8 }; });
   fs.writeFileSync(j, JSON.stringify({ fps: FPS, cues }, null, 1) + '\n');
   return cues;
 }
@@ -29,7 +27,7 @@ const assEsc = (s: string) => s.replace(/\\/g, '\\\\').replace(/\{/g, '(').repla
 export function buildAss(cues: Cue[], shift: number, FPS: number, W = 1920, H = 1080) {
   const BY0 = 700, BY1 = 852, PAD = 28, STREAM = 1.6;
   const head = `[Script Info]
-; Captions for the Tripoli: Open Source demo (scripts/render-bookends.ts). Timed to libya-demo.mp4 with its 4.5 s intro.
+; Captions for the Tripoli: Open Source demo (scripts/render-bookends.ts). Timed to the final libya-demo.mp4, after its intro.
 ScriptType: v4.00+
 PlayResX: ${W}
 PlayResY: ${H}
@@ -50,7 +48,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   for (const c of cues) {
     const a = c.start / FPS + shift, b = c.end / FPS + shift, A = assTime(a), B = assTime(b);
     // while the dossier panel is open (right 360 px of the screen) the box moves left so it never covers the panel's text
-    const dx = /^(DOSSIER|IMAGERY)/.test(c.tag) ? -76 : 0, BX0 = 300 + dx, BX1 = 1620 + dx;
+    const dx = c.panel ? -76 : 0, BX0 = 300 + dx, BX1 = 1620 + dx;
     // the box: a vector rectangle, 82% black fill (alpha &H2E), 1 px white border, square corners
     ev.push(`Dialogue: 0,${A},${B},Box,,0,0,0,,{\\an7\\pos(0,0)\\fad(120,150)\\bord0\\shad0\\p1}m ${BX0} ${BY0} l ${BX1} ${BY0} ${BX1} ${BY1} ${BX0} ${BY1}{\\p0}`);
     // the 1 px white border, drawn one pixel inside the box so it reads on light and dark map backgrounds alike

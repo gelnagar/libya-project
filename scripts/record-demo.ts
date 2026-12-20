@@ -28,7 +28,7 @@ const FRAMES = 'tmp-frames', OUT = 'libya-demo.mp4', CLEAN = 'libya-demo-clean.m
 const FPS = 60, STEP = 16, W = 1920, H = 1080;
 const ABU_SALIM: [number, number] = [32.8333, 13.1739];
 
-type Cue = { start: number; end: number; tag: string; text: string };
+type Cue = { start: number; end: number; tag: string; text: string; panel: boolean };
 const cues: Cue[] = [];
 let frame = 0;
 let filming = false;
@@ -114,33 +114,34 @@ async function block(seconds: number, tag: string, text: string, actions: () => 
   await actions();
   const want = start + Math.round(seconds * FPS);
   if (filming) { while (frame < want) await shot(); } else await page.clock.runFor(Math.max(0, want - frame) * STEP);
-  if (filming) { cues.push({ start, end: frame, tag, text }); log('block done:', text.slice(0, 50)); }
+  if (filming) { cues.push({ start, end: frame, tag, text, panel: (await page.locator('#sheet.open').count()) > 0 });   // the caption box moves left while the dossier panel is open
+    log('block done:', text.slice(0, 50)); }
   else await page.waitForLoadState('networkidle');     // warm-up pass: let every tile of this shot reach the cache
 }
 
 async function tour() {
   // 3-second buffer of frames before the first action, then a slow look across the city
-  await block(8, 'OVERVIEW // TRIPOLI · 1911 — PRESENT', 'Tripoli: Open Source is an analysis workspace that fuses map layers, declassified files and rights reporting into one sourced record of Libya, 1911 to the present.', async () => {
+  await block(8, '1911 — PRESENT // TRIPOLI', 'Tripoli has been occupied, bombarded and remade many times since 1911. This map gathers what the documents say happened, and exactly where.', async () => {
     await hold(3);
     await glide(1000, 470, 90);
   });
-  await block(7.5, 'GEOSPATIAL // ZOOM · STREET SCALE', 'Zooming in re-draws the city at street level. Every marker is a sourced record, placed only where the documents put it; a ring marks where they are uncertain.', async () => {
+  await block(7.5, 'TRIPOLI // STREET LEVEL', 'Up close, history becomes addresses. Each marker sits only where a source puts it, and a faint ring admits when the place is uncertain.', async () => {
     const [zx, zy] = await centre('.leaflet-control-zoom-in');
     await glide(zx, zy); cursor.press = 8; await shot();
     // the zoom control's own CSS animation runs on the wall clock, so the same one-level zoom is flown on the page clock
     await fly(32.846, 13.190, 14, 1.4); await hold(1.5);
   });
-  await block(7.5, 'GEOSPATIAL // PAN · ABU SALIM — HADBA', 'Panning south from the old city into Abu Salim and Hadba: prisons, security compounds and killing sites of the Gaddafi years lie a few kilometres apart.', async () => {
+  await block(7.5, 'ABU SALIM — HADBA // SOUTHERN DISTRICTS', 'South of the old city, places of detention stood only minutes from ordinary family homes, a geography of fear hidden in plain sight.', async () => {
     await glide(1250, 640, 50);
     await drag(1000, 300, 2.2);
     await hold(1);
   });
-  await block(8, 'LAYER FILTER // PRISONS & SECURITY', 'Filtering the spatial layers: one click isolates prisons, interrogation sites and security services, the system in which political prisoners were held without trial.', async () => {
+  await block(8, '1969 — 2011 // DETENTION NETWORK', 'Seen on their own, the prisons and security offices trace a network: the system that held thousands without charge or trial for decades.', async () => {
     await click('#btn-layers');
     await hold(0.2);
     await click('#drawer button:text-is("Prisons & security")');
   });
-  await block(8, 'TIMELINE // 1911 — PRESENT', 'Scrubbing the timeline from the Italian invasion of 1911 to today: the workspace cross-references every record by year, so each era can be read against the map.', async () => {
+  await block(8, '1911 — PRESENT // A CENTURY OF RECORDS', 'Across more than a century the record moves from Italian conquest to monarchy, revolution and war, and its densest stretch falls under one man.', async () => {
     await click('#drawer button:text-is("All types")');
     await click('#btn-layers');
     const [x0, y0] = await timelineX(1911), [x1] = await timelineX(2025);
@@ -148,39 +149,39 @@ async function tour() {
     const n = Math.round(4 * FPS);
     for (let i = 1; i <= n; i++) { cursor.x = x0 + (x1 - x0) * ease(i / n); cursor.dirty = true; if (filming || i === n) await page.mouse.move(cursor.x, y0); await shot(); }
   });
-  await block(8, 'TIMELINE // 1969 — 2011 · GADDAFI ERA', 'Dragging across 1969 to 2011 filters the entire map to Gaddafi’s 42 years in power, the period this archive was built to document, record by record.', async () => {
+  await block(8, '1969 — 2011 // THE GADDAFI YEARS', 'In Gaddafi’s forty-two years, ordinary streets, campuses and courtyards became stages for arrest, public hanging and disappearance.', async () => {
     const [x0, y0] = await timelineX(1969), [x1] = await timelineX(2011);
     await glide(x0, y0);
     await drag(x1, y0, 2.2, x0, y0);
   });
-  await block(8, 'MEMORIAL // IN MEMORY', 'In memory: about 1,200 men killed in Abu Salim prison on 29 June 1996, students hanged in public, exiles hunted abroad. Each number on this page cites its source.', async () => {
+  await block(8, 'MEMORIAL // IN MEMORY', 'Behind every marker are people. About 1,200 men died in Abu Salim prison in a single day; students were hanged in public.', async () => {
     await click('#btn-memorial');
     await hold(0.5);
     await glide(960, 400, 60);
   });
-  await block(8, 'MEMORIAL // THE COUNTED AND THE UNCOUNTED', 'Each solid dot is one counted person, about 1,839 in all. The fading dots that follow stand for the uncounted dead, whose names may never be known.', async () => {
+  await block(8, 'MEMORIAL // THE UNCOUNTED', 'Each dark dot is one person counted, about 1,839 in all. The paler dots that follow stand for those no record will ever name.', async () => {
     const max: number = await page.evaluate(() => { const e = document.getElementById('mem-body')!; return e.scrollHeight - e.clientHeight; });
     await scrollTo('#mem-body', max, 6);
   });
-  await block(8, 'DOSSIER // ABU SALIM MASSACRE · 28–29 JUNE 1996', 'The archival dossier on the Abu Salim massacre, 28–29 June 1996, rebuilds the killing hour by hour from survivor testimony and human-rights reports.', async () => {
+  await block(8, 'MEMORIAL // ABU SALIM · 28–29 JUNE 1996', 'The Abu Salim dossier rebuilds those two days hour by hour, from a dinner-tray uprising to the gunfire in the courtyards.', async () => {
     await click('#mem-body li:has-text("The men of Abu Salim") button:has-text("Where")');
     await hold(0.2);
     await glide(1720, 520, 60);
   });
-  await block(8, 'DOSSIER // CONFLICTING REPORTING', 'Where sources disagree, the dossier says so: survivor dates, early death tolls and the final count sit side by side, each with its citation, not smoothed over.', async () => {
+  await block(8, 'DOSSIER // WHERE ACCOUNTS DIFFER', 'Accounts of that night disagree on dates and on the dead, and the record keeps each version visible instead of choosing a convenient one.', async () => {
     const top: number = await page.evaluate(() => { const b = document.getElementById('sheet-body')!, h = [...b.querySelectorAll('h3, summary')].find((x) => /Conflicting|Reporting/.test(x.textContent || '')); return h ? Math.max(0, (h as HTMLElement).getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - 140) : 600; });
     await scrollTo('#sheet-body', top, 3);
   });
-  await block(8, 'DOSSIER // SOURCES & PROVENANCE', 'Every claim traces back to a document: rights reports, press archives and declassified files, each linked to a saved copy so the record outlives the original page.', async () => {
+  await block(8, 'DOSSIER // EVIDENCE TRAIL', 'Every line traces back to a source, and each source to a saved copy, so the memory survives even when the original pages vanish.', async () => {
     const top: number = await page.evaluate(() => { const b = document.getElementById('sheet-body')!, h = [...b.querySelectorAll('h3, summary')].find((x) => /^Sources/.test((x.textContent || '').trim())); return h ? Math.min(b.scrollHeight - b.clientHeight, (h as HTMLElement).getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - 40) : 1500; });
     await scrollTo('#sheet-body', top, 4);
   });
-  await block(8, 'IMAGERY // DECLASSIFIED FRAME · 1983', 'Then and now: a declassified 1983 spy-satellite frame laid over today’s city shows Abu Salim prison thirteen years before the massacre.', async () => {
+  await block(8, '1983 // DECLASSIFIED IMAGERY', 'A declassified 1983 satellite frame shows the prison standing thirteen years before the massacre, already woven into the city.', async () => {
     await scrollTo('#sheet-body', 0, 1.5);
     await click('#sheet button:has-text("Then and now")');
     await hold(1.4);
   });
-  await block(8, 'IMAGERY // THEN AND NOW', 'Dragging the handle moves between 1983 and today. Grounding testimony in physical evidence is how this archive remembers people who were never given a trial.', async () => {
+  await block(8, '1983 — TODAY // MEMORY', 'The city has grown around this site since 1983. Remembering who was held here, precisely and by name, is why this archive exists.', async () => {
     const [sx, sy] = await centre('.swipe');
     await glide(sx, sy);
     const [mx] = await mapPoint(...ABU_SALIM);

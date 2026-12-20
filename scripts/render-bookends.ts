@@ -2,12 +2,12 @@
 //
 //   node scripts/render-bookends.ts            render libya-intro.mp4 and libya-outro.mp4, then join
 //                                              intro + libya-demo.mp4 + outro into libya-demo-final.mp4, verify it,
-//                                              replace libya-demo.mp4 with it, shift captions.srt by +4.5 s, clean up
+//                                              replace libya-demo.mp4 with it, shift captions.srt by the intro's length, clean up
 //   node scripts/render-bookends.ts --no-join  only render the two clips (for checking them)
 //
-// Intro (4.5 s): an orthographic wireframe globe over the Mediterranean and Africa, then three nested target brackets
+// Intro (7 s, beats in INTRO_BEATS): an orthographic wireframe globe over the Mediterranean and Africa, then three nested target brackets
 // (North Africa, then Libya, then Tripoli) with a zoom at each lock, the title, a short hold and a 0.3 s fade to black.
-// Outro (4.5 s): black, then a thin outline of Libya draws itself, then "LIBYA // 1911 — PRESENT", then a steady hold.
+// Outro (7 s): 0.8 s black, the outline of Libya draws itself (0.8–2.2 s), the title fades in (2.2–3.2 s), then a steady hold.
 // Monochrome on #000000, 1 px lines, no glow and no shadows. The look is inspired by austere data-platform interfaces;
 // it is our own design, with no company's name or logo.
 // Geography: scripts/data/intro-geo.json and scripts/data/libya-outline.json, both Natural Earth (public domain).
@@ -24,7 +24,15 @@ import { loadCues, buildAss, writeSrt } from './lib/demo-captions.ts';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const W = 1920, H = 1080, FPS = 60, DUR = 4.5;
+const W = 1920, H = 1080, FPS = 60;
+const INTRO_DUR = 7.0, OUTRO_DUR = 7.0;
+// Intro beats (seconds of the clip -> the drawing's own 4.5 s timeline): globe hold 0–1.6, bracket 1 (North Africa)
+// 1.6–2.9, bracket 2 (Libya) 2.9–4.2, bracket 3 (Tripoli) and title 4.2–5.6, still hold 5.6–6.6, fade to black 6.6–7.0.
+const INTRO_BEATS: [number, number][] = [[0, 0], [1.6, 1.0], [2.9, 1.8], [4.2, 2.6], [5.6, 3.6], [6.6, 4.2], [7.0, 4.5]];
+function introTime(t: number) {
+  for (let i = 1; i < INTRO_BEATS.length; i++) { const [a, x] = INTRO_BEATS[i - 1], [b, y] = INTRO_BEATS[i]; if (t <= b) return x + (y - x) * (t - a) / (b - a); }
+  return INTRO_BEATS[INTRO_BEATS.length - 1][1];
+}
 const ENC = ['-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', '-r', String(FPS)];
 const TAG = 'tripoli-demo:with-intro-and-outro';
 
@@ -178,7 +186,7 @@ window.drawIntro = function (t, frame, total) {
     const k = snap(seg(t, 1.8, 2.5)), r = rect(...lerpBox(b1, b2, k), t < 2.6 ? '#fff' : '#555', 1);
     corners(r, 10, t < 2.6 ? '#fff' : '#555', smooth(seg(t, 2.2, 2.4)));
     const ra = smooth(seg(t, 2.25, 2.45));
-    text('AOI-02 // LIBYA', r[0], r[1] - 12, { font: MONO(13), color: t < 2.6 ? '#fff' : '#555', track: 2.4, alpha: ra });
+    text('SECTOR // LIBYA', r[0], r[1] - 12, { font: MONO(13), color: t < 2.6 ? '#fff' : '#555', track: 2.4, alpha: ra });
     text('26.3351° N, 17.2283° E', r[2], r[3] + 24, { font: MONO(13), color: t < 2.6 ? '#fff' : '#555', track: 2, align: 'right', alpha: ra });
   }
   // ---- bracket 3: the tight lock on Tripoli, then the title
@@ -201,17 +209,17 @@ window.drawIntro = function (t, frame, total) {
 
 window.drawOutro = function (t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-  if (t < 0.4) return;
+  if (t < 0.8) return;
   // equirectangular with the cosine of Libya's mid-latitude: true shape at this size
   const k = Math.cos(26.3 * rad), xs = LBY[0].map((p) => p[0] * k), ys = LBY[0].map((p) => p[1]);
   const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
   const S = 560 / (maxy - miny), cx = W / 2, cy = 470, mx = (minx + maxx) / 2, my = (miny + maxy) / 2;
-  const u = seg(t, 0.4, 1.05), sc = lerp(0.94, 1, snap(u));
+  const u = seg(t, 0.8, 2.2), sc = lerp(0.95, 1, snap(u));
   const pt = (lon, lat) => [cx + (lon * k - mx) * S * sc, cy - (lat - my) * S * sc];
   const pts = LBY[0].map(([lon, lat]) => pt(lon, lat));
   const bb = [pt(minx / k, maxy), pt(maxx / k, miny)];
   // faint tactical grid inside the frame, every 2 degrees
-  const gridA = smooth(seg(t, 0.55, 1.05)) * 0.07;
+  const gridA = smooth(seg(t, 1.0, 2.2)) * 0.07;
   g.save(); g.globalAlpha = gridA; g.strokeStyle = '#fff'; g.lineWidth = 1; g.beginPath();
   for (let lon = 10; lon <= 25; lon += 2) { const x = Math.round(pt(lon, 0)[0]) + 0.5; g.moveTo(x, bb[0][1] - 30); g.lineTo(x, bb[1][1] + 30); }
   for (let lat = 20; lat <= 33; lat += 2) { const y = Math.round(pt(0, lat)[1]) + 0.5; g.moveTo(bb[0][0] - 30, y); g.lineTo(bb[1][0] + 30, y); }
@@ -219,19 +227,19 @@ window.drawOutro = function (t) {
   // the outline draws itself along its length, with the faint fill coming up underneath
   let L = 0; const seglen = [0]; for (let i = 1; i < pts.length; i++) { L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seglen.push(L); }
   const drawn = snap(u) * L;
-  g.save(); g.globalAlpha = smooth(seg(t, 0.75, 1.05)) * 0.04 / 0.04; g.fillStyle = 'rgba(255,255,255,0.04)'; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); g.restore();
-  g.save(); g.strokeStyle = '#fff'; g.lineWidth = 1.75; g.lineJoin = 'round'; g.lineCap = 'round'; g.globalAlpha = smooth(seg(t, 0.4, 0.55)); g.beginPath();
+  g.save(); g.globalAlpha = smooth(seg(t, 1.5, 2.2)); g.fillStyle = 'rgba(255,255,255,0.04)'; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); g.restore();
+  g.save(); g.strokeStyle = '#fff'; g.lineWidth = 1.75; g.lineJoin = 'round'; g.lineCap = 'round'; g.globalAlpha = smooth(seg(t, 0.8, 1.1)); g.beginPath();
   for (let i = 0; i < pts.length; i++) { if (seglen[i] > drawn) { const j = i - 1, f = (drawn - seglen[j]) / (seglen[i] - seglen[j] || 1); g.lineTo(lerp(pts[j][0], pts[i][0], f), lerp(pts[j][1], pts[i][1], f)); break; } i ? g.lineTo(...pts[i]) : g.moveTo(...pts[i]); }
   if (drawn >= L) g.closePath(); g.stroke(); g.restore();
   // precision corner ticks and coordinates
-  const ca = smooth(seg(t, 0.85, 1.15)), r = [bb[0][0] - 30, bb[0][1] - 30, bb[1][0] + 30, bb[1][1] + 30].map((v, i) => (i % 2 ? Math.round(v) : Math.round(v)) + 0.5);
+  const ca = smooth(seg(t, 1.7, 2.2)), r = [bb[0][0] - 30, bb[0][1] - 30, bb[1][0] + 30, bb[1][1] + 30].map((v, i) => (i % 2 ? Math.round(v) : Math.round(v)) + 0.5);
   g.save(); g.globalAlpha = ca; g.strokeStyle = '#888'; g.lineWidth = 1; g.beginPath();
   for (const [x, y, sx, sy] of [[r[0], r[1], 1, 1], [r[2], r[1], -1, 1], [r[0], r[3], 1, -1], [r[2], r[3], -1, -1]]) { g.moveTo(x, y + 16 * sy); g.lineTo(x, y); g.lineTo(x + 16 * sx, y); }
   g.stroke(); g.restore();
   text(maxy.toFixed(2) + '° N  ' + (minx / k).toFixed(2) + '° E', r[0], r[1] - 10, { font: MONO(12), color: '#555', track: 1.5, alpha: ca });
   text(miny.toFixed(2) + '° N  ' + (maxx / k).toFixed(2) + '° E', r[2], r[3] + 22, { font: MONO(12), color: '#555', track: 1.5, align: 'right', alpha: ca });
   // the title, 0.2 s after the outline lands
-  const ta = smooth(seg(t, 1.25, 1.6));
+  const ta = smooth(seg(t, 2.2, 3.2));
   text('LIBYA // 1911 — PRESENT', W / 2, r[3] + 96, { font: SANS(30, 300), color: '#fff', track: 12.6, align: 'center', alpha: ta });
 };
 window.setData = (geo, ly) => { GEO = geo; LBY = ly; };
@@ -240,14 +248,14 @@ window.setData = (geo, ly) => { GEO = geo; LBY = ly; };
 async function render(kind: 'intro' | 'outro', page: any) {
   const dir = path.join(ROOT, kind === 'intro' ? 'tmp-intro-frames' : 'tmp-outro-frames'), out = path.join(ROOT, `libya-${kind}.mp4`);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const n = Math.round(DUR * FPS);
+  const dur = kind === 'intro' ? INTRO_DUR : OUTRO_DUR, n = Math.round(dur * FPS);
   for (let f = 0; f < n; f++) {
-    const url: string = await page.evaluate(([k, t, f, n]: [string, number, number, number]) => { (window as any)[k === 'intro' ? 'drawIntro' : 'drawOutro'](t, f, n); return (document.getElementById('c') as HTMLCanvasElement).toDataURL('image/png'); }, [kind, f / FPS, f, n]);
+    const url: string = await page.evaluate(([k, t, f, n]: [string, number, number, number]) => { (window as any)[k === 'intro' ? 'drawIntro' : 'drawOutro'](t, f, n); return (document.getElementById('c') as HTMLCanvasElement).toDataURL('image/png'); }, [kind, kind === 'intro' ? introTime(f / FPS) : f / FPS, f, n]);
     fs.writeFileSync(path.join(dir, `f${String(f).padStart(4, '0')}.png`), Buffer.from(url.split(',')[1], 'base64'));
   }
   const enc = run('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-i', path.join(dir, 'f%04d.png'), ...ENC, out]);
   const p = enc.ok ? probe(out) : null;
-  const ok = !!p && p.frames === n && p.w === W && p.h === H && Math.abs(p.dur - DUR) < 1 / FPS && decodesCleanly(out);
+  const ok = !!p && p.frames === n && p.w === W && p.h === H && Math.abs(p.dur - dur) < 1 / FPS && decodesCleanly(out);
   console.log(`${kind}: ${ok ? 'ok' : 'FAILED'} ${out} ${p ? p.dur.toFixed(3) + ' s, ' + p.frames + ' frames' : enc.out.slice(0, 400)}`);
   if (!ok) throw new Error(kind + ' clip did not verify');
   return dir;
@@ -278,11 +286,11 @@ async function main() {
   } finally { await browser.close(); }
   if (!join) { for (const m of made) if (m.endsWith('.html')) fs.rmSync(m, { force: true }); console.log('clips rendered; not joined (--no-join)'); return; }
 
-  // captions on the final timeline: the walkthrough starts after the intro, so every caption moves by +4.5 s
+  // captions on the final timeline: the walkthrough starts after the intro, so every caption moves by its length
   const cues = loadCues(ROOT, FPS), ass = path.join(ROOT, 'captions.ass');
-  fs.writeFileSync(ass, buildAss(cues, DUR, FPS));
-  writeSrt(cues, DUR, path.join(ROOT, 'captions.srt'), FPS);
-  console.log(`captions.ass and captions.srt written: ${cues.length} captions, shifted +4.500 s`);
+  fs.writeFileSync(ass, buildAss(cues, INTRO_DUR, FPS));
+  writeSrt(cues, INTRO_DUR, path.join(ROOT, 'captions.srt'), FPS);
+  console.log(`captions.ass and captions.srt written: ${cues.length} captions, shifted +${INTRO_DUR.toFixed(3)} s`);
 
   // intro + clean walkthrough + outro, then the captions burned over the joined timeline, in one encode
   const intro = path.join(ROOT, 'libya-intro.mp4'), outro = path.join(ROOT, 'libya-outro.mp4');
@@ -291,15 +299,15 @@ async function main() {
   const r = run('ffmpeg', ['-y', '-v', 'error', '-i', intro, '-i', clean, '-i', outro, '-filter_complex', `[0:v][1:v][2:v]concat=n=3:v=1:a=0,ass=${path.basename(ass)},format=yuv420p[v]`, '-map', '[v]', ...ENC, '-metadata', `comment=${TAG}`, final], );
   const want = parts.reduce((s, p) => s + p!.frames, 0), got = r.ok ? probe(final) : null;
   // the last caption must end before the outro starts, the first must start after the intro
-  const firstStart = cues[0].start / FPS + DUR, lastEnd = cues[cues.length - 1].end / FPS + DUR, outroAt = DUR + parts[1]!.dur;
-  const timingOk = firstStart >= DUR - 1e-6 && lastEnd <= outroAt + 1e-6;
+  const firstStart = cues[0].start / FPS + INTRO_DUR, lastEnd = cues[cues.length - 1].end / FPS + INTRO_DUR, outroAt = INTRO_DUR + parts[1]!.dur;
+  const timingOk = firstStart >= INTRO_DUR - 1e-6 && lastEnd <= outroAt + 1e-6;
   const ok = !!got && got.frames === want && Math.abs(got.dur - want / FPS) < 2 / FPS && got.comment === TAG && timingOk && decodesCleanly(final);
   console.log(ok ? `verified ${final}: ${got!.dur.toFixed(3)} s = intro ${parts[0]!.dur.toFixed(2)} + walkthrough ${parts[1]!.dur.toFixed(2)} + outro ${parts[2]!.dur.toFixed(2)}, ${got!.frames} frames; captions ${firstStart.toFixed(2)}–${lastEnd.toFixed(2)} s, outro at ${outroAt.toFixed(2)} s; decodes cleanly` : `join NOT verified: ${r.out.slice(0, 600)} ${JSON.stringify(got)} timing ${timingOk}`);
   if (!ok) { process.exitCode = 1; return; }
   // readability check frames: one per caption, after it has fully streamed in (kept only if KEEP_CHECKS=1)
-  if (process.env.KEEP_CHECKS) for (const [i, c] of cues.entries()) run('ffmpeg', ['-y', '-v', 'error', '-ss', ((c.start / FPS) + DUR + 2.2).toFixed(2), '-i', final, '-frames:v', '1', path.join(ROOT, `check-caption-${String(i + 1).padStart(2, '0')}.png`)]);
-  fs.renameSync(final, demo);
+  if (process.env.KEEP_CHECKS) for (const [i, c] of cues.entries()) run('ffmpeg', ['-y', '-v', 'error', '-ss', ((c.start / FPS) + INTRO_DUR + 2.2).toFixed(2), '-i', final, '-frames:v', '1', path.join(ROOT, `check-caption-${String(i + 1).padStart(2, '0')}.png`)]);
+  fs.copyFileSync(final, demo);   // libya-demo-final.mp4 is kept; libya-demo.mp4 is the same cut
   for (const m of [...made, intro, outro]) fs.rmSync(m, { recursive: true, force: true });
-  console.log('libya-demo.mp4 replaced by the final cut; temporary intro, outro and frame files removed (libya-demo-clean.mp4 kept as the uncaptioned master)');
+  console.log('libya-demo-final.mp4 kept and copied over libya-demo.mp4; temporary intro, outro and frame files removed (libya-demo-clean.mp4 kept as the uncaptioned master)');
 }
 await main();

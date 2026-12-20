@@ -188,9 +188,9 @@ their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
   `libya-demo-clean.mp4` (uncaptioned master), `libya-demo.mp4` (plain subtitles burned in), `captions.srt`, `captions.json`
   (cue frames and tag lines). About 35–40 minutes on a 4-core cloud machine. CSS transitions are switched off while filming
   (they run on the wall clock); the zoom-control press is shown with a flyTo for the same reason.
-- `node scripts/render-bookends.ts`: draws the 4.5 s intro (globe, three nested target brackets, Tripoli lock) and outro
-  (Libya outline) from Natural Earth data in `scripts/data/`, builds `captions.ass` (lower-third box, tag line, word-by-word
-  reveal; `scripts/lib/demo-captions.ts`) on the final timeline (+4.5 s), joins intro + clean walkthrough + outro, burns
+- `node scripts/render-bookends.ts`: draws the 7 s intro (globe, three nested target brackets, Tripoli lock) and 7 s outro
+  (Libya outline; beats in INTRO_BEATS, outro timings in drawOutro) from Natural Earth data in `scripts/data/`, builds `captions.ass` (lower-third box, tag line, word-by-word
+  reveal; `scripts/lib/demo-captions.ts`) on the final timeline (shifted by the intro's length), joins intro + clean walkthrough + outro, burns
   the captions over the joined timeline in one encode, verifies, and replaces `libya-demo.mp4`. `--no-join` renders only
   the two clips. Everything it makes is git-ignored.
 - The tour's selectors come from inspecting the live page at 1920x1080; if the toolbar, drawer, timeline, memorial or

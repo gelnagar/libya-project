@@ -29,3 +29,17 @@ archive/gov/*
 !archive/gov/catalog.json
 public/data/docs/
 !archive/wikipedia/sources.txt
+
+# demo video (scripts/record-demo.ts): generated files
+tmp-frames/
+tmp-intro-frames/
+tmp-outro-frames/
+libya-demo*.mp4
+libya-intro.mp4
+libya-outro.mp4
+captions.srt
+check-caption-*.png
+libya-demo-clean.mp4
+captions.json
+captions.ass
+tmp-frames-master/

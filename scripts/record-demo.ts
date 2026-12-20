@@ -134,13 +134,13 @@ async function timelineX(year: number): Promise<[number, number]> {
   return [b.x + f * b.width, b.y + b.height * 0.35];
 }
 /** A caption block: the actions run, then the shot holds until the block has lasted exactly `seconds`. */
-async function block(seconds: number, tag: string, text: string, actions: () => Promise<void>) {
+async function block(seconds: number, tag: string, text: string, actions: () => Promise<void>, panelOverride?: boolean) {
   const start = frame;
   console.log(`${filming ? 'filming' : 'warm-up'}: ${tag}`);
   await actions();
   const want = start + Math.round(seconds * FPS);
   if (filming) { while (frame < want) await shot(); } else await page.clock.runFor(Math.max(0, want - frame) * STEP);
-  if (filming) { cues.push({ start, end: frame, tag, text, panel: (await page.locator('#sheet.open').count()) > 0, chat: (await page.locator('body.chat-open').count()) > 0 });   // the caption box moves clear of the dossier panel and the chat
+  if (filming) { cues.push({ start, end: frame, tag, text, panel: panelOverride ?? (await page.locator('#sheet.open').count()) > 0, chat: (await page.locator('body.chat-open').count()) > 0 });   // the caption box moves clear of the dossier panel and the chat
     log('block done:', text.slice(0, 50)); }
   else await page.waitForLoadState('networkidle');     // warm-up pass: let every tile of this shot reach the cache
 }
@@ -226,7 +226,7 @@ async function tour() {
     await scrollTo('#sheet-body', top, 3);
     await hold(1.6);
     await click('#sheet-close');
-  });
+  }, true);   // the record panel is open for nearly all of this block (it closes only at the end)
   await block(8, 'MEMORIAL // IN MEMORY', CAPTIONS[9], async () => {
     await click('#btn-memorial');
     await hold(0.5);

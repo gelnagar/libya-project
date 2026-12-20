@@ -190,7 +190,7 @@ their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
   2 minutes instead of hanging. Frame by frame: the page clock is installed before the site loads, paused, and advanced
   16 ms per frame, so map motion cannot stutter however slow a capture is; an unfilmed first pass fills the tile cache.
   Writes `libya-demo-clean.mp4` (uncaptioned master), `libya-demo.mp4` (plain subtitles burned in), `captions.srt`,
-  `captions.json` (cue frames, tag lines, and whether the record panel or chat is open). About 25–30 minutes. CSS
+  `captions.json` (cue frames, tag lines, and whether the record panel or chat is open). About 50 minutes (roughly 200 frames a minute, plus the unfilmed pass). CSS
   transitions are switched off while filming (they run on the wall clock); the zoom-control press is shown with a flyTo.
 - `node scripts/render-bookends.ts`: draws the 12.8 s intro (globe, three nested target brackets, Tripoli lock, title held
   8.2–12.4 s) and 7 s outro (Libya outline; beats in INTRO_BEATS, outro timings in drawOutro) from Natural Earth data in

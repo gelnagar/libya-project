@@ -198,5 +198,5 @@ their class drawing. Tests: `node scripts/test-unknown-pics.mjs` (in preflight).
 - `node scripts/score-demo.ts --replace` scores `libya-demo-final.mp4` with `background.mp3` (not in the repo; the owner's
   track, "Dark Ambient Drone" by liecio): one continuous pass of the track (looped once with a 4 s crossfade inside the track's full-level body, not across its own fades), lowpass 1.5 kHz over the whole mix, a smooth volume curve (0.045 intro, 0.065 overview, 0.095 from the first MEMORIAL caption, 5.5 s fade-out),
   ticks at the intro's bracket snaps (2.2/4.2/6.2 s, −27 dBFS) and a 65 Hz pulse 0.8 s into the outro (−26 dBFS),
-  −32 LUFS (half the volume of the earlier −26 mix; accents follow the target); the video stream is copied untouched. The walkthrough is lengthened 1.3x in render-bookends.ts (STRETCH) by
+  −38 LUFS (owner's choice, two halvings below the earlier −26 mix; accents follow the target); the video stream is copied untouched. The walkthrough is lengthened 1.3x in render-bookends.ts (STRETCH) by
   holding still frames longer, never by repeating moving frames.

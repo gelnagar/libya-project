@@ -1,1 +1,1 @@
-[{"frame": "kh9-1972-jul", "refs": "grow", "matcher": "loftr"}]
+[{"frame": "kh9-1972-jul", "refs": "grow", "matcher": "loftr", "seeds": "archive/maps/seeds/kh9-1972-jul-dense.json", "seeds_verified": 1, "rounds": 14, "budget": 240, "out": "gap", "step": 2.5, "spacing": 1000, "reach": 3500, "tol": 60}, {"frame": "kh9-1972-jul", "refs": "grow", "matcher": "loftr", "seeds": "archive/maps/seeds/kh9-1972-jul-dense.json", "seeds_verified": 1, "rounds": 14, "budget": 240, "out": "dense", "step": 1.25, "spacing": 800, "reach": 3000, "tol": 40}]

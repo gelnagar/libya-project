@@ -59,7 +59,7 @@ jq -c '.[]' archive/maps/overlays.json | while read -r m; do
     if [ "$(jq -r '.warp // empty' <<<"$m")" = "tps" ]; then
       # thin-plate spline through every control point, trimmed to the zone within 450 m of one, with holes under 2.4 km filled by interpolation
       jq -c '[.gcps[] | [.[2], .[3]]]' <<<"$m" | python3 scripts/coverage-cutline.py 450 1200 > "work/$id.hull.geojson"
-      gdalwarp -q -tps -t_srs EPSG:3857 -r bilinear -dstalpha -cutline "work/$id.hull.geojson" -crop_to_cutline -co COMPRESS=DEFLATE -co BIGTIFF=IF_SAFER -overwrite "$in" "work/$id.3857.tif"
+      gdalwarp -q -tps -multi -wo NUM_THREADS=ALL_CPUS -t_srs EPSG:3857 -r bilinear -dstalpha -cutline "work/$id.hull.geojson" -crop_to_cutline -co COMPRESS=DEFLATE -co BIGTIFF=IF_SAFER -overwrite "$in" "work/$id.3857.tif"
     else
       gdalwarp -q -order $order -t_srs EPSG:3857 -r bilinear -dstalpha -overwrite "$in" "work/$id.3857.tif"
     fi

@@ -76,6 +76,32 @@ window.ATLAS_OVERLAYS = [
   "attribution": "Spy satellite, November 1972 — USGS EarthExplorer, declassified satellite imagery, frame D3C1204-300332F003"
  },
  {
+  "id": "kh9-1972-jul",
+  "kind": "satellite",
+  "title": "Spy satellite, July 1972 (KH-9 HEXAGON)",
+  "year": 1972,
+  "note": "KH-9 HEXAGON panoramic camera (aft), declassified 2011. About 0.6–1.2 m detail. Black and white film scan. Taken 1972-07-08. Lined up with 575 control points found by a learned image matcher (LoFTR) and checked against their neighbours: they agree to about 12 m.",
+  "source": "USGS EarthExplorer, declassified satellite imagery, frame D3C1203-100014A002",
+  "page": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data",
+  "license": "Public domain (U.S. government work)",
+  "tiles": "maps/kh9-1972-jul/{z}/{x}/{y}.webp",
+  "tileSize": 512,
+  "zoomOffset": -1,
+  "tilesHi": "maps/kh9-1972-jul/{z}/{x}/{y}.webp",
+  "bounds": [
+   [
+    32.7986169,
+    13.0339638
+   ],
+   [
+    32.9164601,
+    13.3792972
+   ]
+  ],
+  "maxZoom": 16,
+  "attribution": "Spy satellite, July 1972 — USGS EarthExplorer, declassified satellite imagery, frame D3C1203-100014A002"
+ },
+ {
   "id": "kh9-1976-north",
   "kind": "satellite",
   "title": "Spy satellite, 1976, north (KH-9 HEXAGON)",

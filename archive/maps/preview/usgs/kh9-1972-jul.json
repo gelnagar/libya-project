@@ -138,7 +138,7 @@
   "width": 6000,
   "height": 605
  },
- "checked": "2026-10-20T00:38:33.390706+00:00",
+ "checked": "2026-12-21T23:30:07.638891+00:00",
  "overview": {
   "url": "https://github.com/gelnagar/libya-project/releases/download/usgs-frames/kh9-1972-jul-overview.jpg",
   "reduced_by": 6,
@@ -155,5 +155,20 @@
   "coast_score": 0.898
  },
  "locate_failed": true,
- "mosaic_version": 2
+ "mosaic_version": 2,
+ "cut": {
+  "window_in_frame": [
+   178420,
+   7752,
+   19742,
+   13192
+  ],
+  "reduced_by": 1,
+  "file": "kh9-1972-jul-cut.jpg",
+  "scale": 3.9484,
+  "width": 5000,
+  "height": 3341,
+  "grid_every_px": 1000,
+  "size_bytes": 56545797
+ }
 }

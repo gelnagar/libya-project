@@ -21,7 +21,7 @@
       when: 'Named for the 1980s',
       text: 'A former detainee says he was interrogated in Benghazi for three months and then taken to the civilian prison of Jdeida in Tripoli. Human Rights Watch also lists Jdeida among possible detention facilities in Tripoli in 2011. The marker shows the Jdeida area only. The exact site is not documented.',
       src: 'Abubaker Shareef interview (Tarikhi); Human Rights Watch 2011' },
-    { id: 'bab', name: 'Bab al-Aziziya compound', type: 'context', lon: 13.151, lat: 32.848, r: 0.8, dx: -10, dy: -10, anchor: 'end',
+    { id: 'bab', name: 'Bab al-Aziziya compound', type: 'context', lon: 13.17361, lat: 32.87222, r: 0.8, dx: -10, dy: -10, anchor: 'end',
       when: 'Attack on 8 May 1984',
       text: 'Gaddafi\'s residence and the headquarters of the General Command. An armed group attacked it on 8 May 1984 and security forces repelled the attack within hours. The attack was followed by mass arrests across Libya, and people with a history of opposition were rounded up in Tripoli. Detainees were moved to Abu Salim and other sites. The compound is shown for context, not as a prison.',
       src: 'Amnesty International (1992); Abubaker Shareef interview' },

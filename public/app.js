@@ -3558,7 +3558,7 @@
 
   /* ---------- neighbourhood view: at city zoom, one badge per neighbourhood instead of every pin ---------- */
   var hoodLayer = L.layerGroup(), hoodCard = null, HOOD_Z = 14;
-  var HOODS = (DISTRICTS || []).concat([['Bab al-Aziziya', 'باب العزيزية', 32.848, 13.151], ['Airport road', 'طريق المطار', 32.782, 13.148], ['City centre', 'وسط البلاد', 32.8915, 13.184], ['Al-Furnaj', 'الفرناج', 32.853, 13.231]]);
+  var HOODS = (DISTRICTS || []).concat([['Bab al-Aziziya', 'باب العزيزية', 32.87222, 13.17361], ['Airport road', 'طريق المطار', 32.782, 13.148], ['City centre', 'وسط البلاد', 32.8915, 13.184], ['Al-Furnaj', 'الفرناج', 32.853, 13.231]]);
   function hoodOf(s) {
     var best = null, bd = 1e9;
     HOODS.forEach(function (d) { var dd = map.distance([s.lat, s.lon], [d[2], d[3]]); if (dd < bd) { bd = dd; best = d; } });

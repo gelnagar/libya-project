@@ -140,7 +140,11 @@
   "sha256": "29c3d4ab6aa62af3faa376b54e49364b",
   "earlier_sha256": "d81cc90ad39f403ae397c034b1f92c77",
   "checksum_changed": true,
-  "status": "ok"
+  "status": "ok",
+  "text_file": "cited-cache/src-4e0072279dcb.ocr.txt",
+  "text_url": "https://archive.org/download/jprs-report_jprs-75801/jprs-report_jprs-75801_djvu.txt",
+  "text_sha256": "2a135e3afbad0e655c89515345900d51",
+  "text_chars": 217484
  },
  "src-673b0941a54b": {
   "url": "https://en.wikipedia.org/wiki/List_of_massacres_in_Libya",
@@ -654,7 +658,11 @@
   "sha256": "6a283022d2bb8bae0e0c98fdbed364fd",
   "earlier_sha256": "3c014d47720eeaa294e8b8767ffc1d5b",
   "checksum_changed": true,
-  "status": "ok"
+  "status": "ok",
+  "text_file": "cited-cache/src-b43e1708995f.ocr.txt",
+  "text_url": "https://archive.org/download/cia-readingroom-document-cia-rdp90b01390r000100080018-2/cia-rdp90b01390r000100080018-2_djvu.txt",
+  "text_sha256": "613c258c35510bfc0e31444d694420ce",
+  "text_chars": 5974
  },
  "src-0d90f158f2b4": {
   "url": "https://tarikhi.org/interview/abubaker-ghiryani/",
@@ -779,7 +787,11 @@
   "sha256": "6a283022d2bb8bae0e0c98fdbed364fd",
   "earlier_sha256": "e56e1cfabdcdbbd657b6b4360cb416af",
   "checksum_changed": true,
-  "status": "ok"
+  "status": "ok",
+  "text_file": "cited-cache/src-81753067438e.ocr.txt",
+  "text_url": "https://archive.org/download/cia-readingroom-document-cia-rdp90-00965r000707060054-6/cia-rdp90-00965r000707060054-6_djvu.txt",
+  "text_sha256": "2d7dc79086ea037f48bad792025a8676",
+  "text_chars": 5590
  },
  "src-6d90d0700c49": {
   "url": "https://history.state.gov/historicaldocuments/frus1964-68v24/d92",

@@ -24,6 +24,13 @@
         { t: 'FBIS Daily Report: Middle East & Africa, Vol. V No. 092 (11 May 1983), Internet Archive', u: 'https://archive.org/details/micro_IA1176909_0151' },
         cia('cia-rdp05-01559r000400390032-8', 'Al-Qadhdhafi on Lebanese relations, Al-Asad visit (FBIS text, 11 May 1983)')
       ]
+    },
+    {
+      id: "tp-ghaylan-camp", region: 'tripolitania', pos: 'site', posBasis: 'inferred', posSrc: { t: "OpenStreetMap: Abu Ghaylan (town)", u: "https://www.openstreetmap.org/node/1565508856" }, layer: 'military', level: 'testimony', y0: 1981, y1: 1981, icon: 'military',
+      name: "Bu Ghaylan camp", lat: 32.25642, lon: 13.03817, r: 5, period: "around 1981",
+      relevance: "A camp to which 500 Pakistani recruits with military experience were taken, according to a Pakistani magazine account. A hundred of them were picked to be sent to Syria.",
+      text: "A Pakistani magazine account, translated by the US government in 1982, says 500 recruits with military experience were separated from the others on 28 August and taken by truck to Bu Ghaylan Camp, and that 100 of them were then picked and taken to Tripoli to be sent to Syria. It is one account and is not confirmed here. Estimated position: the centre of Abu Ghaylan as mapped by OpenStreetMap; the account names the camp but does not say where it stood.",
+      sources: [{ t: "Near East/North Africa Report No. 2488 (17 February 1982), Internet Archive", u: "https://archive.org/details/ufiche-test-document_jprs-80112" }]
     }
   ]);
 })();

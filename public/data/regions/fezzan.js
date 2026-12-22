@@ -48,6 +48,13 @@
         cia('cia-rdp91t00712r000100220006-3', 'Libya-Chad conflict, Sebha airfield, Libya (NPIC, August 1983)'),
         { t: 'Wikipedia, Sabha Airbase (position)', u: 'https://en.wikipedia.org/wiki/Sabha_Airbase' }
       ]
+    },
+    {
+      id: "fz-shuwayrif-camp", region: 'fezzan', pos: 'site', posBasis: 'inferred', posSrc: { t: "OpenStreetMap: Al Shuwairif (town)", u: "https://www.openstreetmap.org/node/1193620130" }, layer: 'military', level: 'testimony', y0: 1981, y1: 1981, icon: 'military',
+      name: "Al Shuwayrif training camp", lat: 29.98238, lon: 14.25947, r: 5, period: "around 1981",
+      relevance: "A desert camp where Pakistani workers were held behind barbed wire and given military training, according to a Pakistani magazine account.",
+      text: "A Pakistani magazine account, translated by the US government in 1982, says the recruits were put on open desert ground surrounded by barbed wire, were made to repair the fort and build roads, and were later given military training. It is one account and is not confirmed here. Estimated position: the centre of Al Shuwayrif as mapped by OpenStreetMap; the account does not say where in the area the camp stood.",
+      sources: [{ t: "Near East/North Africa Report No. 2488 (17 February 1982), Internet Archive", u: "https://archive.org/details/ufiche-test-document_jprs-80112" }]
     }
   ]);
 })();

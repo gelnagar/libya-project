@@ -1,0 +1,944 @@
+{
+ "what": "Entries the owner approved on 22 December 2026, with the exact text of each source that supports them. Passages are cut from the stored source texts by script and keep the scan errors.",
+ "entries": [
+  {
+   "entry": "tr-aw-radar",
+   "name": "Tarabulus early-warning radar site (Tall King)",
+   "when": "1973",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": {
+    "grade": "exact",
+    "lat": 32.85833,
+    "lon": 13.34722,
+    "src": "Printed in the CIA report: 32-51-30N 013-20-50E",
+    "url": "https://www.cia.gov/readingroom/document/cia-rdp80t00913a000100030001-5"
+   },
+   "facts": [
+    {
+     "statement": "The site was under construction in June 1973.",
+     "passage": "Two of the three AW radar sites identified in Libya, Tarabulus AW Radar Facility TALL \nKING and Tubruq AW Radar Facility, were under construction in June 1973",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: AIR WARNING RADAR SITES IN EGYPT, LIBYA, AND SUDAN (1 September 1973)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp78t05162a000300010053-0"
+     }
+    },
+    {
+     "statement": "It had a Tall King radar.",
+     "passage": "Tarabulus AW Radar Fac 114 \n\nTALL KING \n\n32-51-30N 013-20-S0E",
+     "note": "The scan reads “013-20-S0E”; the last figure is taken as 50.",
+     "source": {
+      "t": "CIA reading room: AIR WARNING RADAR FACILITIES IN EGYPT, THE SINAI, AND LIBYA (1 March 1980)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp80t00913a000100030001-5"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "tr-ke803",
+   "name": "Korean Air Flight 803 crash, 27 July 1989",
+   "when": "27 July 1989",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": {
+    "grade": "exact",
+    "lat": 32.66472222,
+    "lon": 13.19333333,
+    "src": "Wikipedia: Korean Air Flight 803 (revision 1367889676)",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1367889676"
+   },
+   "facts": [
+    {
+     "statement": "The plane hit two buildings, broke into three and caught fire.",
+     "passage": "On approach to runway 27, the McDonnell Douglas DC-10-30 dropped below the glide path, then at 7:05 (according to other data - 7:30), it crashed into two buildings, broke into three sections, and burst into flames.",
+     "note": "",
+     "source": {
+      "t": "Wikipedia: Tripoli International Airport",
+      "u": "https://en.wikipedia.org/wiki/Tripoli_International_Airport"
+     }
+    },
+    {
+     "statement": "75 people on board and four on the ground were killed.",
+     "passage": "75 people (72 passengers and 3 crew members) died in the crash, in addition to four people on the ground.",
+     "note": "",
+     "source": {
+      "t": "Wikipedia: Tripoli International Airport",
+      "u": "https://en.wikipedia.org/wiki/Tripoli_International_Airport"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "tr-laa1103",
+   "name": "Libyan Arab Airlines Flight 1103 collision, 22 December 1992",
+   "when": "22 December 1992",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": {
+    "grade": "exact",
+    "lat": 32.66638889,
+    "lon": 13.29555556,
+    "src": "Wikipedia: Libyan Arab Airlines Flight 1103 (revision 1347241342)",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1347241342"
+   },
+   "facts": [
+    {
+     "statement": "The government said the airliner collided with an air force MiG-23.",
+     "passage": "The official government story was that it had collided with a Mikoyan-Gurevich MiG-23 of the Libyan Air Force over Tripoli.",
+     "note": "",
+     "source": {
+      "t": "Wikipedia: Libyan Airlines",
+      "u": "https://en.wikipedia.org/wiki/Libyan_Airlines"
+     }
+    },
+    {
+     "statement": "Everyone on the airliner was killed; the two MiG crew survived.",
+     "passage": "Both aircraft crashed, killing all 159 persons on board the Boeing but the 2 crew of the air force jet ejected safely",
+     "note": "This page says 159 died; another Wikipedia page says 157.",
+     "source": {
+      "t": "Wikipedia: Libyan Airlines",
+      "u": "https://en.wikipedia.org/wiki/Libyan_Airlines"
+     }
+    },
+    {
+     "statement": "A CIA report dates the crash to 21 December, the Lockerbie anniversary.",
+     "passage": "ON 21 DECEMBER 1992, THE ANNIVERSARY OF THE PAN _AM \n\n103 BOMBING, A REGULARLY SCHEDULED LIBYAN AIRLINES PASSENGER \nBOEING 727 FLYING FROM BENGHAZI TO TRIPOLI COLLIDED WITH A \n\nMILITARY",
+     "note": "A raw, unevaluated report. Wikipedia gives 22 December.",
+     "source": {
+      "t": "CIA reading room: BOMBING OF LIBYAN BOEING 727 FLYING FROM BENGHAZI TO TRIPOLI IN DECEMBER 1992 (5 February 1994)",
+      "u": "https://www.cia.gov/readingroom/document/0000218771"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "tr-laa707",
+   "name": "Libyan Arab Airlines 707 crashes on take-off, 7 December 1991",
+   "when": "7 December 1991",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": {
+    "grade": "exact",
+    "lat": 32.66361111,
+    "lon": 13.15916667,
+    "src": "The airport itself. Wikipedia: Tripoli International Airport (revision 1391884924)",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391884924"
+   },
+   "facts": [
+    {
+     "statement": "There were no deaths among 189 passengers and ten crew.",
+     "passage": "On 7 December 1991, a Libyan Arab Airlines Boeing 707 (registered 5A-DJT) crashed on take-off at Tripoli International Airport. There were no fatalities among the 189 passengers and ten crew on board.",
+     "note": "",
+     "source": {
+      "t": "Wikipedia: Libyan Airlines",
+      "u": "https://en.wikipedia.org/wiki/Libyan_Airlines"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "tr-wahat",
+   "name": "Al-Wahat Hotel",
+   "when": "1982",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": {
+    "grade": "today",
+    "lat": 32.8874955,
+    "lon": 13.1690606,
+    "src": "OpenStreetMap today: “Al Wahat Hotel”",
+    "url": "https://www.openstreetmap.org/node/2037930814"
+   },
+   "facts": [
+    {
+     "statement": "The first Libyan–Ghanaian committee meeting was held here on 20 February 1982.",
+     "passage": "The first meeting of the Libyan Arab-Ghanaian \ncommittee was held this evening at a conference hall at the Al-Wahat Hotel in Tripoli.",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 25 February 1982",
+      "u": "https://archive.org/details/micro_IA1176908_1116"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "tr-libya-palace",
+   "name": "Libya Palace Hotel",
+   "when": "1976–1979",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": {
+    "grade": "today",
+    "lat": 32.8930951,
+    "lon": 13.1941221,
+    "src": "OpenStreetMap today: “Qasr Libya” (Libya Palace) hotel",
+    "url": "https://www.openstreetmap.org/node/4451808989"
+   },
+   "facts": [
+    {
+     "statement": "The Chinese Embassy was housed here from its opening in March 1979.",
+     "passage": "THE LIBYA PALACE HOTEL WHERE THE CHINESE EMBASSY HAS\nBEEN HOUSED SINCE IT OPENED IN MARCH 1979.",
+     "note": "",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1979TRIPOL01489, 20 September 1979",
+      "u": "https://wikileaks.org/plusd/cables/1979TRIPOL01489_e.html"
+     }
+    },
+    {
+     "statement": "Prime Minister Jalloud gave a dinner here for Senegal's prime minister in April 1976.",
+     "passage": "Ahmad Jallud, member of R.C.C. and \npremier hosted a dinner on Thursday night in honour of the visiting Prime Minister of \nSenegal Abdou Diouf at the Libya Palace Hotel.",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: AL-QADHDHAFI MEETS WITH NEWSMEN IN ALGERIA (9 April 1976)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp05-01559r000400370054-6"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Belgian Embassy, Tripoli",
+   "name": "Belgian Embassy, Tripoli",
+   "when": "1976–1985",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "The labour federation led a march of a few hundred here on 16 February 1976.",
+     "passage": "THE LIBYAN LABOR FEDERATION ORGANIZED A MARCH\nON THE BELGIAN EMBASSY IN TRIPOLI FEBRUARY 16 TO PROTEST\nTHE HOLDING OF THE WORLD JEWISH CONGRESS IN BRUSSELS.\nTHE MARCHERS NUMBERED A FEW HUNDRED PEOPLE",
+     "note": "",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00218, 17 February 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00218_b.html"
+     }
+    },
+    {
+     "statement": "On 30 January 1985 marchers read a statement attacking the Reagan administration outside it.",
+     "passage": "The angry demonstration marched to the Belgian Embassy, \nwhich looks after U.S. interests in the Jamahiriyah, where a \nstatement was read outside the embassy strongly attacking the \nReagan administration",
+     "note": "The date is the broadcast’s.",
+     "source": {
+      "t": "FBIS Daily Report, 31 January 1985",
+      "u": "https://archive.org/details/micro_IA1176909_0603"
+     }
+    },
+    {
+     "statement": "In November 1985 a crowd here burned a U.S. flag and an effigy of the president, Libyan radio said.",
+     "passage": "the \ndemonstrations included one in \nfront of the Belgian Embassy, which \nrepresents U.S. interests in Tripoli. \n\nSome of the crowd burned the \nAmerican flag and an effigy of the \nAmerican president, the radio said.",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: LIBYAN MOBS DEMONSTRATE AGAINST U.S. (6 November 1985)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp90-00552r000505250047-5"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Libyan doctors demonstrate at the West German Embassy, 7 April 1983",
+   "name": "Libyan doctors demonstrate at the West German Embassy, 7 April 1983",
+   "when": "7 April 1983",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "The protest was over the arrest of a number of Libyan doctors.",
+     "passage": "Members of the medical professional conferences in the Jamahiriyah staged a \nlemonstration of anger this morning at FRG Embassy in Tripoli. They were protesting \nthe arrest by FRG authorities of a number of Libyan doctors",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 8 April 1983",
+      "u": "https://archive.org/details/micro_IA1176909_0127"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Rally of nearly 10,000 against Sadat, June 1975",
+   "name": "Rally of nearly 10,000 against Sadat, June 1975",
+   "when": "June 1975",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Nearly 10,000 people, many of them Egyptian workers, joined a rally in Tripoli.",
+     "passage": "The Libyans over \nthe weekend also staged the largest anti-Sadat \ndemonstrations since the 1973 people's march on \nCairo. Nearly 10,000 demonstrators--including \nmany Egyptian workers--participated in a rally in. \nTripoli.",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: THE PRESIDENT'S DAILY BRIEF 11 JUNE 1975",
+      "u": "https://www.cia.gov/readingroom/document/0006014821"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Senior Occidental Petroleum staff arrested, August 1975",
+   "name": "Senior Occidental Petroleum staff arrested, August 1975",
+   "when": "August 1975",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Several senior Libyan employees were arrested, apparently on political charges.",
+     "passage": "WE HAVE\nHEARD RELIABLY THAT SEVERAL SENIOR LIBYAN\nEMPLOYEES OF OCCIDENTAL PETROLEUM WERE ARRESTED\nLATE LAST WEEK WITHOUT EXPLANATION, APPARENTLY\nON POLITICAL CHARGES.",
+     "note": "",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00988, 31 August 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00988_b.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Reported escape attempt by arrested officers, 21 January 1976",
+   "name": "Reported escape attempt by arrested officers, 21 January 1976",
+   "when": "21 January 1976",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Checkpoints were set up on the roads out of Tripoli and cars were searched.",
+     "passage": "ON JANUARY 21, CHECKPOINTS WERE SET UP ON EXIT ROADS\nLEADING OUT OF TRIPOLI, AND CARS LEAVING THE CITY WERE\nSEARCHED.",
+     "note": "",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00104, 25 January 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00104_b.html"
+     }
+    },
+    {
+     "statement": "The officers are said to have tried to shoot their way out, killing several security men.",
+     "passage": "WHEN CHALLENGED AT\nA CHECKPOINT,HTHE OFFICERS ARE SAID TO HAVE TRIED TO\nSHOOT THEIR WAY OUT, KILLING SEVERAL SECURITY PERSONNEL\nBEFORE BEING RECAPTURED THEMSELVES.",
+     "note": "A rumour reported by the U.S. Embassy, not confirmed.",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00104, 25 January 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00104_b.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Marches to the Revolution Command Council headquarters, April 1976",
+   "name": "Marches to the Revolution Command Council headquarters, April 1976",
+   "when": "April 1976",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Workers, peasants, shopkeepers, students and women marched to the headquarters.",
+     "passage": "popular marches were staged this morning in which various groups \nparticipated, including workers, peasants, shopkeepers, students and women. The marchers \nproceeded to the Revolution Command Council headquarters in Tripoli",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: AL-QADHDHAFI MEETS WITH NEWSMEN IN ALGERIA (9 April 1976)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp05-01559r000400370054-6"
+     }
+    },
+    {
+     "statement": "On 12 April crowds marched there again.",
+     "passage": "people marched in a tumultuous popular \nprocession from (Iznaytim) to the Revolution Command Council building",
+     "note": "The broadcast is dated 12 April and says “today”.",
+     "source": {
+      "t": "CIA reading room: AL QADHDHAFIE ADDRESSES CROWD AT RCC BUIDLING (12 April 1976)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp05-01559r000400370055-5"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Two Egyptian security men arrested on an Egypt Air flight, 24 August 1976",
+   "name": "Two Egyptian security men arrested on an Egypt Air flight, 24 August 1976",
+   "when": "24 August 1976",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Libyan officials arrested them on 24 August.",
+     "passage": "the arrest by Libyan officials on August 24 of two Egyptian security men aboard a chartered Egypt Air flight from Cairo to Tripoli",
+     "note": "",
+     "source": {
+      "t": "US State Department intelligence report No. 578, 1976 (FRUS)",
+      "u": "https://history.state.gov/historicaldocuments/frus1969-76ve09p1/d54"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Libya’s first submarine arrives, 27 December 1976",
+   "name": "Libya’s first submarine arrives, 27 December 1976",
+   "when": "27 December 1976",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "It arrived in Tripoli on 27 December.",
+     "passage": "The submarine, flying a Libyan \n\nMs a \n\nrived in Tripoli on December 27.",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: THE PRESIDENT'S DAILY BRIEF 30 DECEMBER 1976",
+      "u": "https://www.cia.gov/readingroom/document/0006466936"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Bombs at the main post office, 1977 and 1978",
+   "name": "Bombs at the main post office, 1977 and 1978",
+   "when": "March 1977, May 1978",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "The letter was tested by a police unit at the main post office and did contain explosive.",
+     "passage": "EMBASSY RELEASED LETTER TO CRIME AND\n\nINVESTIGATION UNIT AT MAIN POST OFFICE FOR ANALYSIS AND\nDESTRUCTION. EMBASSY INFORMED VERBALLY TODAY THAT LETTER\nDID CONTAIN EXPLOSIVE WHICH WOULD HAVE INJURED PERSON\n\nOPENING THE LETTER.",
+     "note": "",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1977TRIPOL00398, 29 March 1977",
+      "u": "https://wikileaks.org/plusd/cables/1977TRIPOL00398_c.html"
+     }
+    },
+    {
+     "statement": "Libya made no public announcement of the 1978 explosion.",
+     "passage": "PACKAGE BOMB EXPLOSION AT TRIPOLI MAIN POST OFFICE\nREF: (A) TRIPOLI 0736, (B) STATE 148781\n1. WE HAVE BEEN UNABLE TO SECURE ANY FURTHER INFORMATION\nCONCERNING EXPLOSION REPORTED REFTEL A. THERE HAS BEEN NO\nPUBLIC ANNOUNCEMENT OF THIS EVENT",
+     "note": "",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1978TRIPOL00846, 18 June 1978",
+      "u": "https://wikileaks.org/plusd/cables/1978TRIPOL00846_d.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Helicopter crash kills East German leader Werner Lamberz, 6 March 1978",
+   "name": "Helicopter crash kills East German leader Werner Lamberz, 6 March 1978",
+   "when": "6 March 1978",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "The helicopter crashed near Tripoli.",
+     "passage": "A painful accident occured last night when a helicopter \ncarrying Werner Lamberz, member of the Politburo and secretary of the Central Committee \nof the Socialist Unity Party [SED] of the GDR and an accompanying delegation crashed \nnear Tripoli.",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 7 March 1978",
+      "u": "https://archive.org/details/micro_IA1176908_0045"
+     }
+    },
+    {
+     "statement": "All eleven people on board died.",
+     "passage": "All the eleven occupants of the helicopter died in the crash.",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 7 March 1978",
+      "u": "https://archive.org/details/micro_IA1176908_0045"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Pakistanis rally for Bhutto, 12 February 1979",
+   "name": "Pakistanis rally for Bhutto, 12 February 1979",
+   "when": "12 February 1979",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Libyan media reported a large demonstration of Pakistanis the day before 13 February.",
+     "passage": "CITING FEB 13 LIBYAN\nMEDIA ACCOUNT OF \"LARGE DEMONSTRATION\" OF PAKISTANIS IN\nTRIPOLI PREVIOUS DAY URGING CLEMENCY FOR BHUTTO",
+     "note": "",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1979TRIPOL00254, 14 February 1979",
+      "u": "https://wikileaks.org/plusd/cables/1979TRIPOL00254_e.html"
+     }
+    },
+    {
+     "statement": "A Pakistani diplomat said local authorities orchestrated it.",
+     "passage": "PAKISTAN\nEMBOFF REMARKED TO US THAT DEMONSTRATION WAS ORCHESTRATED\nBY LOCAL AUTHORITIES.",
+     "note": "",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1979TRIPOL00254, 14 February 1979",
+      "u": "https://wikileaks.org/plusd/cables/1979TRIPOL00254_e.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Beach Hotel (Al-Shati Hotel)",
+   "name": "Beach Hotel (Al-Shati Hotel)",
+   "when": "1979–1982",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Gaddafi opened a conference of Arab culture ministers here in February 1979.",
+     "passage": "opened the second \nArab conference of culture ministers in Tripoli's Beach Hotel",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 14 February 1979",
+      "u": "https://archive.org/details/micro_IA1176908_0287"
+     }
+    },
+    {
+     "statement": "The Arab People's Congress secretariat met here on 31 July 1979.",
+     "passage": "The Permanent Secretariat of the Arab \nPeople*s Congress opened its fourth session for this year at Al-Shate Hotel in Tripoli \nlast night.",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 2 August 1979",
+      "u": "https://archive.org/details/micro_IA1176908_0411"
+     }
+    },
+    {
+     "statement": "The Steadfastness Front ended an emergency session here in June 1980.",
+     "passage": "The Political Committee of the National Front for Steadfastness and Confrontation \nthis morning ended its emergency session at the Hotel al-Shati!? in Tripoli.",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 24 June 1980",
+      "u": "https://archive.org/details/micro_IA1176908_0679"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Rallies at the Passports Department, 1979 and 1988",
+   "name": "Rallies at the Passports Department, 1979 and 1988",
+   "when": "7 November 1979, 12 March 1988",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Officers and staff of the department demonstrated in November 1979.",
+     "passage": "praised the officers, non- \ncommissioned officers and privates of the Passport Department who organized a demon- \nstration this morning in support for the call for establishing revolutionary commit- \ntees in the police force",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 9 November 1979",
+      "u": "https://archive.org/details/micro_IA1176908_0482"
+     }
+    },
+    {
+     "statement": "On 12 March 1988 Gaddafi spoke to a rally outside it.",
+     "passage": "Speech by Colonel Mu‘ammar al-Qadhdhafi to 12 \nMarch rally outside the Passports Department in Tri- \npoli",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: AL-QADHDHAFI ADDRESSES 12 MARCH RALLY (12 March 1988)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp05-01559r000400430024-2"
+     }
+    },
+    {
+     "statement": "He said he was sorry that many Libyans had been forbidden to travel.",
+     "passage": "I am sorry that a large number of Libyans were \nforbidden from travelling freely.",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: AL-QADHDHAFI ADDRESSES 12 MARCH RALLY (12 March 1988)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp05-01559r000400430024-2"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Armed men surround a PLO office, 16 December 1979",
+   "name": "Armed men surround a PLO office, 16 December 1979",
+   "when": "December 1979",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Libyan authorities surrounded the office and sent armed men in.",
+     "passage": "The agency also reported that Libyan authorities have surrounded a PLO office at Tripoli \nand sent armed men into the building.",
+     "note": "Reported by the Palestinian agency WAFA, through AFP.",
+     "source": {
+      "t": "FBIS Daily Report, 17 December 1979",
+      "u": "https://archive.org/details/micro_IA1176908_0504"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Green Hope Hall (Al-Amal al-Akhdar)",
+   "name": "Green Hope Hall (Al-Amal al-Akhdar)",
+   "when": "1982",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "The oil secretary addressed the General People's Congress here on 3 January 1982.",
+     "passage": "Speech by Petroleum Secretary ‘Abd as-Salam az-Zaq'ar at the morning session of the \nGeneral People's Congress held at the Green Hope Hall in Tripoli",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 4 January 1982",
+      "u": "https://archive.org/details/micro_IA1176908_1079"
+     }
+    },
+    {
+     "statement": "Gaddafi opened an international conference here on 15 June 1982.",
+     "passage": "speech at the opening session of the general conference of the \ninternational platform for resisting imperialism, racism, reaction and fascism held at \nAl-Amal al-Akhdar Hall in Tripoli 15 June",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 16 June 1982",
+      "u": "https://archive.org/details/micro_IA1176908_1198"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: March of more than 50,000 and military parade, June 1982",
+   "name": "March of more than 50,000 and military parade, June 1982",
+   "when": "June 1982",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "More than 50,000 people marched to the city square.",
+     "passage": "more than 50,000 jubilant Libyan demonstrators \nmarched to the city square in Tripoli waving banners",
+     "note": "The agency’s own estimate.",
+     "source": {
+      "t": "FBIS Daily Report, 21 June 1982",
+      "u": "https://archive.org/details/micro_IA1176908_1201"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: People’s Court verdicts in corruption cases, October 1982",
+   "name": "People’s Court verdicts in corruption cases, October 1982",
+   "when": "3 October 1982",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "It gave its verdicts in an open session on Sunday 3 October 1982.",
+     "passage": "transferring some people indicted in cases of polit- \nical and administrative corruption, the people's court held an open session on \nSunday 3 October 1982 and issued the following verdicts:",
+     "note": "",
+     "source": {
+      "t": "Near East/North Africa Report No. 2677 (14 December 1982), Internet Archive",
+      "u": "https://archive.org/details/ufiche-test-document_jprs-82462"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Al-Jamahiriya Theatre",
+   "name": "Al-Jamahiriya Theatre",
+   "when": "1984",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Jalloud spoke here on 23 July 1984, the anniversary of Egypt's revolution.",
+     "passage": "broadcasts a 15-Minute speech by Major ‘Abd \nas-Salam Ahmad Jallud at the Jamahir Theater in Tripoli during \na festive meeting to mark the anniversary of Egypt’s 23 July \nRevolution.",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 24 July 1984",
+      "u": "https://archive.org/details/micro_IA1176909_0467"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Four Britons freed, 7 February 1985",
+   "name": "Four Britons freed, 7 February 1985",
+   "when": "7 February 1985",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "They left Tripoli together after the basic people's congresses voted for their release.",
+     "passage": "Terry Waite, personal envoy of the Anglican Church, \naccompanied by the four Britons who were released in compli- \nance with the resolutions of the basic people’s congresses during \ntheir third ordinary session for 1985, have left Tripoli.",
+     "note": "",
+     "source": {
+      "t": "FBIS Daily Report, 8 February 1985",
+      "u": "https://archive.org/details/micro_IA1176909_0609"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Soldiers’ reported plan to bomb the Palace of Congress, March 1985",
+   "name": "Soldiers’ reported plan to bomb the Palace of Congress, March 1985",
+   "when": "March 1985",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "A group of 30 soldiers planned to bomb it from the air.",
+     "passage": "a group of 30 soldiers in Banghazi planned in \nearly March to fly an armed plane to Tripoli and bomb the Palace of Congress",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: TERRORISM REVIEW (8 April 1985)",
+      "u": "https://www.cia.gov/readingroom/document/15455977"
+     }
+    },
+    {
+     "statement": "The plot reportedly failed because one of the plotters talked.",
+     "passage": "The plot reportedly failed because one of the \nconspirators talked.",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: TERRORISM REVIEW (8 April 1985)",
+      "u": "https://www.cia.gov/readingroom/document/15455977"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Militias storm the parliament, 18 May 2014",
+   "name": "Militias storm the parliament, 18 May 2014",
+   "when": "18 May 2014",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Members fled, and the fighters broke in and declared parliament suspended.",
+     "passage": "شنّت ميليشيات حليفة للواء حفتر، مدعومة بمدافع مضادة للطائرات محمولة على شاحنات وقذائف هاون وصواريخ، هجوماً على مقر البرلمان، مما اضطر النواب للفرار نجاةً بأرواحهم بينما اقتحم المسلحون السلطة التشريعية وعاثوا فيها خراباً، معلنين تعليق عملها.",
+     "note": "Arabic original.",
+     "source": {
+      "t": "Arabic Wikipedia: التسلسل الزمني للحرب الأهلية الليبية (2014–2020) (Arabic Wikipedia)",
+      "u": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D8%B3%D9%84_%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A_%D9%84%D9%84%D8%AD%D8%B1%D8%A8_%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%84%D9%8A%D8%A8%D9%8A%D8%A9_(2014%E2%80%932020)"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Bir el-Osta Saleh ammunition dump (“Stoni”)",
+   "name": "Bir el-Osta Saleh ammunition dump (“Stoni”)",
+   "when": "1954",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Wheelus used the area as an ammunition dump.",
+     "passage": "Bir el-Osta Saleh, an \narea known as \"Stoni\" located east of Tripoli and used by the Wheelus Air Force \nBase as an ammunition dump.",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: COMMUNIST ACTIVITIES IN TRIPOLI AREA (14 May 1954)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp80-00810a004100790006-4"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Kassala artillery headquarters",
+   "name": "Kassala artillery headquarters",
+   "when": "1980",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "FROG rockets had been deployed only here.",
+     "passage": "FROG equipment is organized in battalions of four TELs each and has been deployed only \nat Tajura Barracks and Artillery Battalion Headquarters Kassala near Tarabulus",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: TACTICAL SURFACE-TO-SURFACE MISSILE ORGANIZATION AND DEPLOYMENT IN LIBYA (1 December 1980)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp81t00034r000100500001-1"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "tp-ghaylan-camp",
+   "name": "Bu Ghaylan camp",
+   "when": "around 1981",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": {
+    "grade": "town",
+    "lat": 32.2564249,
+    "lon": 13.038171,
+    "src": "OpenStreetMap: centre of Abu Ghaylan town. The document names the camp, not its exact spot.",
+    "url": "https://www.openstreetmap.org/node/1565508856"
+   },
+   "facts": [
+    {
+     "statement": "The 500 men were trucked to the camp and 100 of them sent on towards Syria.",
+     "passage": "On 28 August the 500 men with military experience were separated from their \ncompanions and taken by truck to Bu Ghaylan Camp. From among them 100 men were \nselected and taken to Tripoli to be sent to Syria.",
+     "note": "",
+     "source": {
+      "t": "Near East/North Africa Report No. 2488 (17 February 1982), Internet Archive",
+      "u": "https://archive.org/details/ufiche-test-document_jprs-80112"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "fz-shuwayrif-camp",
+   "name": "Al Shuwayrif training camp",
+   "when": "around 1981",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": {
+    "grade": "town",
+    "lat": 29.9823801,
+    "lon": 14.259466,
+    "src": "OpenStreetMap: centre of Al Shuwayrif town. The document names the town, not the exact spot.",
+    "url": "https://www.openstreetmap.org/node/1193620130"
+   },
+   "facts": [
+    {
+     "statement": "The recruits were put on open ground surrounded by barbed wire.",
+     "passage": "The camp administrators dropped the Pakistanis in a square \nmile of desert surrounded by barbed wire and imprisoned them on the bare earth under \nthe open sky.",
+     "note": "",
+     "source": {
+      "t": "Near East/North Africa Report No. 2488 (17 February 1982), Internet Archive",
+      "u": "https://archive.org/details/ufiche-test-document_jprs-80112"
+     }
+    },
+    {
+     "statement": "They were later given military training.",
+     "passage": "At first they were made to repair the fort and build roads, and later \ntheir military training started.",
+     "note": "",
+     "source": {
+      "t": "Near East/North Africa Report No. 2488 (17 February 1982), Internet Archive",
+      "u": "https://archive.org/details/ufiche-test-document_jprs-80112"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Regatta residential complex",
+   "name": "Regatta residential complex",
+   "when": "1992",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Many of the foreigners in Libya lived here.",
+     "passage": "In  the  Regata  coniplex— where  many  of  the \nforeign  nationals  live — ^people  continue  to  play  tennis  or \ngo  windsurfing",
+     "note": "The scan spells “complex” as “coniplex”.",
+     "source": {
+      "t": "DTIC ADA344103: JPRS Report, Near East & South Asia (4 June 1992), Internet Archive",
+      "u": "https://archive.org/details/DTIC_ADA344103"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "unplaced: Triq al-Sikka detention centre",
+   "name": "Triq al-Sikka detention centre",
+   "when": "undated in the source",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "The centre is in Tripoli.",
+     "passage": "The Triq al-Sika detention centre is located in Tripoli.",
+     "note": "",
+     "source": {
+      "t": "Wikipedia: Detention centres in Libya",
+      "u": "https://en.wikipedia.org/wiki/Detention_centres_in_Libya"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-us-facility-2012",
+   "name": "U.S. facility under fire, Benghazi, 12 September 2012",
+   "when": "12 September 2012",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "The facility had been under heavy fire since about 4:30 in the morning.",
+     "passage": "a U.S. facility in \n\nBenghazi, Libya, had been under heavy fire since approximately 0430, \nto include the use of mortars and rocket propelled grenades (RPG).",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: SUBSTANTIVE REVISION: SITUATION REPORT AS OF 0630 12 SEPTEMBER 2012 (LOCAL TIME) IN BENGHAZI, LIBYA: UPDATE ON ATTACK TO U.S. FACILITY IN BENGHAZI, LIBYA (12 September 2012)",
+      "u": "https://www.cia.gov/readingroom/document/06398501"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-racetrack-2012",
+   "name": "Racetrack used to fire mortars, Benghazi, 12 September 2012",
+   "when": "12 September 2012",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "The mortar fire came from a racetrack close to the facility.",
+     "passage": "The mortar fire had been launched from a racetrack located \n\nin close proximity of the U.S. facility.",
+     "note": "",
+     "source": {
+      "t": "CIA reading room: SUBSTANTIVE REVISION: SITUATION REPORT AS OF 0630 12 SEPTEMBER 2012 (LOCAL TIME) IN BENGHAZI, LIBYA: UPDATE ON ATTACK TO U.S. FACILITY IN BENGHAZI, LIBYA (12 September 2012)",
+      "u": "https://www.cia.gov/readingroom/document/06398501"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-stadium-2021",
+   "name": "Martyrs of February Stadium, Benghazi",
+   "when": "2021",
+   "decision": "approve",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "position": null,
+   "facts": [
+    {
+     "statement": "Libya lost 2–5 to Tunisia here on 25 March 2021.",
+     "passage": "Libya played their first home game since 2013 at the Martyrs of February Stadium in Benghazi against Tunisia on 25 March 2021, where they lost 2–5.",
+     "note": "",
+     "source": {
+      "t": "Wikipedia: Libya national football team",
+      "u": "https://en.wikipedia.org/wiki/Libya_national_football_team"
+     }
+    }
+   ]
+  }
+ ]
+}

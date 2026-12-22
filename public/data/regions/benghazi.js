@@ -27,6 +27,30 @@
         { t: 'Wikipedia, 1976 Libyan protests', u: 'https://en.wikipedia.org/wiki/1976_Libyan_protests' },
         { t: 'Arabic Wikipedia, human-rights violations under Gaddafi', u: 'https://ar.wikipedia.org/wiki/%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D9%83%D8%A7%D8%AA_%D8%AD%D9%82%D9%88%D9%82_%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86_%D9%81%D9%8A_%D8%B9%D9%87%D8%AF_%D8%A7%D9%84%D9%82%D8%B0%D8%A7%D9%81%D9%8A' }
       ]
+    },
+    {
+      id: 'bn-us-facility-2012', region: 'benghazi', pos: 'town', layer: 'battle', level: 'documented', y0: 2012, y1: 2012,
+      name: "U.S. facility under fire, Benghazi, 12 September 2012", lat: 32.1167, lon: 20.0667, r: 12, period: "12 September 2012",
+      relevance: "A CIA report written during the night of the attacks on U.S. buildings in Benghazi. It does not say which building it means.",
+      text: "A CIA report written on the morning of 12 September 2012 says a US facility in Benghazi had been under heavy fire since about 4:30 in the morning, including mortars and rocket-propelled grenades. It does not say which building it means.",
+      offWhy: 'No source held gives the position of this place.', offDate: '2026-12-22',
+      sources: [{ t: "CIA reading room: SUBSTANTIVE REVISION: SITUATION REPORT AS OF 0630 12 SEPTEMBER 2012 (LOCAL TIME) IN BENGHAZI, LIBYA: UPDATE ON ATTACK TO U.S. FACILITY IN BENGHAZI, LIBYA (12 September 2012)", u: "https://www.cia.gov/readingroom/document/06398501" }]
+    },
+    {
+      id: 'bn-racetrack-2012', region: 'benghazi', pos: 'town', layer: 'battle', level: 'documented', y0: 2012, y1: 2012,
+      name: "Racetrack used to fire mortars, Benghazi, 12 September 2012", lat: 32.1167, lon: 20.0667, r: 12, period: "12 September 2012",
+      relevance: "The CIA report says the mortars were fired from a racetrack close to the U.S. facility.",
+      text: "The same CIA report on the attacks of 12 September 2012 says the mortar fire had been launched from a racetrack close to the US facility.",
+      offWhy: 'No source held gives the position of this place.', offDate: '2026-12-22',
+      sources: [{ t: "CIA reading room: SUBSTANTIVE REVISION: SITUATION REPORT AS OF 0630 12 SEPTEMBER 2012 (LOCAL TIME) IN BENGHAZI, LIBYA: UPDATE ON ATTACK TO U.S. FACILITY IN BENGHAZI, LIBYA (12 September 2012)", u: "https://www.cia.gov/readingroom/document/06398501" }]
+    },
+    {
+      id: 'bn-stadium-2021', region: 'benghazi', pos: 'town', layer: 'landmark', level: 'documented', y0: 2021, y1: 2021,
+      name: "Martyrs of February Stadium, Benghazi", lat: 32.1167, lon: 20.0667, r: 12, period: "2021",
+      relevance: "Libya's national team played its first home game since 2013 here.",
+      text: "Libya's national football team played its first home game since 2013 here on 25 March 2021 and lost 2–5 to Tunisia, Wikipedia says.",
+      offWhy: 'No source held gives the position of this place.', offDate: '2026-12-22',
+      sources: [{ t: "Wikipedia: Libya national football team", u: "https://en.wikipedia.org/wiki/Libya_national_football_team" }]
     }
   ]);
 })();

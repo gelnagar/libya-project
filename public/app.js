@@ -162,11 +162,36 @@
   var SURE_OK = { doc: { documented: 1 }, testimony: { documented: 1, testimony: 1, context: 1 }, all: null };
   function inPeriod(s) { var r = span(s); return r[1] >= whenRange[0] && r[0] <= whenRange[1]; }
   function sureOk(s) { var ok = SURE_OK[sure]; return !ok || !!ok[s.level]; }
-  /* One region at a time. Every pin belongs to a region ("tripoli" unless its data file says otherwise, see
-     public/data/regions/); only the open region's pins are drawn, listed and counted. */
-  var curRegion = 'tripoli';
+  /* Every pin belongs to a region ("tripoli" unless its data file says otherwise, see public/data/regions/). The regions in view
+     are drawn, listed and counted together: the one in the middle of the screen and every other one that fits on it whole.
+     A region the reader has just clicked open counts alone until they move the map. curRegion is the open one (title, share link). */
+  var curRegion = 'tripoli', inView = { tripoli: 1 }, opened = null, REGS = (window.ATLAS_REGIONS || []).filter(function (r) { return r.status === 'published' && r.box; });
   function regionOf(s) { return s.region || 'tripoli'; }
-  function visible(s) { return regionOf(s) === curRegion && !!active[s.layer] && inPeriod(s) && sureOk(s); }
+  function visible(s) { return !!inView[regionOf(s)] && !!active[s.layer] && inPeriod(s) && sureOk(s); }
+  // the region a point lies in; where regions overlap (Tripoli inside Greater Tripolitania) the smaller one wins
+  function regionAt(lat, lon) {
+    var best = null, bestA = Infinity;
+    REGS.forEach(function (r) { var b = r.box, a = (b[1][0] - b[0][0]) * (b[1][1] - b[0][1]); if (a < bestA && lat >= b[0][0] && lat <= b[1][0] && lon >= b[0][1] && lon <= b[1][1]) { best = r.id; bestA = a; } });
+    return best;
+  }
+  function regionsInView() {
+    var o = {}, b = map.getBounds(), c = map.getCenter(), mid = regionAt(c.lat, c.lng);
+    if (opened) { o[opened.id] = 1; return o; }
+    REGS.forEach(function (r) { if (b.contains(r.box)) o[r.id] = 1; });
+    if (mid) o[mid] = 1;
+    if (map.getZoom() >= 9 || !Object.keys(o).length) o[curRegion] = 1;   // 9: closer in than the country view, where the open region's pins are drawn
+    return o;
+  }
+  function inViewNames() {
+    var on = REGS.filter(function (r) { return inView[r.id]; });
+    return on.length > 1 && on.length === REGS.length ? 'All regions' : on.map(function (r) { return window.ATLAS_LANG === 'ar' ? r.ar : r.name; }).join(' + ');
+  }
+  function openRegion(id) { curRegion = id; opened = { id: id, at: null }; }
+  map.on('moveend', function () {
+    var c = map.getCenter(), z = map.getZoom(), was = Object.keys(inView).sort().join();
+    if (opened) { if (!opened.at) opened.at = { c: c, z: z }; else if (z !== opened.at.z || map.project(c, z).distanceTo(map.project(opened.at.c, z)) > 40) opened = null; }
+    if (Object.keys(regionsInView()).sort().join() !== was) refresh();
+  });
 
   /* ---------- historical markers ---------- */
   var siteLayer = L.layerGroup().addTo(map), ringLayer = L.layerGroup().addTo(map), linkLayer = L.layerGroup().addTo(map);
@@ -235,20 +260,20 @@
     var z = map.getZoom(), vis = SITES.filter(function (s) { return siteLayer.hasLayer(markers[s.id]); }), changed = [];
     leaderLayer.clearLayers();
     var pts = vis.map(function (s) { return { s: s, p: map.project([s.lat, s.lon], z), g: -1 }; }), groups = [];
-    if (z >= 13 && curRegion === 'tripoli') pts.forEach(function (a, i) {
+    var city = pts.filter(function (a) { return regionOf(a.s) === 'tripoli'; }), rest = pts.filter(function (a) { return regionOf(a.s) !== 'tripoli'; });
+    if (z >= 13) city.forEach(function (a, i) {
       if (a.g >= 0) return; var g = groups.length; groups.push([a]); a.g = g;
-      pts.forEach(function (b) { if (b.g < 0 && Math.hypot(b.p.x - a.p.x, b.p.y - a.p.y) < (PRI[a.s.layer] || PRI[b.s.layer] ? 20 : 15)) { b.g = g; groups[g].push(b); } });
+      city.forEach(function (b) { if (b.g < 0 && Math.hypot(b.p.x - a.p.x, b.p.y - a.p.y) < (PRI[a.s.layer] || PRI[b.s.layer] ? 20 : 15)) { b.g = g; groups[g].push(b); } });
     });
     var off = {};
     /* Outside Tripoli every entry is its own marker at every zoom and none may cover another (owner, Dec 2026): entries with a
        position of their own are placed first, places before events, so they keep their point; the rest take the nearest free spot. */
-    if (curRegion !== 'tripoli') {
+    if (rest.length && z >= (REGS.length ? 9 : 0)) {   // the country view draws no pins, so there is nothing to lay out
       var EV = { airstrike: 1, battle: 1, massacre: 1 };
       var rank = function (s) { return (s.pos === 'town' ? 4 : 0) + (s.y0 == null ? 0 : EV[s.layer] ? 2 : 1); };
-      var ord = pts.slice().sort(function (a, b) { return rank(a.s) - rank(b.s) || (a.s.y0 || 0) - (b.s.y0 || 0) || (a.s.id < b.s.id ? -1 : 1); });
+      var ord = rest.slice().sort(function (a, b) { return rank(a.s) - rank(b.s) || (a.s.y0 || 0) - (b.s.y0 || 0) || (a.s.id < b.s.id ? -1 : 1); });
       var sp = window.ATLAS_SPREAD(ord.map(function (a) { return { id: a.s.id, x: a.p.x, y: a.p.y }; }), 26);
       ord.forEach(function (a) { var o = sp[a.s.id]; if (o.dx || o.dy) off[a.s.id] = { dx: o.dx, dy: o.dy, p: a.p }; });
-      groups = [];
     }
     groups.forEach(function (g) {
       if (g.length < 2) return;
@@ -321,9 +346,10 @@
   }
   function hideCard() { if (cardTip) map.closeTooltip(cardTip); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  // the Places list holds every pin; only the open region's are shown
-  function syncPlaces() { var b = $('places').children, i; for (i = 0; i < b.length; i++) b[i].hidden = b[i].getAttribute('data-r') !== curRegion; }
+  // the Places list holds every pin; only those of the regions in view are shown
+  function syncPlaces() { var b = $('places').children, i; for (i = 0; i < b.length; i++) b[i].hidden = !inView[b[i].getAttribute('data-r')]; }
   function refresh() {
+    inView = regionsInView();
     syncPlaces();
     if (typeof shareSync === "function") shareSync();
     SITES.forEach(function (s) {
@@ -347,8 +373,10 @@
     save();
     if (typeof syncHoods === 'function' && hoodLayer) { clearHoodHide(); syncHoods(); }
     if (typeof syncFilters === 'function') syncFilters();
-    if (typeof API !== 'undefined' && API && API.onRefresh) API.onRefresh();
+    syncLegends();
   }
+  // both legends (the box on the map and the Legend tab) follow the regions in view and the layers switched on
+  function syncLegends() { if (!$('legend-body').hidden) drawLegend(); if (typeof API !== 'undefined' && API && API.onRefresh) API.onRefresh(); }
   /* keep map labels from overlapping: place labels in priority order and hide any that would collide */
   var declutterTimer;
   function declutter() {
@@ -522,7 +550,7 @@
   setTimeout(buildEraChips, 0);
   function ensureVisible(s) {
     var changed = false;
-    if (regionOf(s) !== curRegion) { curRegion = regionOf(s); changed = true; }
+    if (regionOf(s) !== curRegion || !inView[regionOf(s)]) { openRegion(regionOf(s)); changed = true; }
     if ((timeRange && !(span(s)[1] >= timeRange[0] && span(s)[0] <= timeRange[1])) || (timeYear != null && span(s)[0] > timeYear)) { timeRange = null; timeYear = null; stopPlay(); changed = true; }
     if (!active[s.layer]) { active[s.layer] = true; inputs[s.layer].checked = true; changed = true; if (typeof syncGroups === 'function') setTimeout(syncGroups, 0); }
     if (!inPeriod(s)) { var r = span(s); setWhen([Math.min(whenRange[0], r[0]), Math.max(whenRange[1], r[1])], true); changed = true; }
@@ -738,11 +766,11 @@
   function drawTimeline() {
     var tl = $('timeline');
     tl.innerHTML = ''; tlPop = null;
-    var unReg = UN_ALL.filter(function (x) { return (x.u.region || 'tripoli') === curRegion; });
+    var unReg = UN_ALL.filter(function (x) { return !!inView[x.u.region || 'tripoli']; });
     var UN_DRAW = unReg.filter(function (x) { return x.d.kind === 'point' || x.d.kind === 'range' || x.d.kind === 'decade'; })
       .map(function (x) { return { u: x.u, y0: x.d.y0, y1: x.d.y1, approx: x.d.approx, kind: x.d.kind, also: x.d.also }; }).filter(function (x) { return inPeriod(x); });
     var UN_OFF = unReg.filter(function (x) { return x.d.kind === 'none' || x.d.kind === 'outside'; });
-    var PIN_OFF = SITES.filter(function (s) { return s.y0 == null && regionOf(s) === curRegion && !!active[s.layer]; });
+    var PIN_OFF = SITES.filter(function (s) { return s.y0 == null && !!inView[regionOf(s)] && !!active[s.layer]; });
     TL_LANES = (tlAll ? TL_ALL : TL_ONE).concat(UN_DRAW.length ? [UN_LANE] : []);
     var L0 = 148, R0 = 12, W = Math.max(200, tl.clientWidth - L0 - R0);
     var HEAD = 24, HIST = 20, ERA = 16, LH = tlAll ? 18 : 22, AX = 18;
@@ -1613,7 +1641,7 @@
   AREAS.forEach(function (a) { AREA_BY_ID[a.id] = a; });
 
   /* researched landmarks and buildings: one marker each, opening the full profile */
-  var milCount = 0, priGroup = L.layerGroup(), wpnGroup = L.layerGroup(), profGroup = L.layerGroup(), profOn = store.get('prof', true), milGroup = L.layerGroup(), milOn = store.get('milprof', true);
+  var milBy = {}, profBy = {}, priGroup = L.layerGroup(), wpnGroup = L.layerGroup(), profGroup = L.layerGroup(), profOn = store.get('prof', true), milGroup = L.layerGroup(), milOn = store.get('milprof', true);
   var PROF_SVG = '<path d="M12 2 2 7v2h20V7zM4 11v8H2v3h20v-3h-2v-8h-3v8h-2v-8h-4v8H9v-8z"/>';   // government building
   var PRISON_SVG = '<path fill-rule="evenodd" d="M3 3h18v18H3zm3 3v12h1.8V6zm4.2 0v12H12V6zm4.2 0v12h1.8V6z"/>';   // prison: barred window
   // miscellaneous: any researched place with no drawing of its own (landmarks, unclassified military sites, neighbourhoods)
@@ -1656,7 +1684,7 @@
   function weaponSvg(a) { return WEAPON_ICON[a.id] || (a.sym === 'sam' ? MISSILE_SVG : SYM_ICON[a.sym]) || (isMissile(a) ? MISSILE_SVG : null); }
   function isMissile(a) { return /missile|\bSAM\b|scud|surface-to-air/i.test((a.name || '') + ' ' + (a.summary || '')); }
   function drawProfiles() {
-    priGroup.clearLayers(); profGroup.clearLayers(); milGroup.clearLayers(); wpnGroup.clearLayers(); milCount = 0;
+    priGroup.clearLayers(); profGroup.clearLayers(); milGroup.clearLayers(); wpnGroup.clearLayers(); milBy = {}; profBy = {};
     var merged = {}; SITES.forEach(function (s) { if (s.profile) merged[s.profile] = 1; });
     AREAS.filter(function (a) { return ['landmark', 'government', 'prison', 'military'].indexOf(a.kind) >= 0 && a.lat && a.lon && !merged[a.id]; }).forEach(function (a) {
       var dup = SITES.some(function (s) { return map.distance([a.lat, a.lon], [s.lat, s.lon]) < 120 && (s.layer === 'landmark' || s.layer === 'power') && fold(s.name).split(' ')[0] === fold(a.name).split(' ')[0]; });
@@ -1671,15 +1699,17 @@
       m.on('click', function (ev) { L.DomEvent.stop(ev); if (picking) { openSpot(ev.latlng); return; } openArea(a); });
       m.on('mouseover', function () { m.closeTooltip(); hoverCard([a.lat, a.lon], pi.c, '▣', a.name, [['Type', pi.misc && !isWpn(a) ? 'Other researched place (' + (KIND_LABEL[a.kind] || a.kind).toLowerCase() + ')' : KIND_LABEL[a.kind] || a.kind], ['Arabic', a.ar]], [0, -16]); });
       m.on('mouseout', hideCard);
-      if (a.documented || isWpn(a)) milCount++;
+      var reg = regionAt(a.lat, a.lon) || 'tripoli', sort = isWpn(a) ? null : a.kind === 'government' ? 'gov' : a.kind === 'prison' ? 'prison' : 'misc';
+      if (a.documented || isWpn(a)) milBy[reg] = (milBy[reg] || 0) + 1;
+      if (sort) { profBy[reg] = profBy[reg] || {}; profBy[reg][sort] = (profBy[reg][sort] || 0) + 1; }
       m.addTo(pri ? priGroup : a.documented ? wpnGroup : isWpn(a) ? milGroup : profGroup);
     });
   }
   function syncProfiles() { if (profOn) map.addLayer(priGroup); else map.removeLayer(priGroup); if (profOn && map.getZoom() >= 14) map.addLayer(profGroup); else map.removeLayer(profGroup); if (milOn && map.getZoom() >= 14) map.addLayer(milGroup); else map.removeLayer(milGroup); if (milOn && map.getZoom() >= 12) map.addLayer(wpnGroup); else map.removeLayer(wpnGroup); }
   map.on('zoomend', syncProfiles);
-  $('hist-toggles').appendChild(toggleRow('profiles', 'Researched landmarks & buildings', 'Ministries, hospitals, mosques, old city and historic sites, with histories', profOn, function (v) { profOn = v; store.set('prof', v); syncProfiles(); }));
+  $('hist-toggles').appendChild(toggleRow('profiles', 'Researched landmarks & buildings', 'Ministries, hospitals, mosques, old city and historic sites, with histories', profOn, function (v) { profOn = v; store.set('prof', v); syncProfiles(); syncLegends(); }));
   $('hist-toggles').appendChild(toggleRow('milprof', 'Camps & weapons sites', 'Researched military camps, missile and weapons-programme sites; each profile gives the dates its sources cover', milOn, function (v) { milOn = v; store.set('milprof', v); syncProfiles(); }));
-  setTimeout(function () { drawProfiles(); syncProfiles(); }, 0);
+  setTimeout(function () { drawProfiles(); syncProfiles(); syncLegends(); }, 0);
   var RECORDS = null, recordsWaiting = null, REC_BY_ID = {};
   function loadRecords() {
     if (RECORDS) return Promise.resolve(RECORDS);
@@ -2759,10 +2789,14 @@
     var box = $('legend'); box.innerHTML = '';
     var row = function (color, label, n, shape, key) { return h('div', { class: 'lg' }, [key ? partGlyph(key) : h('span', { class: 'sw', style: 'background:' + color + (shape === 'ring' ? ';background:none;border:2px dashed ' + color + ';border-radius:50%' : '') }), label, n != null ? h('small', { text: String(n) }) : null]); };
     box.appendChild(h('h4', { text: 'Shown on the map' }));
+    if (REGS.length) box.appendChild(h('p', { class: 'lg-in', text: inViewNames() }));
+    var sum = function (by) { return Object.keys(inView).reduce(function (n, r) { return n + (by[r] || 0); }, 0); };
+    var here = function (lat, lon) { return lat != null && (!REGS.length || !!inView[regionAt(lat, lon) || 'tripoli']); };
     var any = false;
     GROUPS.forEach(function (g) { var headed = false; g.parts.forEach(function (p) {
       var i = inputs[p[0]]; if (!i || !i.checked) return;
-      var n = LAYERS[p[0]] ? SITES.filter(function (s) { return s.layer === p[0] && visible(s); }).length : p[0] === 'milprof' ? milCount : p[0] === 'profiles' ? AREAS.filter(function (x) { return ['landmark', 'government', 'prison'].indexOf(x.kind) >= 0 || /^wp-/.test(x.id); }).length : p[0] === 'reports' ? REPORTS.length : (savedData[p[0].replace(/^osm-/, '')] ? savedData[p[0].replace(/^osm-/, '')].elements.length : null);
+      var n = LAYERS[p[0]] ? SITES.filter(function (s) { return s.layer === p[0] && visible(s); }).length : p[0] === 'milprof' ? sum(milBy) : p[0] === 'profiles' ? AREAS.filter(function (x) { return (['landmark', 'government', 'prison'].indexOf(x.kind) >= 0 || /^wp-/.test(x.id)) && here(x.lat, x.lon); }).length : p[0] === 'reports' ? REPORTS.filter(function (x) { return x.cat !== 'remember' && here(x.lat, x.lon); }).length :
+        !inView.tripoli ? 0 /* the present-day layers are mapped around Tripoli only */ : (savedData[p[0].replace(/^osm-/, '')] ? savedData[p[0].replace(/^osm-/, '')].elements.length : null);
       if (n === 0) return; any = true;
       if (!headed && g.t) { box.appendChild(h('h5', { class: 'lg-grp', text: g.t })); headed = true; }
       box.appendChild(row(partColor(p[0]), p[1] + (p[2] === 'now' ? ' (today)' : ''), n, null, p[0]));
@@ -3904,15 +3938,16 @@
     closeSheet: function () { closePanel('sheet'); },
     openPerson: function (name) { var pp = (window.ATLAS_PEOPLE || []).filter(function (x) { return x.name === name; })[0]; if (pp) openPerson(pp); },
     startStory: startStory, showYear: showYear, openDoor: openDoor, openGate: openGate,
-    profIcons: function () { return [['Government site', PROF_SVG, '#6f5f45'], ['Prison (researched)', PRISON_SVG, '#6f5f45'], ['Other researched place', MISC_SVG, MISC_C, true]]; },
+    profIcons: function () { return !profOn ? [] : [['Government site', PROF_SVG, '#6f5f45', false, 'gov'], ['Prison (researched)', PRISON_SVG, '#6f5f45', false, 'prison'], ['Other researched place', MISC_SVG, MISC_C, true, 'misc']].filter(function (p) { return Object.keys(inView).some(function (r) { return (profBy[r] || {})[p[4]]; }); }); },
     loginUrl: LOGIN_URL, bigIcon: function (k) { return PRI[k] ? LAYER_ICON[k] : null; },
     sites: SITES, layers: LAYERS, levels: LEVELS, visible: function (s) { return siteLayer.hasLayer(markers[s.id]); }, focusSite: focusSite, selected: function () { return selected; },
     shapeSvg: shapeSvg, yrs: yrs, store: store, desktop: DESKTOP, publicView: PUBLIC_VIEW, family: FAMILY, gated: GATED, canReport: canReport,
     openTerm: openTerm, openSettings: openSettings, setTheme: setTheme, openSpot: openSpot, openStreet: openStreet, openReportForm: openReportForm, status: status,
     marker: function (id) { return markers[id]; }, timeline: function (on) { setInput('timeline', on == null ? !active.timeline : on); }, timelineOn: function () { return !!active.timeline; },
     home: function () { map.flyToBounds(HOME, { duration: 0.8 }); }, print: function (list) { printBooklet('Places on the map', '', list); },
-    region: function () { return curRegion; }, regionOf: regionOf,
-    setRegion: function (id) { if (id === curRegion) return; curRegion = id; if (selected && BY_ID[selected] && regionOf(BY_ID[selected]) !== id) closePanel('sheet'); refresh(); },
+    region: function () { return curRegion; }, regionOf: regionOf, regionAt: regionAt, inView: function (s) { return !!inView[regionOf(s)]; }, inViewNames: inViewNames,
+    // alone: the reader clicked this region open, so it is listed by itself until they move the map
+    setRegion: function (id, alone) { if (id === curRegion && !alone) return; if (alone) openRegion(id); else { curRegion = id; if (opened && opened.id !== id) opened = null; } if (selected && BY_ID[selected] && regionOf(BY_ID[selected]) !== id) closePanel('sheet'); refresh(); },
     onSelect: null, onRefresh: null,
     markBase: function (key) { document.querySelectorAll('#basemaps button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.key === (key || currentBase) ? 'true' : 'false'); }); }
   };

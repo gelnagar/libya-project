@@ -28,28 +28,25 @@
         { t: 'Arabic Wikipedia, human-rights violations under Gaddafi', u: 'https://ar.wikipedia.org/wiki/%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D9%83%D8%A7%D8%AA_%D8%AD%D9%82%D9%88%D9%82_%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86_%D9%81%D9%8A_%D8%B9%D9%87%D8%AF_%D8%A7%D9%84%D9%82%D8%B0%D8%A7%D9%81%D9%8A' }, { t: "US Embassy Tripoli telegram 1977TRIPOL00453, 11 April 1977", u: "https://wikileaks.org/plusd/cables/1977TRIPOL00453_c.html" }, { t: "Bashir Jarbou interview, Tarikhi", u: "https://tarikhi.org/interview/bashir-jarbou/" }, { t: "Ilham Dabboub interview, Tarikhi", u: "https://tarikhi.org/interview/ilham-dabboub/" }, { t: "Amnesty International Newsletter, May 1977", u: "https://www.amnesty.org/en/wp-content/uploads/2021/06/nws210051977en.pdf" }]
     },
     {
-      id: 'bn-us-facility-2012', region: 'benghazi', pos: 'town', layer: 'battle', level: 'documented', y0: 2012, y1: 2012,
-      name: "U.S. facility under fire, Benghazi, 12 September 2012", lat: 32.1167, lon: 20.0667, r: 12, period: "12 September 2012",
-      relevance: "A CIA report written during the night of the attacks on U.S. buildings in Benghazi. It does not say which building it means.",
-      text: "A CIA report written on the morning of 12 September 2012 says a US facility in Benghazi had been under heavy fire since about 4:30 in the morning, including mortars and rocket-propelled grenades. It does not say which building it means.",
-      offWhy: 'No source held gives the position of this place.', offDate: '2026-12-22',
-      sources: [{ t: "CIA reading room: SUBSTANTIVE REVISION: SITUATION REPORT AS OF 0630 12 SEPTEMBER 2012 (LOCAL TIME) IN BENGHAZI, LIBYA: UPDATE ON ATTACK TO U.S. FACILITY IN BENGHAZI, LIBYA (12 September 2012)", u: "https://www.cia.gov/readingroom/document/06398501" }]
+      id: "bn-us-facility-2012", region: 'benghazi', pos: 'site', posBasis: 'inferred', posSrc: { t: "OpenStreetMap: gate of a walled compound, Benghazi", u: "https://www.openstreetmap.org/node/1166063441" }, layer: 'battle', level: 'documented', y0: 2012, y1: 2012, icon: 'battle', kind: 'event',
+      name: "U.S. facility under fire, Benghazi, 12 September 2012", lat: 32.05736, lon: 20.08842, r: 0.5, period: "12 September 2012",
+      relevance: "A CIA report written during the night of the attacks on U.S. buildings in Benghazi, about the second compound, called the annex.",
+      text: "A CIA report written on the morning of 12 September 2012 says a US facility in Benghazi had been under heavy fire since about 4:30 in the morning, including mortars and rocket-propelled grenades. A later CIA report calls it “a separate U.S. facility”, not the consulate, and a House of Representatives report puts the mortar attack at the annex, at a quarter past five. No official document read prints its position. The marker is the gate of a walled compound on OpenStreetMap that fits a published map of the attacks, so it is an estimate.",
+      sources: [{ t: "CIA reading room: SUBSTANTIVE REVISION: SITUATION REPORT AS OF 0630 12 SEPTEMBER 2012 (LOCAL TIME) IN BENGHAZI, LIBYA: UPDATE ON ATTACK TO U.S. FACILITY IN BENGHAZI, LIBYA (12 September 2012)", u: "https://www.cia.gov/readingroom/document/06398501" }, { t: "CIA reading room: report on the attacks in Benghazi (14 September 2012)", u: "https://www.cia.gov/readingroom/document/06398504" }, { t: "US House Intelligence Committee, report on the Benghazi attacks (2014)", u: "https://icct.nl/sites/default/files/import/publication/benghazi-hpsci.pdf" }]
     },
     {
-      id: 'bn-racetrack-2012', region: 'benghazi', pos: 'town', layer: 'battle', level: 'documented', y0: 2012, y1: 2012,
-      name: "Racetrack used to fire mortars, Benghazi, 12 September 2012", lat: 32.1167, lon: 20.0667, r: 12, period: "12 September 2012",
+      id: "bn-racetrack-2012", region: 'benghazi', pos: 'site', posBasis: 'inferred', posSrc: { t: "OpenStreetMap: road junction beside an oval track, Benghazi", u: "https://www.openstreetmap.org/node/6167854570" }, layer: 'battle', level: 'suspected', y0: 2012, y1: 2012, icon: 'battle', kind: 'event',
+      name: "Racetrack used to fire mortars, Benghazi, 12 September 2012", lat: 32.05102, lon: 20.0879, r: 0.5, period: "12 September 2012",
       relevance: "The CIA report says the mortars were fired from a racetrack close to the U.S. facility.",
-      text: "The same CIA report on the attacks of 12 September 2012 says the mortar fire had been launched from a racetrack close to the US facility.",
-      offWhy: 'No source held gives the position of this place.', offDate: '2026-12-22',
-      sources: [{ t: "CIA reading room: SUBSTANTIVE REVISION: SITUATION REPORT AS OF 0630 12 SEPTEMBER 2012 (LOCAL TIME) IN BENGHAZI, LIBYA: UPDATE ON ATTACK TO U.S. FACILITY IN BENGHAZI, LIBYA (12 September 2012)", u: "https://www.cia.gov/readingroom/document/06398501" }]
+      text: "The same CIA report on the attacks of 12 September 2012 says the mortar fire had been launched from a racetrack close to the US facility. A CIA report of 14 September gives this as an assessment and puts the racetrack about 800 metres south of the facility. In 2014 Fox News quoted a US official, not named, who said that an early lead on a field half a mile southeast of the annex had not held up, partly because the mortars were fired from farther away. No map read names the track. The marker is at the edge of an oval track seen on satellite pictures south of the annex, as an estimate.",
+      sources: [{ t: "CIA reading room: SUBSTANTIVE REVISION: SITUATION REPORT AS OF 0630 12 SEPTEMBER 2012 (LOCAL TIME) IN BENGHAZI, LIBYA: UPDATE ON ATTACK TO U.S. FACILITY IN BENGHAZI, LIBYA (12 September 2012)", u: "https://www.cia.gov/readingroom/document/06398501" }, { t: "CIA reading room: report on the attacks in Benghazi (14 September 2012)", u: "https://www.cia.gov/readingroom/document/06398504" }, { t: "Fox News, March 2014, on the mortar attack in Benghazi", u: "https://www.foxnews.com/politics/evidence-casts-doubt-on-ex-cia-leaders-claims-on-benghazi-mortar-attack" }]
     },
     {
-      id: 'bn-stadium-2021', region: 'benghazi', pos: 'town', layer: 'landmark', level: 'documented', y0: 2021, y1: 2021,
-      name: "Martyrs of February Stadium, Benghazi", lat: 32.1167, lon: 20.0667, r: 12, period: "2021",
+      id: "bn-stadium-2021", region: 'benghazi', pos: 'site', posSrc: { t: "OpenStreetMap: Benina Martyrs Stadium", u: "https://www.openstreetmap.org/way/616855608" }, layer: 'landmark', level: 'documented', y0: 2021, y1: 2021, icon: 'landmark',
+      name: "Martyrs of February Stadium, Benina", lat: 32.08011, lon: 20.26153, r: 0.5, period: "2021",
       relevance: "Libya's national team played its first home game since 2013 here.",
-      text: "Libya's national football team played its first home game since 2013 here on 25 March 2021 and lost 2–5 to Tunisia, Wikipedia says.",
-      offWhy: 'No source held gives the position of this place.', offDate: '2026-12-22',
-      sources: [{ t: "Wikipedia: Libya national football team", u: "https://en.wikipedia.org/wiki/Libya_national_football_team" }]
+      text: "Libya's national football team played its first home game since 2013 here on 25 March 2021 and lost 2–5 to Tunisia, Wikipedia says. The stadium stands at Benina, east of the city. Until the uprising of 2011 it was called the Hugo Chávez Stadium.",
+      sources: [{ t: "Wikipedia: Libya national football team", u: "https://en.wikipedia.org/wiki/Libya_national_football_team" }, { t: "Al Jazeera, 26 March 2021", u: "https://www.aljazeera.com/news/2021/3/26/international-football-returns-to-libya-after-seven-year-hiatus" }, { t: "BBC News, 8 March 2011", u: "https://www.bbc.co.uk/news/world-latin-america-12682846" }]
     }
   ]);
 })();

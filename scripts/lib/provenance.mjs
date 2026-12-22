@@ -15,15 +15,18 @@ import fs from 'node:fs'; import zlib from 'node:zlib'; import crypto from 'node
 
 /* ---------- stored copies ---------- */
 const keyOf = (u) => String(u || '').replace(/^http:/, 'https:').replace(/\/$/, '');
+// source texts live in archive/ on the libya-cables branch; a work copy reaches them through data/staging_sources (see docs/claims-plan.md)
+export const at = (p) => { const q = p.replace(/^archive/, 'data/staging_sources'); return !fs.existsSync(p) && fs.existsSync(q) ? q : p; };
+const ls = (d) => [...new Set([d, d.replace(/^archive/, 'data/staging_sources')].flatMap((x) => fs.existsSync(x) ? fs.readdirSync(x) : []))]; // both places: a branch can hold a near-empty folder of the same name
 export function storedCopies() {
   const store = new Map();
   const put = (u, text, ref, fetched) => { if (!u || !text) return; for (const k of new Set([keyOf(u), keyOf(safe(decodeURI, u)), keyOf(safe(encodeURI, safe(decodeURI, u)))])) { if (!store.has(k)) store.set(k, []); store.get(k).push({ text, ref, fetched: fetched || null }); } };
-  for (const lang of fs.existsSync('archive/wikipedia') ? fs.readdirSync('archive/wikipedia') : []) { const d = `archive/wikipedia/${lang}`; if (!fs.statSync(d).isDirectory()) continue;
-    for (const f of fs.readdirSync(d)) if (f.endsWith('.json')) { try { const j = JSON.parse(fs.readFileSync(`${d}/${f}`, 'utf8')); put(j.url, j.text, `${d}/${f}`, j.fetched); } catch {} } }
-  for (const f of ['archive/crest/docs.jsonl.gz', 'archive/crest/docs-other.jsonl.gz', 'archive/cables/docs.jsonl.gz']) { if (!fs.existsSync(f)) continue;
-    for (const l of zlib.gunzipSync(fs.readFileSync(f)).toString().split('\n')) { if (!l) continue; const d = JSON.parse(l); for (const u of [d.cia, d.ia, d.url]) put(u, d.text, `${f}#${d.id}`, d.fetched); } }
-  for (const dir of ['archive/fbis', 'archive/gov', 'archive/countrystudy', 'archive/fulltext']) for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith('.txt')) : []) {
-    const t = fs.readFileSync(`${dir}/${f}`, 'utf8'); for (const line of t.split('\n').slice(0, 4)) if (/^https?:\/\//.test(line.trim())) put(line.trim(), t, `${dir}/${f}`); }
+  for (const lang of ls('archive/wikipedia')) { const d = `archive/wikipedia/${lang}`; if (!fs.statSync(at(d)).isDirectory()) continue;
+    for (const f of ls(d)) if (f.endsWith('.json')) { try { const j = JSON.parse(fs.readFileSync(at(`${d}/${f}`), 'utf8')); put(j.url, j.text, `${d}/${f}`, j.fetched); } catch {} } }
+  for (const f of ['archive/crest/docs.jsonl.gz', 'archive/crest/docs-other.jsonl.gz', 'archive/cables/docs.jsonl.gz']) { if (!fs.existsSync(at(f))) continue;
+    for (const l of zlib.gunzipSync(fs.readFileSync(at(f))).toString().split('\n')) { if (!l) continue; const d = JSON.parse(l); for (const u of [d.cia, d.ia, d.url]) put(u, d.text, `${f}#${d.id}`, d.fetched); } }
+  for (const dir of ['archive/fbis', 'archive/gov', 'archive/countrystudy', 'archive/fulltext']) for (const f of ls(dir).filter((x) => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(at(`${dir}/${f}`), 'utf8'); for (const line of t.split('\n').slice(0, 4)) if (/^https?:\/\//.test(line.trim())) put(line.trim(), t, `${dir}/${f}`); }
   return { get: (u) => store.get(keyOf(u)) || store.get(keyOf(safe(decodeURI, u))) || store.get(keyOf(String(u || '').split('#')[0])) || null, size: store.size };
 }
 function safe(fn, v) { try { return fn(v); } catch { return v; } }

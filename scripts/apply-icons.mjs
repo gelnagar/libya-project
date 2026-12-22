@@ -10,7 +10,7 @@ const S = (W.ATLAS_SITES || []).filter((s) => s.region && s.region !== 'tripoli'
 export const CLASSES = {
   speech: 'Speech or address', protest: 'Demonstration, rally or parade', diplomacy: 'Visit, meeting or talks', assembly: 'Congress, session, press conference or interview',
   decree: 'Ruling, order, arrest or contract', airfield: 'Airfield or air base', aircraft: 'Aircraft seen or deployed', port: 'Port, naval base or ship',
-  radar: 'Radar site', industry: 'Plant, refinery, mill or works', education: 'University, school or institute', street: 'Street', locality: 'Town, oasis or stretch of coast',
+  radar: 'Radar site', industry: 'Plant, refinery, mill or works', education: 'University, school or institute', street: 'Street', locality: 'Town, oasis or stretch of coast', hospital: 'Hospital or clinic',
   military: 'Barracks, troops or military site', landmark: 'Monument, ruin or museum', battle: 'Attack, coup attempt or clash', massacre: 'Killing or repression', detention: 'Prison, detention or arrest', airstrike: 'Air strike'
 };
 const RULES = [

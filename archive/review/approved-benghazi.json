@@ -749,6 +749,798 @@
      }
     }
    ]
+  },
+  {
+   "entry": "bn-school-arms-1983",
+   "name": "Salah al-Din secondary school, a model for the “armed people”, 1983",
+   "when": "1983–1984",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.09002,
+    "lon": 20.0843,
+    "r": 1.5,
+    "source": {
+     "t": "OpenStreetMap: Salah al-Din school, al-Kish",
+     "u": "https://www.openstreetmap.org/node/4501921090"
+    }
+   },
+   "facts": [
+    {
+     "passage": "نموذج لتجربة الشعب المسلح",
+     "source": {
+      "t": "Gaddafi, al-Sijill al-Qawmi (National Record), volume for 1983–1984 (Arabic), Internet Archive",
+      "u": "https://archive.org/details/sejel-kaohme-xiiiii"
+     }
+    },
+    {
+     "passage": "اخترت \nمدرسة على وريث الثانوية بطرابلس ومدرسة صلاح الدين الثانوية فى بنغازى \nاخداههنا مشاة بوالاخرى ستواريغ",
+     "source": {
+      "t": "Gaddafi, al-Sijill al-Qawmi (National Record), volume for 1983–1984 (Arabic), Internet Archive",
+      "u": "https://archive.org/details/sejel-kaohme-xiiiii"
+     }
+    },
+    {
+     "passage": "المدرب فيها الآن أحسن من جندى ليس طالباوموجود فى الصواريخ",
+     "source": {
+      "t": "Gaddafi, al-Sijill al-Qawmi (National Record), volume for 1983–1984 (Arabic), Internet Archive",
+      "u": "https://archive.org/details/sejel-kaohme-xiiiii"
+     }
+    },
+    {
+     "passage": "إذن هذا \nالطالب بعد أن يتخرج من التعليم المتوسط ومن الجامعة لايمكن أن يستدعى \nللتجنيد الالزامى",
+     "source": {
+      "t": "Gaddafi, al-Sijill al-Qawmi (National Record), volume for 1983–1984 (Arabic), Internet Archive",
+      "u": "https://archive.org/details/sejel-kaohme-xiiiii"
+     }
+    },
+    {
+     "passage": "Over the last two days Colonel \nal-Qadhdhafi has met the revolutionary committees of the following educational establish- \nments in Benghazi:",
+     "source": {
+      "t": "FBIS Daily Report, 24 January 1980 (JANA, 23 January 1980)",
+      "u": "https://archive.org/details/micro_IA1176908_0530"
+     }
+    },
+    {
+     "passage": "Salah Eddine Boys' Secondary School",
+     "source": {
+      "t": "FBIS Daily Report, 24 January 1980 (JANA, 23 January 1980)",
+      "u": "https://archive.org/details/micro_IA1176908_0530"
+     }
+    },
+    {
+     "passage": "مدرسة صلاح الدين للتعليم الثانوي الكيش بنغازي",
+     "source": {
+      "t": "High National Elections Commission, list of polling centres (Arabic)",
+      "u": "https://hnec.ly/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%AE-3/"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-sidi-hussein-1973",
+   "name": "Roman-period tombs found at Sidi Hussein, 1973",
+   "when": "Up to 12 December 1973",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.11085,
+    "lon": 20.07146,
+    "r": 1,
+    "source": {
+     "t": "OpenStreetMap: Sidi Hussein",
+     "u": "https://www.openstreetmap.org/way/327735208"
+    }
+   },
+   "facts": [
+    {
+     "passage": "إكتشافات جديدة لمقابر من العصر الروماني في منطقة سيدي حسين - بنغازي",
+     "source": {
+      "t": "University of Benghazi, Faculty of Arts: report no. 1 on tombs at Sidi Hussein (Arabic), Internet Archive",
+      "u": "https://archive.org/details/1111_20210109"
+     }
+    },
+    {
+     "passage": "عندما شرعت الؤسسة العامة للکھرباء لتقویة التیار الکھربائی بمنطقة سيدي \nحسين » على أثر ثقب ني سقف صخري أحدثه حفار الضغط الموائي أثناء حفر \nالأرض لد أسلاك كهربائية تخرج من محطة التقوية القائمة في المنطقة",
+     "source": {
+      "t": "University of Benghazi, Faculty of Arts: report no. 1 on tombs at Sidi Hussein (Arabic), Internet Archive",
+      "u": "https://archive.org/details/1111_20210109"
+     }
+    },
+    {
+     "passage": "كانت تشغلها منقبل الحبانة الإسلامية» ثم نقلتأخيراً إلى جبانة السلماني الحديدة",
+     "source": {
+      "t": "University of Benghazi, Faculty of Arts: report no. 1 on tombs at Sidi Hussein (Arabic), Internet Archive",
+      "u": "https://archive.org/details/1111_20210109"
+     }
+    },
+    {
+     "passage": "وقد أجريت هذه ا حفریات بغية تدريب طلاب قسم الآثار تحت إشراف أعضاء هيئة \nالتدريس بالقسم",
+     "source": {
+      "t": "University of Benghazi, Faculty of Arts: report no. 1 on tombs at Sidi Hussein (Arabic), Internet Archive",
+      "u": "https://archive.org/details/1111_20210109"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-chile-1978",
+   "name": "Conference of solidarity with Chile, Benghazi, 17–19 April 1978",
+   "when": "17–19 April 1978",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "facts": [
+    {
+     "passage": "A WORKING CONFERENCE ON SOLIDARITY WITH CHILE WAS\nHELD IN BENGHAZI APRIL 17-19 (TRIPOLI 0604). DELEGATIONS\nFROM LIBYA, FRG, FINALD, USSR, POLAND, HOLLAND, SPAIN,\nBULGARIA, CHILE, ZIMBABWE, AND IRELAND WERE AMONG\nTHOSE REPORTED AT THE CONFERENCE",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1978TRIPOL00610, 23 April 1978",
+      "u": "https://wikileaks.org/plusd/cables/1978TRIPOL00610_d.html"
+     }
+    },
+    {
+     "passage": "THE FINAL COMMUNIQUE\nCALLED FOR THE CREATION OF A UNITED FRONTOF GROUPS OPPOSED\nTO THE PINOCHET GOVERNMENT. THE COMMUNIQUE ADDED THAT THE\nFRONT WOULD OPEN OFFICES IN MANY WORLD CAPITALS, INCLUDING\nTRIPOLI",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1978TRIPOL00610, 23 April 1978",
+      "u": "https://wikileaks.org/plusd/cables/1978TRIPOL00610_d.html"
+     }
+    },
+    {
+     "passage": "THE CHILEAN DELEGATION (WHICH INCLUDED MRS.\nALLENDE) MET BRIEFLY WITH QADHAFI APRIL 22 IN TRIPOLI",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1978TRIPOL00610, 23 April 1978",
+      "u": "https://wikileaks.org/plusd/cables/1978TRIPOL00610_d.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-gaddafi-autumn-1978",
+   "name": "Gaddafi stays around Benghazi and urges workers to take over factories, autumn 1978",
+   "when": "24 September – early October 1978",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "facts": [
+    {
+     "passage": "QADHAFI RETURNED SEPT 24 FROM DAMASCUS, BUT\nSTOPPED IN BENGHAZI AND HAS NOT YET MADE A PUBLIC\nAPPEARANCE OR STATEMENT",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1978TRIPOL01342, 25 September 1978",
+      "u": "https://wikileaks.org/plusd/cables/1978TRIPOL01342_d.html"
+     }
+    },
+    {
+     "passage": "QADHAFI HAS NOT YET RETURNED TO TRIPOLI FROM THE\nDAMASCUS MEETING",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1978TRIPOL01421, 5 October 1978",
+      "u": "https://wikileaks.org/plusd/cables/1978TRIPOL01421_d.html"
+     }
+    },
+    {
+     "passage": "MEETING WITH POPULAR COMMITTEES AND ENCOURAGING THE\nTAKEOVER OF FACTORIES AND ENTERPRISES (MANY OF THEM\nALREADY NATIONALIZED) BY THE WORKERS",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1978TRIPOL01421, 5 October 1978",
+      "u": "https://wikileaks.org/plusd/cables/1978TRIPOL01421_d.html"
+     }
+    },
+    {
+     "passage": "IN PRACTICE THIS\nUSUALLY MEANS A CHANGE IN MANAGEMENT PERSONNEL",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1978TRIPOL01421, 5 October 1978",
+      "u": "https://wikileaks.org/plusd/cables/1978TRIPOL01421_d.html"
+     }
+    },
+    {
+     "passage": "HE APPEARS TO\nBE GIVING PRIORITY ATTENTION TO HIS DOMESTIC CAMPAIGN\nTO IMPLEMENT THE SECOND CHAPTER (ECONOMIC) OF HIS\n\"GREEN BOOK.\"",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1978TRIPOL01421, 5 October 1978",
+      "u": "https://wikileaks.org/plusd/cables/1978TRIPOL01421_d.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-self-rule-1949",
+   "name": "Emir Idris declares self-rule for Cyrenaica, 1 June 1949",
+   "when": "1 June 1949",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.1163,
+    "lon": 20.05765,
+    "r": 0.2,
+    "source": {
+     "t": "OpenStreetMap: Al Manar Palace",
+     "u": "https://www.openstreetmap.org/way/839784345"
+    }
+   },
+   "facts": [
+    {
+     "passage": "قررت الحكومة البريطانية منح برقة الاستقلال الذاتي رغم أن القضية \nكانت لا تزال معروضة على الأمم المتحدة ولم يبت فيها بعد",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    },
+    {
+     "passage": "إحتمع المؤتمر الوطني ف مدينة بنغازي في قصر المنار بدعوةٍ من الأمير إدريس» وتجمّع الناس \nحول القصر للاستماع إلى إعلان إستقلال برقة الذاتي» فأطلّ الأمير عليهم وأعلن إستقلال \nبرقة الذات وزفٌ البشرى إلى الشعب البرقاوي",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    },
+    {
+     "passage": "تعترف إعترافاً رمياً برغبة \nالبرقاويين في الحكم الذاتي",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    },
+    {
+     "passage": "إرتفعت من جانب أنصار جمعية \nعمر المختار هتافات قائلة: (لا للإستقلال بدون طرابلس» ولا تحلل للإستقلال ما دامت \nطرابلس تبكي",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    },
+    {
+     "passage": "Desire Emir’s supporters hold congress to declare immediate Cyrenaican independence, puts problem; squarely up to UK.",
+     "source": {
+      "t": "US telegram, 25 May 1949 (FRUS 1949, vol. IV, no. 314)",
+      "u": "https://history.state.gov/historicaldocuments/frus1949v04/d314"
+     }
+    },
+    {
+     "passage": "Sayyid Idris unilaterally proclaimed Cyrenaica an independent Senussi emirate on 1 March 1949",
+     "source": {
+      "t": "Wikipedia, Emirate of Cyrenaica",
+      "u": "https://en.wikipedia.org/wiki/Emirate_of_Cyrenaica"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-march-1949",
+   "name": "March for a united Libya, Municipality Square, May 1949",
+   "when": "May 1949",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.12139,
+    "lon": 20.06113,
+    "r": 0.2,
+    "source": {
+     "t": "OpenStreetMap: El Baladya Square",
+     "u": "https://www.openstreetmap.org/way/100089384"
+    }
+   },
+   "facts": [
+    {
+     "passage": "في صباح يوم الأحد الرابع عشر من مايو 1949 م عقدت اللجنة التنفيذية \nللمؤتمر الوطبي العام اجماعا",
+     "source": {
+      "t": "Ahmad Zarem, memoirs, part 3 (Arabic), Internet Archive",
+      "u": "https://archive.org/details/rr-280"
+     }
+    },
+    {
+     "passage": "ومظاهرة في بنغازي ضد مشروع (بيفن / \nاسفورزا) فتجمعت الجاهير في ساحة البلدية » منادين بوحدة يبا واستقلالها » م \nتوجهت المظاهرة إلى القصر حاملين لافتات",
+     "source": {
+      "t": "Ahmad Zarem, memoirs, part 3 (Arabic), Internet Archive",
+      "u": "https://archive.org/details/rr-280"
+     }
+    },
+    {
+     "passage": "مبتف بسقوط محاولة “بدف إلى نجزيئة ليبيا ووضعها نحت الاوستعار » أي \nاستعار",
+     "source": {
+      "t": "Ahmad Zarem, memoirs, part 3 (Arabic), Internet Archive",
+      "u": "https://archive.org/details/rr-280"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-constitution-1951",
+   "name": "Libya’s constitution is completed in Benghazi, 7 October 1951",
+   "when": "7 October 1951",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.1179,
+    "lon": 20.0576,
+    "r": 0.3,
+    "source": {
+     "t": "OpenStreetMap: building outline by the old Salt Square gardens",
+     "u": "https://www.openstreetmap.org/way/1020823344"
+    }
+   },
+   "facts": [
+    {
+     "passage": "عقدت الجمعية الوطنية التأسيسية الليبية جلستها الرابعة والثلاثين الساعة العاشرة والنصف من صباح يوم الأحد 7-10-1951 بمقر البرلمان البرقاوي بمدينة بنغازي",
+     "source": {
+      "t": "Minutes of the National Constituent Assembly, sessions 33 and 34, October 1951 (Arabic)",
+      "u": "https://hajmarkiz.org/2021/08/13/%D9%85%D8%AD%D8%A7%D8%B6%D8%B1-%D8%AC%D9%84%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%D9%8A-3/"
+     }
+    },
+    {
+     "passage": "وضعت الجمعية الوطنية الليبية هذا الدستور في جلستها المنعقدة بمدينة بنغازي في يوم الأحد 7 المحرم الحرام 1371 الموافق 7 أكتوبر 1951",
+     "source": {
+      "t": "Minutes of the National Constituent Assembly, sessions 33 and 34, October 1951 (Arabic)",
+      "u": "https://hajmarkiz.org/2021/08/13/%D9%85%D8%AD%D8%A7%D8%B6%D8%B1-%D8%AC%D9%84%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%D9%8A-3/"
+     }
+    },
+    {
+     "passage": "وفي هذه الأثناء فوجئ أعضاء الجمعية والحاضرين بأصوات ترتفع وهتافات تدوي بحياة جلالة الملك فذهلوا من شأنها ولم يتراجعوا إلا وجلالة الملك يطلع عليهم مصحوباً برئيس الحكومة الليبية محمود بك المنتصر",
+     "source": {
+      "t": "Minutes of the National Constituent Assembly, sessions 33 and 34, October 1951 (Arabic)",
+      "u": "https://hajmarkiz.org/2021/08/13/%D9%85%D8%AD%D8%A7%D8%B6%D8%B1-%D8%AC%D9%84%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%D9%8A-3/"
+     }
+    },
+    {
+     "passage": "أقدم لكم تهنئتي لفوزكم بوضع هذا الدستور",
+     "source": {
+      "t": "Minutes of the National Constituent Assembly, sessions 33 and 34, October 1951 (Arabic)",
+      "u": "https://hajmarkiz.org/2021/08/13/%D9%85%D8%AD%D8%A7%D8%B6%D8%B1-%D8%AC%D9%84%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%D9%8A-3/"
+     }
+    },
+    {
+     "passage": "وانتقلت الجمعية التأسيسية بكامل أعضائها إلى بنغازي \nلمقابلة الأمير وتقدم صورة من الدستور إليه» وأخذ الأمير صورة تذكارية مع أعضاء \nالجمعية» واحتفلت بنغازي بحم وعم السرور أرجائهاء",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-independence-1951",
+   "name": "King Idris proclaims Libya’s independence, 24 December 1951",
+   "when": "24 December 1951",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.11705,
+    "lon": 20.05795,
+    "r": 0.2,
+    "source": {
+     "t": "OpenStreetMap: Al Manar Palace",
+     "u": "https://www.openstreetmap.org/way/839784345"
+    }
+   },
+   "facts": [
+    {
+     "passage": "أعلن الملك إدريس من شرفة قصر المنار في مدينة بنغازي يوم 24 ديسمبر/كانون الأول 1951 الاستقلال وميلاد الدولة الليبيّة المستقلة",
+     "source": {
+      "t": "Al Jazeera encyclopedia, Idris al-Senussi (Arabic, 2023)",
+      "u": "https://www.aljazeera.net/encyclopedia/2023/1/23/%D8%A5%D8%AF%D8%B1%D9%8A%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D8%A7%D9%84%D8%B2%D8%A7%D9%87%D8%AF-%D9%88%D8%A7%D9%84%D9%88%D9%84%D9%8A"
+     }
+    },
+    {
+     "passage": "تمثل جميع الولايات الليبية (برقة وطرابلس وفزان)",
+     "source": {
+      "t": "Al Jazeera encyclopedia, Idris al-Senussi (Arabic, 2023)",
+      "u": "https://www.aljazeera.net/encyclopedia/2023/1/23/%D8%A5%D8%AF%D8%B1%D9%8A%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D8%A7%D9%84%D8%B2%D8%A7%D9%87%D8%AF-%D9%88%D8%A7%D9%84%D9%88%D9%84%D9%8A"
+     }
+    },
+    {
+     "passage": "On 24 December 1951, Idris announced the establishment of the United Kingdom of Libya from the al-Manar Palace in Benghazi.",
+     "source": {
+      "t": "Wikipedia, Idris of Libya",
+      "u": "https://en.wikipedia.org/wiki/Idris_of_Libya"
+     }
+    },
+    {
+     "passage": "On December 24 the United Kingdom of Libya proclaimed its independence. The United States Government extended full recognition to the new Government, and elevated the American Consulate General to the status of a Legation.",
+     "source": {
+      "t": "US State Department, editorial note on Libya’s independence (FRUS 1951, vol. V, no. 758)",
+      "u": "https://history.state.gov/historicaldocuments/frus1951v05/d758"
+     }
+    },
+    {
+     "passage": "and the royal palace \"Al Manar\", from which King Idris I of Libya declared the country's independence on 24 December 1951, was assigned to be the campus.",
+     "source": {
+      "t": "Wikipedia, University of Libya",
+      "u": "https://en.wikipedia.org/wiki/University_of_Libya"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-mukhtar-society",
+   "name": "Police storm the Omar al-Mukhtar Society, early 1950s",
+   "when": "First half of the 1950s",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.12086,
+    "lon": 20.06033,
+    "r": 0.4,
+    "source": {
+     "t": "OpenStreetMap: Omar Al-Mokhtar Street",
+     "u": "https://www.openstreetmap.org/relation/19744075"
+    }
+   },
+   "facts": [
+    {
+     "passage": "مقهى الحرية نحت مبنى جمعية \nعمرالمختار ما اقتحمته قوات الأمن وعاثت فيه فسادا. كان رجال \nالبوليس من البدو ورجال الجمعية من الحضر والمتفرجة من التجار \nمن دكاكينهم على جانبي الشارع",
+     "source": {
+      "t": "Sirat Bani Ghazi (Arabic memoir), Internet Archive",
+      "u": "https://archive.org/details/20250918_20250918_0305"
+     }
+    },
+    {
+     "passage": "السياسية المعارضة التى تأسست فى نهاية الأربعينات. ودكت في \nالمنتص ف الأول من الخمسينات",
+     "source": {
+      "t": "Sirat Bani Ghazi (Arabic memoir), Internet Archive",
+      "u": "https://archive.org/details/20250918_20250918_0305"
+     }
+    },
+    {
+     "passage": "عائدا لشارع المختار نحت الأقواس على سين ما كان مقر \nجمعية عمرالمختار ما تحته هذه الأيام مقهى",
+     "source": {
+      "t": "Sirat Bani Ghazi (Arabic memoir), Internet Archive",
+      "u": "https://archive.org/details/20250918_20250918_0305"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-arab-league-1958",
+   "name": "The Arab League meets in Benghazi over Lebanon, May–June 1958",
+   "when": "From 31 May 1958",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.11845,
+    "lon": 20.0581,
+    "r": 0.2,
+    "source": {
+     "t": "OpenStreetMap: building outline by the old Salt Square gardens",
+     "u": "https://www.openstreetmap.org/way/1020823344"
+    }
+   },
+   "facts": [
+    {
+     "passage": "The Arab League has been in session for six days\non this que&tion. It has taken no decision on it.",
+     "source": {
+      "t": "UN Security Council, 823rd meeting, June 1958, official record (S/PV.823)",
+      "u": "https://digitallibrary.un.org/record/631792"
+     }
+    },
+    {
+     "passage": "وقبلت على مضض عقد الاجتماع فوق أراضيها (تحت ضغطٍ \nمن الجامعة العربية",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    },
+    {
+     "passage": "مايو وصلت بنغازي الوفود العربية» وأغلبها برئاسة وزراء الخارجية",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    },
+    {
+     "passage": "واحتمعت الجامعة في مقر امحلس التشريعي» ودارت المناقشات طيلة الوقت دون \nالوصول إلى نتيجة",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    },
+    {
+     "passage": "وكان فندق بيرينيتشي الفندق الوحيد اللائق \nنسبياً لاستضافة الضيوف",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    },
+    {
+     "passage": "وعندما احتمعت الجامعة العربية في بنغازي سنة 1958",
+     "source": {
+      "t": "Wahbi al-Bouri, Dhikrayat hayati (memoirs, Arabic), Internet Archive",
+      "u": "https://archive.org/details/20251023_20251023_2220"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-us-embassy-1967",
+   "name": "A crowd storms the US embassy office in Benghazi, 5 June 1967",
+   "when": "5 June 1967",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.1153,
+    "lon": 20.0595,
+    "r": 0.2,
+    "source": {
+     "t": "OpenStreetMap: building beside the Central Bank branch",
+     "u": "https://www.openstreetmap.org/way/1529015049"
+    }
+   },
+   "facts": [
+    {
+     "passage": "The US Embassy in Benghazi flashed \n; _word at 4:30 AM EDT that it was being \nattacked by a large mob. It is burning \nits papers.",
+     "source": {
+      "t": "CIA, President’s Daily Brief, 5 June 1967",
+      "u": "https://archive.org/details/cia-readingroom-document-0005973838"
+     }
+    },
+    {
+     "passage": "Mobs have attacked the US and British embassies in \nTripoli and the US consulate in Benghazi.",
+     "source": {
+      "t": "CIA, Central Intelligence Bulletin, 6 June 1967",
+      "u": "https://archive.org/details/cia-readingroom-document-06540279"
+     }
+    },
+    {
+     "passage": "The mob finally battered its way in. They pushed themselves in through broken windows and came at us cut and bleeding.",
+     "source": {
+      "t": "John Kormann, oral history, Association for Diplomatic Studies and Training (2012)",
+      "u": "https://adst.org/2012/11/recalling-the-attack-on-embassy-benghazi-from-june-1967"
+     }
+    },
+    {
+     "passage": "I gave orders that there be no shooting",
+     "source": {
+      "t": "John Kormann, oral history, Association for Diplomatic Studies and Training (2012)",
+      "u": "https://adst.org/2012/11/recalling-the-attack-on-embassy-benghazi-from-june-1967"
+     }
+    },
+    {
+     "passage": "There were 10 of us in the vault, including two women. The mobs set fire to the building.",
+     "source": {
+      "t": "John Kormann, oral history, Association for Diplomatic Studies and Training (2012)",
+      "u": "https://adst.org/2012/11/recalling-the-attack-on-embassy-benghazi-from-june-1967"
+     }
+    },
+    {
+     "passage": "At 8:00 p.m. a British armored column arrived and took us by truck to D’Aosta Barracks, their base on the outskirts of town.",
+     "source": {
+      "t": "John Kormann, oral history, Association for Diplomatic Studies and Training (2012)",
+      "u": "https://adst.org/2012/11/recalling-the-attack-on-embassy-benghazi-from-june-1967"
+     }
+    },
+    {
+     "passage": "The city was in flames, Jewish and foreign shops and properties having been set to the torch.",
+     "source": {
+      "t": "John Kormann, oral history, Association for Diplomatic Studies and Training (2012)",
+      "u": "https://adst.org/2012/11/recalling-the-attack-on-embassy-benghazi-from-june-1967"
+     }
+    },
+    {
+     "passage": "A Libyan Foreign Ministry official said the US consulate had been located in the building during the reign of King Idris but was closed a few years after Muammar Gaddafi overthrew the monarch in 1969.",
+     "source": {
+      "t": "Al Jazeera, Benghazi blast damages Libyan ministry office (11 September 2013)",
+      "u": "https://www.aljazeera.com/news/2013/9/11/benghazi-blast-damages-libyan-ministry-office"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-university",
+   "name": "University of Benghazi (Garyounis University)",
+   "when": "Since 1955 (Garyounis University after 1976)",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.0565,
+    "lon": 20.0535,
+    "r": 1,
+    "source": {
+     "t": "GeoNames: University of Benghazi",
+     "u": "https://www.geonames.org/84124"
+    }
+   },
+   "facts": [
+    {
+     "passage": "A royal decree was issued on 15 December 1955 for the founding of the university.",
+     "source": {
+      "t": "Wikipedia, University of Libya",
+      "u": "https://en.wikipedia.org/wiki/University_of_Libya"
+     }
+    },
+    {
+     "passage": "The first faculty to be formed was the Faculty of Literature in Benghazi",
+     "source": {
+      "t": "Wikipedia, University of Libya",
+      "u": "https://en.wikipedia.org/wiki/University_of_Libya"
+     }
+    },
+    {
+     "passage": "On 6 October 1968, a celebration was held for the founding of a new campus in Garyounis district of Benghazi.",
+     "source": {
+      "t": "Wikipedia, University of Libya",
+      "u": "https://en.wikipedia.org/wiki/University_of_Libya"
+     }
+    },
+    {
+     "passage": "In August 1973 the university split to form two new universities",
+     "source": {
+      "t": "Wikipedia, University of Libya",
+      "u": "https://en.wikipedia.org/wiki/University_of_Libya"
+     }
+    },
+    {
+     "passage": "the University of Benghazi became Garyounis University.",
+     "source": {
+      "t": "Wikipedia, University of Libya",
+      "u": "https://en.wikipedia.org/wiki/University_of_Libya"
+     }
+    },
+    {
+     "passage": "MEANWHILE, IN BENGHAZI, FLANKED BY TROOPS, QADHAFI\nWAS SPEAKING TO A SMALL GROUP OF STUDENTS. BARELY\nABLE TO CONTROL HIS RAGE, QADHAFI SAID THAT THE\nREVOLUTION WAS UNDER ATTACK, INTERNALLY AND EXTERNALLY,\nAND HE COULD NOT LEAVE A \"POCKET OF ENEMIES\" AT\nTHE UNIVERSITY.",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00472, 8 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00472_b.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-old-parliament",
+   "name": "Old parliament of Cyrenaica, later the university library",
+   "when": "Built in the early 1950s",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.1182,
+    "lon": 20.05778,
+    "r": 0.2,
+    "source": {
+     "t": "OpenStreetMap: building outline by the old Salt Square gardens",
+     "u": "https://www.openstreetmap.org/way/1020823344"
+    }
+   },
+   "facts": [
+    {
+     "passage": "هدمت \nطائرات الحلفاء الكثير من المباني وأزال الليبيون غيرها ومنها ما \nشيد في مكانه مبني المجلس التشريعي لولاية برقة",
+     "source": {
+      "t": "Sirat Bani Ghazi (Arabic memoir), Internet Archive",
+      "u": "https://archive.org/details/20250918_20250918_0305"
+     }
+    },
+    {
+     "passage": "هذا المبنى \nشاخ رغم أنه بني في مطلع خمسينات القرن الماضي كمجلس \nتشريعي",
+     "source": {
+      "t": "Sirat Bani Ghazi (Arabic memoir), Internet Archive",
+      "u": "https://archive.org/details/20250918_20250918_0305"
+     }
+    },
+    {
+     "passage": "وكان مبني المجلس \nالتشريعي مكتبة",
+     "source": {
+      "t": "Sirat Bani Ghazi (Arabic memoir), Internet Archive",
+      "u": "https://archive.org/details/20250918_20250918_0305"
+     }
+    },
+    {
+     "passage": "في الذاكرة أن فيه جرت محاكمة عمرالمختار",
+     "source": {
+      "t": "Sirat Bani Ghazi (Arabic memoir), Internet Archive",
+      "u": "https://archive.org/details/20250918_20250918_0305"
+     }
+    },
+    {
+     "passage": "بدأت الجولة بزيارة مشروع مكتبة بنغازي، مقر المجلس التشريعي «البرقاوي» سابقًا",
+     "source": {
+      "t": "Libyan Ministry of Culture, visit to Benghazi’s cultural sites, June 2021 (Arabic)",
+      "u": "https://www.culture.gov.ly/%D9%88%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%81%D9%8A%D8%A9-%D8%AA%D9%82%D9%88%D9%85/"
+     }
+    },
+    {
+     "passage": "i sopralluoghi avevano già riguardato alcuni edifici considerati prioritari: l’ex sede della Banca d’Italia, il vecchio ufficio postale di Bengasi, la Cassa di risparmio, Palazzo Al Manar e l’ex sede del Consiglio legislativo della Cirenaica",
+     "source": {
+      "t": "AGI, Italia-Libia: Bengasi, 30 September 2026 (Italian)",
+      "u": "https://www.agi.it/maeci/it/news/2026-09-30/italia-libia-bengasi-39324479/"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-berka2-1957",
+   "name": "Berka 2 airfield, used by the US Air Force in 1957",
+   "when": "October 1957",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.06472,
+    "lon": 20.06111,
+    "r": 1.5,
+    "source": {
+     "t": "H. L. deZeng, Luftwaffe Airfields 1935–45: Libya and Egypt, p. 21",
+     "u": "https://www.ww2.dk/Airfields%20-%20Libya%20and%20Egypt.pdf"
+    }
+   },
+   "facts": [
+    {
+     "passage": "October 21, 1957 wr \nNEA FROM: Tripoli ~ CORRECTED COPY",
+     "source": {
+      "t": "US aid and embassy papers on Libya, 1950s, Internet Archive (F-1981-03089)",
+      "u": "https://archive.org/details/F-1981-03089"
+     }
+    },
+    {
+     "passage": "Ambassador arriving Benghazi “Berka 2) 1,000 twenty-second as \n\n\nE via USAF for joint approach to Prime Minister with Ambassador \nIRq Graham on subject future military assistance.",
+     "source": {
+      "t": "US aid and embassy papers on Libya, 1950s, Internet Archive (F-1981-03089)",
+      "u": "https://archive.org/details/F-1981-03089"
+     }
+    },
+    {
+     "passage": "ed up 0930 twenty-third at Berka 2 by USAF aircraft carrying \nCongresswoman, Bolton to Tobruk for audience with King",
+     "source": {
+      "t": "US aid and embassy papers on Libya, 1950s, Internet Archive (F-1981-03089)",
+      "u": "https://archive.org/details/F-1981-03089"
+     }
+    },
+    {
+     "passage": "landing ground in Cyrenaica 5.75 km S of Benghasi harbor on the\nW side of the main coastal road to Tripoli",
+     "source": {
+      "t": "H. L. deZeng, Luftwaffe Airfields 1935–45: Libya and Egypt (2016)",
+      "u": "https://www.ww2.dk/Airfields%20-%20Libya%20and%20Egypt.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-hospital-1958",
+   "name": "Benghazi’s main hospital, 1958",
+   "when": "1958",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.12741,
+    "lon": 20.07138,
+    "r": 0.5,
+    "source": {
+     "t": "GeoNames: Republic Hospital (al-Jumhuriya)",
+     "u": "https://www.geonames.org/8608623"
+    }
+   },
+   "facts": [
+    {
+     "passage": "two principal base hospitals in the Federal capitals",
+     "source": {
+      "t": "US aid and embassy papers on Libya, 1950s, Internet Archive (F-1981-03089)",
+      "u": "https://archive.org/details/F-1981-03089"
+     }
+    },
+    {
+     "passage": "that all specialist services should be concentrated in the Tripoli \nand Benghazi hospitals. The hospital facilities are adequate so far \nas their size is concerned, but as a result of wartime neglect and \ndamage they are in need of considerable re~equipment and moderniza",
+     "source": {
+      "t": "US aid and embassy papers on Libya, 1950s, Internet Archive (F-1981-03089)",
+      "u": "https://archive.org/details/F-1981-03089"
+     }
+    },
+    {
+     "passage": "Lack of funds in the past two years has prevented this work \nof rehabilitation from proceeding at the rate originally hoped for \nand it is desirable that a substantial share of available aid in \n1958/9 should be used for this work.",
+     "source": {
+      "t": "US aid and embassy papers on Libya, 1950s, Internet Archive (F-1981-03089)",
+      "u": "https://archive.org/details/F-1981-03089"
+     }
+    },
+    {
+     "passage": "وتأسس مستشفى الجمهورية للولادة سنة 1918 ميلادي تحت إشراف الإدارة الإيطالية باسم “المستشفى العسكري” والذي اشتهر آنذاك باسم “السبيتار الكبير” أو (المستشفى الكبير)",
+     "source": {
+      "t": "Al-Unwan (addresslibya.com), 16 May 2019, on al-Jumhuriya hospital (Arabic)",
+      "u": "https://www.addresslibya.com/2019/%D8%A8%D9%84%D8%AF%D9%8A%D8%A9-%D8%A8%D9%86%D8%BA%D8%A7%D8%B2%D9%8A-%D9%88%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%A7%D9%84%D8%AC%D9%85%D9%87%D9%88%D8%B1%D9%8A%D8%A9/"
+     }
+    }
+   ]
   }
  ],
  "additions": [

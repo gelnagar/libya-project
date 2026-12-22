@@ -59,3 +59,35 @@
     });
   });
 })();
+// A generated entry that named only the town moves to the place named in a second document, approved by the owner on
+// 22 December 2026 (archive/review/approved-benghazi.json, "additions").
+(function () {
+  var M = [
+    {
+      "id": "c-0abcd9a926fb",
+      "lat": 32.0561,
+      "lon": 20.0648,
+      "r": 0.5,
+      "posSrc": {
+        "t": "OpenStreetMap: Qar Yunis camp (معسكر قاريونس)",
+        "u": "https://www.openstreetmap.org/way/325753324"
+      },
+      "text": "The official National Record, volume 10, says that the officers met on a Monday evening in April 1979 at Qar Yunis camp in Benghazi, that it was their first congress since 1969, and that Gaddafi spoke.",
+      "where": "Estimated position: the ground that OpenStreetMap calls Qar Yunis camp, 0.5 km margin. It is drawn a few dozen metres from the entry on the camp so that neither covers the other.",
+      "sources": [
+        {
+          "t": "Gaddafi, al-Sijill al-Qawmi (National Record), vol. 10, 1978–1979 (Arabic), Internet Archive",
+          "u": "https://archive.org/details/sejel-kome-10"
+        }
+      ]
+    }
+  ];
+  M.forEach(function (m) {
+    (window.ATLAS_SITES || []).forEach(function (s) {
+      if (s.id !== m.id) return;
+      s.lat = m.lat; s.lon = m.lon; s.r = m.r; s.pos = 'site'; s.posBasis = 'inferred'; s.posSrc = m.posSrc; s.sources = (s.sources || []).concat(m.sources);
+      s.text = s.text.replace(/This rests on one document: (.+?)\. No second source is held for it\./, 'The entry was first made from one document: $1.')
+        .replace(/Mapped at the centre of [^:]+: the document names the town, not the site\./, m.text + ' ' + m.where);
+    });
+  });
+})();

@@ -54,7 +54,9 @@
     // A settlement from above: a few blocks of different size.
     locality: ['', 'M2 2h9v7H2zM14 4h8v5h-8zM2 12h6v10H2zM11 12h11v4H11zM11 19h5v3h-5zM19 19h3v3h-3z'],
     // The H of the road sign for a hospital.
-    hospital: ['', 'M4 3h4.5v6.5h7V3H20v18h-4.5v-7h-7v7H4z']
+    hospital: ['', 'M4 3h4.5v6.5h7V3H20v18h-4.5v-7h-7v7H4z'],
+    // A two-handled jar from the side, the thing in the glass case.
+    museum: ['<path d="M9 5H4v7M15 5h5v7"/>', 'M8 2h8v3h-1.5v3c3 1.2 4.5 3.5 4.5 6 0 3-2 5-4 6v2H9v-2c-2-1-4-3-4-6 0-2.5 1.5-4.8 4.5-6V5H8z']
   };
   window.ATLAS_ICONS = ICONS;
   window.ATLAS_ICON_SVG = function (key, cls) {

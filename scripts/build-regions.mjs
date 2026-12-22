@@ -8,7 +8,7 @@
 // A region's frame on the map is the box around its towns' positions. It is a way to move the map, not a claim.
 import fs from 'node:fs'; import zlib from 'node:zlib';
 import { get } from './lib/fetcher.mjs';
-import { REGIONS } from './lib/regions.mjs';
+import { REGIONS, MORE_TOWNS } from './lib/regions.mjs';
 
 const DIR = 'archive/wikipedia/en', safe = (t) => t.replace(/[\/\\:*?"<>|]/g, '_').slice(0, 150);
 async function article(title) {
@@ -31,13 +31,13 @@ for (const dir of ['archive/fbis', 'archive/gov']) for (const f of fs.existsSync
 const subjects = fs.existsSync('archive/model/subjects.json') ? JSON.parse(fs.readFileSync('archive/model/subjects.json', 'utf8')) : [];
 const out = [];
 for (const r of REGIONS) {
-  const towns = [];
-  for (const [name, title, rx] of r.towns) {
+  const towns = [], more = (MORE_TOWNS[r.id] || []);
+  for (const [name, title, rx] of r.towns.concat(more)) {
     const a = await article(title);
     const docs = texts.reduce((n, t) => n + (rx.test(t) ? 1 : 0), 0);
     towns.push({ name, lat: a && a.coords ? +a.coords[0].toFixed(4) : null, lon: a && a.coords ? +a.coords[1].toFixed(4) : null, source: a ? a.url : null, docs });
   }
-  const placed = towns.filter((t) => t.lat != null), any = new RegExp(r.towns.map((t) => t[2].source).join('|'), 'i');
+  const placed = towns.filter((t) => t.lat != null && !more.some((m) => m[0] === t.name)), any = new RegExp(r.towns.map((t) => t[2].source).join('|'), 'i');
   const pub = subjects.filter((s) => s.region === r.id), count = (c) => pub.filter((s) => c.includes(s.class)).length;
   out.push({ id: r.id, name: r.name, ar: r.ar, status: pub.length ? 'published' : 'planned',
     lat: placed.length ? +(placed.reduce((s, t) => s + t.lat, 0) / placed.length).toFixed(4) : null, lon: placed.length ? +(placed.reduce((s, t) => s + t.lon, 0) / placed.length).toFixed(4) : null,

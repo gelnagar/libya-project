@@ -1,6 +1,6 @@
 # TRIPOLI: OPEN SOURCE
 
-**A sourced map of Libya under Gaddafi, 1969–2011.** Every pin says what happened, when, and exactly which document says so. It was built for one family looking for the truth about their country, and it is open to anyone.
+**A sourced map of Libya under Gaddafi, 1969–2011.** Each pin says what happened, when, and which documents it cites. Most claims do not have a confirmed passage from their source yet: see [What has been checked so far](#what-has-been-checked-so-far). It was built for one family looking for the truth about their country, and it is open to anyone.
 
 ![how it works](docs/how-it-works.svg)
 
@@ -10,8 +10,8 @@ Imagine a huge pile of old paper: American intelligence files, translated Libyan
 
 This project does four plain things with that pile:
 
-1. **Reads it** with a small AI that fills in a form: *where, when, what, and the exact sentence that proves it.*
-2. **Checks the AI** with ordinary code. If the "exact sentence" is not really in the document, the finding is thrown out.
+1. **Reads it** with a small AI that fills in a form: *where, when, what, and the exact sentence that supports it.*
+2. **Checks the AI** with ordinary code. A passage counts as confirmed only if it is found word for word in the stored document. Most entries on the map do not have a confirmed passage on record yet.
 3. **Admits doubt.** Every pin carries an evidence level and a grade. If only the town is known, the pin sits on the town with a wide circle, not a falsely precise dot.
 4. **Puts it on a map**, laid over declassified spy-satellite film from 1966, 1972, 1976 and 1983, so you can see the same ground then and now.
 
@@ -21,20 +21,38 @@ An **ontology** is just the agreed list of *things* the system knows about and h
 
 | Object | Plain meaning | Real example |
 |---|---|---|
-| **Source** | One document, stored with a fingerprint | `src-edde81b75ce4`: Arabic Wikipedia, "Liberation of Tripoli (2011)", fetched 2026-10-17 |
-| **Claim** | "This source says this about that subject", with the exact passage | `c-2f63c030f1a7`: "...rebels freed 500 detainees from Jdeida prison" |
+| **Source** | One document or web page, recorded with its address and, where its text was read, a fingerprint | `src-edde81b75ce4`: Arabic Wikipedia, "Liberation of Tripoli (2011)", fetched 2026-10-17 |
+| **Claim** | "This source is cited for this about that subject". It carries the exact passage once that passage has been confirmed | `c-2f63c030f1a7`: rebels freed 500 detainees from Jdeida prison (the stored passage is in Arabic) |
 | **Subject** | A place, event or connection on the map | `site:jdeida`: Jdeida prison, detention, 1979–2011, ±3.5 km |
 
-The **claim** is the link. A subject exists on the map only because claims from sources back it. Today the Ontology holds 745 sources, 1,389 claims and 824 subjects (`archive/model/`).
+The **claim** is the link between a source and a subject: Source → Claim → Subject. Today the Ontology holds 745 sources, 1,389 claims and 824 subjects (`archive/model/`). Of the subjects, 792 have at least one claim. The other 32, mostly city districts, have none yet.
 
 ## One fact, followed all the way
 
 ![ontology flow](docs/ontology-flow.svg)
 
-1. **Source.** The document is stored whole, with a fingerprint and an archived copy.
-2. **Claim.** The exact sentence is copied out beside it. Code then confirms that sentence is really in the stored text (`check-model.mjs`). If it is not, the claim is rejected.
+This example has a confirmed passage. Most claims do not have one yet.
+
+1. **Source.** The document is recorded with its address and a fingerprint. This one also has a stored copy and an archived copy. That is not true of every source: 422 of the 745 have a stored copy and 522 have an archived copy.
+2. **Claim.** The exact passage is copied out beside it. Code (`check-model.mjs`) then looks for that passage in the stored text, ignoring only spacing, capital letters and character formatting. If it is not there, the passage is rejected.
 3. **Subject.** The claims about one place are gathered into one subject, with its layer, evidence level, years and position.
 4. **Pin.** The subject is drawn on the map. Clicking it shows its text and every source behind it.
+
+## What has been checked so far
+
+As of 22 December 2026:
+
+| State of the claim | Claims |
+|---|---|
+| **Passage confirmed.** The passage is stored, and code found it word for word in the source text | 110 |
+| **Not confirmed yet.** No confirmed passage is on record for the claim | 1,279 |
+| **Total** | 1,389 |
+
+The check has also started on single statements inside these claims. So far 153 statements are recorded as contradicted by the source they cite (32) or not backed by it (121). They are listed in `data/verified_passages.json`. The map still shows the old wording for these until each one is corrected.
+
+The unconfirmed claims are being read against their sources. Some will turn out to be only partly supported, or wrong, and their wording will be corrected. Some cannot be checked until a copy of their source is recovered, because the original page is gone or cannot be opened.
+
+The evidence levels and grades on the map describe the sources. They do not mean that a passage has been confirmed.
 
 ## The final product
 
@@ -63,10 +81,10 @@ Where sources disagree, the pin says so and keeps both versions.
 
 ![trust](docs/trust.svg)
 
-- **Documents are kept** privately (they are not published in this repository), so every check runs on the real text, not on a model's memory.
+- **Passages are checked against stored text**, not against a model's memory. Where no text is stored, the passage stays unconfirmed.
 - **Locations** come only from coordinates printed in a document or from a published reference. A model never supplies a coordinate.
 - **Private people** named only in diplomatic cables are not published by name.
-- **Limits, stated plainly.** The checks prove a quotation is real, not that its source is right. Most sources are American or translated Libyan state media. Where one publisher alone reports a killing, the pin says "reported, not confirmed".
+- **Limits, stated plainly.** A confirmed passage shows that the words are in the source, not that the source is right. An unconfirmed claim has not reached even that point. Most sources are American or translated Libyan state media. Where one publisher alone reports a killing, the pin says "reported, not confirmed".
 
 ## What is in this repository
 

@@ -9,4 +9,4 @@
 <text x="485" y="115">Plain code,</text><text x="485" y="132">no AI: is the</text><text x="485" y="149">quote really</text><text x="485" y="166">in the file?</text>
 <text x="670" y="115">Source A-F</text><text x="670" y="132">Entry 1-6</text><text x="670" y="149">Unsure =</text><text x="670" y="166">labelled</text>
 <text x="825" y="115">Pin, dated,</text><text x="825" y="132">sourced,</text><text x="825" y="149">with a radius</text><text x="825" y="166">of doubt</text></g>
-<text x="450" y="235" fill="#7f8c97" font-size="11" text-anchor="middle">Anything that fails a check is dropped or marked uncertain. Nothing reaches the map unchecked.</text></svg>
+<text x="450" y="235" fill="#7f8c97" font-size="11" text-anchor="middle">A quote that fails the check is dropped. Most entries on the map still wait for a confirmed passage.</text></svg>

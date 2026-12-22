@@ -48,6 +48,6 @@
 
 <circle r="5" fill="#e0b252"><animateMotion dur="12s" repeatCount="indefinite" keyPoints="0;0.6;1" keyTimes="0;0.6;1" calcMode="linear" path="M119,320 L349,320 L579,320 L795,320"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.6;0.7" dur="12s" repeatCount="indefinite"/></circle>
 <line x1="119" y1="320" x2="795" y2="320" stroke="#2a3642" stroke-dasharray="3 5"/>
-<text x="450" y="352" fill="#c9d6df" font-size="12" text-anchor="middle">A fact moves left to right. If the claim's passage is not in the stored source, it stops here and never reaches the map.</text>
+<text x="450" y="352" fill="#c9d6df" font-size="12" text-anchor="middle">This example has a confirmed passage. Most claims on the map do not have one yet.</text>
 <text x="450" y="376" fill="#7f8c97" font-size="11" text-anchor="middle">Data model: archive/model/ · rebuilt and checked by build-claims.mjs and check-model.mjs</text>
 </svg>

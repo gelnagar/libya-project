@@ -1,0 +1,801 @@
+{
+ "what": "Benghazi entries the owner ticked one by one in chat, each with the exact words of the sources that support it. Passages are cut from the source texts by script and keep the scan errors.",
+ "entries": [
+  {
+   "entry": "bn-us-raid-1986",
+   "name": "US air strikes on Benghazi, 14–15 April 1986",
+   "when": "14–15 April 1986",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.09772,
+    "lon": 20.26944,
+    "r": 2,
+    "source": {
+     "t": "Wikipedia article: Benina International Airport",
+     "u": "https://en.wikipedia.org/wiki/Benina_International_Airport"
+    }
+   },
+   "facts": [
+    {
+     "passage": "the\ntwo Benghazi targets were split with the Warhorses of VA‐55 hitting Benina Airfield, and the Blue Blasters hitting the\nJamahiriyah Barracks and MIG storage facility",
+     "source": {
+      "t": "Operation El Dorado Canyon: VA-34 squadron account (2018)",
+      "u": "https://warhistory.org/media/2021/07/operation-el-dorado-canyon-va-34-1986.pdf"
+     }
+    },
+    {
+     "passage": "“more than seventy died in the Benghazi Army Barracks Facility”",
+     "source": {
+      "t": "Operation El Dorado Canyon: VA-34 squadron account (2018)",
+      "u": "https://warhistory.org/media/2021/07/operation-el-dorado-canyon-va-34-1986.pdf"
+     }
+    },
+    {
+     "passage": "“Twenty‐One people were killed at Benina Airfield, the majority being sentries around key facilities”",
+     "source": {
+      "t": "Operation El Dorado Canyon: VA-34 squadron account (2018)",
+      "u": "https://warhistory.org/media/2021/07/operation-el-dorado-canyon-va-34-1986.pdf"
+     }
+    },
+    {
+     "passage": "On the evening of April 14th, Mr. Reagan told the \nnation, via television, that this country had direct, precise and \nirrefutable evidence that Libya planned the bombing of a Berlin \ndisco in which an American serviceman was killed",
+     "source": {
+      "t": "NPR Morning Edition, 8 May 1986 (transcript, CIA reading room)",
+      "u": "https://archive.org/details/cia-readingroom-document-cia-rdp90-00965r000503940006-8"
+     }
+    },
+    {
+     "passage": "On 15 April 1986, U.S. Air Force and Navy planes bombed Benghazi and Tripoli.",
+     "source": {
+      "t": "Wikipedia, Benghazi",
+      "u": "https://en.wikipedia.org/wiki/Benghazi"
+     }
+    },
+    {
+     "passage": "against Tripoli and Benghazi, killing 45 Libyan military and government personnel as well as 15 civilians",
+     "source": {
+      "t": "Wikipedia, Tripoli, Libya",
+      "u": "https://en.wikipedia.org/wiki/Tripoli,_Libya"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-radio-1969",
+   "name": "Shooting in the Benghazi radio building, 8 September 1969",
+   "when": "8 September 1969",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.11345,
+    "lon": 20.0593,
+    "r": 0.3,
+    "source": {
+     "t": "OpenStreetMap: former Berenice hotel",
+     "u": "https://www.openstreetmap.org/relation/5327536"
+    }
+   },
+   "facts": [
+    {
+     "passage": "عند الساعة الخامسة وأربعين دقيقة من مساء يوم الثامن من سبتمبر فوجئُ \nالمواطنون فى بنغازي بسماع طلقات نارية متتابعة جاءت من ناحية مبنى الإذاعة.",
+     "source": {
+      "t": "Mohamed al-Magariaf, book on the 1969 coup (Arabic), Internet Archive",
+      "u": "https://archive.org/details/20241121_20241121_2237"
+     }
+    },
+    {
+     "passage": "أخذ فى رمى القنابل اليدوية على الجنود الموجودين فى الطابق السفلى من \nمبنى الإذاعة» الأمر الذي أدى إلى جرح عدد منهم",
+     "source": {
+      "t": "Mohamed al-Magariaf, book on the 1969 coup (Arabic), Internet Archive",
+      "u": "https://archive.org/details/20241121_20241121_2237"
+     }
+    },
+    {
+     "passage": "بدأ ضابط الصف ينادي الجنود ليرموا معه ويتمرّدوا.",
+     "source": {
+      "t": "Mohamed al-Magariaf, book on the 1969 coup (Arabic), Internet Archive",
+      "u": "https://archive.org/details/20241121_20241121_2237"
+     }
+    },
+    {
+     "passage": "انتهت عملية إطلاق الرصاص والقنابل اليدوية من كل مكان بأن قام ضابط \nالصف بتفجير إحدى القنابل اليدوية فى جسمه.",
+     "source": {
+      "t": "Mohamed al-Magariaf, book on the 1969 coup (Arabic), Internet Archive",
+      "u": "https://archive.org/details/20241121_20241121_2237"
+     }
+    },
+    {
+     "passage": "وسّمع صوت الطلقات من خلال الإرسال الإذاعي على الهواء",
+     "source": {
+      "t": "Mohamed al-Magariaf, book on the 1969 coup (Arabic), Internet Archive",
+      "u": "https://archive.org/details/20241121_20241121_2237"
+     }
+    },
+    {
+     "passage": "ضمن ضباط الصف الكثيرين الذين شاركوا في الانقلاب وفي نجاحه",
+     "source": {
+      "t": "Mohamed al-Magariaf, book on the 1969 coup (Arabic), Internet Archive",
+      "u": "https://archive.org/details/20241121_20241121_2237"
+     }
+    },
+    {
+     "passage": "خلف مبنى الإذاعة هوتيل برنيتشي",
+     "source": {
+      "t": "Sirat Bani Ghazi (Arabic memoir), Internet Archive",
+      "u": "https://archive.org/details/20250918_20250918_0305"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-jal-1973",
+   "name": "Hijacked Japan Airlines plane blown up at Benina airport, 23 July 1973",
+   "when": "23 July 1973",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.10092,
+    "lon": 20.27341,
+    "r": 2,
+    "source": {
+     "t": "OpenStreetMap: Benina International Airport",
+     "u": "https://www.openstreetmap.org/relation/10736637"
+    }
+   },
+   "facts": [
+    {
+     "passage": "リビアのベンガジにあるベニナ空港に着陸させた",
+     "source": {
+      "t": "Japanese Wikipedia, 1973 hijacking of a Japan Airlines aircraft (Dubai)",
+      "u": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%83%90%E3%82%A4%E6%97%A5%E8%88%AA%E6%A9%9F%E3%83%8F%E3%82%A4%E3%82%B8%E3%83%A3%E3%83%83%E3%82%AF%E4%BA%8B%E4%BB%B6"
+     }
+    },
+    {
+     "passage": "On 23 July, 89 hours after the hijacking began, the passengers and crew were released; the hijackers then blew up the aircraft",
+     "source": {
+      "t": "Wikipedia, Japan Air Lines Flight 404",
+      "u": "https://en.wikipedia.org/wiki/Japan_Air_Lines_Flight_404"
+     }
+    },
+    {
+     "passage": "JAPANESE CHARGE WAS INFORMED BY LIBYAN OFFICIALS TRIAL\nBEGAN JULY 18 OF JAPANESE TERRORIST AND HIS COMPANIONS\nWHO DESTROYED JAPAN AIRLINES PLANE IN BENGAZI LAST YEAR",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1974TRIPOL00801, 21 July 1974",
+      "u": "https://wikileaks.org/plusd/cables/1974TRIPOL00801_b.html"
+     }
+    },
+    {
+     "passage": "TRIAL WAS INTERRUPTED FOR SOME REASON AND IS SCHEDULED TO\nBE RESUMED AUG. 11",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1974TRIPOL00801, 21 July 1974",
+      "u": "https://wikileaks.org/plusd/cables/1974TRIPOL00801_b.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-suluq-1976",
+   "name": "Gaddafi speaks to the tribes at Suluq and calls for a purge of the university, 5 April 1976",
+   "when": "5 April 1976",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 31.66818,
+    "lon": 20.25205,
+    "r": 3,
+    "source": {
+     "t": "GeoNames: Qaryat Suluq",
+     "u": "https://www.geonames.org/81604"
+    }
+   },
+   "facts": [
+    {
+     "passage": "Speech delivered by Libyan RCC Chairman Col Mu'ammar al-Qadhdhafi in the Suluq area \non the evening of 5 April at a ceremony to commemorate the martyrs of the Suluq deten- \ntion camp",
+     "source": {
+      "t": "CIA reading room, FBIS: Al-Qadhdhafi addresses ceremony in Suluq (Tripoli radio, 5 April 1976)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp05-01559r000400370051-9"
+     }
+    },
+    {
+     "passage": "Those people who said that the students were killed and sent false emissaries to \nour students abroad to tell them that 12, 14 or 15 students were ‘:illed--even \nthough these students are here with me today--are serving imperialism, Zionism and \nreaction.",
+     "source": {
+      "t": "CIA reading room, FBIS: Al-Qadhdhafi addresses ceremony in Suluq (Tripoli radio, 5 April 1976)",
+      "u": "https://www.cia.gov/readingroom/document/cia-rdp05-01559r000400370051-9"
+     }
+    },
+    {
+     "passage": "THE UNIVERSITY MUST BE CLEANED OUT, AS THERE\nWERE REACTIONARY ELEMENTS IN IT. HE WOULD LEAD THIS\nEFFORT PERSONALLY. FORCE WOULD BE USED",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00467, 7 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00467_b.html"
+     }
+    },
+    {
+     "passage": "QADHAFI SPOKE TO BEDOUIN\nTRIBES IN SULUQ",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00467, 7 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00467_b.html"
+     }
+    },
+    {
+     "passage": "QADHAFI'S CALL IN HIS APRIL 5 SPEECH AT TOBRUK FOR A\nPURGE OF THE UNIVERSITIES HAS HAD ALMOST IMMEDIATE EFFECTS",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00472, 8 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00472_b.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-attack-1979",
+   "name": "Reported attack on Gaddafi at the military hospital camp, Benghazi, 4 October 1979",
+   "when": "4 October 1979",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.11664,
+    "lon": 20.10462,
+    "r": 1,
+    "source": {
+     "t": "GeoNames: Wavell Barracks",
+     "u": "https://www.geonames.org/80813"
+    }
+   },
+   "facts": [
+    {
+     "passage": "stormed the military hospital camp in the city of Benghazi at 1430 on \nthe morning of 4 October and fought with the guards",
+     "source": {
+      "t": "JPRS Near East/North Africa Report No. 2074 (Sawt Libya, London, November 1979), Internet Archive",
+      "u": "https://archive.org/details/jprs-report_jprs-75047"
+     }
+    },
+    {
+     "passage": "The fierce battle \nended with the heroic death of the four officers, while two officers from \nthe colonel's guard were killed and another was wounded",
+     "source": {
+      "t": "JPRS Near East/North Africa Report No. 2074 (Sawt Libya, London, November 1979), Internet Archive",
+      "u": "https://archive.org/details/jprs-report_jprs-75047"
+     }
+    },
+    {
+     "passage": "was able to slip out a \nback door, and he hurried to hi’ private plane and escaped to the city of \nTripoli",
+     "source": {
+      "t": "JPRS Near East/North Africa Report No. 2074 (Sawt Libya, London, November 1979), Internet Archive",
+      "u": "https://archive.org/details/jprs-report_jprs-75047"
+     }
+    },
+    {
+     "passage": "باعتبار مشروع المستشفى العسكري وثكنات الجيش الليبي بحى الوحيشي ببنغازى",
+     "source": {
+      "t": "Libyan Council of Ministers decision, 4 June 1969: military hospital and army barracks at al-Wuhayshi, Benghazi",
+      "u": "https://lawsociety.ly/?p=50959"
+     }
+    },
+    {
+     "passage": "المعسكر الذي شغلته القوات البريطانية فيما سبق والمعروف بمعسكر ويفل",
+     "source": {
+      "t": "Libyan Council of Ministers decision, 4 June 1969: military hospital and army barracks at al-Wuhayshi, Benghazi",
+      "u": "https://lawsociety.ly/?p=50959"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-tribes-1975",
+   "name": "Gaddafi’s speech to tribes bused into central Benghazi, 12 November 1975",
+   "when": "12 November 1975",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.117,
+    "lon": 20.067,
+    "r": 2,
+    "source": {
+     "t": "Wikipedia article: Benghazi",
+     "u": "https://en.wikipedia.org/wiki/Benghazi"
+    }
+   },
+   "facts": [
+    {
+     "passage": "A SPEECH HE MADE NOV 12\nTO TRIBESMEN FROM REMOTE AREAS OF LIBYA IN BENGHAZI",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL01310, 17 November 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL01310_b.html"
+     }
+    },
+    {
+     "passage": "THE DESERT PEOPLE HAD BEEN BUSED TO THE CITY FOR THE\nOCCASION, AND STOOD DANCING AND CHANTING FOR HOURS IN\nTHE CENTER OF BENGHAZI WAITING FOR QADHAFI TO APPEAR",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL01310, 17 November 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL01310_b.html"
+     }
+    },
+    {
+     "passage": "QADHAFI HAS ATTACKED THE\nURBAN COMMERCIAL ESTABLISHMENT OF LIBYA, ACCUSING ITS MEMBERS\nOF EXPLOITING WEAK-WILLED MEMBERS OF THE RCC, AND OF\nSERVING THE INTERESTS OF \"AMERICAN AND ISRAELI INTELLI-\nGENCE\"",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL01310, 17 November 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL01310_b.html"
+     }
+    },
+    {
+     "passage": "HE CONTRASTS THE SELFISHNESS OF THE MERCANTILE\nCLASSES WITH THE SELFLESSNESS OF BEDOUIN TRIBES WHO ARE\nTHE \"REAL LIBYANS\"",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL01310, 17 November 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL01310_b.html"
+     }
+    },
+    {
+     "passage": "IS AN INDICATION OF HIS GROWING DOMESTIC\nISOLATION",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL01310, 17 November 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL01310_b.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-us-mission-1972",
+   "name": "Libya cuts the US mission in Tripoli and Benghazi, 30 May 1972",
+   "when": "30 May 1972",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.11563,
+    "lon": 20.05916,
+    "r": 0.2,
+    "source": {
+     "t": "OpenStreetMap: building beside the Central Bank branch",
+     "u": "https://www.openstreetmap.org/way/1529015049"
+    }
+   },
+   "facts": [
+    {
+     "passage": "The Libyan Ministry of Unity and Foreign Affairs told Ambassador Palmer May 30 that the Libyan Government considers it necessary to limit the US Mission to seven diplomatic and seven administrative American members in Tripoli and Benghazi.",
+     "source": {
+      "t": "US State Department memorandum, 31 May 1972 (FRUS 1969–1976, vol. E-5, part 2, no. 89)",
+      "u": "https://history.state.gov/historicaldocuments/frus1969-76ve05p2/d89"
+     }
+    },
+    {
+     "passage": "There are now 35 Americans at the two posts in Libya.\n\nAmbassador Palmer was told there were no political reasons for the reduction.",
+     "source": {
+      "t": "US State Department memorandum, 31 May 1972 (FRUS 1969–1976, vol. E-5, part 2, no. 89)",
+      "u": "https://history.state.gov/historicaldocuments/frus1969-76ve05p2/d89"
+     }
+    },
+    {
+     "passage": "A Libyan Foreign Ministry official said the US consulate had been located in the building during the reign of King Idris but was closed a few years after Muammar Gaddafi overthrew the monarch in 1969.",
+     "source": {
+      "t": "Al Jazeera, Benghazi blast damages Libyan ministry office (11 September 2013)",
+      "u": "https://www.aljazeera.com/news/2013/9/11/benghazi-blast-damages-libyan-ministry-office"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-ashkal-1977",
+   "name": "Gaddafi flies to Benghazi with Major Hasan Ashkal, 5 April 1977",
+   "when": "5 April 1977",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.09672,
+    "lon": 20.26944,
+    "r": 3,
+    "source": {
+     "t": "Wikipedia article: Benina International Airport",
+     "u": "https://en.wikipedia.org/wiki/Benina_International_Airport"
+    }
+   },
+   "facts": [
+    {
+     "passage": "Major Hasan Ashkal accompanied Qadhafi from Tripoli to Benghazi on 5 April aboard a Libyan VIP aircraft. The only passengers on the flight were Qadhafi and Ashkal, who was dressed in military uniform and carried a machine gun.",
+     "source": {
+      "t": "CIA memorandum, 20 April 1977 (FRUS 1977–1980, vol. XVII, part 3, no. 89)",
+      "u": "https://history.state.gov/historicaldocuments/frus1977-80v17p3/d89"
+     }
+    },
+    {
+     "passage": "the Libyan-sponsored plot to assassinate Ambassador Eilts identified Major Hasan Ashkal as one of the three Libyan intelligence officials involved in the plot. The Libyan reply claimed that two of the individuals named in the demarche work in the “agricultural sector.”",
+     "source": {
+      "t": "CIA memorandum, 20 April 1977 (FRUS 1977–1980, vol. XVII, part 3, no. 89)",
+      "u": "https://history.state.gov/historicaldocuments/frus1977-80v17p3/d89"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-egyptian-troops-1969",
+   "name": "Egyptian troops in Benghazi, from December 1969",
+   "when": "December 1969 to 1971",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "facts": [
+    {
+     "passage": "Reports of Egyptian troop movements into \nLibya have now been confirmed by the US Embassy in \nTripoli. The total number of men involved is still \nnot known but there are at least \ntwo battalions--one in Tripoli, é other in Benghazi.",
+     "source": {
+      "t": "CIA, Central Intelligence Bulletin, 19 December 1969",
+      "u": "https://archive.org/details/cia-readingroom-document-cia-rdp79t00975a015200060002-5"
+     }
+    },
+    {
+     "passage": "Two Egyptian commando battalions, of about 350 men each, are stationed respectively in Benghazi and Tripoli as security insurance for the regime.",
+     "source": {
+      "t": "US National Intelligence Estimate 36.5-71, 30 April 1971 (FRUS 1969–1976, vol. E-5, part 2, no. 74)",
+      "u": "https://history.state.gov/historicaldocuments/frus1969-76ve05p2/d74"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-officers-1974",
+   "name": "Rumours of officers arrested in Benghazi, January 1974",
+   "when": "January 1974",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "facts": [
+    {
+     "passage": "REPORTS ARE CIRCULATING IN TRIPOLI, APPARENTLY EMANATING\nFROM ITALIAN EMBASSY HERE, THAT THERE HAVE BEEN NUMEROUS\nARRESTS OF MILITARY OFFICERS IN BENGHAZI",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1974TRIPOL00126, 31 January 1974",
+      "u": "https://wikileaks.org/plusd/cables/1974TRIPOL00126_b.html"
+     }
+    },
+    {
+     "passage": "PRIME MINISTER JALLUD HAD GONE TO BENGHAZI TO PRESIDE OVER\nTRIALS OF OFFICERS ARRESTED",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1974TRIPOL00126, 31 January 1974",
+      "u": "https://wikileaks.org/plusd/cables/1974TRIPOL00126_b.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-coup-story-1975",
+   "name": "Egyptian press reports a coup attempt in Benghazi, July 1975",
+   "when": "July 1975",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "facts": [
+    {
+     "passage": "COUP REPORTEDLY PLANNED BY OFFICERS IN TWO CAPS IN BENGHAZI AND SCHEDULED FOR JULY 28",
+     "source": {
+      "t": "US Embassy Cairo telegram 1975CAIRO07333, 26 July 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975CAIRO07333_b.html"
+     }
+    },
+    {
+     "passage": "ALL PLOTTERS APPARENTLY ARRESTED",
+     "source": {
+      "t": "US Embassy Cairo telegram 1975CAIRO07333, 26 July 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975CAIRO07333_b.html"
+     }
+    },
+    {
+     "passage": "EGYPTIAN PRESS REPORTS ON SITUATION HERE SHOULD BE TAKEN\nWITH A SHAKER OF SALT, ESPECIALLY GUMHURRIYAH'S STORY ABOUT\nA COUP ATTEMPT IN BENGHAZI (REFTEL)",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00836, 27 July 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00836_b.html"
+     }
+    },
+    {
+     "passage": "EMBOFF WHO WAS IN\nBENGHAZI JULY 25-26 SAW NO EVIDENCE OF TENSION OR\nINCREASED SECURITY PRECAUTIONS ANYWHERE",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00836, 27 July 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00836_b.html"
+     }
+    },
+    {
+     "passage": "THE AIM OF THE EGYPTIAN CAMPAIGN IS PROBABLY TO CREATE\nA CLIMATE OF INSECURITY AND TENSION IN LIBYA",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00836, 27 July 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00836_b.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-egypt-consulate-1977",
+   "name": "Egypt’s consulate in Benghazi broken into, 9 April 1977",
+   "when": "9 April 1977",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "facts": [
+    {
+     "passage": "SUBSEQUENT PUBLIC EXECUTION IN BENGHAZI ON APRIL 7 OF FIVE\nINDIVIDUALS INCLUDING ONE EGYPTIAN",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1977TRIPOL00453, 11 April 1977",
+      "u": "https://wikileaks.org/plusd/cables/1977TRIPOL00453_c.html"
+     }
+    },
+    {
+     "passage": "REPORTS\n\nFROM BENGHAZI INDICATE ANTI-EGYPTIAN DEMONSTRATIONS\nBY LIBYAN STUDENTS OCCURRED APRIL 9. APPARENTLY\n\nCONSULATE BUILDING WAS BROKEN INTO AND FILES AND\nFURNITURE WERE DAMAGED. THERE ARE NO REPORTS OF\n\nINJURIES",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1977TRIPOL00453, 11 April 1977",
+      "u": "https://wikileaks.org/plusd/cables/1977TRIPOL00453_c.html"
+     }
+    },
+    {
+     "passage": "MEDIA CLAIMS SABOTAGE OPERATIONS WERE ORGANIZED\nBY EGYPTIAN RELATIONS OFFICE (CONSULATE) IN BENGHAZI",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1977TRIPOL00453, 11 April 1977",
+      "u": "https://wikileaks.org/plusd/cables/1977TRIPOL00453_c.html"
+     }
+    },
+    {
+     "passage": "Fahmy claimed Egyptian burning of Libyan Relations Office in Alexandria was in direct retaliation for Libyan action against Egyptian Public Relations Office in Benghazi.",
+     "source": {
+      "t": "US Embassy Cairo telegram 6378, 16 April 1977 (FRUS 1977–1980, vol. XVII, part 3, no. 6)",
+      "u": "https://history.state.gov/historicaldocuments/frus1977-80v17p3/d6"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-mukhtar-1975",
+   "name": "Gaddafi attacks King Idris at a ceremony for Omar al-Mukhtar, Benghazi, 9 May 1975",
+   "when": "9 May 1975",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "facts": [
+    {
+     "passage": "ON\nMAY 9 PRESIDED OVER CEREMONY THERE COMMEMORATING CAPTURE\nOF REBEL LEADER OMAR AL-MUKHTAR BY THE ITALIANS IN 1931",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00549, 11 May 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00549_b.html"
+     }
+    },
+    {
+     "passage": "HE ACCUSED IDRIS OF COWARDICE IN ABANDONING OMAR\nAL-MUKHTAR",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00549, 11 May 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00549_b.html"
+     }
+    },
+    {
+     "passage": "QADHAFI DEVOTED HIS SPEECH ON OCCASION TO INCONGRUOUS\nATTACK ON FORMER KING IDRIS, NOW AN OLD MAN LIVING IN\nEGYPT",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00549, 11 May 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00549_b.html"
+     }
+    },
+    {
+     "passage": "\"WE HAVE COME TO POUR\nDOWN CURSES ON IDRIS AL-SANUSI",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00549, 11 May 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00549_b.html"
+     }
+    },
+    {
+     "passage": "SOMALI PRESIDENT SIAD BARRE, WHO HAD ARRIVED MAY 8\nWITH FONMIN GHALEB AND LT. COL. ASHAQ OF SUPREME COUNCIL,\nALSO ATTENDED CEREMONIES",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00549, 11 May 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00549_b.html"
+     }
+    },
+    {
+     "passage": "QADHAFI'S SPEECH MAY BE INDICATION THAT IDRIS\nSTILL HAS FOLLOWERS IN CYRENAICA",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1975TRIPOL00549, 11 May 1975",
+      "u": "https://wikileaks.org/plusd/cables/1975TRIPOL00549_b.html"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-students-april-1976",
+   "name": "Police fire on students, Benghazi, 9 April 1976",
+   "when": "9 April 1976",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.05687,
+    "lon": 20.05308,
+    "r": 2,
+    "source": {
+     "t": "GeoNames: University of Benghazi",
+     "u": "https://www.geonames.org/84124"
+    }
+   },
+   "facts": [
+    {
+     "passage": "CLASH IN BENGHAZI APRIL 9\n(TRIPOLI 484) BETWEEN UNIVERSITY STUDENTS AND POLICE\nARMED WITH AUTOMATIC WEAPONS RESULTED IN AT LEAST TWO\nBYSTANDERS BEING SHOT",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00510, 14 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00510_b.html"
+     }
+    },
+    {
+     "passage": "SOURCE RELATED EYE WITNESS\nACCOUNT OF POORLY DISCIPLINED POLICE PANICKING AND FIRING\nWEAPONS IN DIRECTION OF STONE THROWING STUDENTS",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00510, 14 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00510_b.html"
+     }
+    },
+    {
+     "passage": "POLICE SAID TO\nHAVE PHOTOGRAPHED DEMONSTRATORS AND MADE SCORES OF\nARRESTS EVENING OF INCIDENT",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00510, 14 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00510_b.html"
+     }
+    },
+    {
+     "passage": "WIDESPREAD VIOLENCE YESTERDAY IN BENGAHZI\nBETWEEN STUDENTS AND ARMED FORCES AND/OR POLICE. EVENTS\nFOLLOWED QADHAFI VISIT TO BENGHAZI CAMPUS ON APRIL 7TH",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00484, April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00484_b.html"
+     }
+    },
+    {
+     "passage": "VIOLENCE REPORTEDLY SPREAD TO DOWNTOWN BENGHAZI AS\nSTUDENTS ATTEMPTED TO REPEAT JANUARY MOVE AGAINST ARAB\nSOCIALIST UNION HEADQUARTERS",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00484, April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00484_b.html"
+     }
+    },
+    {
+     "passage": "PRELIMINARY REPORTS INDICATE\nTHERE WERE CASUALTIES AMONG THE STUDENTS WHEN POLICE\nAND/OR ARMY OPENED FIRE, AND THAT SOME MAY HAVE BEEN KILLED",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00484, April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00484_b.html"
+     }
+    },
+    {
+     "passage": "Some 500\nstudents were arrested and detained for about a month.",
+     "source": {
+      "t": "Amnesty International Newsletter, October 1987",
+      "u": "https://www.amnesty.org/en/wp-content/uploads/2021/06/nws210101987en.pdf"
+     }
+    },
+    {
+     "passage": "In April 1976, Benghazi University students demonstrated\nfor the restoration of the scholarships.",
+     "source": {
+      "t": "Amnesty International Newsletter, October 1987",
+      "u": "https://www.amnesty.org/en/wp-content/uploads/2021/06/nws210101987en.pdf"
+     }
+    },
+    {
+     "passage": "They were again fired\nat by the police, and in the\nensuing riot they set fire to the\nheadquarters\nof the Arab\nSocialist Union",
+     "source": {
+      "t": "Amnesty International Newsletter, October 1987",
+      "u": "https://www.amnesty.org/en/wp-content/uploads/2021/06/nws210101987en.pdf"
+     }
+    },
+    {
+     "passage": "Sixty to 90 of them were arrested. They were released later in\nthe year.",
+     "source": {
+      "t": "Amnesty International Newsletter, October 1987",
+      "u": "https://www.amnesty.org/en/wp-content/uploads/2021/06/nws210101987en.pdf"
+     }
+    },
+    {
+     "passage": "In February 1977 some of the\nstudents were rearrested and\ntried in camera by the People's\nCourt",
+     "source": {
+      "t": "Amnesty International Newsletter, October 1987",
+      "u": "https://www.amnesty.org/en/wp-content/uploads/2021/06/nws210101987en.pdf"
+     }
+    },
+    {
+     "passage": "The two students sentenced\nto death were executed on 7\nApril 1977",
+     "source": {
+      "t": "Amnesty International Newsletter, October 1987",
+      "u": "https://www.amnesty.org/en/wp-content/uploads/2021/06/nws210101987en.pdf"
+     }
+    },
+    {
+     "passage": "The other\nnine were sent to al-Kuwaifiyyah Prison in Benghazi.",
+     "source": {
+      "t": "Amnesty International Newsletter, October 1987",
+      "u": "https://www.amnesty.org/en/wp-content/uploads/2021/06/nws210101987en.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "bn-jallud-1976",
+   "name": "Jallud attacks the “bourgeois reactionaries” in Benghazi, 1 April 1976",
+   "when": "1 April 1976",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "facts": [
+    {
+     "passage": "JALLUD\nSPOKE IN BENGHAZI APRIL 1, AT A NEWLY-OPENED GOVERNMENT\nHOUSING PROJECT",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00443, 4 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00443_b.html"
+     }
+    },
+    {
+     "passage": "JALLUD'S MAIN THEME WAS A PASSIONATE ATTACK ON\n\"BOURGEOIS REACTIONARIES.\"",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00443, 4 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00443_b.html"
+     }
+    },
+    {
+     "passage": "IT WAS UP TO THE MASSES TO SETTLE\nACCOUNTS WITH THEM",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00443, 4 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00443_b.html"
+     }
+    },
+    {
+     "passage": "UNDER THE MONARCHY, THE ONLY PEOPLE LIVING IN BENGHAZI\nHAD BEEN THESE \"DISGUSTING BOURGEOIS.\" THEY HAD BEEN\nTHE FIRST PEOPLE TO SELL OUT TO THE ITALIANS, TOO",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00443, 4 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00443_b.html"
+     }
+    },
+    {
+     "passage": "THE PEOPLE JALLUD IS TALKING ABOUT ARE THE\nTRADITIONAL RELIGIOUS, CULTURAL AND COMMERCIAL ELITE OF\nBENGHAZI",
+     "source": {
+      "t": "US Embassy Tripoli telegram 1976TRIPOL00443, 4 April 1976",
+      "u": "https://wikileaks.org/plusd/cables/1976TRIPOL00443_b.html"
+     }
+    }
+   ]
+  }
+ ],
+ "additions": [
+  {
+   "entry": "bn-kuwayfiya",
+   "name": "Kuwayfiya (Kwefya) prison, Benghazi",
+   "decision": "add to the live entry",
+   "approved_by": "owner, in chat",
+   "date": "2026-12-22",
+   "text_added": "The Egyptian philosopher Abdel Rahman Badawi, who taught at the university, writes in his memoirs that he was moved here with other detainees in April 1973, at the time of Gaddafi’s “cultural revolution”, and was let go in May after seventeen days, thanks to President Sadat.",
+   "facts": [
+    {
+     "passage": "نقلنا كما نقل سائر المعتقلين إلى سجن الكويفية الواقع على \nبعد خمسة كيلومترات شمالي مديئة بنغازي",
+     "source": {
+      "t": "Abdel Rahman Badawi, Sirat hayati (memoirs, Arabic), vol. 2, Internet Archive",
+      "u": "https://archive.org/details/1_20210429_20210429_1014"
+     }
+    },
+    {
+     "passage": "بقيت معتقلاً سبعة عشر يوماً",
+     "source": {
+      "t": "Abdel Rahman Badawi, Sirat hayati (memoirs, Arabic), vol. 2, Internet Archive",
+      "u": "https://archive.org/details/1_20210429_20210429_1014"
+     }
+    },
+    {
+     "passage": "لاطلاق سراحي إلى الرئيس أنور السادات",
+     "source": {
+      "t": "Abdel Rahman Badawi, Sirat hayati (memoirs, Arabic), vol. 2, Internet Archive",
+      "u": "https://archive.org/details/1_20210429_20210429_1014"
+     }
+    },
+    {
+     "passage": "في شهر أبريل (نيسان) سنة 1973 يعلن الراحل العقيد معمر القذافي الثورة الثقافية، ويتم اعتقال عبد الرحمن بدوي مع مجموعة من المثقفين",
+     "source": {
+      "t": "Asharq al-Awsat, Abdel Rahman Badawi in Benghazi (Arabic)",
+      "u": "https://aawsat.com/home/article/1993526/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%B4%D9%84%D9%82%D9%85/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%A8%D8%AF%D9%88%D9%8A-%D9%81%D9%8A-%D8%A8%D9%86%D8%BA%D8%A7%D8%B2%D9%8A"
+     }
+    },
+    {
+     "passage": "ويحجز في أحد مراكز الشرطة ثم ينقل إلى السجن في بنغازي",
+     "source": {
+      "t": "Asharq al-Awsat, Abdel Rahman Badawi in Benghazi (Arabic)",
+      "u": "https://aawsat.com/home/article/1993526/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%B4%D9%84%D9%82%D9%85/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%A8%D8%AF%D9%88%D9%8A-%D9%81%D9%8A-%D8%A8%D9%86%D8%BA%D8%A7%D8%B2%D9%8A"
+     }
+    }
+   ]
+  }
+ ]
+}

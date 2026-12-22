@@ -10,7 +10,9 @@ const label = (u) => u.name || (u.class === 'connection' ? (site[u.a] || area[u.
 const subjects = S.map((u) => [u.uid, u.class === 'connection' ? u.a : u.id, u.class, u.region || '', label(u), n(u.lat), n(u.lon), n(u.r), n(u.y0), n(u.y1), n(u.level || u.confidence), u.set || '']);
 const sources = R.map((s) => [s.id, n(s.url), s.title || '', s.origin || '', n(s.fetched), n(s.archived)]);
 const uids = new Set(S.map((u) => u.uid)), sids = new Set(R.map((s) => s.id));
-const claims = C.filter((c) => uids.has(c.subject) && (!c.source || sids.has(c.source))).map((c) => [c.id, c.subject, c.field, n(c.source), c.cite || '', n(c.statement), n(c.date), n(c.level), c.passage ? String(c.passage.text || '').slice(0, 1200) : null, n(c.reliability), n(c.credibility), n(c.reviewed)]);
+// a checked statement (field "fact") goes to the public search only if its source supports it: the rows carry no outcome, so a
+// contradicted or unsupported statement would read as a real claim there
+const claims = C.filter((c) => c.field !== 'fact' || c.outcome === 'supported').filter((c) => uids.has(c.subject) && (!c.source || sids.has(c.source))).map((c) => [c.id, c.subject, c.field, n(c.source), c.cite || '', n(c.statement), n(c.date), n(c.level), c.passage ? String(c.passage.text || '').slice(0, 1200) : null, n(c.reliability), n(c.credibility), n(c.reviewed)]);
 const body = { subjects, sources, claims }, v = crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 16);
 const counts = { subjects: subjects.length, sources: sources.length, claims: claims.length };
 const full = JSON.stringify({ v, counts, ...body }) + '\n', small = JSON.stringify({ v, counts }) + '\n';

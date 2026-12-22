@@ -1168,10 +1168,6 @@
   "why": "The attempt is one of four and the text does not say which was the Benina road case.",
   "date": "2026-12-04"
  },
- "c-0abcd9a926fb": {
-  "why": "The congress was reported from Benghazi but the venue is unknown and a hotel is no better than a guess.",
-  "date": "2026-12-04"
- },
  "c-195be392fae6": {
   "why": "No single place can be named honestly: the candidates are a coin-flip or the named site is not on the list.",
   "date": "2026-12-04"

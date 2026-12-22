@@ -11,7 +11,7 @@ export const CLASSES = {
   speech: 'Speech or address', protest: 'Demonstration, rally or parade', diplomacy: 'Visit, meeting or talks', assembly: 'Congress, session, press conference or interview',
   decree: 'Ruling, order, arrest or contract', airfield: 'Airfield or air base', aircraft: 'Aircraft seen or deployed', port: 'Port, naval base or ship',
   radar: 'Radar site', industry: 'Plant, refinery, mill or works', education: 'University, school or institute', street: 'Street', locality: 'Town, oasis or stretch of coast', hospital: 'Hospital or clinic',
-  military: 'Barracks, troops or military site', landmark: 'Monument, ruin or museum', battle: 'Attack, coup attempt or clash', massacre: 'Killing or repression', detention: 'Prison, detention or arrest', airstrike: 'Air strike'
+  military: 'Barracks, troops or military site', landmark: 'Monument or ruin', museum: 'Museum', battle: 'Attack, coup attempt or clash', massacre: 'Killing or repression', detention: 'Prison, detention or arrest', airstrike: 'Air strike'
 };
 const RULES = [
   ['aircraft', /Foxbat|Flogger|SF\.260|C-130|Mirage|warplane/i],
@@ -26,7 +26,8 @@ const RULES = [
   ['industry', /refinery|plant\b|petrochemical|oil port|power station/i],
   ['education', /universit|schools|institute/i],
   ['military', /barracks|military|SAM\b|APCs|Armed Forces|soldiers/i],
-  ['landmark', /fortress|Euhesperides|museum/i],
+  ['museum', /museum/i],
+  ['landmark', /fortress|Euhesperides/i],
   ['street', /avenue|street/i]
 ];
 // names the rules read wrongly, each checked by hand against the entry

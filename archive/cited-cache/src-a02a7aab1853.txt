@@ -1,0 +1,424 @@
+The Civilian Harm Watchdog
+
+Incident Code
+Lib2011-081
+
+Incident Date
+30 April 2011
+
+Location
+Green Square, Tarabulus, Libya
+الساحة الخضراء
+
+Geolocation
+32.895377 , 13.183859
+Accuracy: Nearby landmark
+
+Geolocation
+32.895377 , 13.183859
+Accuracy: Nearby landmark
+
+Sections
+Assessment
+Key Information
+Named Casualties
+Geolocation
+Military Statements
+Sources
+Media from Sources
+
+Permalink View PDF
+
+Airwars Assessment
+
+Last Updated: 11 August 2026
+p]:first-of-type:before:content-none prose-blockquote:[&>p]:last-of-type:after:content-none"> Several members of the Gaddafi family were reported to have been killed by a NATO airstrike on Tripoli.
+While Saif al-Arab Gaddafi, son of Muammar Gaddafi, was reportedly a member of the military, his children clearly had non-combatant status due to their young age.
+CNN reported: “The Libyan government said Sunday that Gadhafi’s son, Saif al-Arab Gadhafi, and three grandchildren died in the strike that destroyed the son’s home in Tripoli. The Libyan government identified the children as Saif al-Arab’s sons Gartaj Hannibal Muammar al-Gadhafi, age 3, and 2-year-old Saif Mohammad al-Gadhafi, as well as Mastoura Hamid Abuzitaia, the daughter of the leader’s daughter Aysha.”
+It added that “the building was in a residential area of Tripoli that houses several embassies. Ibrahim called the bombing a “war crime.” The strike destroyed the two-bedroom, single-story house, leaving a massive crater in its place.”
+Later, then-Italian prime minister Silvio Berlusconi casted doubt that Saif al-Arab was actually dead. However his brother’s girlfriend later confirmed his death with The Telegraph.
+NATO itself reported that it hit “1 Command & Control Building” and “7 Ammunition Storages” in Tripoli on that day but did not mention civilian harm.
+Named Casualties
+Family members (3)
+Gartaj Hannibal Muammar al-Gaddafi
+3 years old, Male, Son of Saif al-Arab Gaddafi, Killed
+
+Saif Mohammad al-Gaddafi
+2 years old, Male, Son of Saif al-Arab Gaddafi, Killed
+
+Mastoura Hamid Abuzitaia
+Child, Male, Daughter of Aysha Gaddafi, Killed
+
+Key Information
+Incident Date
+30 April 2011
+
+Incident Status
+Assessed
+
+Country
+Libya
+
+Military Actor
+NATO forces
+
+Strike Type
+Airstrike
+
+Strike Status
+Likely strike
+
+Civilian Harm Reported
+Yes
+
+Civilian Harm Status
+Fair Reported by two or more credible sources, with likely or confirmed near actions by a belligerent.
+
+Cause Of Death / Injury
+Heavy weapons and explosive munitions
+
+Civilians reported killed
+3
+3 Children
+
+Geolocation
+p]:first-of-type:before:content-none prose-blockquote:[&>p]:last-of-type:after:content-none text-gray-700 mb-4 max-w-none"> Reports of the incident mention the vicinity of the Green Square (الساحة الخضراء) for which the generic coordinates are: 32.895377, 13.183859. Due to limited satellite imagery and information available to Airwars, we were unable to verify the location further.
+
+Military Statements
+NATO forces Assessment
+
+Known belligerent
+NATO forces
+
+NATO forces position on incident
+Non credible / Unsubstantiated
+
+Civilian deaths conceded
+None
+
+Civilian injuries conceded
+None
+
+NATO forces Strike Report
+Original Source ↗
+
+30 April: In Tripoli area: 1 Command & Control Building, 7 Ammunition Storages.
+
+NATO forces Civilian Casualty Statement
+2012-03-08 Original Source ↗
+
+This site was a key node for regime-associated forces in Tripoli, and served as an alternate command authority site for the Libyan leadership. The critical element of this facility was the command building. While several VIP buildings and satellite communication dishes were also located at this site, these were neither targeted nor struck. Destruction of the command building degraded the regime command authority’s backup command and control capabilities and in turn its overall military effectiveness. As noted above, civilians and specific individuals were at no point targeted during OUP. Full-motion video acquired by manned aircraft and UAVs at the time of the strike indicated that no civilians were in the target area. In addition, the strike was conducted at night to reduce the possibility that transient personal would be in the target area. Multiple smaller munitions were utilized on. A single building to minimize collateral damage to surrounding buildings within the installation.
+
+Sources (16)
+
+CNN (1)
+
+English
+
+View ↗
+▸
+
+Source
+CNN (1)
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+CNN (2)
+
+English
+
+View ↗
+▸
+
+Source
+CNN (2)
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+Irish Examiner
+
+English
+
+View ↗
+▸
+
+Source
+Irish Examiner
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+The Telegraph
+
+English
+
+View ↗
+▸
+
+Source
+The Telegraph
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+Reuters
+
+English
+
+View ↗
+▸
+
+Source
+Reuters
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+Trayveon McGuire
+
+Twitter, English
+
+View ↗
+▸
+
+Source
+Trayveon McGuire
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+ShababLibya
+
+Twitter, English
+
+View ↗
+▸
+
+Source
+ShababLibya
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+CNN (3)
+
+Twitter, English
+
+View ↗
+▸
+
+Source
+CNN (3)
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+Libya Today
+
+Facebook, Arabic
+
+View ↗
+▸
+
+Source
+Libya Today
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+Arabic
+
+Frederik Pleitgen
+
+Twitter, English
+
+View ↗
+▸
+
+Source
+Frederik Pleitgen
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+Al Jazeera
+
+Twitter, English
+
+View ↗
+▸
+
+Source
+Al Jazeera
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+Fox News
+
+English
+
+View ↗
+▸
+
+Source
+Fox News
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+English
+
+Alwatan Voice
+
+Arabic
+
+View ↗
+▸
+
+Source
+Alwatan Voice
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+Arabic
+
+BBC Arabic
+
+YouTube, Arabic
+
+View ↗
+▸
+
+Source
+BBC Arabic
+
+Archive URL
+Archive ↗
+Source URL
+View ↗
+Languages
+Arabic
+
+Al Jazeera
+
+YouTube, Arabic
+
+View ↗
+▸
+
+Source
+Al Jazeera
+
+Source URL
+View ↗
+Languages
+Arabic
+
+RT
+
+YouTube, Arabic
+
+View ↗
+▸
+
+Source
+RT
+
+Source URL
+View ↗
+Languages
+Arabic
+
+Media from Sources (9)
+
+← Prev
+
+Next →
+
+⚠ This media contains graphic content. Click to unblur.
+
+▶
+Embed
+▶
+Embed
+
+Incident Date
+30 April 2011
+
+Incident Status
+Assessed
+
+Country
+Libya
+
+Military Actor
+NATO forces
+
+Strike Type
+Airstrike
+
+Strike Status
+Likely strike
+
+Civilian Harm Reported
+Yes
+
+Civilian Harm Status
+Fair Reported by two or more credible sources, with likely or confirmed near actions by a belligerent.
+
+Cause Of Death / Injury
+Heavy weapons and explosive munitions
+
+Civilians reported killed
+3
+3 Children

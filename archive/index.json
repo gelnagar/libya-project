@@ -791,5 +791,1713 @@
   "earlier_sha256": "6d3f4320e914ee3b1e70f2296b2ccaef",
   "checksum_changed": true,
   "status": "ok"
+ },
+ "src-141018549026": {
+  "url": "https://www.merip.org/1986/07/us-raid-haunts-libya/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-141018549026.txt",
+  "bytes": 77938,
+  "chars": 17644,
+  "sha256": "ced93984288f303db3624a8b0354d4be",
+  "earlier_sha256": "202f76d0b1fd8ee8a26e438b8ea4e74b",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-756b99f5316c": {
+  "url": "https://en.wikipedia.org/wiki/Mitiga",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-756b99f5316c.txt",
+  "bytes": 426591,
+  "chars": 49898,
+  "sha256": "78787456ab5e6c333bd0078b754b8ef2",
+  "earlier_sha256": "fbf450a5f4877d15c05b0216f4701783",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-a8719b170703": {
+  "url": "https://www.aljazeera.com/news/2011/6/19/nato-admits-civilian-deaths-in-libya-raid",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-a8719b170703.txt",
+  "bytes": 197209,
+  "chars": 4560,
+  "sha256": "35db3248127016025c2d975437141ba9",
+  "earlier_sha256": "35db3248127016025c2d975437141ba9",
+  "status": "ok"
+ },
+ "src-dcd331089071": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/rabta.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-dfaaf86e0a2d": {
+  "url": "https://libyaanalysis.substack.com/p/20-may-2026-tripoli-court-sentences",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-dfaaf86e0a2d.txt",
+  "bytes": 178587,
+  "chars": 17058,
+  "sha256": "cce681eaa0bc18abb6a98a72efc328ed",
+  "earlier_sha256": "cce681eaa0bc18abb6a98a72efc328ed",
+  "status": "ok"
+ },
+ "src-8b25e21b1452": {
+  "url": "https://kuwaittimes.com/libyans-chill-at-ex-barracks-for-gaddafis-amazons/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-8b25e21b1452.txt",
+  "bytes": 249243,
+  "chars": 5162,
+  "sha256": "adad30d725c2b5c302c5012798108592",
+  "earlier_sha256": "628adc9f7d95dd4fe66f4f4ee31d3cd2",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-068b5cd9f209": {
+  "url": "https://iol.co.za/news/africa/2011-10-17-libyans-discover-secret-morgue/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-068b5cd9f209.txt",
+  "bytes": 227393,
+  "chars": 4085,
+  "sha256": "78628b15410ee8a4f59dc3f5ee8cb662",
+  "earlier_sha256": "6cb569cc430eb3df34834bd4275b3e95",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-5055586c7adb": {
+  "url": "https://www.armscontrolwonk.com/archive/201440/targhuna-cw-facility/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-5055586c7adb.txt",
+  "bytes": 48077,
+  "chars": 7695,
+  "sha256": "79ec25542dd441f88dab672d7012ce77",
+  "earlier_sha256": "aba9623e7ac38342e4f75b1df8d6133d",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-24802a362fe8": {
+  "url": "https://www.africanews.com/amp/2020/05/15/un-deplores-attacks-on-libyan-hospitals/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-24802a362fe8.txt",
+  "bytes": 24459,
+  "chars": 2206,
+  "sha256": "581063af8aaed562a1b7a512f44be607",
+  "earlier_sha256": "581063af8aaed562a1b7a512f44be607",
+  "status": "ok"
+ },
+ "src-d2a4c756aca2": {
+  "url": "https://www.atlanticcouncil.org/blogs/natosource/libyans-burn-british-and-italian-embassies-after-nato-strike/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-d2a4c756aca2.txt",
+  "bytes": 327212,
+  "chars": 2317,
+  "sha256": "33e072f4f03c5047975e923686b5d578",
+  "earlier_sha256": "d398784452467c3681ce322bedf03e72",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-c11c5b4f685a": {
+  "url": "https://nuke.fas.org/guide/libya/index.html",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-c11c5b4f685a.txt",
+  "bytes": 9036,
+  "chars": 6778,
+  "sha256": "f7b2c481d077c200b456e5a45946ba8b",
+  "earlier_sha256": "f7b2c481d077c200b456e5a45946ba8b",
+  "status": "ok"
+ },
+ "src-890249b900ce": {
+  "url": "https://libyasecuritymonitor.com/24-30-june-anti-gna-militias-evicted-from-tripoli/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-890249b900ce.txt",
+  "bytes": 59324,
+  "chars": 2585,
+  "sha256": "76ba324a2846e8a4b2fdd7c0f2f8253c",
+  "earlier_sha256": "76ba324a2846e8a4b2fdd7c0f2f8253c",
+  "status": "ok"
+ },
+ "src-932fdb41ccc0": {
+  "url": "https://www.hrw.org/reports/libya0106webwcover.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-932fdb41ccc0.txt",
+  "bytes": 682382,
+  "chars": 204177,
+  "sha256": "8a5e79f687671eaef1409dc876890e45",
+  "earlier_sha256": "258e43ddca52c21be33521339beda944",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-e5b8fb49257f": {
+  "url": "https://www.awm.gov.au/collection/MED1230",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-e5b8fb49257f.txt",
+  "bytes": 70269,
+  "chars": 941,
+  "sha256": "48c65e6ad892ad7dfe6fff7583be63e9",
+  "earlier_sha256": "48c65e6ad892ad7dfe6fff7583be63e9",
+  "status": "ok"
+ },
+ "src-32636c2d3dc2": {
+  "url": "https://www.temehu.com/Cities_sites/Tripoli.htm",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-32636c2d3dc2.txt",
+  "bytes": 50984,
+  "chars": 11494,
+  "sha256": "0404a08de0c152b752c878e0a5981257",
+  "earlier_sha256": "0404a08de0c152b752c878e0a5981257",
+  "status": "ok"
+ },
+ "src-ff3cbc39b0be": {
+  "url": "https://bigenoughlie.wordpress.com/2011/06/30/rabta-cwpf-libya/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-ff3cbc39b0be.txt",
+  "bytes": 89092,
+  "chars": 5384,
+  "sha256": "a2528d99b3a4c346a5cd341e943a9b75",
+  "earlier_sha256": "48ae0082c992406bd80e858cf0ddecfc",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-de4d817dd019": {
+  "url": "https://abcnews.com/blogs/politics/2011/09/american-flag-raised-over-u-s-embassy-in-tripoli",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-de4d817dd019.txt",
+  "bytes": 108967,
+  "chars": 1588,
+  "sha256": "cfca7bf24286d2e4e6e378ab56bd7f57",
+  "earlier_sha256": "cfca7bf24286d2e4e6e378ab56bd7f57",
+  "status": "ok"
+ },
+ "src-84d65fab0819": {
+  "url": "https://www.unicef.org/mena/press-releases/statement-unicef-impact-escalating-hostilities-children-tripoli-libya",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-84d65fab0819.txt",
+  "bytes": 174633,
+  "chars": 3325,
+  "sha256": "428b19df21c4ad8b632bfa557d08072b",
+  "earlier_sha256": "dc123d7f27a10a5317586d869ea159c9",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-6aff86cfb9cc": {
+  "url": "https://www.icj.org/libya-investigate-unidentified-bodies-and-reported-mass-graves-in-abu-salim/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-6aff86cfb9cc.txt",
+  "bytes": 163622,
+  "chars": 4887,
+  "sha256": "6d44e8b34f01773558fea66180f1b942",
+  "earlier_sha256": "54d505670e4a65a60948c902db6a3a73",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-caaa0a9005ed": {
+  "url": "https://researchportal.bath.ac.uk/en/publications/libyan-deportees-on-the-italian-island-of-ustica-remembering-colo/",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-56196a47124d": {
+  "url": "https://www.nbcnews.com/id/wbna43106115",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-56196a47124d.txt",
+  "bytes": 397561,
+  "chars": 9686,
+  "sha256": "e1ae6c8ce2e3268db96d29e98ba86264",
+  "earlier_sha256": "3a0d4b747b3581dd47458480865b2239",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-d13d16f12277": {
+  "url": "https://www.heraldnet.com/2013/02/14/libyas-naked-lady-offers-bronzed-defiance-to-islamists/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-d13d16f12277.txt",
+  "bytes": 162118,
+  "chars": 8102,
+  "sha256": "af7c0ba8e33eac480e74bae2684700a1",
+  "earlier_sha256": "7b8d1863cf2efdebc852a81f677bca4e",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-549e1b02b388": {
+  "url": "https://www.nato.int/cps/en/natohq/news_75639.htm",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-549e1b02b388.txt",
+  "bytes": 326294,
+  "chars": 8765,
+  "sha256": "c9016bf1968b5b9dff68b32df8d81016",
+  "earlier_sha256": "c9016bf1968b5b9dff68b32df8d81016",
+  "status": "ok"
+ },
+ "src-b883db269a74": {
+  "url": "https://libyanheritagehouse.org/wheelus-a-microcosm-of-american-life/wheelus-radio-tv-station",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-b883db269a74.txt",
+  "bytes": 442439,
+  "chars": 4356,
+  "sha256": "e225f81128765fa02bdffdc33452b6e7",
+  "earlier_sha256": "e225f81128765fa02bdffdc33452b6e7",
+  "status": "ok"
+ },
+ "src-71c31d09679a": {
+  "url": "https://libyamonitor.com/taxonomy/term/12/rocket-attack-main-tripoli-business-district",
+  "fetched": "2026-12-22",
+  "bytes": 12124,
+  "status": "no readable text"
+ },
+ "src-84e3a4df62e0": {
+  "url": "https://www.libya-analysis.com/blogs/how-libyas-archives-survived-the-war",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-84e3a4df62e0.txt",
+  "bytes": 83880,
+  "chars": 1594,
+  "sha256": "ce217b3e79db82caa7ae8915eef7bc80",
+  "earlier_sha256": "ce217b3e79db82caa7ae8915eef7bc80",
+  "status": "ok"
+ },
+ "src-e244f5d8e316": {
+  "url": "https://www.ghanaweb.com/GhanaHomePage/NewsArchive/Ghanaians-in-Libya-Massacred-11358",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-e244f5d8e316.txt",
+  "bytes": 59045,
+  "chars": 9786,
+  "sha256": "bba4d2eb5d619a3d64b76f6f942a5394",
+  "earlier_sha256": "02f43d9254e3d0cab87a31dba0fe67f2",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-a1433414255c": {
+  "url": "https://migration.ucdavis.edu/mn/more.php?id=2248",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-a1433414255c.txt",
+  "bytes": 18227,
+  "chars": 7040,
+  "sha256": "948a175009a41e68adfed8a446be4be2",
+  "earlier_sha256": "948a175009a41e68adfed8a446be4be2",
+  "status": "ok"
+ },
+ "src-69194e0af7a8": {
+  "url": "https://jewishvirtuallibrary.org/report-on-human-rights-practices-for-2005-libya",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-69194e0af7a8.txt",
+  "bytes": 165837,
+  "chars": 36548,
+  "sha256": "40baf4834a1515d0cc36fff3527e02aa",
+  "earlier_sha256": "40baf4834a1515d0cc36fff3527e02aa",
+  "status": "ok"
+ },
+ "src-db7c48e20efe": {
+  "url": "https://tarikhi.org/interview/fathi-terbil/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-db7c48e20efe.txt",
+  "bytes": 77463,
+  "chars": 8319,
+  "sha256": "8238fcab65d381728a7913e63301fe7b",
+  "earlier_sha256": "8238fcab65d381728a7913e63301fe7b",
+  "status": "ok"
+ },
+ "src-79d7e2ea7dfd": {
+  "url": "https://www.ww2cemeteries.com/lib-tripoli-war-cemetery.html",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-79d7e2ea7dfd.txt",
+  "bytes": 52421,
+  "chars": 3823,
+  "sha256": "12f903cd87a9499770d3fd78af91207c",
+  "earlier_sha256": "12f903cd87a9499770d3fd78af91207c",
+  "status": "ok"
+ },
+ "src-46e5ad5f522a": {
+  "url": "https://mg.co.za/article/2011-11-04-libyan-chemical-weapons-stockpile-intact/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-46e5ad5f522a.txt",
+  "bytes": 198538,
+  "chars": 2944,
+  "sha256": "80f7b2d1f916b4d3bb14ebaec5ea6581",
+  "earlier_sha256": "e73744635382f235aeb02454f533114a",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-db7c95fe9d5f": {
+  "url": "https://www.rferl.org/a/1077564.html",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-db7c95fe9d5f.txt",
+  "bytes": 83510,
+  "chars": 3527,
+  "sha256": "81fe9ef38e5f544d4f90b3fda4e3e2dd",
+  "earlier_sha256": "81fe9ef38e5f544d4f90b3fda4e3e2dd",
+  "status": "ok"
+ },
+ "src-c4093bada552": {
+  "url": "https://libya-analysis.com/fragile-ceasefire-in-tripoli-as-ghwell-ousted-from-rixos",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-c4093bada552.txt",
+  "bytes": 84657,
+  "chars": 1765,
+  "sha256": "c3bd1325026eb5831c8a18eccb82bc5d",
+  "earlier_sha256": "c3bd1325026eb5831c8a18eccb82bc5d",
+  "status": "ok"
+ },
+ "src-2c175359bca4": {
+  "url": "https://offshoreleaks.icij.org/nodes/58054849",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-2c175359bca4.txt",
+  "bytes": 23965,
+  "chars": 2668,
+  "sha256": "4c66147adb79e5c46e15b60eb7e10600",
+  "earlier_sha256": "4c66147adb79e5c46e15b60eb7e10600",
+  "status": "ok"
+ },
+ "src-660631c0bcb0": {
+  "url": "https://foreignpolicy.com/2011/09/01/the-mad-dogs-madhouse-2/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-660631c0bcb0.txt",
+  "bytes": 460061,
+  "chars": 14795,
+  "sha256": "57a66b738bd1bf1acf7befd8e625d471",
+  "earlier_sha256": "c68b8c7387e171be652995595f7e4cdd",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-894d29d05737": {
+  "url": "https://globalnews.ca/news/147079/as-libyan-rebels-secure-tripoli-regime-forces-launch-second-scud-missile/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-894d29d05737.txt",
+  "bytes": 299837,
+  "chars": 5436,
+  "sha256": "11d23aeb062b37c7c4fe4a2d84ddd097",
+  "earlier_sha256": "efc14878fb0bf2e2fbd910fae110acf4",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-ff966d41328f": {
+  "url": "https://www.newarab.com/news/clashes-libya-capital-tripoli-kill-27-wound-over-100",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-ff966d41328f.txt",
+  "bytes": 162550,
+  "chars": 6629,
+  "sha256": "16c3c32087ae3884aa6500011b25ada4",
+  "earlier_sha256": "c92d49aa7611542935748d30e9bc888b",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-ae6c0734d194": {
+  "url": "https://securitycouncilreport.org/atf/cf/{65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9}/Disarm GOV200412.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-ae6c0734d194.txt",
+  "bytes": 180703,
+  "chars": 31042,
+  "sha256": "7e39bc98adb803136bf0c4d935cc5796",
+  "earlier_sha256": "479354c7fe315b30acece063c15a87b0",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-e9a29c9600ff": {
+  "url": "https://rsf.org/en/news/nato-attacks-national-tv-headquarters-and-installations-tripoli",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-e9a29c9600ff.txt",
+  "bytes": 72928,
+  "chars": 4268,
+  "sha256": "726af8d6fa533457257c8616e95e369c",
+  "earlier_sha256": "49d56fc96f97ab7cb4180bd3ad94ece4",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-2861eb8d60a2": {
+  "url": "https://cpj.org/2005/06/libya/amp/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-2861eb8d60a2.txt",
+  "bytes": 30380,
+  "chars": 2058,
+  "sha256": "98e5631597a4dc6e085bff48610371f1",
+  "earlier_sha256": "a60d3feb4e534855422dc0969e766e58",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-b18a0569b19d": {
+  "url": "https://www.amnesty.org/en/latest/press-release/2010/06/libya-executes-18-firing-squad/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-b18a0569b19d.txt",
+  "bytes": 124077,
+  "chars": 4207,
+  "sha256": "e43546fd16c617cc48eda07befaa1f3d",
+  "earlier_sha256": "80a07c4eef31df56a319e706909b3822",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-a02a7aab1853": {
+  "url": "https://airwars.org/incidents/lib2011-081-april-30-2011",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-a02a7aab1853.txt",
+  "bytes": 87863,
+  "chars": 6595,
+  "sha256": "9e5b2e23fc1007ec1746a45b39a7598d",
+  "earlier_sha256": "1c116f3bd97134f2edc47736b132bcea",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-0c3151a8cedb": {
+  "url": "https://www.meduniwien.ac.at/web/internationales/muvi/our-projects/tripoli-medical-center/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-0c3151a8cedb.txt",
+  "bytes": 81785,
+  "chars": 4593,
+  "sha256": "094625a303f336a68ceb71f4c8470220",
+  "earlier_sha256": "094625a303f336a68ceb71f4c8470220",
+  "status": "ok"
+ },
+ "src-3b51d51a67af": {
+  "url": "https://csmonitor.com/World/Middle-East/2011/0822/Spots-to-watch-in-the-battle-for-Tripoli/Rixos-Hotel",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-3b51d51a67af.txt",
+  "bytes": 60998,
+  "chars": 4036,
+  "sha256": "08d12263df7fd0239990e513d5b129e8",
+  "earlier_sha256": "b0015d3f9b7eba99d6a724b1f0add102",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-f1052b5fefad": {
+  "url": "https://temehu.com/Cities_sites/museum-of-karamanli-house.htm",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-f1052b5fefad.txt",
+  "bytes": 50592,
+  "chars": 4185,
+  "sha256": "ab1005c4e2222f669310fc3707ea3087",
+  "earlier_sha256": "ab1005c4e2222f669310fc3707ea3087",
+  "status": "ok"
+ },
+ "src-b2ba63107029": {
+  "url": "https://alive-in.org/unveiling-al-madinas-gates-and-alleys-a-photographic-journey-through-the-tripolis-historical-old-city-in-libya",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-b2ba63107029.txt",
+  "bytes": 45318,
+  "chars": 5381,
+  "sha256": "4895151a4f8de7c36d5dc67da4bac0cd",
+  "earlier_sha256": "4895151a4f8de7c36d5dc67da4bac0cd",
+  "status": "ok"
+ },
+ "src-05d618dfa8a3": {
+  "url": "https://www.ecoi.net/de/dokument/185092",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-05d618dfa8a3.txt",
+  "bytes": 19877,
+  "chars": 6741,
+  "sha256": "78ea9ee51a6abd00c30086e9a178da9b",
+  "earlier_sha256": "78ea9ee51a6abd00c30086e9a178da9b",
+  "status": "ok"
+ },
+ "src-81cfe6cf094e": {
+  "url": "https://www.hhrjournal.org/2009/11/04/two-libyan-prisoners-two-paradoxical-fates/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-81cfe6cf094e.txt",
+  "bytes": 55181,
+  "chars": 7536,
+  "sha256": "97fe56b7443a3967f54a3dd3e1ed24fe",
+  "earlier_sha256": "97fe56b7443a3967f54a3dd3e1ed24fe",
+  "status": "ok"
+ },
+ "src-3fef99634ca6": {
+  "url": "https://academy.edu.ly/en/about",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-3fef99634ca6.txt",
+  "bytes": 38970,
+  "chars": 2354,
+  "sha256": "a3d5a0c0d58c94bcbf4e6011311b5d27",
+  "earlier_sha256": "a3d5a0c0d58c94bcbf4e6011311b5d27",
+  "status": "ok"
+ },
+ "src-e923315005eb": {
+  "url": "https://travel2unlimited.com/libya-tripoli-fish-market/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-e923315005eb.txt",
+  "bytes": 239756,
+  "chars": 10433,
+  "sha256": "1bb5e33606a7c2e7a4fb94dcdfc9668a",
+  "earlier_sha256": "7d2fe2eecd47e4489c79e74ca56ab370",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-4034b85442be": {
+  "url": "https://www.opcw.org/news/article/libya-completes-destruction-of-its-category-1-chemical-weapons",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-4034b85442be.txt",
+  "bytes": 77652,
+  "chars": 3151,
+  "sha256": "d7bdfb977ed81e859fc4c86f01ba415a",
+  "earlier_sha256": "d7bdfb977ed81e859fc4c86f01ba415a",
+  "status": "ok"
+ },
+ "src-9fa71ab6bf16": {
+  "url": "https://www.msf.hk/en/latest/news-and-stories/news/libya-msf-scales-medical-response-tripoli-amid-shocking-scenes-hospitals",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-9fa71ab6bf16.txt",
+  "bytes": 190709,
+  "chars": 5700,
+  "sha256": "9b2aa847bd9e97895629f4d8eea64455",
+  "earlier_sha256": "e1f30f5a5d623ce5e1fe931e8342076e",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-fd5308be884c": {
+  "url": "https://www.aljazeera.net/news/ebusiness/2020/2/11/جريمة-تراثية-كيف-تحولت-المدينة-القديمة-بطرابلس-إلى-أسواق-لبيع-العملة",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-fd5308be884c.txt",
+  "bytes": 457292,
+  "chars": 6571,
+  "sha256": "f1d66b727ef91edc8358cdc5a7462be2",
+  "earlier_sha256": "0571bba4af80771cc4ddb4971c300b58",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-3f59dadc8859": {
+  "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/retediplomatica/2020/10/libia-rinasce-il-sacrario-italiano-di-hammangi/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-3f59dadc8859.txt",
+  "bytes": 115793,
+  "chars": 8989,
+  "sha256": "b96df00743ae2572e28d9e2109021f5d",
+  "earlier_sha256": "c55788f24b88d5ee47859bf16536bd03",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-00646a6f3bc1": {
+  "url": "https://en.wikipedia.org/wiki/Bab_al-Azizia",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-00646a6f3bc1.txt",
+  "bytes": 258834,
+  "chars": 21493,
+  "sha256": "1e3769f3b900d76ed22b3ef7ef5b9e3f",
+  "earlier_sha256": "24da1e75b5bf0b1ff70a0b7861a07152",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-815007758bfd": {
+  "url": "https://www.rescue.org/eu/press-release/deadly-clashes-libyas-capital-result-civilian-casualties",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-815007758bfd.txt",
+  "bytes": 137998,
+  "chars": 2845,
+  "sha256": "442c833bbda0a2dd26a6f65d9797e404",
+  "earlier_sha256": "442c833bbda0a2dd26a6f65d9797e404",
+  "status": "ok"
+ },
+ "src-1d2fde8d4afd": {
+  "url": "https://www.hrw.org/news/2013/11/17/libya-militias-kill-unarmed-protesters",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-1d2fde8d4afd.txt",
+  "bytes": 203966,
+  "chars": 11226,
+  "sha256": "36f3247051e5cbc8a991df0bbdfa62e3",
+  "earlier_sha256": "6f04e21f634f245ec2bfcd6611369df7",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-1c7d6ac9ab3c": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/tarhuna.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-07b1d88f666e": {
+  "url": "https://www.tabanlioglu.com/project/tripoli-congress-center/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-07b1d88f666e.txt",
+  "bytes": 74015,
+  "chars": 2129,
+  "sha256": "670d0cf1dd04bc748bc22c73e1aef90c",
+  "earlier_sha256": "4f01cc71c74c801cc81a074b6462cdf5",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-fc20edb7d09f": {
+  "url": "https://www.alkarama.org/en/node/19901",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-fc20edb7d09f.txt",
+  "bytes": 59261,
+  "chars": 4509,
+  "sha256": "f4dabc23b046f7a1dc938c5a79b39944",
+  "earlier_sha256": "f4dabc23b046f7a1dc938c5a79b39944",
+  "status": "ok"
+ },
+ "src-0afba9c8b3d6": {
+  "url": "https://www.atlanticcouncil.org/blogs/natosource/us-and-britain-have-deployed-clandestine-forces-in-libya/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-0afba9c8b3d6.txt",
+  "bytes": 328418,
+  "chars": 3320,
+  "sha256": "6f909baf8161f58a403559d3257b3b79",
+  "earlier_sha256": "6f909baf8161f58a403559d3257b3b79",
+  "status": "ok"
+ },
+ "src-8321a0558f9a": {
+  "url": "https://www.nbcnews.com/news/world/23-killed-140-wounded-clashes-break-libyas-capital-rcna45136",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-8321a0558f9a.txt",
+  "bytes": 378179,
+  "chars": 6638,
+  "sha256": "5261656037b725281ec77ebcc38ec8af",
+  "earlier_sha256": "6d991d2e570b99689d9db7b5d866080a",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-29c4fe073dcd": {
+  "url": "https://dome.mit.edu/handle/1721.3/176102?show=full",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-29c4fe073dcd.txt",
+  "bytes": 619683,
+  "chars": 1015,
+  "sha256": "87c4cbdbd0dad283f6917e3bd57d7bd6",
+  "earlier_sha256": "87c4cbdbd0dad283f6917e3bd57d7bd6",
+  "status": "ok"
+ },
+ "src-eac883245e8e": {
+  "url": "https://libyasecuritymonitor.com/10-16-jan-major-clashes-break-out-at-tripolis-mitiga-airport-leaving-as-many-as-twenty-dead/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-eac883245e8e.txt",
+  "bytes": 59003,
+  "chars": 1310,
+  "sha256": "08320a89c4a9f1868d296527d61df38d",
+  "earlier_sha256": "08320a89c4a9f1868d296527d61df38d",
+  "status": "ok"
+ },
+ "src-ed3201d60abb": {
+  "url": "https://libyanheritagehouse.org/a-turbulent-time-closure-of-wheelus-pan-arabism/project-one-f5w4d-w2bym",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-ed3201d60abb.txt",
+  "bytes": 746547,
+  "chars": 4175,
+  "sha256": "8f4d7e50f68d63fd915459a661799245",
+  "earlier_sha256": "8f4d7e50f68d63fd915459a661799245",
+  "status": "ok"
+ },
+ "src-7944f2c9521c": {
+  "url": "https://libyanwanderer.com/35-years-later-stories-from-libyans-during-the-us-raid-on-libya-1986/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-7944f2c9521c.txt",
+  "bytes": 68675,
+  "chars": 8976,
+  "sha256": "ba3652772f0226ff5ba81ed7c872c343",
+  "earlier_sha256": "2882762a2141dd8b8d2c6305e18caae9",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-423b9efc6b74": {
+  "url": "https://magazine.zenith.me/en/society/libya’s-italians",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-423b9efc6b74.txt",
+  "bytes": 119329,
+  "chars": 11870,
+  "sha256": "242786f6c3111a2c188cb5c4ca753d03",
+  "earlier_sha256": "242786f6c3111a2c188cb5c4ca753d03",
+  "status": "ok"
+ },
+ "src-2a3c5bfec73c": {
+  "url": "https://mg.co.za/article/2011-08-27-tripoli-hospital-closes-as-fighting-rages-on/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-2a3c5bfec73c.txt",
+  "bytes": 228257,
+  "chars": 6287,
+  "sha256": "bdb56fc49518fad261f905fc9bef32ba",
+  "earlier_sha256": "7f6e96efb3010cc26d1c8e67a725320d",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-39f37305be2f": {
+  "url": "https://www.aa.com.tr/en/europe/un-rights-chief-urges-action-on-mass-graves-abuse-sites-in-libya/3588969",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-39f37305be2f.txt",
+  "bytes": 334111,
+  "chars": 4057,
+  "sha256": "b54d9ee5ea07dcd4baf7ac1c08f4a4e5",
+  "earlier_sha256": "6b750ae177f94fcb79c63356e7f668c0",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-52be854dd301": {
+  "url": "https://www.swissinfo.ch/eng/swiss-hostage-in-libya-freed/9074240",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-52be854dd301.txt",
+  "bytes": 2055679,
+  "chars": 12289,
+  "sha256": "a6393d548cf080ff1cb31739419e5d36",
+  "earlier_sha256": "c79026a5754d2b2d7224514ba2beee88",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-217619c0b232": {
+  "url": "https://www.executedtoday.com/2011/05/30/2010-18-in-libya/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-217619c0b232.txt",
+  "bytes": 43123,
+  "chars": 1893,
+  "sha256": "f86e90195b968910060fde4f7238352f",
+  "earlier_sha256": "f86e90195b968910060fde4f7238352f",
+  "status": "ok"
+ },
+ "src-95f285f3c121": {
+  "url": "https://tarikhi.org/interview/mabrouka-kedo/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-95f285f3c121.txt",
+  "bytes": 75017,
+  "chars": 5963,
+  "sha256": "d246c4d358faae70fee737f012fe1d6e",
+  "earlier_sha256": "d246c4d358faae70fee737f012fe1d6e",
+  "status": "ok"
+ },
+ "src-7256255f2eab": {
+  "url": "https://www.amnesty.org/ar/wp-content/uploads/2021/06/mde190051992en.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-7256255f2eab.txt",
+  "bytes": 105958,
+  "chars": 3701,
+  "sha256": "b485058384e7bc850bf60b531e0317c5",
+  "earlier_sha256": "5d35b569f2e7b60ef1163236663248a3",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-f51acc60f535": {
+  "url": "https://airwars.org/incidents/lib2011-131-july-30-2011",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-f51acc60f535.txt",
+  "bytes": 67368,
+  "chars": 7555,
+  "sha256": "e9fc2c1be272c73467a7643d18c72b32",
+  "earlier_sha256": "580164caef0c92cddaf737c20b0632ff",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-f4ec2c0378d1": {
+  "url": "https://www.aljazeera.com/news/2014/8/24/unidentified-jets-attack-targets-in-tripoli",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-f4ec2c0378d1.txt",
+  "bytes": 195261,
+  "chars": 2639,
+  "sha256": "fb4addb9988febf2c12d42a3c7d86fe4",
+  "earlier_sha256": "fb4addb9988febf2c12d42a3c7d86fe4",
+  "status": "ok"
+ },
+ "src-1d8d9b35b54c": {
+  "url": "https://www.opcw.org/news/article/libya-completes-destruction-of-its-bulk-sulfur-mustard-stockpile",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-1d8d9b35b54c.txt",
+  "bytes": 75062,
+  "chars": 2191,
+  "sha256": "00ea262433e617a768679c31fa42695d",
+  "earlier_sha256": "00ea262433e617a768679c31fa42695d",
+  "status": "ok"
+ },
+ "src-757f3c0d59bf": {
+  "url": "https://www.ecoi.net/de/dokument/240320",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-757f3c0d59bf.txt",
+  "bytes": 58228,
+  "chars": 22980,
+  "sha256": "2268cd3da8fa377ed32c1c9e06c5ddfb",
+  "earlier_sha256": "2268cd3da8fa377ed32c1c9e06c5ddfb",
+  "status": "ok"
+ },
+ "src-d9b6d41cd9eb": {
+  "url": "https://unsmil.unmissions.org/en/node/56475",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-d9b6d41cd9eb.txt",
+  "bytes": 189126,
+  "chars": 9003,
+  "sha256": "fb5574ef1537715844869c41813cf4c4",
+  "earlier_sha256": "dd01f469148751d56686b454d643ee84",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-5f456d78d993": {
+  "url": "https://www.executedtoday.com/2014/01/02/1997-eight-foes-of-qaddafi/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-5f456d78d993.txt",
+  "bytes": 42730,
+  "chars": 1999,
+  "sha256": "3b2f18f6b4bda93c2e549b4a157bcc03",
+  "earlier_sha256": "3b2f18f6b4bda93c2e549b4a157bcc03",
+  "status": "ok"
+ },
+ "src-a6b87ce6a164": {
+  "url": "https://en.wikipedia.org/wiki/Western_Libya_clashes_(2016%E2%80%932018)",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-a6b87ce6a164.txt",
+  "bytes": 574368,
+  "chars": 61950,
+  "sha256": "b8bb9b7701de81725145b25128e0dd83",
+  "earlier_sha256": "a4da7ef30f9d05e977e391daa6a0c946",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-b0c0f09571d7": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/jarmah.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-0f7bcde47b7b": {
+  "url": "https://gulfnews.com/amp/story/world%2Fmena%2Fpiles-of-dead-bodies-left-behind-at-empty-tripoli-hospital-1.857433",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-0f7bcde47b7b.txt",
+  "bytes": 306104,
+  "chars": 7944,
+  "sha256": "a6f0e4ad272dfc847ccbfae561013da2",
+  "earlier_sha256": "98e1cebb04ce80019f9b8a6ff0c0ddbc",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-58f492d65a4e": {
+  "url": "https://libyasecuritymonitor.com/clashes-in-tripoli-between-rada-and-trb/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-58f492d65a4e.txt",
+  "bytes": 57838,
+  "chars": 1217,
+  "sha256": "08f0fa67359d9675f1b19f98edbf21a6",
+  "earlier_sha256": "08f0fa67359d9675f1b19f98edbf21a6",
+  "status": "ok"
+ },
+ "src-67b72da06090": {
+  "url": "https://www.aljazeera.com/news/2014/8/26/uae-behind-air-strikes-in-libya",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-67b72da06090.txt",
+  "bytes": 187688,
+  "chars": 2822,
+  "sha256": "daa1581fdeeba4aedda40e154e6ba675",
+  "earlier_sha256": "daa1581fdeeba4aedda40e154e6ba675",
+  "status": "ok"
+ },
+ "src-bcf6be335df8": {
+  "url": "https://airwars.org/incidents/lib2011-152-august-26-2011",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-bcf6be335df8.txt",
+  "bytes": 52253,
+  "chars": 3468,
+  "sha256": "012d9247d094e0c4ee0ecdf86377029e",
+  "earlier_sha256": "dd57411ba185cbc2e22894a7faa21e24",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-6b1778ebd25b": {
+  "url": "https://www.hrw.org/news/2008/03/28/libya-free-hospitalized-political-prisoner",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-6b1778ebd25b.txt",
+  "bytes": 205539,
+  "chars": 13755,
+  "sha256": "c7e4f4a2253f1fb63c3077779051cd77",
+  "earlier_sha256": "5ef135a8190a3fd0ddcc190a66750a35",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-7477f0d6685c": {
+  "url": "https://www.amnesty.org/es/wp-content/uploads/2021/06/mde190031993en.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-7477f0d6685c.txt",
+  "bytes": 109127,
+  "chars": 5535,
+  "sha256": "7bf6305e43d5576b3036c1822becd7e3",
+  "earlier_sha256": "7812cddc08fc7521fdd918414ea5a2dc",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-152813718294": {
+  "url": "https://libyanwanderer.com/?p=2905",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-152813718294.txt",
+  "bytes": 64398,
+  "chars": 4501,
+  "sha256": "bbad016f23b007d191899954bad45b70",
+  "earlier_sha256": "9d974a8937844bec0b2cc24742e4106e",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-0e2329dc5941": {
+  "url": "https://en.wikipedia.org/wiki/Battle_of_Tripoli_(1911)",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-0e2329dc5941.txt",
+  "bytes": 143115,
+  "chars": 13560,
+  "sha256": "af064ec1f4e60246524a6fd86b151fb7",
+  "earlier_sha256": "af064ec1f4e60246524a6fd86b151fb7",
+  "status": "ok"
+ },
+ "src-b07d9e16b35c": {
+  "url": "https://www.globalsecurity.org/wmd/library/news/libya/2011/libya-111017-rianovosti02.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-c2e3992c07f1": {
+  "url": "https://www.atlanticcouncil.org/?p=63267",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-c2e3992c07f1.txt",
+  "bytes": 326815,
+  "chars": 3300,
+  "sha256": "b4ca0e925043bb3d62df56f6944d9a18",
+  "earlier_sha256": "2db2dad8827963f2afe46e8d44fe4a4f",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-8879e9b0f0d0": {
+  "url": "https://libyasecuritymonitor.com/clashes-break-out-between-52nd-and-55th-brigades-over-control-of-camp-27/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-8879e9b0f0d0.txt",
+  "bytes": 59264,
+  "chars": 1995,
+  "sha256": "c42bff0f0ea086b88a33f89f5eb5c308",
+  "earlier_sha256": "c42bff0f0ea086b88a33f89f5eb5c308",
+  "status": "ok"
+ },
+ "src-debba16ccecb": {
+  "url": "https://www.hrw.org/reports/italy0909webwcover.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-debba16ccecb.txt",
+  "bytes": 1862536,
+  "chars": 248461,
+  "sha256": "a6dbbdcbe515a913ac0478a8b2b7ce96",
+  "earlier_sha256": "d88b126b9d6eef898ca695335b54acd5",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-813e77dd968f": {
+  "url": "https://www.aljazeera.com/news/2020/5/23/libya-gna-retakes-military-camps-near-tripoli",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-813e77dd968f.txt",
+  "bytes": 212606,
+  "chars": 4963,
+  "sha256": "065b12fa1afae915c1cc247555fe3a27",
+  "earlier_sha256": "065b12fa1afae915c1cc247555fe3a27",
+  "status": "ok"
+ },
+ "src-f172b9f8a52b": {
+  "url": "https://www.amnesty.org/ar/wp-content/uploads/2021/06/mde190021997en.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-f172b9f8a52b.txt",
+  "bytes": 102499,
+  "chars": 3042,
+  "sha256": "e0c57bc30de16d0bf89f26856570344e",
+  "earlier_sha256": "9680ea1c4a310ab1a7828dc8e1bde492",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-85c99cb3cf11": {
+  "url": "https://www.aljazeera.com/news/2011/8/24/tripoli-hospital-struggling-to-cope",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-85c99cb3cf11.txt",
+  "bytes": 194616,
+  "chars": 774,
+  "sha256": "02eef13ab12300b65123390cb14cce18",
+  "earlier_sha256": "02eef13ab12300b65123390cb14cce18",
+  "status": "ok"
+ },
+ "src-04c07c534463": {
+  "url": "https://en.wikipedia.org/wiki/Battles_of_Zanzur_(1912)",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-04c07c534463.txt",
+  "bytes": 186636,
+  "chars": 17903,
+  "sha256": "787fae3c77379789b355e75e4da41d68",
+  "earlier_sha256": "787fae3c77379789b355e75e4da41d68",
+  "status": "ok"
+ },
+ "src-ec453720711c": {
+  "url": "https://archivecollections.uea.ac.uk/sz.bsu.1.10.2-3",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-ec453720711c.txt",
+  "bytes": 22529,
+  "chars": 1222,
+  "sha256": "693e6374cba5a1b760e50170694a9ca7",
+  "earlier_sha256": "693e6374cba5a1b760e50170694a9ca7",
+  "status": "ok"
+ },
+ "src-3996e0ef580e": {
+  "url": "https://libyanwanderer.com/?p=2069",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-3996e0ef580e.txt",
+  "bytes": 85063,
+  "chars": 19132,
+  "sha256": "aa5e45ad626441721ad93ec1414bb2dd",
+  "earlier_sha256": "c1577d669b2f667db02193bca2451e2a",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-25368615c841": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/al-hashan.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-aad5768d99b3": {
+  "url": "https://www.hrw.org/reports/2006/libya0106/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-aad5768d99b3.txt",
+  "bytes": 345228,
+  "chars": 188308,
+  "sha256": "948a70066ca53991538021ea84c63948",
+  "earlier_sha256": "948a70066ca53991538021ea84c63948",
+  "status": "ok"
+ },
+ "src-9ff6da6839a8": {
+  "url": "https://libyasecuritymonitor.com/?p=7366",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-9ff6da6839a8.txt",
+  "bytes": 57768,
+  "chars": 707,
+  "sha256": "1c6fd799bd7e55cafa1f86e48bd52b03",
+  "earlier_sha256": "1c6fd799bd7e55cafa1f86e48bd52b03",
+  "status": "ok"
+ },
+ "src-fdab4a92acf4": {
+  "url": "https://www.amnesty.org/en/wp-content/uploads/2021/06/mde190202003en.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-fdab4a92acf4.txt",
+  "bytes": 120018,
+  "chars": 4683,
+  "sha256": "aa06222aef7ad0d20ecb133ffce3fca7",
+  "earlier_sha256": "2c32b3174ab1a34de5e40ba4894aa66a",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-177ab921770b": {
+  "url": "https://libyanwanderer.com/7-years-after-the-gazalla-disappearance/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-177ab921770b.txt",
+  "bytes": 63905,
+  "chars": 4616,
+  "sha256": "cd5199bb751cce1948266a52d65a41c9",
+  "earlier_sha256": "ce1abaa6489dd89b37557d35b971c2e7",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-40f91ba4b946": {
+  "url": "https://tarikhi.org/interview/amina-jornazi/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-40f91ba4b946.txt",
+  "bytes": 78086,
+  "chars": 8994,
+  "sha256": "8bb1464e0b8e7e03ad4cf71d82aedb97",
+  "earlier_sha256": "8bb1464e0b8e7e03ad4cf71d82aedb97",
+  "status": "ok"
+ },
+ "src-af6aa02e8033": {
+  "url": "https://tarikhi.org/interview/majda-sahli/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-af6aa02e8033.txt",
+  "bytes": 76890,
+  "chars": 7967,
+  "sha256": "7525b23579d29075f0e55cf2350cf74f",
+  "earlier_sha256": "7525b23579d29075f0e55cf2350cf74f",
+  "status": "ok"
+ },
+ "src-b7c7ba3742fd": {
+  "url": "https://diarna.org/?p=65",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-b7c7ba3742fd.txt",
+  "bytes": 38401,
+  "chars": 5108,
+  "sha256": "38f3285d685f1bf49d20bdd6e9c69ff9",
+  "earlier_sha256": "38f3285d685f1bf49d20bdd6e9c69ff9",
+  "status": "ok"
+ },
+ "src-99e3a660a4dd": {
+  "url": "https://navyhistory.au/hmas-perth-bombardment-of-tripoli/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-99e3a660a4dd.txt",
+  "bytes": 179748,
+  "chars": 6556,
+  "sha256": "f0ca87f4ac5f550618e738a8863e76d6",
+  "earlier_sha256": "ea55db95fad2bb0a3a02282964d7242c",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-ca8522a61558": {
+  "url": "https://en.wikipedia.org/wiki/Battle_of_Tripoli_(1943)",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-ca8522a61558.txt",
+  "bytes": 114615,
+  "chars": 5988,
+  "sha256": "194982c9beafff67405db1c935ffadb3",
+  "earlier_sha256": "194982c9beafff67405db1c935ffadb3",
+  "status": "ok"
+ },
+ "src-7a62f6ae2065": {
+  "url": "https://www.hrw.org/news/2009/12/12/libya-repressive-atmosphere-pockets-improvement",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-7a62f6ae2065.txt",
+  "bytes": 204480,
+  "chars": 12955,
+  "sha256": "3beb29e8fe7658189892a54ef083452d",
+  "earlier_sha256": "1014bd495571999767bb5fc285eb8976",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-ee896c0b05d2": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/al-khalla.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-ed3e23e014d9": {
+  "url": "https://libyasecuritymonitor.com/two-bodies-discovered-in-mass-grave-in-abu-salim/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-ed3e23e014d9.txt",
+  "bytes": 57542,
+  "chars": 951,
+  "sha256": "82e266405e35d3bc9a56a0d529203b52",
+  "earlier_sha256": "82e266405e35d3bc9a56a0d529203b52",
+  "status": "ok"
+ },
+ "src-4f2a7862ec47": {
+  "url": "https://www.amnesty.org/ar/wp-content/uploads/2021/06/mde190022002en.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-4f2a7862ec47.txt",
+  "bytes": 147082,
+  "chars": 6097,
+  "sha256": "7c2f82d7e36a17dd345bc8ce63b3df37",
+  "earlier_sha256": "11d05128980017b5d39670b3366a0a6d",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-9d71edb25ab5": {
+  "url": "https://libyanwanderer.com/the-grand-hotel-of-tripoli-another-lost-architectural-beauty/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-9d71edb25ab5.txt",
+  "bytes": 63701,
+  "chars": 3821,
+  "sha256": "517e49ec83522d15dfd3c68601ab68dc",
+  "earlier_sha256": "3cdf1d44614cd329b17dd9df03277b70",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-c8ae27bda318": {
+  "url": "https://www.aljazeera.com/amp/features/2011/9/15/doctors-reveal-hospital-horrors-under-gaddafi",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-c8ae27bda318.txt",
+  "bytes": 123070,
+  "chars": 7530,
+  "sha256": "6ce8bd2655e9df90001bbf847c24ff1f",
+  "earlier_sha256": "59a2ff8adea65d73771bc58bdf5b0640",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-7c3308664c99": {
+  "url": "https://en.wikipedia.org/wiki/Italian_settlers_in_Libya",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-7c3308664c99.txt",
+  "bytes": 239373,
+  "chars": 21606,
+  "sha256": "8e77a158a8d2ba66d7335f19832da676",
+  "earlier_sha256": "6df857bbb99d647d08c22bcc78e9c561",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-4c912d5667b9": {
+  "url": "https://www.hrw.org/news/2015/10/26/libya-gaddafi-son-speaks-jail",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-4c912d5667b9.txt",
+  "bytes": 224096,
+  "chars": 22234,
+  "sha256": "44e4276a154340384281041278d1ba6d",
+  "earlier_sha256": "11100e6e25075b29cdb6df7178f4983e",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-9880e2844752": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/el-ezeizia.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-1870a592a04d": {
+  "url": "https://libyasecuritymonitor.com/attorney-general-and-gnu-release-new-details-on-tripoli-clashes/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-1870a592a04d.txt",
+  "bytes": 58606,
+  "chars": 1653,
+  "sha256": "68bf927dc60ac092ccc4d12acc16abcb",
+  "earlier_sha256": "68bf927dc60ac092ccc4d12acc16abcb",
+  "status": "ok"
+ },
+ "src-e90abd3bc99a": {
+  "url": "https://www.amnesty.org/en/wp-content/uploads/2021/08/mde190052006en.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-e90abd3bc99a.txt",
+  "bytes": 114206,
+  "chars": 3531,
+  "sha256": "b04db65ac252eac1fe62e468ab147b9c",
+  "earlier_sha256": "d7f4f37b5f3eeddff736aa6dfdbd83bd",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-e3ef0f23e7ea": {
+  "url": "https://www.aljazeera.com/news/2019/7/4/libya-migrants-recount-horrors-of-tajoura-detention-centre-attack",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-e3ef0f23e7ea.txt",
+  "bytes": 220842,
+  "chars": 6125,
+  "sha256": "bed68aaf504e2390e5fb672d0a642b00",
+  "earlier_sha256": "bed68aaf504e2390e5fb672d0a642b00",
+  "status": "ok"
+ },
+ "src-5331d00654fa": {
+  "url": "https://en.wikipedia.org/wiki/Fashloom",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-5331d00654fa.txt",
+  "bytes": 117525,
+  "chars": 6833,
+  "sha256": "f124038027c7e8621709e6be87185b18",
+  "earlier_sha256": "b30d1cea582c3eefabe8e86aed223a7a",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-7016f8fd9f47": {
+  "url": "https://www.hrw.org/news/2019/07/03/libya-deadly-attack-highlights-disregard-civilians",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-7016f8fd9f47.txt",
+  "bytes": 205279,
+  "chars": 7163,
+  "sha256": "8f81d42ff0f1366505c76f99b526002a",
+  "earlier_sha256": "59d4b887c0fe7140a3612dc74d354bce",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-2adfe3ba41de": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/al-fallah.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-88b0d0a76c6a": {
+  "url": "https://libyanwanderer.com/?p=1029",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-88b0d0a76c6a.txt",
+  "bytes": 64591,
+  "chars": 5195,
+  "sha256": "50d6b9ff5b3ab803fdb7bafc0062fcca",
+  "earlier_sha256": "9778ab4fbc238f4b3b651616a86dbcf6",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-109285966084": {
+  "url": "https://www.aljazeera.com/news/2020/04/condemns-rocket-attack-tripoli-hospital-200407140610239.html",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-109285966084.txt",
+  "bytes": 197692,
+  "chars": 3178,
+  "sha256": "d584550beb3a1c0fef8a41f24ef13d03",
+  "earlier_sha256": "d584550beb3a1c0fef8a41f24ef13d03",
+  "status": "ok"
+ },
+ "src-663aee0be0b7": {
+  "url": "https://www.amnesty.org/es/wp-content/uploads/2021/06/nws210051977en.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-663aee0be0b7.txt",
+  "bytes": 7996343,
+  "chars": 67027,
+  "sha256": "462201363df30cdd08a3a0f8ac399ce7",
+  "earlier_sha256": "51690dc369a14a4f694228c5c678e19b",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-8805c5de683e": {
+  "url": "https://libyanwanderer.com/tripolis-lost-elegance-of-miramare-theatre/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-8805c5de683e.txt",
+  "bytes": 64398,
+  "chars": 4501,
+  "sha256": "bbad016f23b007d191899954bad45b70",
+  "earlier_sha256": "9d974a8937844bec0b2cc24742e4106e",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-4d2f5dfc26f6": {
+  "url": "https://en.wikipedia.org/wiki/2011_Tripoli_clashes",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-4d2f5dfc26f6.txt",
+  "bytes": 309933,
+  "chars": 30683,
+  "sha256": "fd2bdfff45fb3419b6db899e02226024",
+  "earlier_sha256": "77831529878c1f5e7033b6b26d8cbb74",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-1c7ee0d8129a": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/salah-eddin.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-effe0d9b6c5b": {
+  "url": "https://www.amnesty.org/ar/wp-content/uploads/2021/06/mde190081997en.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-effe0d9b6c5b.txt",
+  "bytes": 450265,
+  "chars": 106621,
+  "sha256": "aed40916ab67cc7b79bb920db219bb4c",
+  "earlier_sha256": "4b8917100866c6d86618bef16d746f39",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-0d31e0ec6d88": {
+  "url": "https://www.aljazeera.com/news/2011/8/16/gaddafi-forces-fire-first-scud-missile",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-0d31e0ec6d88.txt",
+  "bytes": 206273,
+  "chars": 5662,
+  "sha256": "214797ae2642b825f946d661221649f8",
+  "earlier_sha256": "214797ae2642b825f946d661221649f8",
+  "status": "ok"
+ },
+ "src-bd5aa3fce735": {
+  "url": "https://libyanwanderer.com/othman-pasha-school-in-tripoli/",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-bd5aa3fce735.txt",
+  "bytes": 61627,
+  "chars": 4172,
+  "sha256": "05d24df201000ee84f252f0191a94d44",
+  "earlier_sha256": "b071b54b8779feb7417ff32cf0d3b949",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-fda88a2bfc00": {
+  "url": "https://en.wikipedia.org/wiki/Red_Castle_of_Tripoli",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-fda88a2bfc00.txt",
+  "bytes": 132090,
+  "chars": 8563,
+  "sha256": "90904f363ef6c4503669424dc832ba38",
+  "earlier_sha256": "90904f363ef6c4503669424dc832ba38",
+  "status": "ok"
+ },
+ "src-84a9656938b1": {
+  "url": "https://history.state.gov/historicaldocuments/frus1981-88v24/d225",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-84a9656938b1.txt",
+  "bytes": 56827,
+  "chars": 14103,
+  "sha256": "b222a0af009fd2ada8168bdfba5b1e55",
+  "earlier_sha256": "c3115a399b06001c6f54664fbedcf485",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-67b28e99e30c": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/al-karamia.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-9c3458bd6d9e": {
+  "url": "https://www.aljazeera.com/amp/news/2018/9/10/libya-national-oil-corporations-tripoli-offices-attacked",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-9c3458bd6d9e.txt",
+  "bytes": 123081,
+  "chars": 6181,
+  "sha256": "16b57fc29936f3f5c5fd40eb3df4593e",
+  "earlier_sha256": "9a437ea83ae65378c9d2d58d9d23771d",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-3fb5ac1668f9": {
+  "url": "https://www.amnesty.org/fr/wp-content/uploads/2021/05/MDE1923102015ENGLISH.pdf",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-3fb5ac1668f9.txt",
+  "bytes": 100599,
+  "chars": 7523,
+  "sha256": "848187f1fcd35ce3631b97124815940c",
+  "earlier_sha256": "0422a54451ac708c0b0c9207d754f0cf",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-a8bd390add14": {
+  "url": "https://en.wikipedia.org/wiki/Janzour",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-a8bd390add14.txt",
+  "bytes": 112276,
+  "chars": 8087,
+  "sha256": "b190102bdd62ddcd112cbb8594d18c7d",
+  "earlier_sha256": "963a79fa2080e760ad60be691a7934f9",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-e4c350c86e32": {
+  "url": "https://www.globalsecurity.org/wmd/world/libya/missile.htm",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-7d6a73378882": {
+  "url": "https://en.wikipedia.org/wiki/Abu_Salim_Prison",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-7d6a73378882.txt",
+  "bytes": 318980,
+  "chars": 29695,
+  "sha256": "b7edaa894860d5f122e5de562f7ea8a7",
+  "earlier_sha256": "5f13aa3cf243776d17750443731b340d",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-d68af4be62c0": {
+  "url": "https://en.wikipedia.org/wiki/Green_Square,_Tripoli",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-d68af4be62c0.txt",
+  "bytes": 184245,
+  "chars": 14060,
+  "sha256": "e3bde6c625e0e7c14cd211854831d8eb",
+  "earlier_sha256": "e3bde6c625e0e7c14cd211854831d8eb",
+  "status": "ok"
+ },
+ "src-ee88781b592c": {
+  "url": "https://en.wikipedia.org/wiki/Radisson_Blu_Al_Mahary_Hotel_Tripoli",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-ee88781b592c.txt",
+  "bytes": 115749,
+  "chars": 4864,
+  "sha256": "b909b6753f4d39a5f0991b248955bfa6",
+  "earlier_sha256": "b909b6753f4d39a5f0991b248955bfa6",
+  "status": "ok"
+ },
+ "src-4fc7d85f29c5": {
+  "url": "https://en.wikipedia.org/wiki/High_Council_of_State_(Libya)",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-4fc7d85f29c5.txt",
+  "bytes": 182802,
+  "chars": 10388,
+  "sha256": "6a8c2a066133479d25fb4486e102cce0",
+  "earlier_sha256": "89356404c7c065e9ded5347474c2546f",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-7c53ad9379bd": {
+  "url": "https://jamestown.org/political-islam-in-libya-2/",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-5dc37ce72d0a": {
+  "url": "https://en.wikipedia.org/wiki/1945_Tripoli_pogrom",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-5dc37ce72d0a.txt",
+  "bytes": 208465,
+  "chars": 21469,
+  "sha256": "bfa2a34216d017dfc7ff87d2efb9dd85",
+  "earlier_sha256": "d4dde4fc1fd3205ed36a72bd66dba854",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-cf6b8cbc32d5": {
+  "url": "https://en.wikipedia.org/wiki/Human_rights_violations_during_the_Gaddafi_regime",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-cf6b8cbc32d5.txt",
+  "bytes": 332861,
+  "chars": 30867,
+  "sha256": "0451845902d73214d4f86bbc23a3cbbc",
+  "earlier_sha256": "0451845902d73214d4f86bbc23a3cbbc",
+  "status": "ok"
+ },
+ "src-973616664ed1": {
+  "url": "https://en.wikipedia.org/wiki/Dragut_Mosque",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-973616664ed1.txt",
+  "bytes": 152792,
+  "chars": 10977,
+  "sha256": "9f790d8beb684751fea3ff2cea692f98",
+  "earlier_sha256": "9f790d8beb684751fea3ff2cea692f98",
+  "status": "ok"
+ },
+ "src-981244b0589a": {
+  "url": "https://en.wikipedia.org/wiki/Yvonne_Fletcher",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-981244b0589a.txt",
+  "bytes": 500713,
+  "chars": 52334,
+  "sha256": "2c8a735b47e50ca2e6c48c69b562d225",
+  "earlier_sha256": "db383a4b908bab550374c46a036976bc",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-616e8102e239": {
+  "url": "https://en.wikipedia.org/wiki/Grand_Hotel_Tripoli",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-616e8102e239.txt",
+  "bytes": 118259,
+  "chars": 6020,
+  "sha256": "3f2e9d4af03ed6037192fecc466a197c",
+  "earlier_sha256": "5e929fd091c613322848c43e5fa8a564",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-962f959bca8c": {
+  "url": "https://history.state.gov/historicaldocuments/frus1964-68v24/d83",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-962f959bca8c.txt",
+  "bytes": 39152,
+  "chars": 2942,
+  "sha256": "0ba48bcd564d7a581345fe62bb7afe72",
+  "earlier_sha256": "d3328256e1c1ecb0912b6843d624e045",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-10e771336a23": {
+  "url": "https://en.wikipedia.org/wiki/Al-Ahli_SC_(Tripoli)",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-10e771336a23.txt",
+  "bytes": 290724,
+  "chars": 14008,
+  "sha256": "809bc291d33df0840b093a96b59b65d3",
+  "earlier_sha256": "200e261a13fb27f3c1d1cab2c9145f76",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-65e8c0443d3d": {
+  "url": "https://en.wikipedia.org/wiki/Al_Waddan_Hotel",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-65e8c0443d3d.txt",
+  "bytes": 123187,
+  "chars": 4959,
+  "sha256": "6b774b35b5aae10374a024fc5e0e0341",
+  "earlier_sha256": "6f859f0eb25bb087fe13c89dfad05b24",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-dce9efbfb30f": {
+  "url": "https://en.wikipedia.org/wiki/Karamanli_dynasty",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-dce9efbfb30f.txt",
+  "bytes": 154053,
+  "chars": 11773,
+  "sha256": "cce375cb0d76f94d58b408b517e1c9df",
+  "earlier_sha256": "9c99099547b05bcb2aa95c9811b3e9d9",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-f713525dd894": {
+  "url": "https://en.wikipedia.org/wiki/Islamic_Museum_of_Tripoli",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-f713525dd894.txt",
+  "bytes": 147658,
+  "chars": 9473,
+  "sha256": "66a1dff5fe92122eeb5af707f459ec6f",
+  "earlier_sha256": "66a1dff5fe92122eeb5af707f459ec6f",
+  "status": "ok"
+ },
+ "src-d5e964287b70": {
+  "url": "https://en.wikipedia.org/wiki/Murad_Agha_Mosque",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-d5e964287b70.txt",
+  "bytes": 150286,
+  "chars": 8913,
+  "sha256": "d49758f7ed9e0162a24bf8d6026ee41a",
+  "earlier_sha256": "d49758f7ed9e0162a24bf8d6026ee41a",
+  "status": "ok"
+ },
+ "src-5cc49f86743b": {
+  "url": "https://en.wikipedia.org/wiki/Health_in_Libya",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-5cc49f86743b.txt",
+  "bytes": 177031,
+  "chars": 13075,
+  "sha256": "7829168cb8bc414905f45e0f45fe613d",
+  "earlier_sha256": "7829168cb8bc414905f45e0f45fe613d",
+  "status": "ok"
+ },
+ "src-4ba35f1e1b94": {
+  "url": "https://en.wikipedia.org/wiki/Libyan_Arab_Jamahiriya",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-4ba35f1e1b94.txt",
+  "bytes": 894790,
+  "chars": 125654,
+  "sha256": "6f96ab3b1fd90830817efdd1f6770365",
+  "earlier_sha256": "91c88c1c2f875744861d68f8239e981d",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-31f371dd842c": {
+  "url": "https://en.wikipedia.org/wiki/2022_Tripoli_clashes",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-31f371dd842c.txt",
+  "bytes": 164622,
+  "chars": 11017,
+  "sha256": "973827ff4270180ca8efd416780514fd",
+  "earlier_sha256": "c22cad4f5a1ff2fb576b6f378eb0c853",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-f43b290785de": {
+  "url": "https://en.wikipedia.org/wiki/1952_Libyan_general_election",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-f43b290785de.txt",
+  "bytes": 119076,
+  "chars": 5689,
+  "sha256": "19a3098ea1401592f83b0086e030d480",
+  "earlier_sha256": "19a3098ea1401592f83b0086e030d480",
+  "status": "ok"
+ },
+ "src-f17296581454": {
+  "url": "https://history.state.gov/historicaldocuments/frus1969-76ve05p2/d77",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-f17296581454.txt",
+  "bytes": 58204,
+  "chars": 16027,
+  "sha256": "175dea446a506b26a60fec6977990e07",
+  "earlier_sha256": "93ca1a33f15a896f0a9a4b4e7cdbfc87",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-d7a8f1fe7344": {
+  "url": "https://en.wikipedia.org/wiki/Libyan_Jamahiriya_Broadcasting_Corporation",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-d7a8f1fe7344.txt",
+  "bytes": 177210,
+  "chars": 10638,
+  "sha256": "bcb48317f2727dd90f2b2cfdb6b1f92c",
+  "earlier_sha256": "b6e58560d11db3de252eb702383f1d4b",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-f0abe0c21a10": {
+  "url": "https://jamestown.org/?p=63378",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
+ },
+ "src-caaf42666cc6": {
+  "url": "https://en.wikipedia.org/wiki/Libyan_missile_attack_against_Lampedusa",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-caaf42666cc6.txt",
+  "bytes": 135280,
+  "chars": 10724,
+  "sha256": "ab00801b2fca356becebcff9b665dec9",
+  "earlier_sha256": "4735e64bd20c8053996b3ab7a8720d09",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-cd74e3cda18d": {
+  "url": "https://en.wikipedia.org/wiki/Italian_Libya_Railways",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-cd74e3cda18d.txt",
+  "bytes": 145163,
+  "chars": 8988,
+  "sha256": "e8ca3d1944e483aae05c18cf1833e957",
+  "earlier_sha256": "e8ca3d1944e483aae05c18cf1833e957",
+  "status": "ok"
+ },
+ "src-66a6fba95560": {
+  "url": "https://en.wikipedia.org/wiki/Al-Madina_SC",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-66a6fba95560.txt",
+  "bytes": 165763,
+  "chars": 6359,
+  "sha256": "dba2fdaef42bb6736444be3b48d1c38f",
+  "earlier_sha256": "1ff7b0e27a1344b8876ceab6524d7f1c",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-9314916500e2": {
+  "url": "https://history.state.gov/historicaldocuments/frus1977-80v17p3/d132",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-9314916500e2.txt",
+  "bytes": 41025,
+  "chars": 6811,
+  "sha256": "8238533987856b92d66a3558d3aff9ae",
+  "earlier_sha256": "15b28a88b8124dedba4fd5a6355cd0dc",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-790437766b52": {
+  "url": "https://history.state.gov/historicaldocuments/frus1977-80v17p3/d52",
+  "fetched": "2026-12-22",
+  "file": "cited-cache/src-790437766b52.txt",
+  "bytes": 37325,
+  "chars": 4310,
+  "sha256": "8090a36933d0800a8d5beb3f34e6f402",
+  "earlier_sha256": "ce0283ee9ac728423d4c13d01c2780df",
+  "checksum_changed": true,
+  "status": "ok"
+ },
+ "src-5a3ae6cb425f": {
+  "url": "https://internationalhistory.intesasanpaolo.com/world-map/countries/detail/IT-ISP-MAPPAESTERA-0000123/libya",
+  "fetched": "2026-12-22",
+  "status": "not retrievable"
  }
 }

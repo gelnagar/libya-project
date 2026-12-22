@@ -1,0 +1,356 @@
+Jump to content
+
+Search
+
+Search
+
+Donate
+
+Create account
+
+Log in
+
+Personal tools
+
+Donate
+
+Create account
+
+Log in
+
+Sidi Darghut Mosque
+
+10 languages
+
+العربية
+مصرى
+বাংলা
+Deutsch
+Ghanaian Pidgin
+Bahasa Melayu
+Русский
+Slovenščina
+Türkçe
+اردو
+
+Edit links
+
+Coordinates : 32°53′55.7″N 13°10′37.6″E ﻿ / ﻿ 32.898806°N 13.177111°E ﻿ / 32.898806; 13.177111
+
+From Wikipedia, the free encyclopedia
+
+(Redirected from Dragut Mosque )
+
+Mosque in Tripoli, Libya
+
+"},"cercle":{"wt":""},"sector":{"wt":""},"municipality":{"wt":""},"district":{"wt":""},"territory":{"wt":""},"prefecture":{"wt":""},"state":{"wt":""},"province":{"wt":""},"region":{"wt":""},"administration":{"wt":""},"consecration_year":{"wt":""},"status":{"wt":"[[Mosque]]<!-- or | organizational_status = -->"},"functional_status":{"wt":"Active"},"heritage_designation":{"wt":""},"ownership":{"wt":""},"governing_body":{"wt":""},"leadership":{"wt":""},"bhattaraka":{"wt":""},"patron":{"wt":""},"religious_features_label":{"wt":""},"religious_features":{"wt":""},"architect":{"wt":""},"architecture_type":{"wt":"{{nowrap|[[Mosque architecture]]}}"},"architecture_style":{"wt":"[[Ottoman architecture|Ottoman]]"},"founded_by":{"wt":"[[Dragut]]"},"creator":{"wt":""},"funded_by":{"wt":""},"general_contractor":{"wt":""},"established":{"wt":"{{circa|1560}}"},"groundbreaking":{"wt":""},"construction_cost":{"wt":""},"date_demolished":{"wt":"<!-- or | date_destroyed = -->"},"facade_direction":{"wt":""},"capacity":{"wt":""},"length":{"wt":""},"width":{"wt":""},"width_nave":{"wt":""},"interior_area":{"wt":""},"height_max":{"wt":""},"dome_quantity":{"wt":"32 {{small|(originally 27)}}"},"dome_height_outer":{"wt":""},"dome_height_inner":{"wt":""},"dome_dia_outer":{"wt":""},"dome_dia_inner":{"wt":""},"minaret_quantity":{"wt":"One"},"minaret_height":{"wt":""},"spire_quantity":{"wt":""},"spire_height":{"wt":""},"site_area":{"wt":""},"temple_quantity":{"wt":""},"monument_quantity":{"wt":""},"shrine_quantity":{"wt":""},"inscriptions":{"wt":""},"materials":{"wt":""},"elevation_m":{"wt":"<!-- or | elevation_ft = -->"},"elevation_footnotes":{"wt":""},"nrhp":{"wt":""},"designated":{"wt":""},"added":{"wt":""},"refnum":{"wt":""},"footnotes":{"wt":""},"website":{"wt":""}},"i":0}}]}'> Sidi Darghut Mosque
+Arabic : جامع درغوت باشا
+
+The exterior of the mosque, in 2012
+
+[[File:Codex icon map color-base.svg|class=notpageimage noviewer|alt=|link=]]</div>","latitude":"32.898806"},"body":{"extsrc":"{\"type\":\"Feature\",\"geometry\":{\"coordinates\":[13.177111,32.898806],\"type\":\"Point\"},\"properties\":{\"title\":\"Sidi Darghut Mosque\",\"marker-color\":\"5E74F3\"}}"}}'>
+Map credit
+
+Location of the mosque in Tripoli
+
+Religion
+Affiliation Sunni Islam
+Ecclesiastical or organisational status
+Mosque
+Status Active
+Location
+Location Tripoli , Tripolitania
+Country Libya
+Coordinates 32°53′55.7″N 13°10′37.6″E ﻿ / ﻿ 32.898806°N 13.177111°E ﻿ / 32.898806; 13.177111 [[Geographic coordinate system|Coordinates]]: {{#parsoid\u0000fragment:6}}<span class=\"plainlinks nourlexpansion\">[https://geohack.toolforge.org/geohack.php?pagename=Sidi_Darghut_Mosque&params=32_53_55.7_N_13_10_37.6_E_type:landmark_region:LY <span class=\"geo-default\"><span class=\"geo-dms\" title=\"Maps, aerial photos, and other data for this location\"><span class=\"latitude\">32°53′55.7″N</span> <span class=\"longitude\">13°10′37.6″E</span></span></span><span class=\"geo-multi-punct\">&#xfeff; / &#xfeff;</span><span class=\"geo-nondefault\"><span class=\"geo-dec\" title=\"Maps, aerial photos, and other data for this location\">32.898806°N 13.177111°E</span><span style=\"display:none\">&#xfeff; / <span class=\"geo\">32.898806; 13.177111</span></span></span>]</span>[[Category:Pages using gadget WikiMiniAtlas]]</span>"}}'/>
+Architecture
+Type Mosque architecture
+Style Ottoman
+Founder Dragut
+Established c.   1560
+Specifications
+Dome 32 (originally 27)
+Minaret One
+
+The Sidi Darghut Mosque ( Arabic : جامع درغوت باشا ), also known as the Jama Sidi Darghut , is a Sunni Islam mosque , located in Tripoli , Libya . It was built in approximately 1560 CE by Dragut on the site of a Hospitaller church, parts of which were incorporated into the mosque. The mosque was damaged in World War II , and it was subsequently repaired, although the reconstruction was not completely faithful to its original design.
+
+History
+[ edit ]
+
+Late 19th-century illustration of the mosque
+The Sidi Darghut Mosque was built in c.   1560 by the Ottoman governor Dragut , shortly after the 1551 recapture of Tripoli from the Knights Hospitaller . The site of the mosque was formerly occupied by the Hospitaller church or chapel. The church had survived the 1551 siege, and Dragut personally chose this site to build his mosque. According to local tradition, the church building was retained intact and incorporated into the mosque. [ 1 ] After Dragut was killed whilst attacking the Hospitallers in the Great Siege of Malta in 1565, his body was taken to Tripoli and buried in the mosque. [ 2 ]
+
+A number of alterations were carried out to the mosque by Iskander Pasha in the early 1600s, including the remodelling of the minaret [ 1 ] and the construction of a hammam [ 3 ] (or at least the renovation of an existing one). [ 1 ]
+
+The Superintendence of Monuments and Excavations made an accurate survey of the site in 1921. The building was restored in the 1920s, although it was bombarded during World War II and the central part of the building (which had been the church ) was severely damaged. Reconstruction works were undertaken by Ali Mohamed Abu Zaian, and the rebuilt mosque contains a number of differences from the original building. [ 1 ]
+
+Armed men attempted to vandalise the mosque several times during the 2014 violence in Libya , and were repelled. [ 4 ]
+
+Architecture
+[ edit ]
+
+The Sidi Darghut Mosque was the first Ottoman style mosque to be built in Tripoli. The building has a T-shaped prayer hall, with a plan bearing some similarities to mosques found in Anatolia . The Hospitaller church was a small rectangular building with timber beams supporting a flat roof, and when it was converted into a mosque new wings were added on either side of the original building. [ 1 ] The mosque is set within a trapezoidal enclosure which includes other facilities including a cemetery. [ 5 ]
+
+The prayer hall has a roof which originally consisted of 27 small cupolas (32 after the postwar reconstruction). This element is typical of traditional Libyan architecture, and it later became a common element in mosques built in the area. The mosque includes two mihrabs , and a number of tombs including that of Dragut and his family are found near one of them. The mosque also includes a fountain for ablution (known as a midha ) and a minaret which was remodelled by Iskander Pasha in 1602. [ 1 ]
+
+See also
+[ edit ]
+
+Libya portal
+Islam portal
+
+History of Islam in Libya
+
+List of mosques in Libya
+
+References
+[ edit ]
+
+1 2 3 4 5 6 Mallia, David (2011). "The survival of the Knights' Church in Tripoli" (PDF) . Proceedings of History Week : 29– 45. Archived from the original on January 22, 2019.
+
+↑ Abun-Nasr, Jamil M. (1987). A History of the Maghrib in the Islamic Period . Cambridge University Press . p.   191. ISBN   9780521337670 .
+
+↑ Micara, Ludovico (2008). "The Ottoman Tripoli: A Mediterranean Medina" . In Khadra Jayyusi, Salma; Holod, Renata; Petruccioli, Antillio; Raymond, André (eds.). The City in the Islamic World . Brill Publishers . pp.   389– 390. ISBN   9789047442653 .
+
+↑ "Update on violations of international human rights and humanitarian law during the ongoing violence in Libya (revised*)" (PDF) . United Nations Support Mission in Libya / Office of the United Nations High Commissioner for Human Rights . December 23, 2014. Archived from the original (PDF) on April 5, 2020.
+
+↑ Bloom, Jonathan M. (2020). Architecture of the Islamic West: North Africa and the Iberian Peninsula, 700–1800 . Yale University Press . pp.   218– 219. ISBN   9780300218701 .
+
+External links
+[ edit ]
+
+Media related to Sidi Darghut Mosque at Wikimedia Commons
+
+v
+t
+e
+
+Tripoli, Libya
+
+Buildings and
+structures
+Airports
+Mitiga International Airport
+
+Tripoli International Airport
+
+Hotels
+Bab el Bahr Hotel
+
+Corinthia Hotel Tripoli
+
+Al Ghazala InterContinental Tripoli Hotel
+
+Grand Hotel Tripoli
+
+Al Waddan Hotel
+
+JW Marriott Tripoli
+
+Radisson Blu Al Mahary Hotel Tripoli
+
+Sheraton Hotel Tripoli
+
+Mosques
+Algeria Square Mosque
+
+Al-Naqah Mosque
+
+Gurgi Mosque
+
+Karamanli Mosque
+
+Sidi Darghut Mosque
+
+Museums
+Epigraphy Museum of Tripoli
+
+Ethnographic Museum of Tripoli
+
+Islamic Museum of Tripoli
+
+Karamanly House Museum
+
+Natural History Museum of Tripoli
+
+Prehistory Museum of Tripoli
+
+Red Castle Museum
+
+Stadiums
+7 October Stadium
+
+Ali Alsgozy Stadium
+
+GMR Stadium
+
+June 11 Stadium
+
+Other
+Abu Salim prison
+
+Bab al-Azizia
+
+Darghouth Turkish Bath
+
+Fist Crushing a U.S. Fighter Plane Sculpture
+
+Galleria De Bono
+
+Libyan Studies Center
+
+Martyrs' Square
+
+Nessco Building
+
+People's Hall
+
+Red Castle of Tripoli
+
+St. Francis Pro-Cathedral
+
+Tarabulus Zoo Park
+
+Tripoli Cathedral (former)
+
+Tripoli Central Hospital
+
+Tripoli Zoo
+
+University of Tripoli
+
+History
+Timeline
+
+Spanish rule ( Spanish conquest of Tripoli )
+
+Hospitaller rule
+
+Siege of Tripoli (1551)
+
+Treaty of Tripoli
+
+Battle of Tripoli Harbor
+
+Battle of Tripoli (1825)
+
+Italian Tripoli
+
+2011 Tripoli clashes
+
+Battle of Tripoli (2011)
+
+Battle of Tripoli (2018)
+
+Battle of Tripoli (2019)
+
+Neighborhoods
+Bin Ashur
+
+Fashloom
+
+Souq al Jum'aa
+
+Zawiyat al-Dahmani
+
+Sport
+Al Jamarek Tripoli
+
+Al-Ittihad Club
+
+Alahly Tripoli S.C.
+
+Almadina S.C.
+
+Alwahda
+
+Aschat S.C.
+
+Tripoli Grand Prix
+
+Other
+Apostolic Vicariate of Tripoli
+
+Tripoli International Fair
+
+v
+t
+e
+
+    Mosques in Libya    
+
+Tripoli
+Algeria Square Mosque
+
+Al-Naqah
+
+Gurgi
+
+Karamanli
+
+Mawlai Muhammad
+
+Sidi Darghut
+
+Elsewhere
+Al Bukhari
+
+Ali bin Abi Talib, Tajib
+
+Ali bin Abi Talib, Tobruk
+
+As-Sahabah
+
+Atiq, Awjila
+
+Atiq, Benghazi
+
+Atiq, Ghadames
+
+Bayat al-Ridwan
+
+Belal ibn Rabah
+
+Murad Agha, Tajura
+
+Category
+
+List
+
+Islam in Libya
+
+Mosques by country
+
+Retrieved from " https://en.wikipedia.org/w/index.php?title=Sidi_Darghut_Mosque&oldid=1366858993 "
+
+Categories : 16th-century mosques in Libya
+21st-century attacks on mosques
+Knights Hospitaller church buildings
+Former Roman Catholic church buildings in Libya
+Mosque buildings with domes in Libya
+Mosque buildings with minarets in Libya
+Mosques converted from churches in the Ottoman Empire
+Mosques completed in the 1560s
+Religious buildings and structures completed in 1560
+Mosques in Tripoli, Libya
+Ottoman mosques in Libya
+Sunni mosques in Libya
+
+Hidden categories: Articles with short description
+Short description matches Wikidata
+Use mdy dates from December 2024
+Pages using gadget WikiMiniAtlas
+Articles containing Arabic-language text
+Coordinates on Wikidata
+CS1: unfit URL
+Commons category link is on Wikidata
+Pages using the Kartographer extension
+
+Search
+
+Search
+
+Sidi Darghut Mosque
+
+10 languages
+
+Add topic

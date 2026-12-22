@@ -1,0 +1,258 @@
+Jump to content
+
+Search
+
+Search
+
+Donate
+
+Create account
+
+Log in
+
+Personal tools
+
+Donate
+
+Create account
+
+Log in
+
+2022 Tripoli clashes
+
+4 languages
+
+العربية
+Беларуская
+Français
+Українська
+
+Edit links
+
+From Wikipedia, the free encyclopedia
+
+March–December 2022 conflict in the Libyan capital
+
+This article has multiple issues. Please help improve it or discuss these issues on the talk page . ( Learn how and when to remove these messages )
+
+This article needs to be updated . Please help update this article to reflect recent events or newly available information. ( May 2022 )
+
+You can help expand this article with text translated from the corresponding article in Belarusian . (December 2022) Click [show] for important translation instructions.
+
+Machine translation, like DeepL or Google Translate , is a useful starting point for translations, but translators must follow the LLM translation guideline , revise errors as necessary and confirm that the translation is accurate, rather than simply copy-pasting machine-translated text into the English Wikipedia.
+
+Do not translate text that appears unreliable or low-quality. If possible, verify the text with references provided in the foreign-language article.
+
+You must provide copyright attribution in the edit summary accompanying your translation by providing an interlanguage link to the source of your translation. A model attribution edit summary is Content in this edit is translated from the existing Belarusian Wikipedia article at [[:be:Сутыкненні ў Трыпалі (2022)]]; see its history for attribution.
+
+You may also add the template {{Translated|be|Сутыкненні ў Трыпалі (2022)}} to the talk page .
+
+For more guidance, see Wikipedia:Translation .
+
+( Learn how and when to remove this message )
+
+"},"pushpin_map":{"wt":""},"pushpin_relief":{"wt":""},"pushpin_map_size":{"wt":""},"pushpin_mark_size":{"wt":""},"pushpin_caption":{"wt":""},"pushpin_label":{"wt":""},"territory":{"wt":""},"result":{"wt":"Inconclusive"},"status":{"wt":""},"combatants_header":{"wt":""},"combatant1":{"wt":"{{flagdeco|Libya}}[[File:Logo of the Government of National Stability.png|20px]] [[Government of National Stability]]<br />{{flagicon image|Flag of The Libyan National Army (Variant).svg}} [[Libyan National Army]]"},"combatant2":{"wt":"{{flagdeco|Libya}}[[File:Seal of the Government of National Unity (Libya).svg|20px]] [[Government of National Unity (Libya)|Government of National Unity]]<br>{{flagdeco|Syrian opposition}} [[Syrian National Army]]<ref name=keyrole>{{cite web |url=https://stj-sy.org/en/libya-syrian-mercenaries-played-a-key-role-in-recent-tripoli-clashes/ |title=Libya: Syrian Mercenaries Played a Key Role in Recent Tripoli Clashes |work=Syrians for Truth and Justice |date=14 September 2022}}</ref><br>\n&apos;&apos;&apos;Support:&apos;&apos;&apos;<br>{{flag|Turkey}}<ref name=keyrole/><br>({{small|[[Military advisor|adviser]]s and [[Unmanned combat aerial vehicle|UCAV]]s}})"},"combatant3":{"wt":""},"commander1":{"wt":"{{flagdeco|Libya}}[[File:Logo of the Government of National Stability.png|20px]] &apos;&apos;&apos;[[Fathi Bashagha]]&apos;&apos;&apos;<br>({{small|GNS prime minister}})<br>{{flagdeco|Libya}} [[Osama al-Juwaili]]<ref name=keyrole/><br>({{small|Zintan Brigades commander}})<br>{{flagdeco|Libya}} Haitem Tajouri<ref name=keyrole/><br>({{small|28th Infantry Division/al-Nawasi Brigade & 777th Brigade commander}})<ref name=who>{{cite web|url=https://www.middleeastmonitor.com/20220901-who-fought-who-in-tripoli-last-week-and-why/|title=Who fought who in Tripoli last week, and why|work=[[Middle East Monitor]]|author=Mustafa Fetouri|date=1 September 2022}}</ref><br>{{flagdeco|Libya}} Muammar al-Dawi{{surrendered}}<ref name=keyrole/><br>({{small|55th Infantry Battalion company commander}})<br>{{flagdeco|Libya}} Abu Zreba"},"commander2":{"wt":"{{flagdeco|Libya}}[[File:Seal of the Government of National Unity (Libya).svg|20px]] &apos;&apos;&apos;[[Abdul Hamid Dbeibeh]]&apos;&apos;&apos;<br>({{small|GNU prime minister}})<br>{{flagdeco|Libya}}{{flagicon image|Flag of Jihad.svg}} {{ill|Abdulrauf Kara|ar|عبد الرؤوف كاره}}<ref name=who/><br>({{small|RADA commander}})<br>{{flagdeco|Libya}} Emad al-Trabilisi<ref name=who/>"},"commander3":{"wt":""},"units1":{"wt":"*28th Infantry Division (al-Nawasi Brigade)<ref name=keyrole/><ref name=who/>\n*777th Brigade<ref name=who/>\n*55th Infantry Battalion<ref name=keyrole/>\n**Muammar al-Dawi&apos;s company\n*[[Zintan Brigades]]<ref name=who/>\n*Remnants of the [[Tripoli Brigade|Tripoli Revolutionaries Brigade]]<ref name=who/>\n*Al-Halbous Brigade<ref name=who/>\n*Hittin Brigade<ref name=who/>\n*Al-Marsa Brigade<ref name=who/>\n*Abu Zreba&apos;s forces<ref name=who/>"},"units2":{"wt":"{{flagdeco|Libya}} GNA<ref name=keyrole/><ref name=who/>\n*Stability Support Authority\n*Special Deterrence Force (RADA)\n*444th Brigade\n*Emad al-Trabilisi&apos;s forces\n*610th Brigade\n*301st Battalion\n*52nd Infantry Brigade\n{{flagdeco|Syrian opposition}} SNA<ref name=keyrole/>\n* {{flagicon image|Sultan Murat Tümeni Flag.svg}} [[Sultan Murad Division]]\n* {{flagicon image|Sultan Suleiman Shah Division Emblem Infobox.svg}} [[Sultan Suleiman Shah Division]]\n* {{flagicon image|Logo of the Hamza Division.jpg|border=no}} [[Hamza Division (Aleppo)|Hamza Division]]"},"units3":{"wt":""},"strength1":{"wt":""},"strength2":{"wt":""},"strength3":{"wt":""},"casualties1":{"wt":"32 killed<ref>{{cite web | url=https://www.lepoint.fr/monde/libye-combats-a-tripoli-apres-un-coup-de-force-du-gouvernement-rival-17-05-2022-2475968_24.php | title=Libye: Combats à Tripoli après un coup de force du gouvernement rival |website=www.lepoint.fr | date=17 May 2022 }}</ref>"},"casualties2":{"wt":""},"casualties3":{"wt":""},"notes":{"wt":""},"campaignbox":{"wt":"{{Campaignbox Libyan Crisis (2011–present)}}"}},"i":0}}]}'> 2022 Tripoli clashes
+Part of the Libyan Crisis
+
+Date March–December 2022
+Location Tripoli , Tripolitania , Libya
+
+Result
+Inconclusive
+
+Belligerents
+
+Government of National Stability
+Libyan National Army
+Government of National Unity
+Syrian National Army [ 1 ]
+
+Support:
+Turkey [ 1 ]
+( advisers and UCAVs )
+Commanders and leaders
+
+Fathi Bashagha
+( GNS prime minister )
+Osama al-Juwaili [ 1 ]
+( Zintan Brigades commander )
+Haitem Tajouri [ 1 ]
+( 28th Infantry Division/al-Nawasi Brigade & 777th Brigade commander ) [ 2 ]
+Muammar al-Dawi   [ 1 ]
+( 55th Infantry Battalion company commander )
+Abu Zreba
+Abdul Hamid Dbeibeh
+( GNU prime minister )
+Abdulrauf Kara   [ ar ] [ 2 ]
+( RADA commander )
+Emad al-Trabilisi [ 2 ]
+Units involved
+
+28th Infantry Division (al-Nawasi Brigade) [ 1 ] [ 2 ]
+
+777th Brigade [ 2 ]
+
+55th Infantry Battalion [ 1 ]
+Muammar al-Dawi's company
+
+Zintan Brigades [ 2 ]
+
+Remnants of the Tripoli Revolutionaries Brigade [ 2 ]
+
+Al-Halbous Brigade [ 2 ]
+
+Hittin Brigade [ 2 ]
+
+Al-Marsa Brigade [ 2 ]
+
+Abu Zreba's forces [ 2 ]
+
+GNA [ 1 ] [ 2 ]
+
+Stability Support Authority
+
+Special Deterrence Force (RADA)
+
+444th Brigade
+
+Emad al-Trabilisi's forces
+
+610th Brigade
+
+301st Battalion
+
+52nd Infantry Brigade
+
+SNA [ 1 ]
+
+Sultan Murad Division
+
+Sultan Suleiman Shah Division
+
+Hamza Division
+
+Casualties and losses
+
+32 killed [ 3 ]
+
+v
+t
+e
+
+Libyan Crisis
+
+First Civil War
+Aftermath
+
+Factional violence (2011–2014)
+
+Airstrikes
+
+Second Civil War
+Libyan peace process
+
+Refugees of Libya
+
+COVID-19 pandemic
+
+2020 Libyan protests
+
+2022 Tripoli clashes
+
+2023 Tripoli clashes
+
+2025 Tripoli clashes
+
+2026 Libyan Protests
+
+The 2022 Tripoli clashes erupted between forces loyal to rival Libyan prime ministers Fathi Bashagha and Abdul Hamid Dbeibeh over the capital city of Tripoli . [ 4 ]
+
+Background
+[ edit ]
+
+See also: Second Libyan Civil War and Libyan peace process
+
+The Second Libyan Civil War ended with a ceasefire on 23 October 2020. The Government of National Unity was formed on 10 March 2021, with Abdul Hamid Dbeibeh as prime minister. The House of Representatives , based in eastern Libya, passed a motion of no confidence against the unity government on 21 September 2021, and on 10 February 2022 appointed Fathi Bashagha as prime minister, an appointment rejected by Dbeibeh and the GNU. [ 5 ]
+
+Clashes
+[ edit ]
+
+On 17 May, the arrival in Tripoli of parliamentary-appointed government led by Bashagha has led to several hours of fighting between armed groups. The government team had to withdraw. [ 6 ]
+
+On 27 August, clashes between the factions intensified after fighters aligned with Bashagha firing on a convoy in the capital and groups affiliated with Dbeibah stormed a military base belonging to a Bashagha-affiliated group. [ 7 ] At least 32 people were killed and 159 others were injured. [ 8 ] [ 9 ]
+
+From 2 to 3 September, clashes again erupted in Warshafala district on the western outskirts of Tripoli as forces aligned with the GNU under Ddeibeh further consolidated their control. [ 10 ]
+
+See also
+[ edit ]
+
+2023 Tripoli clashes
+
+2025 Tripoli clashes
+
+References
+[ edit ]
+
+1 2 3 4 5 6 7 8 9 "Libya: Syrian Mercenaries Played a Key Role in Recent Tripoli Clashes" . Syrians for Truth and Justice . 14 September 2022.
+
+1 2 3 4 5 6 7 8 9 10 11 12 Mustafa Fetouri (1 September 2022). "Who fought who in Tripoli last week, and why" . Middle East Monitor .
+
+↑ "Libye: Combats à Tripoli après un coup de force du gouvernement rival" . www.lepoint.fr . 17 May 2022.
+
+↑ "Clashes rock Tripoli as Libyan rivals fight in capital" . Reuters . 17 May 2022.
+
+↑ "Libya rifts deepen as new PM named, incumbent refuses to yield" . Reuters . 10 February 2022 . Retrieved 10 February 2022 .
+
+↑ "Libya: Armed clashes in Tripoli as power struggle deepens" . www.africanews.com . 17 May 2022.
+
+↑ "Tripoli residents 'pick up the pieces' after deadly clashes" . France 24 . 2022-08-29 . Retrieved 2022-08-29 .
+
+↑ "32 killed in Libya's Tripoli as fears grow of a wider war" . www.aljazeera.com . Retrieved 2022-08-28 .
+
+↑ "Libya clashes: UN calls for ceasefire after 32 killed" . BBC News . 2022-08-28 . Retrieved 2022-08-28 .
+
+↑ "Libyan armed factions clash on outskirts of Tripoli" . www.aljazeera.com .
+
+    This Libyan history -related article is a stub . You can help Wikipedia by adding missing information .
+
+v
+t
+e
+
+This article about African politics is a stub . You can help Wikipedia by adding missing information .
+
+v
+t
+e
+
+Retrieved from " https://en.wikipedia.org/w/index.php?title=2022_Tripoli_clashes&oldid=1387299993 "
+
+Categories : African history stubs
+Libya stubs
+Africa politics stubs
+August 2022 crimes in Africa
+2022 conflicts
+Tripoli in the Libyan Crisis (2011–present)
+Civil wars in Libya
+May 2022 crimes in Africa
+Political violence in Libya
+2022 crimes in Libya
+Battles of Tripoli, Libya
+
+Hidden categories: Articles with short description
+Short description matches Wikidata
+Wikipedia articles in need of updating from May 2022
+All Wikipedia articles in need of updating
+Military articles needing translation from Belarusian Wikipedia
+Articles with multiple maintenance issues
+All stub articles
+
+Search
+
+Search
+
+2022 Tripoli clashes
+
+4 languages
+
+Add topic

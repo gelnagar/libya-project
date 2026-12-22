@@ -10,7 +10,8 @@ Counts were checked against `archive/model/` and `archive/review/` on 22 Decembe
 - **Checksum changes are a flag:** keep the new text in staging, record the new checksum, set `checksum_changed: true`.
 - **Audit traps** (`is_audit_trap: true`) exist only in the review page's memory. They are never saved or exported. The page shows the score at the end.
 - Outcomes: supported, partly supported, not supported, contradicted, source unavailable, not applicable. A bare mention is not support. Where sources disagree, both stay.
-- Source texts, bundles and working files stay in git-ignored `data/staging_sources/` and `data/work/`. Pause at 500 MB downloaded.
+- **One place for source texts** (owner's decision, 22 December 2026): the `archive/` folder on the `libya-cables` branch, where the earlier texts already are. Newly fetched texts go to `archive/cited-cache/`, listed in `archive/index.json`. `data/staging_sources` is only a link to that folder. The texts do not go to `main` or the work branches. The branch is public; the owner will deal with copyright later.
+- Working files stay in git-ignored `data/work/`. Pause at 500 MB downloaded. Never commit passwords, keys or private names.
 
 ## Track A: 1,194 claims (1,279 without a passage, less the 85 Benghazi claims Track B owns)
 | Tier | Claims |

@@ -11,7 +11,7 @@ export const CLASSES = {
   speech: 'Speech or address', protest: 'Demonstration, rally or parade', diplomacy: 'Visit, meeting or talks', assembly: 'Congress, session, press conference or interview',
   decree: 'Ruling, order, arrest or contract', airfield: 'Airfield or air base', aircraft: 'Aircraft seen or deployed', port: 'Port, naval base or ship',
   radar: 'Radar site', industry: 'Plant, refinery, mill or works', education: 'University, school or institute', street: 'Street', locality: 'Town, oasis or stretch of coast',
-  military: 'Barracks, troops or military site', landmark: 'Monument, ruin or museum', battle: 'Attack, coup attempt or clash', massacre: 'Killing or repression', airstrike: 'Air strike'
+  military: 'Barracks, troops or military site', landmark: 'Monument, ruin or museum', battle: 'Attack, coup attempt or clash', massacre: 'Killing or repression', detention: 'Prison, detention or arrest', airstrike: 'Air strike'
 };
 const RULES = [
   ['aircraft', /Foxbat|Flogger|SF\.260|C-130|Mirage|warplane/i],
@@ -57,7 +57,7 @@ const OVERRIDE = {
 const KEEP = { battle: 1, massacre: 1, airstrike: 1 };   // these layers already say what happened
 const out = {}, none = [];
 for (const s of S) {
-  let c = OVERRIDE[s.id] || (KEEP[s.layer] ? s.layer : (RULES.find(([, re]) => re.test(s.name)) || [])[0]);
+  let c = OVERRIDE[s.id] || (CLASSES[s.icon] && s.icon) || (KEEP[s.layer] ? s.layer : (RULES.find(([, re]) => re.test(s.name)) || [])[0]);
   if (!c) { none.push(s); c = s.layer; }
   out[s.id] = c;
 }

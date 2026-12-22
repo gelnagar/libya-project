@@ -11,6 +11,14 @@ export const REGIONS = [
   { id: 'fezzan', name: 'Fezzan and the south', ar: 'فزان والجنوب', towns: [['Sabha', 'Sabha, Libya', /\bs[ae]bha[h]?\b/i], ['Murzuq', 'Murzuk', /murzu[kq]/i], ['Kufra', 'Kufra', /kufra[h]?/i], ['Ghat', 'Ghat, Libya', /\bghat\b/i], ['Ghadames', 'Ghadames', /ghadam[ei]s/i]] }
 ];
 
+// Towns added on 22 December 2026 for entries whose documents name a town outside the plan's list. They get a centre and a document
+// count like the others, but do not change a region's frame on the map and are not used to sort texts into regions.
+export const MORE_TOWNS = {
+  tripolitania: [['Garabulli', 'Castelverde, Libya', /garabul+i|qarabul+i|castel ?verde/i], ['Sabratha', 'Sabratha', /sabrat[h]?a[h]?/i], ['Kabaw', 'Kabaw', /\bkabaw\b|\bcabao\b/i]],
+  cyrenaica: [['Al-Marj', 'Marj', /\b(?:al|el)[- ]marj\b|\bbarce\b/i], ['Jalu', 'Jalu', /\bjal[uo]\b|\bgialo\b/i], ['Musaid', 'Musaid', /\bmusa[‘'’]?id\b(?=[^.]{0,80}(?:border|egypt|sal))|\bamsa+[‘'’]?ad\b/i]],
+  fezzan: [['Ubari', 'Ubari', /\bubari\b|\bawbari\b|\bobari\b/i], ['Hun', 'Hun, Libya', /\bHun\b(?=[^.]{0,60}(?:oasis|jufra|libya|waddan|sabha|sebha|sirte))|(?:oasis of|town of|at) Hun\b/]]
+};
+
 /** The region a piece of text points to, by the first town name found; null if none. Tripoli is checked last,
  *  because "Tripoli" appears in almost every document as the capital or the dateline. */
 export function regionOfText(t) {

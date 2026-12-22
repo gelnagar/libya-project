@@ -89,12 +89,16 @@ for s in sites:
         q['t'] = texts[k]['t']; q['d'] = texts[k]['d']
         out.setdefault(s['id'], {})[x['u']] = q; n += 1
 # entries the owner approved with their passages: those exact passages are shown, not a best match
-if os.path.exists('archive/review/tripoli-approved.json'):
-    for e in json.load(open('archive/review/tripoli-approved.json'))['entries']:
+# ("additions" are passages added to entries that were already live: they are used only where no passage is shown yet)
+for f in ('archive/review/tripoli-approved.json', 'archive/review/approved-1969-2010.json'):
+    if not os.path.exists(f): continue
+    A = json.load(open(f))
+    for e in A['entries'] + A.get('additions', []):
         if e['entry'].startswith('unplaced: '): continue
         by = {}
         for x in e['facts']: by.setdefault(x['source']['u'], []).append(x)
         for u, xs in by.items():
+            if e in A.get('additions', []) and u in out.get(e['entry'], {}): continue
             n += u not in out.get(e['entry'], {})
             out.setdefault(e['entry'], {})[u] = {'pre': '', 'hi': ' … '.join(re.sub(r'\s+', ' ', x['passage']).strip() for x in xs), 'post': '', 't': xs[0]['source']['t'], 'd': ''}
 with open('public/data/quotes.js', 'w') as f:

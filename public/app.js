@@ -1323,7 +1323,7 @@
   var EXIST = { documented: 'Confirmed', testimony: 'Reported', suspected: 'Unconfirmed', context: 'Context' };
   var EVENT_LAYERS = { airstrike: 1, battle: 1, massacre: 1 };
   var GEO_KINDS = { neighbourhood: 1, district: 1, town: 1 };
-  function siteKind(s) { var P = PANELS[s.id] || {}; return P.kind || (EVENT_LAYERS[s.layer] ? 'event' : 'site'); }
+  function siteKind(s) { var P = PANELS[s.id] || {}; return P.kind || s.kind || (EVENT_LAYERS[s.layer] ? 'event' : 'site'); }
   function ppField(label, val, o) {
     o = o || {};
     var dd = val == null || val === '' ? h('dd', { class: 'nr', text: o.empty || 'Not recorded' }) : typeof val === 'object' ? h('dd', {}, [val]) : h('dd', { text: String(val) });

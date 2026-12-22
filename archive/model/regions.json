@@ -168,6 +168,27 @@
      "lon": 12.5267,
      "source": "https://en.wikipedia.org/wiki/Yafran",
      "docs": 18
+    },
+    {
+     "name": "Garabulli",
+     "lat": 32.75,
+     "lon": 13.7167,
+     "source": "https://en.wikipedia.org/wiki/Castelverde,_Libya",
+     "docs": 6
+    },
+    {
+     "name": "Sabratha",
+     "lat": 32.7922,
+     "lon": 12.4842,
+     "source": "https://en.wikipedia.org/wiki/Sabratha",
+     "docs": 23
+    },
+    {
+     "name": "Kabaw",
+     "lat": 31.8444,
+     "lon": 11.3397,
+     "source": "https://en.wikipedia.org/wiki/Kabaw",
+     "docs": 3
     }
    ]
   },
@@ -222,6 +243,27 @@
      "lon": 20.2253,
      "source": "https://en.wikipedia.org/wiki/Ajdabiya",
      "docs": 30
+    },
+    {
+     "name": "Al-Marj",
+     "lat": 32.4867,
+     "lon": 20.8339,
+     "source": "https://en.wikipedia.org/wiki/Marj",
+     "docs": 27
+    },
+    {
+     "name": "Jalu",
+     "lat": 29.0284,
+     "lon": 21.5366,
+     "source": "https://en.wikipedia.org/wiki/Jalu",
+     "docs": 24
+    },
+    {
+     "name": "Musaid",
+     "lat": 31.5758,
+     "lon": 25.0397,
+     "source": "https://en.wikipedia.org/wiki/Musaid",
+     "docs": 13
     }
    ]
   },
@@ -330,6 +372,20 @@
      "lon": 9.5,
      "source": "https://en.wikipedia.org/wiki/Ghadames",
      "docs": 53
+    },
+    {
+     "name": "Ubari",
+     "lat": 26.5833,
+     "lon": 12.7667,
+     "source": "https://en.wikipedia.org/wiki/Ubari",
+     "docs": 27
+    },
+    {
+     "name": "Hun",
+     "lat": 29.1211,
+     "lon": 15.9403,
+     "source": "https://en.wikipedia.org/wiki/Hun,_Libya",
+     "docs": 12
     }
    ]
   }

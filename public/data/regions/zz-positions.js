@@ -1146,7 +1146,7 @@
   // Entries whose documents name only the town have no place of their own to be drawn at. They leave the map and are shown in
   // the Intelligence view, grouped by town (owner, 4 Dec 2026). The region files keep them; this only moves them at load.
   var S = window.ATLAS_SITES || [], off = [], i;
-  for (i = S.length - 1; i >= 0; i--) if (S[i].region && S[i].region !== 'tripoli' && S[i].pos === 'town') off.unshift(S.splice(i, 1)[0]);
+  for (i = S.length - 1; i >= 0; i--) if (S[i].region && S[i].pos === 'town') off.unshift(S.splice(i, 1)[0]);
   var W = {
  "c-01c703323ece": {
   "why": "Reports place the shooting near an unnamed barracks, possibly in Tripoli, so no listed Sirte site can be chosen.",

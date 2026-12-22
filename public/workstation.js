@@ -120,7 +120,7 @@
     $('sb-sel').appendChild(document.createTextNode('SEL '));
     $('sb-sel').appendChild(h('b', { text: String(n) }));
     $('sb-sel').appendChild(document.createTextNode('  SHOWN '));
-    $('sb-sel').appendChild(h('b', { text: shown + '/' + SITES.filter(function (s) { return A.regionOf(s) === A.region(); }).length }));
+    $('sb-sel').appendChild(h('b', { text: shown + '/' + SITES.filter(A.inView).length }));
   }
   function syncConn() {
     var on = navigator.onLine !== false, el = $('sb-conn');
@@ -232,7 +232,7 @@
         h('td', { text: lay.label }), h('td', { class: 'ws-num', text: String(c0(s.y0)) }), h('td', { class: 'ws-num', text: String(c0(s.y1)) })]));
     });
     if (!rows.length) tb.appendChild(h('tr', {}, [h('td', { colspan: '4', class: 'ws-empty', text: 'No places match. Clear the filters or switch more layers on.' })]));
-    $('tbl-count').textContent = rows.length + ' of ' + SITES.filter(function (s) { return A.regionOf(s) === A.region(); }).length + ' places';
+    $('tbl-count').textContent = rows.length + ' of ' + SITES.filter(A.inView).length + ' places';
     markRows();
   }
   function c0(v) { return v == null ? '' : v; }
@@ -286,12 +286,14 @@
     legendBox.innerHTML = '';
     legendBox.appendChild(h('button', { type: 'button', 'aria-expanded': String(legendOpen), onclick: function () { legendOpen = !legendOpen; store.set('mapLegend', legendOpen); drawMapLegend(); } }, [h('span', { text: 'Legend' }), h('span', { text: legendOpen ? '–' : '+' })]));
     if (!legendOpen) return;
+    if (REGIONS.length) legendBox.appendChild(h('div', { class: 'ws-legend-in', text: A.inViewNames() }));
     var counts = {}; SITES.forEach(function (s) { if (A.visible(s)) counts[s.layer] = (counts[s.layer] || 0) + 1; });
     var keys = Object.keys(LAYERS).filter(function (k) { return counts[k]; });
     legendBox.appendChild(h('ul', {}, keys.length ? keys.map(function (k) { return h('li', {}, [A.bigIcon(k) ? h('span', { class: 'g-big', style: '--c:' + LAYERS[k].color, html: A.bigIcon(k) }) : h('span', { class: 'g-shp', html: A.shapeSvg(LAYERS[k].shape, LAYERS[k].color) }), h('span', { text: LAYERS[k].label.replace(/^Gaddafi's residences & seats/, 'Seats') }), h('span', { class: 'n', text: String(counts[k]) })]); })
       : [h('li', { text: 'Nothing shown' })]));
     // researched buildings and places drawn as square markers (shown from city zoom)
-    if (A.profIcons) legendBox.appendChild(h('ul', { class: 'ws-legend-prof' }, A.profIcons().map(function (p) {
+    var prof = A.profIcons ? A.profIcons() : [];
+    if (prof.length) legendBox.appendChild(h('ul', { class: 'ws-legend-prof' }, prof.map(function (p) {
       return h('li', {}, [h('span', { class: 'glyph', html: '<span class="osm-ic prof' + (p[3] ? ' misc' : '') + '" style="--c:' + p[2] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + p[1] + '</svg></span>' }), h('span', { text: p[0] })]);
     })));
   }
@@ -303,8 +305,8 @@
   function inCountry() { return REGIONS.length > 0 && map.getZoom() < COUNTRY_Z; }
   function curRegionRec() { return REGIONS.filter(function (r) { return r.id === A.region(); })[0] || null; }
   // open a published region: its pins replace the last region's, and the map moves to its frame
-  function openRegion(r) { A.setRegion(r.id); if (r.id === 'tripoli' || !r.box) A.home(); else map.flyToBounds(r.box, { duration: 0.9 }); }
-  function regionHome() { var r = curRegionRec(); if (r && r.id !== 'tripoli' && r.box) map.flyToBounds(r.box, { duration: 0.8 }); else A.home(); }
+  function openRegion(r) { A.setRegion(r.id, true); if (r.id === 'tripoli' || !r.box) A.home(); else map.flyToBounds(r.box, { duration: 0.9 }); }
+  function regionHome() { var r = curRegionRec(); if (r) A.setRegion(r.id, true); if (r && r.id !== 'tripoli' && r.box) map.flyToBounds(r.box, { duration: 0.8 }); else A.home(); }
   function nf(n) { return Number(n).toLocaleString('en-US'); }
   function regionSheet(r) {
     A.sheet('Region', '', function (body) {
@@ -343,22 +345,13 @@
   }
   if (REGIONS.length) { map.setMinZoom(5); map.on('zoomend', syncCountry); }
   // the open region follows the map: when the middle of the screen is inside another published region, that region opens.
-  // Where regions overlap (Tripoli inside Greater Tripolitania) the smaller one wins. Outside every region, nothing changes.
-  function regionAt(ll) {
-    var best = null, bestA = Infinity;
-    REGIONS.forEach(function (r) {
-      if (r.status !== 'published' || !r.box) return;
-      var b = r.box, a = (b[1][0] - b[0][0]) * (b[1][1] - b[0][1]);
-      if (ll.lat >= b[0][0] && ll.lat <= b[1][0] && ll.lng >= b[0][1] && ll.lng <= b[1][1] && a < bestA) { best = r; bestA = a; }
-    });
-    return best;
-  }
+  // Outside every region, nothing changes.
   function followMap() {
     if (inCountry()) return;
-    var r = regionAt(map.getCenter()); if (!r || r.id === A.region()) return;
+    var c = map.getCenter(), id = A.regionAt(c.lat, c.lng); if (!id || id === A.region()) return;
     var sel = A.selected(), s = sel && SITES.filter(function (x) { return x.id === sel; })[0];
     if (s && A.regionOf(s) === A.region()) return;   // an open entry keeps its own region on screen
-    A.setRegion(r.id); syncCountry();
+    A.setRegion(id); syncCountry();
   }
   if (REGIONS.length) map.on('moveend', followMap);
 

@@ -67,6 +67,12 @@
   <url><loc>https://tripoli.gordonelnagar.dev/place/sidi-salem</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/cbl-hq</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/tripoli-fair</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/tr-aw-radar</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/tr-ke803</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/tr-laa1103</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/tr-laa707</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/tr-wahat</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/tr-libya-palace</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/fateh</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/mk-jan1976</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/mk-april1976</loc></url>
@@ -221,6 +227,7 @@
   <url><loc>https://tripoli.gordonelnagar.dev/place/fz-kufra-airfield</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/fz-kufrah-barracks</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/fz-sebha-airfield-1983</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/fz-shuwayrif-camp</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-8b1f951d8cd4</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-3becec266dbe</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-c979d781a223</loc></url>
@@ -250,6 +257,7 @@
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-fb7829cc5be7</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/tp-zuwarah-1973</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/tp-misrata-1983</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/tp-ghaylan-camp</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-ca1f2c0781ae</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-5b88ed61d44e</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-81e4aad1d4ac</loc></url>
@@ -267,6 +275,9 @@
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-7a5cd16dc479</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-9a3afa081f72</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/bn-1969-coup</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/bn-us-facility-2012</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/bn-racetrack-2012</loc></url>
+  <url><loc>https://tripoli.gordonelnagar.dev/place/bn-stadium-2021</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-5697bc4bbe2f</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-06d8ea5f409e</loc></url>
   <url><loc>https://tripoli.gordonelnagar.dev/place/c-b4bc06007055</loc></url>

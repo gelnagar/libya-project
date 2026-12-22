@@ -18,9 +18,15 @@ for (const f of ['docs', 'docs-other']) { const p = `archive/crest/${f}.jsonl.gz
 for (const dir of ['archive/fbis', 'archive/gov', 'archive/countrystudy', 'archive/fulltext']) for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith('.txt')) : []) {
   const t = fs.readFileSync(`${dir}/${f}`, 'utf8'); for (const line of t.split('\n').slice(0, 4)) if (/^https?:\/\//.test(line.trim())) put(line.trim(), t); }
 
+// approved facts are checked more strictly: same letters, case and marks as the staged source; only spacing and line breaks may differ
+const SD = 'data/staging_sources', staged = fs.existsSync(`${SD}/index.json`) ? JSON.parse(fs.readFileSync(`${SD}/index.json`, 'utf8')) : {}, sp = (t) => String(t || '').replace(/\s+/g, ' ').trim();
 const res = { withPassage: 0, confirmed: 0, noStoredCopy: 0, missing: [] };
 for (const c of claims) {
   if (!c.passage) continue; res.withPassage++;
+  if (c.field === 'fact') { const x = staged[c.source], f = x && (x.text_file || x.file), p = f && `${SD}/${f}`;
+    if (!p || !fs.existsSync(p)) { res.noStoredCopy++; continue; }
+    if (c.passage.text && sp(fs.readFileSync(p, 'utf8')).includes(sp(c.passage.text))) res.confirmed++; else res.missing.push({ claim: c.id, subject: c.subject, url: x.url, passage: String(c.passage.text).slice(0, 90) });
+    continue; }
   const s = sources.get(c.source), u = s && s.url ? s.url.replace(/^http:/, 'https:').replace(/\/$/, '') : '';
   const text = store.get(u) || store.get(decodeURI(u)) || store.get(u.split('#')[0]);
   if (!text) { res.noStoredCopy++; continue; }

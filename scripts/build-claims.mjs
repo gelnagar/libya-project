@@ -16,6 +16,7 @@ for (const f of ['sites', 'areas', 'unplaced', 'panels', 'quotes', 'links']) { c
 // other regions add their pins to the same list (public/data/regions/<id>.js); files starting with _ are test fixtures
 const DRAFTED = new Set(); // ids of pins written from review candidates under the owner's instruction of 16 Nov 2026 (public/data/regions/)
 for (const f of fs.existsSync('public/data/regions') ? fs.readdirSync('public/data/regions').filter((x) => x.endsWith('.js') && !x.startsWith('_')).sort() : []) { const before = (W.ATLAS_SITES || []).length, c = { window: W }; vm.runInNewContext(fs.readFileSync(`public/data/regions/${f}`, 'utf8'), c); (W.ATLAS_SITES || []).slice(before).forEach((p) => DRAFTED.add(p.id)); }
+const OFFMAP = W.ATLAS_OFFMAP || []; // entries whose sources name only the town: shown in the Intelligence view since 4 Dec 2026, still claims
 const SITES = W.ATLAS_SITES || [], AREAS = W.ATLAS_AREAS || [], UNPLACED = W.ATLAS_UNPLACED || [], MORE = W.ATLAS_UNPLACED_MORE || [], PANELS = W.ATLAS_PANELS || {}, QUOTES = W.ATLAS_QUOTES || {}, CONN = W.ATLAS_CONNECTIONS || [];
 const EVENT_LAYERS = new Set(['airstrike', 'battle', 'massacre']);
 const REGION = 'tripoli'; // everything published so far; other regions arrive with their own data files
@@ -38,10 +39,10 @@ function claim(subject, field, src, o = {}) {
 const quote = (id, u) => { const q = QUOTES[id] && u && QUOTES[id][u]; return q ? { before: q.pre || '', text: q.hi || '', after: q.post || '', from: q.t || null, date: q.d || null } : null; };
 
 /* pins: places and events */
-for (const s of SITES) {
+for (const [s, set] of [...SITES.map((x) => [x, 'sites']), ...OFFMAP.map((x) => [x, 'offmap'])]) {
   const { id, sources: srcs, ...rest } = s;
   const uid = 'site:' + id;
-  subjects.push({ uid, id, class: EVENT_LAYERS.has(s.layer) ? 'event' : 'place', region: s.region || REGION, order: subjects.length, set: 'sites', ...rest });
+  subjects.push({ uid, id, class: EVENT_LAYERS.has(s.layer) ? 'event' : 'place', region: s.region || REGION, order: subjects.length, set, ...rest });
   (srcs || []).forEach((x, n) => claim(uid, 'account', x, { n, level: s.level, passage: quote(id, x.u) }));
   const P = PANELS[id];
   if (P) { // hand-written panel: each dated line is its own claim, tied to the numbered sources it cites
@@ -68,6 +69,19 @@ CONN.forEach((c, i) => { const { sources: srcs, ...rest } = c, id = 'k-' + h12(c
   subjects.push({ uid: id, id, class: 'connection', region: REGION, order: subjects.length, set: 'connections', hasSources: srcs !== undefined, ...rest });
   (srcs || []).forEach((x, n) => claim(id, 'connection', x, { n, level: c.confidence || null, statement: c.why || null })); });
 
+/* approved passages and single facts (data/verified_passages.json, hand-approved, never generated). Each is added under the original
+   claim it came from (parent_claim_id); the original claims are left as they are, so the map still rebuilds from them. */
+const VERIFIED = process.env.ATLAS_VERIFIED || 'data/verified_passages.json', facts = [];
+if (fs.existsSync(VERIFIED)) { const byId = new Map(claims.map((c) => [c.id, c])), seen = new Set();
+  for (const f of JSON.parse(fs.readFileSync(VERIFIED, 'utf8')).facts) {
+    const p = byId.get(f.parent_claim_id);
+    if (f.is_audit_trap) throw new Error(`audit trap in ${VERIFIED}: ${f.id}`);
+    if (!p) throw new Error(`${f.id}: no original claim ${f.parent_claim_id}`);
+    if (seen.has(f.id) || byId.has(f.id)) throw new Error(`${f.id} appears twice`); seen.add(f.id);
+    facts.push([p, { ...p, id: f.id, parent_claim_id: p.id, field: 'fact', statement: f.statement, outcome: f.outcome, passage: f.passage || null, passage_status: f.passage ? 'stored' : 'not recorded',
+      ...(f.checksum_changed ? { checksum_changed: true } : {}), reviewer: f.reviewer || null, reviewed: f.reviewed || null, origin: 'approved passage (data/verified_passages.json)' }]);
+  } }
+
 fs.mkdirSync('archive/model', { recursive: true });
 const out = { subjects, sources: [...sources.values()], claims };
 // provenance, then the analyst grades (see lib/provenance.mjs); owner overrides live in archive/model/grades.json
@@ -77,6 +91,7 @@ addProvenance(out.sources, storedCopies(), wayback, readJson('archive/model/fetc
 out.sources.forEach((s) => Object.assign(s, gradeSource(s, over.sources || {})));
 gradeClaims(claims, out.sources, over.claims || {});
 addPublishers(claims, out.sources);
+for (const [p, f] of facts) { for (const k of ['reliability', 'credibility', 'grade_basis', 'publishers', 'single_publisher']) if (p[k] !== undefined) f[k] = p[k]; claims.push(f); } // a fact keeps its original claim's grades
 for (const k of Object.keys(out)) fs.writeFileSync(`archive/model/${k}.json`, JSON.stringify(out[k], null, 1));
 const q = (v) => v == null ? 'NULL' : typeof v === 'number' ? String(v) : "'" + String(typeof v === 'object' ? JSON.stringify(v) : v).replace(/'/g, "''") + "'";
 fs.writeFileSync('archive/model/model.sql', [
@@ -118,6 +133,8 @@ if (process.argv.includes('--check')) {
   let bad = 0;
   const sitesBack = M.subjects.filter((s) => s.set === 'sites').sort((a, b) => a.order - b.order).map((s) => ({ ...strip(s), sources: uniqueN(cited(s.uid, 'account')).map(pair) }));
   assert.equal(sitesBack.length, SITES.length); SITES.forEach((s, i) => { if (!same(s, sitesBack[i], 'site ' + s.id)) bad++; });
+  const offBack = M.subjects.filter((s) => s.set === 'offmap').sort((a, b) => a.order - b.order).map((s) => ({ ...strip(s), region: s.region, sources: uniqueN(cited(s.uid, 'account')).map(pair) }));
+  assert.equal(offBack.length, OFFMAP.length); OFFMAP.forEach((s, i) => { if (!same(s, offBack[i], 'entry off the map ' + s.id)) bad++; });
   const areasBack = M.subjects.filter((s) => s.set === 'areas').sort((a, b) => a.order - b.order).map((s) => { const o = strip(s); if (s.hasSources) o.sources = uniqueN(cited(s.uid, 'account')).map((c, i) => { const orig = AREAS.find((a) => a.id === s.id).sources[i]; return typeof orig === 'string' ? c.cite : pair(c); }); return o; });
   assert.equal(areasBack.length, AREAS.length); AREAS.forEach((a, i) => { if (!same(a, areasBack[i], 'area ' + a.id)) bad++; });
   for (const [list, set] of [[UNPLACED, 'unplaced'], [MORE, 'unplaced_more']]) {
@@ -128,6 +145,6 @@ if (process.argv.includes('--check')) {
   assert.equal(connBack.length, CONN.length); CONN.forEach((c, i) => { if (!same(c, connBack[i], 'connection ' + i)) bad++; });
   // every dated panel line is a claim
   let lines = 0, lineClaims = 0; for (const id of Object.keys(PANELS)) for (const [n, e] of (PANELS[id].events || []).entries()) { lines++; if (M.claims.some((c) => c.subject === 'site:' + id && c.field === 'timeline' && c.n === n && c.statement === e.t)) lineClaims++; }
-  console.log(`check: ${SITES.length} pins, ${AREAS.length} areas, ${UNPLACED.length + MORE.length} unplaced items, ${CONN.length} connections rebuilt from the model; ${bad} differ. Panel lines as claims: ${lineClaims} of ${lines}.`);
+  console.log(`check: ${SITES.length} pins, ${OFFMAP.length} entries off the map, ${AREAS.length} areas, ${UNPLACED.length + MORE.length} unplaced items, ${CONN.length} connections rebuilt from the model; ${bad} differ. Panel lines as claims: ${lineClaims} of ${lines}.`);
   if (bad || lineClaims !== lines) process.exit(1);
 }

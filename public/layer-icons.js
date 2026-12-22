@@ -52,7 +52,9 @@
     // A street from above: both kerbs and the centre line.
     street: ['<path d="M6 1V23M18 1V23"/>', 'M11 2h2v5h-2zM11 9.5h2v5h-2zM11 17h2v5h-2z'],
     // A settlement from above: a few blocks of different size.
-    locality: ['', 'M2 2h9v7H2zM14 4h8v5h-8zM2 12h6v10H2zM11 12h11v4H11zM11 19h5v3h-5zM19 19h3v3h-3z']
+    locality: ['', 'M2 2h9v7H2zM14 4h8v5h-8zM2 12h6v10H2zM11 12h11v4H11zM11 19h5v3h-5zM19 19h3v3h-3z'],
+    // The H of the road sign for a hospital.
+    hospital: ['', 'M4 3h4.5v6.5h7V3H20v18h-4.5v-7h-7v7H4z']
   };
   window.ATLAS_ICONS = ICONS;
   window.ATLAS_ICON_SVG = function (key, cls) {

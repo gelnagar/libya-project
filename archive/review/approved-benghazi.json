@@ -1541,6 +1541,95 @@
      }
     }
    ]
+  },
+  {
+   "entry": "bn-qar-yunis-camp",
+   "name": "Qar Yunis camp, where Gaddafi prepared the 1969 coup",
+   "when": "Libyan army camp from August 1961; still in use in April 1979",
+   "decision": "approve",
+   "approved_by": "owner, ticked entry by entry in chat",
+   "date": "2026-12-22",
+   "position": {
+    "lat": 32.05631,
+    "lon": 20.06435,
+    "r": 0.5,
+    "source": {
+     "t": "OpenStreetMap: Qar Yunis camp (معسكر قاريونس)",
+     "u": "https://www.openstreetmap.org/way/325753324"
+    }
+   },
+   "facts": [
+    {
+     "passage": "وكتبت بيدي الخطة العامة على نموذج برقية رسمي رقم  2",
+     "source": {
+      "t": "Gaddafi, Qissat al-thawra (The Story of the Revolution, Arabic, 2007), copy released by the CIA",
+      "u": "https://www.cia.gov/library/abbottabad-compound/45/45DCA21E4DD910EA95019D458DD9D003_%D9%82%D9%80%D8%B5%D9%80%D8%A9_%D8%A7%D9%84%D9%80%D8%AB%D9%80%D9%88%D8%B1%D8%A9.doc.pdf"
+     }
+    },
+    {
+     "passage": "هو المثابة الم ولذلك فهو تحت المراقبة المؤكدة  ..وعرضة للمداهمة في أي دقيقة فهم يعتبرونه معسكر قيادة الثورة",
+     "source": {
+      "t": "Gaddafi, Qissat al-thawra (The Story of the Revolution, Arabic, 2007), copy released by the CIA",
+      "u": "https://www.cia.gov/library/abbottabad-compound/45/45DCA21E4DD910EA95019D458DD9D003_%D9%82%D9%80%D8%B5%D9%80%D8%A9_%D8%A7%D9%84%D9%80%D8%AB%D9%80%D9%88%D8%B1%D8%A9.doc.pdf"
+     }
+    },
+    {
+     "passage": "واجبه مدينة بنغازي ..\nمجموعة تداهم المعسكرات ومجموعة للبريد وأخرى للذاعة",
+     "source": {
+      "t": "Gaddafi, Qissat al-thawra (The Story of the Revolution, Arabic, 2007), copy released by the CIA",
+      "u": "https://www.cia.gov/library/abbottabad-compound/45/45DCA21E4DD910EA95019D458DD9D003_%D9%82%D9%80%D8%B5%D9%80%D8%A9_%D8%A7%D9%84%D9%80%D8%AB%D9%80%D9%88%D8%B1%D8%A9.doc.pdf"
+     }
+    },
+    {
+     "passage": "ووجدت نفسي في ذلك الشارع الطويل بمفردي",
+     "source": {
+      "t": "Gaddafi, Qissat al-thawra (The Story of the Revolution, Arabic, 2007), copy released by the CIA",
+      "u": "https://www.cia.gov/library/abbottabad-compound/45/45DCA21E4DD910EA95019D458DD9D003_%D9%82%D9%80%D8%B5%D9%80%D8%A9_%D8%A7%D9%84%D9%80%D8%AB%D9%80%D9%88%D8%B1%D8%A9.doc.pdf"
+     }
+    },
+    {
+     "passage": "ووصلت محطة الذاعة ولم أجد أحدا ل أمامي ول ورائي",
+     "source": {
+      "t": "Gaddafi, Qissat al-thawra (The Story of the Revolution, Arabic, 2007), copy released by the CIA",
+      "u": "https://www.cia.gov/library/abbottabad-compound/45/45DCA21E4DD910EA95019D458DD9D003_%D9%82%D9%80%D8%B5%D9%80%D8%A9_%D8%A7%D9%84%D9%80%D8%AB%D9%80%D9%88%D8%B1%D8%A9.doc.pdf"
+     }
+    },
+    {
+     "passage": "بمعسكر قاريونس \" حيث بقي إلى أن ام الانقلاب في الأول \nمن سبتمبر ١9789‏ . وقد تبين فيما بعد أن هذا المعسكر ظل يشكل على الدوام \nمحطة الاتصال بكل وحدات الجيش",
+     "source": {
+      "t": "Mohamed al-Magariaf, book on the 1969 coup (Arabic), Internet Archive",
+      "u": "https://archive.org/details/20241121_20241121_2237"
+     }
+    },
+    {
+     "passage": "استغل الملازم أحد المنعطفات وهرب بسيارته الجيب راجعاً \nمن حيث انطلق من معسكر قاريونس",
+     "source": {
+      "t": "Mohamed al-Magariaf, book on the 1969 coup (Arabic), Internet Archive",
+      "u": "https://archive.org/details/20241121_20241121_2237"
+     }
+    },
+    {
+     "passage": "تسلمت الحكومة الليبية (حكومة محمد عثمان الصيد) هذا المعسكر( الذي كان يعرف باسم \nمعسكر البركة-؟ أو معسكر أمريكا",
+     "source": {
+      "t": "Mohamed al-Magariaf, book on the 1969 coup (Arabic), Internet Archive",
+      "u": "https://archive.org/details/20241121_20241121_2237"
+     }
+    },
+    {
+     "passage": "عقد الضباط الوحدويون الاحرار بااثابة الثورية بمعسكر قاريونس \nبمدينة بنغازى",
+     "source": {
+      "t": "Gaddafi, al-Sijill al-Qawmi (National Record), vol. 10, 1978–1979 (Arabic), Internet Archive",
+      "u": "https://archive.org/details/sejel-kome-10"
+     }
+    },
+    {
+     "passage": "مؤتمرهم التاريخى الاول منذ تفجر الثورة في \nالفاتح من سبتمبر",
+     "source": {
+      "t": "Gaddafi, al-Sijill al-Qawmi (National Record), vol. 10, 1978–1979 (Arabic), Internet Archive",
+      "u": "https://archive.org/details/sejel-kome-10"
+     }
+    }
+   ]
   }
  ],
  "additions": [

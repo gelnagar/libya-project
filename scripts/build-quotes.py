@@ -90,7 +90,7 @@ for s in sites:
         out.setdefault(s['id'], {})[x['u']] = q; n += 1
 # entries the owner approved with their passages: those exact passages are shown, not a best match
 # ("additions" are passages added to entries that were already live: they are used only where no passage is shown yet)
-for f in ('archive/review/tripoli-approved.json', 'archive/review/approved-1969-2010.json'):
+for f in ('archive/review/tripoli-approved.json', 'archive/review/approved-1969-2010.json', 'archive/review/approved-benghazi.json'):
     if not os.path.exists(f): continue
     A = json.load(open(f))
     for e in A['entries'] + A.get('additions', []):

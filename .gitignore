@@ -56,3 +56,10 @@ tmp-intro-frames-vertical.html
 tmp-frames-vertical/
 captions-vertical.json
 captions-vertical.srt
+
+# claims backfill and Benghazi expansion: source texts, bundles and working files stay off the public repository
+data/staging_sources/
+data/work/
+*.tar.gz
+*.tar.zst
+*.tar.gz.enc

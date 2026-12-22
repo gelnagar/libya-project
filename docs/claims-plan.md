@@ -33,3 +33,26 @@ The 35 refused or unreadable sources are not fetched again from their own sites.
 3. Only then, Internet Archive discovery, after the owner approves the queries.
 
 The timeline already runs 1905 to 2026.
+
+## Internet Archive search plan (Track B, not run; needs the owner's approval)
+Search API: `https://archive.org/advancedsearch.php`, one request at a time, 1.5 s apart, through `lib/fetcher.mjs`. Metadata first; text only for items kept.
+Every query adds `AND mediatype:texts`. Items already cited (113 archive.org sources) or in the stored collections are removed before anyone reads them.
+
+| Batch | Query |
+|---|---|
+| 1911-1942 | `(Benghazi OR Bengasi OR Berenice) AND (Cirenaica OR Cyrenaica) AND date:[1911-01-01 TO 1942-12-31]` |
+| 1943-1951 | `(Benghazi OR Bengasi) AND (Cyrenaica OR Senussi OR Sanusi) AND date:[1943-01-01 TO 1951-12-31]` |
+| 1952-1968 | `Benghazi AND (Libya OR Idris OR consulate OR university) AND date:[1952-01-01 TO 1968-12-31]` |
+| 1969-1979 | `(Benghazi OR Banghazi OR "Ben Ghazi") AND (Qadhafi OR Qadhdhafi OR Gaddafi OR students) AND date:[1969-01-01 TO 1979-12-31]` |
+| 1980-1989 | the same names `AND (JPRS OR FBIS OR raid OR executions) AND date:[1980-01-01 TO 1989-12-31]` |
+| 1990-2010 | the same names `AND (Islamist OR HIV OR hospital OR protest) AND date:[1990-01-01 TO 2010-12-31]` |
+| 2011-present | `Benghazi AND (uprising OR consulate OR Haftar OR "Operation Dignity") AND date:[2011-01-01 TO 2026-12-31]` |
+| Arabic, all years | `(بنغازي OR بنغازى) AND (ليبيا OR برقة)` |
+
+Eight triage workers, one per batch, read only the metadata and snippets the downloader has saved. Two or three analysis workers read the kept texts and draft proposals. Every proposal goes through the same exact-text check as Track A.
+
+## Pilot results (22 December 2026)
+25 claims became 51 facts: 37 supported, 9 partly supported, 1 not supported, 2 source unavailable, 2 not applicable. All 46 passages match their source exactly.
+- `archive.org/details` and CIA reading room addresses return a catalogue page. The scan text must be fetched separately (`text_file` in the staging index).
+- Two-column PDFs mix their columns in the text copy and need reading by column.
+- Of the 85 Benghazi claims, 19 belong to 16 entries now shown in Intelligence mode only.

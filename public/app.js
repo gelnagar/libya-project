@@ -222,7 +222,7 @@
     markers[s.id] = L.marker([s.lat, s.lon], { icon: icon, title: s.name, keyboard: true, riseOnHover: true, zIndexOffset: PRI[s.layer] ? 600 : 0 })
       .bindTooltip(s.name, { permanent: true, direction: 'right', offset: [9 + s.dx, s.dy], className: 'site-label', interactive: false })
       .on('click', function () { openSite(s); })
-      .on('mouseover', function () { hoverCard([s.lat, s.lon], lay.color, siteCode(s), s.name, [['When', s.period], ['Type', (window.ATLAS_ICON_CLASSES || {})[s.icon] || lay.label], ['Evidence', LEVELS[s.level]], ['Accuracy', '± ' + s.r + ' km']], [s.dx, -8 + s.dy]); })
+      .on('mouseover', function () { hoverCard([s.lat, s.lon], lay.color, siteCode(s), s.name, [['When', s.period], ['Type', (window.ATLAS_ICON_CLASSES || {})[s.icon] || lay.label], ['Evidence', LEVELS[s.level]], ['Accuracy', locLabel(s)]], [s.dx, -8 + s.dy]); })
       .on('mouseout', hideCard);
     rings[s.id] = L.circle([s.lat, s.lon], { radius: s.r * 1000, color: lt(lay.color), weight: 1.2, dashArray: '5 5', fillColor: lt(lay.color), fillOpacity: 0.03, interactive: false }); rings[s.id]._base = lay.color;
   });
@@ -1385,7 +1385,7 @@
   /* Per entry: its evidence level, and who approved it and when (PRD s10, evidence rule 9). Says "not recorded" rather than leaving it out. */
   var LEVEL_WORDS = { documented: 'Documented', testimony: 'Testimony', suspected: 'Suspected', context: 'Context' };
   function evidenceLine(key) {
-    var s = key && BY_ID[key], lv = s && s.level; if (!lv) return null;
+    var s = key && (BY_ID[key] || (window.ATLAS_OFFMAP || []).filter(function (x) { return x.id === key; })[0]), lv = s && s.level; if (!lv) return null;
     var rv = GRADES.rev && GRADES.rev[key];
     return h('p', { class: 'evi', text: 'Level: ' + (LEVEL_WORDS[lv] || lv) + '. ' + (rv ? 'Approved by ' + rv[0] + ' on ' + rv[1] + '.' : 'Approval: no reviewer or date is on record for this entry.') });
   }
@@ -3942,7 +3942,7 @@
   }, 600);
 
   window.ATLAS_API = API = {
-    conn: connDetail, osmKeys: function () { return Object.keys(OSM); }, fold: fold, shareLink: shareLink, map: map, h: h, facts: facts, section: section,
+    conn: connDetail, osmKeys: function () { return Object.keys(OSM); }, fold: fold, shareLink: shareLink, map: map, h: h, facts: facts, section: section, sources: function (body, srcs, key) { return ppSources(body, srcs, key); },
     sheet: function (kind, icon, fill) { var body = newSheet(kind); markSelected(null); curTarget = { isReport: true, code: icon }; fill(body); openPanel('sheet'); },
     openPlace: function (id) { if (BY_ID[id]) { focusSite(BY_ID[id]); return; } var a = AREA_BY_ID[id]; if (a) { map.flyTo([a.lat, a.lon], 15, { duration: 0.8 }); openArea(a); } },
     recordExists: function (id) { return loadRecords().then(function () { return !!REC_BY_ID[id]; }); },

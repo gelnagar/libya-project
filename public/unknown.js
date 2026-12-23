@@ -385,14 +385,16 @@
     var text = String(s.text || '').replace(/\s*Mapped at the centre of [^:]+: the document names the town, not the site\./, '').replace(/; it is mapped at the centre of [^,.]+, not at a specific building\./, '.');
     API.sheet('No map position', picSvg(n, 40), function (body) {
       body.appendChild(h('div', {}, [h('h1', { class: 'd-title', text: s.name })]));
-      body.appendChild(API.facts([['Kind', L.label || s.layer], ['Date', s.period || ''], ['Town', g.town + (g.region.name !== g.town ? ' · ' + g.region.name : '')],
+      body.appendChild(API.facts([['Kind', L.label || s.layer], ['Evidence', (API.levels || {})[s.level] || s.level || ''], ['Date', s.period || ''], ['Town', g.town + (g.region.name !== g.town ? ' · ' + g.region.name : '')],
         ['Position', 'Not known. The documents name the town, not the site, so this entry is not drawn on the map.'], ['Object ID', caseNo(i)]]));
+      if (s.relevance && s.relevance !== s.name && text.indexOf(s.relevance) < 0) body.appendChild(h('p', { class: 'd-text', text: s.relevance }));
       body.appendChild(h('p', { class: 'd-text', text: text }));
       if (s.offWhy) body.appendChild(API.section('Why no site', [h('p', { class: 'd-text', text: s.offWhy }),
         h('p', { class: 'd-text muted small', text: 'This note was written by a machine reading on ' + s.offDate + ' that looked for a named place in OpenStreetMap. It has not been checked by a person.' })]));
-      var list = h('ol', { class: 'srcs un-docs' });
-      (s.sources || []).forEach(function (d) { list.appendChild(h('li', {}, [d.u ? h('a', { href: d.u, target: '_blank', rel: 'noopener', text: d.t }) : h('span', { text: d.t })])); });
-      body.appendChild(API.section('Source documents', [list]));
+      if (API.sources) API.sources(body, s.sources || [], s.id);   // the same list as on the map: grades, stored passages, level and approval
+      else { var list = h('ol', { class: 'srcs un-docs' });
+        (s.sources || []).forEach(function (d) { list.appendChild(h('li', {}, [d.u ? h('a', { href: d.u, target: '_blank', rel: 'noopener', text: d.t }) : h('span', { text: d.t })])); });
+        body.appendChild(API.section('Source documents', [list])); }
       body.appendChild(h('div', { class: 'row-btns' }, [h('button', { class: 'btn', text: 'All ' + g.list.length + ' in ' + g.town, onclick: function () { select(g.hub, true); } }),
         h('button', { class: 'btn', text: 'Show ' + g.town + ' on the map', onclick: function () { townOnMap(g); } })]));
     });

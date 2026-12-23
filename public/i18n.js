@@ -128,8 +128,41 @@
     [/^(\d+) found for “(.*)”$/, 'وُجد $1 لـ «$2»'],
     [/^within about ([\d.]+) km$/, 'في حدود $1 كم تقريبًا'],
     [/^Completed (\d{4})$/, 'اكتمل $1'],
-    [/^Throughout (\d{4})–(\d{4})$/, 'طوال $1–$2']
+    [/^Throughout (\d{4})–(\d{4})$/, 'طوال $1–$2'],
+    // December 2026 review: counts and headings built from a number
+    [/^(\d+) of (\d+) places$/, '$1 من $2 مكانًا'],
+    [/^Documented links \((\d+)\)$/, 'روابط موثّقة ($1)'],
+    [/^In the archive \((\d+\+?)\)$/, 'في الأرشيف ($1)'],
+    [/^\+ (\d+) more accounts?$/, '+ $1 شهادات أخرى'],
+    [/^Show 200 more \(([\d,]+) of ([\d,]+) shown\)$/, 'اعرض 200 أخرى (المعروض $1 من $2)'],
+    [/^Show the other (\d+) within 3 km$/, 'اعرض الـ $1 الأخرى ضمن 3 كم'],
+    [/^Related events and documents \(([\d,]+)\)$/, 'أحداث ووثائق ذات صلة ($1)'],
+    [/^Not plotted on timeline (\d+)$/, 'غير مرسومة على الخط الزمني $1'],
+    [/^Under the same spot at this zoom \((\d+)\)$/, 'تحت النقطة نفسها بهذا التكبير ($1)'],
+    [/^Estimated, ± ([\d.]+) km$/, 'تقديري، ± $1 كم'],
+    [/^Named place, ± ([\d.]+) km$/, 'مكان مسمّى، ± $1 كم'],
+    [/^± ([\d.]+) km$/, '± $1 كم']
   ];
+  /* Interface labels added in the December 2026 review. Research text, source titles and quotations are never translated here.
+     The Arabic wording is a first draft for the owner to check. */
+  var AR_MORE = {
+    'Occurrence': 'الحدوث', 'Toll': 'الحصيلة', 'Location': 'الموقع', 'Existence': 'الوجود', 'In use': 'فترة الاستخدام', 'Present condition': 'الحالة الراهنة',
+    'Dates as recorded': 'التواريخ كما وردت', 'Position taken from': 'مصدر الموقع', 'Kind': 'النوع',
+    'Confirmed': 'مؤكَّد', 'Reported': 'مُبلَّغ عنه', 'Unconfirmed': 'غير مؤكَّد', 'Context': 'سياق', 'Not recorded': 'غير مسجَّل',
+    'Zoom': 'تكبير', 'Zoom to area': 'تكبير إلى المنطقة', 'Zoom to street': 'تكبير إلى الشارع', 'Show on map': 'أظهره على الخريطة', 'Street 3D': 'الشارع ثلاثي الأبعاد',
+    'Assessment': 'التقييم', 'Reporting': 'الشهادات', 'Connected': 'مرتبط', 'Sources': 'المصادر', 'Further research': 'بحث إضافي', 'Full record': 'السجل الكامل', 'Conflicting reporting': 'روايات متعارضة',
+    'Read the passage': 'اقرأ المقطع', 'Hide the passage': 'أخفِ المقطع', 'No supporting passage stored for this source.': 'لا يوجد مقطع داعم محفوظ لهذا المصدر.',
+    'No sources are recorded for this entry.': 'لا مصادر مسجَّلة لهذا المدخل.', 'Try again': 'حاول مجددًا',
+    'Letter: reliability of the source, A to F. Number: how well this entry is corroborated, 1 to 6. Select a grade for its meaning.': 'الحرف: موثوقية المصدر من A إلى F. الرقم: مدى تأييد هذا المدخل من 1 إلى 6. اختر درجة لمعرفة معناها.',
+    'Loading documents…': 'جارٍ تحميل الوثائق…', 'No documents in the archive mention this yet.': 'لا توجد وثائق في الأرشيف تذكر هذا بعد.',
+    'Site': 'موقع', 'Name': 'الاسم', 'Type': 'النوع', 'Table': 'جدول', 'Clear': 'مسح', 'Export': 'تصدير', 'Visitor': 'زائر', 'Copy link': 'انسخ الرابط', 'Save offline': 'احفظ للاستخدام دون اتصال',
+    'Libya': 'ليبيا', 'Map': 'الخريطة', 'District': 'الحيّ', 'Nearby': 'بالقرب', 'Nearest Tripoli reference point': 'أقرب نقطة مرجعية في طرابلس', 'Mapped places nearby': 'أماكن قريبة على الخريطة',
+    'District names': 'أسماء الأحياء', 'Uncertainty rings': 'دوائر عدم اليقين', 'Place names on markers': 'أسماء الأماكن على العلامات', 'Coordinate grid': 'شبكة الإحداثيات', 'Timeline bar': 'شريط الخط الزمني',
+    'Search objects': 'ابحث في العناصر', 'Return to map': 'العودة إلى الخريطة', 'Fit everything': 'أظهر الكل', 'Object types': 'أنواع العناصر',
+    'Spreadsheet (CSV)': 'جدول بيانات (CSV)', 'Map data (GeoJSON)': 'بيانات الخريطة (GeoJSON)', 'Printable booklet': 'كتيّب للطباعة',
+    'Zoom in': 'تكبير', 'Zoom out': 'تصغير', 'From year': 'من سنة', 'To year': 'إلى سنة', 'Evidence': 'الدليل', 'Date': 'التاريخ', 'Town': 'البلدة', 'Position': 'الموضع', 'Why no site': 'لماذا لا يوجد موقع'
+  };
+  Object.keys(AR_MORE).forEach(function (k) { if (!AR[k]) AR[k] = AR_MORE[k]; });
   var STARTERS_AR = ['أين احتُجز السجناء السياسيون؟', 'ماذا تقول الوثائق الأمريكية عن غارة 1986؟', 'اعرض لي المجازر فقط', 'ما هو باب العزيزية؟', 'خذني إلى بن عاشور على صور القمر الصناعي'];
   window.ATLAS_STARTERS_AR = STARTERS_AR;
 
@@ -189,9 +222,10 @@
     new MutationObserver(function (muts) {
       muts.forEach(function (m) {
         if (m.type === 'characterData') { walk(m.target); return; }
+        if (m.type === 'attributes') { attrs(m.target); return; }   // a tooltip or label set after the element was added
         m.addedNodes.forEach(walk);
       });
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'aria-label', 'placeholder'] });
     document.title = 'طرابلس: مصادر مفتوحة';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

@@ -185,7 +185,7 @@
   function buildTable() {
     built = true;
     var body = $('table-body');
-    body.appendChild(h('div', { class: 'ws-tools' }, [h('span', { id: 'tbl-count' }), h('span', { class: 'grow' }),
+    body.appendChild(h('div', { class: 'ws-tools' }, [h('span', { id: 'tbl-count', dir: 'ltr' }), h('span', { class: 'grow' }),
       h('button', { class: 'btn ghost', type: 'button', text: 'Clear', title: 'Clear filters and selection', onclick: function () { filt = {}; picked = {}; body.querySelectorAll('tr.f input, tr.f select').forEach(function (i) { i.value = ''; }); drawTable(); paintPicked(); } }),
       h('button', { class: 'btn ghost', type: 'button', id: 'tbl-export', 'aria-haspopup': 'menu', 'aria-expanded': 'false', text: 'Export', onclick: function () { exportMenu($('tbl-export')); } })]));
     var head = h('tr', {}, COLS.map(function (c) { return h('th', { style: 'width:' + c.w, 'data-k': c.k, scope: 'col' }, [h('button', { type: 'button', title: 'Sort by ' + c.t.toLowerCase(), onclick: function () { sort = { k: c.k, d: sort.k === c.k ? -sort.d : 1 }; store.set('tblSort', sort); drawTable(); } }, [h('span', { text: c.t }), h('span', { class: 'ar' })])]); }));
@@ -228,7 +228,7 @@
     rows.forEach(function (s, i) {
       var lay = LAYERS[s.layer];
       tb.appendChild(h('tr', { 'data-i': i, 'data-id': s.id, tabindex: '0', title: s.name + (s.ar ? ' · ' + s.ar : '') + ' · ' + LEVELS[s.level] }, [
-        h('td', {}, [h('span', { class: 'g-shp v-' + s.level, html: A.shapeSvg(lay.shape, lay.color) }), s.name, s.ar ? h('span', { class: 'ws-name-ar', lang: 'ar', dir: 'rtl', text: s.ar }) : null]),
+        h('td', {}, [h('span', { class: 'g-shp v-' + s.level, html: A.shapeSvg(lay.shape, lay.color) }), s.name, s.ar ? (window.ATLAS_LANG === 'ar' ? h('span', { class: 'ws-name-ar', lang: 'en', dir: 'ltr', 'data-noi18n': '', text: s.name }) : h('span', { class: 'ws-name-ar', lang: 'ar', dir: 'rtl', text: s.ar })) : null]),
         h('td', { text: lay.label }), h('td', { class: 'ws-num', text: String(c0(s.y0)) }), h('td', { class: 'ws-num', text: String(c0(s.y1)) })]));
     });
     if (!rows.length) tb.appendChild(h('tr', {}, [h('td', { colspan: '4', class: 'ws-empty', text: 'No places match. Clear the filters or switch more layers on.' })]));

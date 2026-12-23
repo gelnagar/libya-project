@@ -1327,7 +1327,7 @@
   function siteKind(s) { var P = PANELS[s.id] || {}; return P.kind || s.kind || (EVENT_LAYERS[s.layer] ? 'event' : 'site'); }
   function ppField(label, val, o) {
     o = o || {};
-    var dd = val == null || val === '' ? h('dd', { class: 'nr', text: o.empty || 'Not recorded' }) : typeof val === 'object' ? h('dd', {}, [val]) : h('dd', { text: String(val) });
+    var dd = val == null || val === '' ? h('dd', { class: 'nr', text: o.empty || 'Not recorded' }) : typeof val === 'object' ? h('dd', {}, [val]) : h('dd', { dir: 'auto', text: String(val) });
     return h('div', { class: o.wide ? 'wide' : '' }, [h('dt', { text: label }), dd]);
   }
   function ppPill(text, tone) { return h('span', { class: 'pp-pill' + (tone ? ' ' + tone : ''), text: text }); }
@@ -1335,7 +1335,7 @@
   function ppHead(body, o) {
     body.appendChild(h('div', { class: 'pp-head' }, [o.icon || null, h('div', { class: 'pp-tt' }, [
       h('h1', { class: 'pp-title', text: o.title }),
-      o.ar ? h('div', { class: 'pp-ar', lang: 'ar', dir: 'rtl', text: o.ar }) : null,
+      o.ar ? (window.ATLAS_LANG === 'ar' ? h('div', { class: 'pp-ar', lang: 'en', dir: 'ltr', 'data-noi18n': '', text: o.title }) : h('div', { class: 'pp-ar', lang: 'ar', dir: 'rtl', text: o.ar })) : null,
       h('span', { class: 'pp-type', text: o.type })])]));
   }
   function ppStatus(body, fields) { body.appendChild(h('dl', { class: 'pp-status' }, fields.filter(Boolean))); }
@@ -1477,7 +1477,7 @@
       aiBox({ kind: ev ? 'historical event' : 'historical site', name: s.name, arabic: s.ar, category: lay.label, evidence: LEVELS[s.level], period: s.period, summary: s.relevance + ' ' + s.text, lat: s.lat, lon: s.lon }, QS[s.id] || [],
         function () { return contextFor({ lat: s.lat, lon: s.lon, places: [s.id], words: [s.name].concat(s.ar ? [s.ar] : []).concat(s.aliases || []) }); }),
       { places: [s.id], words: [s.name].concat(s.aliases || []) }, s.name, elderSection(s));
-    body.appendChild(h('p', { class: 'pp-ref', text: s.lat.toFixed(4) + ', ' + s.lon.toFixed(4) + (s.ref ? ' · ' + s.ref : '') }));
+    body.appendChild(h('p', { class: 'pp-ref', dir: 'ltr', text: s.lat.toFixed(4) + ', ' + s.lon.toFixed(4) + (s.ref ? ' · ' + s.ref : '') }));
     openPanel('sheet');
     drawTimeline();
     if (!DESKTOP.matches && !aiming) { var pt = map.latLngToContainerPoint([s.lat, s.lon]), mh = $('map').clientHeight; if (pt.y > mh * 0.3 || pt.y < 40) map.panTo(aimAbovePanel(s.lat, s.lon, map.getZoom()), { duration: 0.5 }); }
@@ -1939,7 +1939,7 @@
     furtherResearch(body,
       aiBox({ kind: label, name: a.name, arabic: a.ar, lat: a.lat, lon: a.lon }, areaQuestions(a), function () { return contextFor({ areas: [a], lat: a.lat, lon: a.lon, places: [a.id], words: areaNames(a) }); }),
       { places: [a.id], words: areaNames(a).filter(function (x) { return x && x.length > 3; }) }, a.name, null);
-    body.appendChild(h('p', { class: 'pp-ref', text: a.lat.toFixed(4) + ', ' + a.lon.toFixed(4) }));
+    body.appendChild(h('p', { class: 'pp-ref', dir: 'ltr', text: a.lat.toFixed(4) + ', ' + a.lon.toFixed(4) }));
     openPanel('sheet');
   }
   // archive titles often come in capitals; title case keeps names like Qaddafi readable
@@ -2159,7 +2159,7 @@
   $('term').addEventListener('click', function (e) { if (e.target.id === 'term') closeTerm(); });
   $('btn-search').onclick = function () { openTerm(); };
   document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openTerm(); }
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) { e.preventDefault(); openTerm(); }
   });
 
 
@@ -2777,8 +2777,15 @@
   $('drawer-close').onclick = function () { closePanel('drawer'); };
   $('sheet-close').onclick = function () { closePanel('sheet'); };
   $('reset-view').onclick = function () { map.flyToBounds(HOME, { duration: 0.8 }); if (!DESKTOP.matches) closePanel('drawer'); };
+  /* Map markers take focus (Leaflet gives them role=button) but Leaflet only opens one from the keyboard when a popup is bound.
+     Enter or Space on a focused marker now does what a click does, for every kind of marker. */
+  document.addEventListener('keydown', function (e) {
+    var t = e.target; if ((e.key !== 'Enter' && e.key !== ' ') || !t || !t.classList || !t.classList.contains('leaflet-marker-icon') || t.getAttribute('tabindex') !== '0') return;
+    e.preventDefault(); t.click();
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (['memorial', 'street', 'hist-modal', 'report'].some(function (id) { var el = $(id); return el && !el.hidden; })) return;   // those close themselves; the record beneath stays open
     if (!$('term').hidden) closeTerm();
     else if (picking) setPicking(false);
     else if (!$('chat-panel').hidden) closeChat();
@@ -3536,7 +3543,7 @@
       } }); b.dataset.k = w[0]; whatBox.appendChild(b); return b;
     });
     filt.all = h('button', { 'aria-pressed': 'false', text: 'All types', onclick: function () { setWhat([]); } }); whatBox.insertBefore(filt.all, whatBox.firstChild);
-    var lab = h('div', { class: 'f-when-lab' }), from = h('input', { type: 'range', min: '1905', max: '2026', 'aria-label': 'From year' }), to = h('input', { type: 'range', min: '1905', max: '2026', 'aria-label': 'To year' });
+    var lab = h('div', { class: 'f-when-lab', dir: 'ltr' }), from = h('input', { type: 'range', min: '1905', max: '2026', 'aria-label': 'From year' }), to = h('input', { type: 'range', min: '1905', max: '2026', 'aria-label': 'To year' });
     from.oninput = to.oninput = function () { lab.textContent = Math.min(+from.value, +to.value) + ' – ' + Math.max(+from.value, +to.value); };
     from.onchange = to.onchange = function () { setWhen([+from.value, +to.value]); };
     filt.from = from; filt.to = to; filt.lab = lab;

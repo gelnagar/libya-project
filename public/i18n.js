@@ -161,14 +161,16 @@
   }
   addNames();
   var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE)$/;
+  /* a year range inside an Arabic sentence keeps its order (1984–2011, not 2011–1984): wrapped in invisible isolate marks */
+  function iso(x) { return String(x).replace(/(\d{3,4}\s?[–-]\s?\d{2,4})/g, '\u2066$1\u2069'); }
   function tr(t) {
     var k = t.trim(); if (!k) return null;
-    if (AR[k]) return t.replace(k, AR[k]);
-    for (var i = 0; i < RX.length; i++) if (RX[i][0].test(k)) return t.replace(k, k.replace(RX[i][0], RX[i][1]));
+    if (AR[k]) return t.replace(k, iso(AR[k]));
+    for (var i = 0; i < RX.length; i++) if (RX[i][0].test(k)) return t.replace(k, iso(k.replace(RX[i][0], RX[i][1])));
     return null;
   }
   function skipEl(el) { return el.closest && el.closest('.md, .d-text, .dated, .brief, .qr p, .cn-quote, [data-noi18n]'); }
-  var AUTO = '.brief, .d-text, .dated, .md, .srcs, .cn-quote, .sc-lead, .trow small, .yc-open';
+  var AUTO = '.brief, .d-text, .dated, .md, .srcs, .cn-quote, .sc-lead, .trow small, .yc-open, .pp-bl, .pp-chron li, .pp-acct p, .pp-acct .who, .pp-conflict p, .conn-row p, .pp-empty, .pp-note, .one-pub, .evi, .grade-key, .grade-exp, .elder-q li, .links small';
   function walk(node) {
     if (node.nodeType === 1 && node.matches && node.matches(AUTO)) node.setAttribute('dir', 'auto');
     if (node.nodeType === 1 && node.querySelectorAll) node.querySelectorAll(AUTO).forEach(function (e) { e.setAttribute('dir', 'auto'); });

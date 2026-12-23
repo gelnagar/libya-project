@@ -1300,7 +1300,7 @@
   var quotesP = null;
   function loadQuotes() {
     if (window.ATLAS_QUOTES) return Promise.resolve(window.ATLAS_QUOTES);
-    if (!quotesP) quotesP = new Promise(function (res) { var sc = document.createElement('script'); sc.src = 'data/quotes.js'; sc.onload = function () { res(window.ATLAS_QUOTES || {}); }; sc.onerror = function () { res({}); }; document.head.appendChild(sc); });
+    if (!quotesP) quotesP = new Promise(function (res) { var sc = document.createElement('script'); sc.src = 'data/quotes.js'; sc.onload = function () { res(window.ATLAS_QUOTES || {}); }; sc.onerror = function () { quotesP = null; sc.remove(); res(null); }; document.head.appendChild(sc); });
     return quotesP;
   }
   function addPassages(list, Q) {
@@ -1393,7 +1393,14 @@
     if (!srcs || !srcs.length) { if (quoteKey && BY_ID[quoteKey]) ppSec(body, 'Sources', [evidenceLine(quoteKey), h('p', { class: 'pp-note', text: 'No sources are recorded for this entry.' })]); return null; }
     var list = h('ol', { class: 'srcs' }, srcs.map(function (x) { var li = h('li', {}, [gradeTag(x, quoteKey), x.u ? h('a', { href: x.u, target: '_blank', rel: 'noopener', text: x.t }) : x.t]); if (x.u) li.dataset.u = x.u; return li; }));
     ppSec(body, 'Sources', [pubNote(srcs), evidenceLine(quoteKey), list, list.querySelector('.grade') ? h('p', { class: 'grade-key', text: 'Letter: reliability of the source, A to F. Number: how well this entry is corroborated, 1 to 6. Select a grade for its meaning.' }) : null]);
-    if (quoteKey) loadQuotes().then(function (Q) { addPassages(list, (Q || {})[quoteKey] || {}); });
+    if (quoteKey) (function fetchPassages() {
+      loadQuotes().then(function (Q) {
+        if (Q) return addPassages(list, Q[quoteKey] || {});
+        var note = h('p', { class: 'pp-note load-failed', role: 'status' }, ['The stored passages could not be loaded' + (navigator.onLine === false ? ' (you are offline). ' : '. '),
+          h('button', { class: 'pp-more', type: 'button', text: 'Try again', onclick: function () { note.remove(); fetchPassages(); } })]);
+        if (list.parentNode) list.parentNode.insertBefore(note, list.nextSibling);
+      });
+    })();
     return list;
   }
   function linkBtn(icon, name, sub, go) { return h('button', { onclick: go }, [icon, h('span', {}, [name, sub ? h('small', { text: sub }) : null])]); }
@@ -1439,7 +1446,9 @@
       rows.length ? h('ol', { class: 'pp-chron' + (ev ? ' seq' : '') }, rows.map(function (e) { return rowLi(e, ev ? (e.w || '—') : String(e.y)); })) : null,
       undated.length ? h('h4', { class: 'pp-sub pp-undated', text: 'Not dated in the sources' }) : null,
       undated.length ? h('ul', { class: 'pp-chron pp-nodate' }, undated.map(function (e) { return h('li', {}, [h('span', {}, [e.t].concat(fn(e.src)))]); })) : null]);
-    var asmt = ppSec(body, 'Assessment', [h('p', { class: 'pp-bl' }, [P.bottom || s.relevance].concat(P.bottomSrc ? fn(P.bottomSrc) : []))]);
+    var bl = P.bottom || s.relevance, same = function (a, b) { return String(a || '').trim().replace(/[.\s]+$/, '').toLowerCase() === String(b || '').trim().replace(/[.\s]+$/, '').toLowerCase(); };
+    var blDup = !P.bottom && (same(bl, s.name) || (!chron && String(s.text || '').trim().indexOf(String(bl || '').trim()) === 0));   // the words stay on the page: in the title or in the text right below
+    var asmt = ppSec(body, 'Assessment', [blDup ? null : h('p', { class: 'pp-bl' }, [bl].concat(P.bottomSrc ? fn(P.bottomSrc) : []))]);
     if (span(s)[1] < 1969 || span(s)[0] > 2011) asmt.appendChild(h('p', { class: 'pp-note', text: 'Outside the Gaddafi era (1969–2011).' }));
     if (chron) { asmt.appendChild(chron); asmt.appendChild(h('details', { class: 'pp-full' }, [h('summary', { text: 'Full record' }), plainText(s.text)])); }
     else asmt.appendChild(plainText(s.text));
@@ -1721,15 +1730,15 @@
   $('hist-toggles').appendChild(toggleRow('profiles', 'Researched landmarks & buildings', 'Ministries, hospitals, mosques, old city and historic sites, with histories', profOn, function (v) { profOn = v; store.set('prof', v); syncProfiles(); syncLegends(); }));
   $('hist-toggles').appendChild(toggleRow('milprof', 'Camps & weapons sites', 'Researched military camps, missile and weapons-programme sites; each profile gives the dates its sources cover', milOn, function (v) { milOn = v; store.set('milprof', v); syncProfiles(); }));
   setTimeout(function () { drawProfiles(); syncProfiles(); syncLegends(); }, 0);
-  var RECORDS = null, recordsWaiting = null, REC_BY_ID = {};
+  var RECORDS = null, recordsWaiting = null, recordsFailed = false, REC_BY_ID = {};
   function loadRecords() {
     if (RECORDS) return Promise.resolve(RECORDS);
     if (recordsWaiting) return recordsWaiting;
     recordsWaiting = new Promise(function (ok) {
       var sc = document.createElement('script');
       sc.src = 'data/records.js';
-      sc.onload = function () { RECORDS = window.ATLAS_RECORDS || []; RECORDS.forEach(function (r) { REC_BY_ID[r.i] = r; }); ok(RECORDS); try { drawTimeline(); } catch (e) {} };
-      sc.onerror = function () { RECORDS = []; ok(RECORDS); };
+      sc.onload = function () { recordsFailed = false; RECORDS = window.ATLAS_RECORDS || []; RECORDS.forEach(function (r) { REC_BY_ID[r.i] = r; }); ok(RECORDS); try { drawTimeline(); } catch (e) {} };
+      sc.onerror = function () { recordsFailed = true; recordsWaiting = null; sc.remove(); ok([]); };
       document.head.appendChild(sc);
     });
     return recordsWaiting;
@@ -1869,12 +1878,14 @@
   }
   function docsSection(sec, opts, label, more) {
     var holder = h('div', { class: 'sec' }, [h('h3', { text: label || 'In the archive' }), h('p', { class: 'd-text muted', text: 'Loading documents…' })]);
-    loadRecords().then(function () {
-      var recs = recordsFor(opts, 8);
+    (function fill() { loadRecords().then(function () {
       holder.innerHTML = '';
+      if (recordsFailed && !RECORDS) { holder.appendChild(h('h3', { text: label || 'In the archive' })); holder.appendChild(h('p', { class: 'd-text muted load-failed', role: 'status' }, ['The archive could not be loaded' + (navigator.onLine === false ? ' (you are offline). ' : '. '),
+        h('button', { class: 'pp-more', type: 'button', text: 'Try again', onclick: function () { holder.innerHTML = ''; holder.appendChild(h('h3', { text: label || 'In the archive' })); holder.appendChild(h('p', { class: 'd-text muted', text: 'Loading documents…' })); fill(); } })])); return; }
+      var recs = recordsFor(opts, 8);
       holder.appendChild(h('h3', { text: (label || 'In the archive') + (recs.length ? ' (' + recs.length + (recs.length === 8 ? '+' : '') + ')' : '') }));
       holder.appendChild(recs.length ? docList(recs, more) : h('p', { class: 'd-text muted', text: 'No documents in the archive mention this yet.' }));
-    });
+    }); })();
     sec.appendChild(holder);
   }
   function areaQuestions(a) {

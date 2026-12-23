@@ -769,3 +769,7 @@ html[data-theme] .nc-note { width: 100%; box-sizing: border-box; margin-top: 8px
 #sheet-body .pp-fn { font-size: max(10px, .66em); padding: 2px 4px; }
 #sheet-body .pp-un { font-size: max(10px, .6em); }
 @media (max-width: 899px) { body.sheet-open #tip { display: none; } }   /* the first-visit note waits until the record is closed; it is not marked as read */
+.term-group { margin: 14px 8px 4px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.term-more { display: block; margin: 10px auto; }
+.term-empty { padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.term-empty p { flex-basis: 100%; margin: 0 0 4px; }

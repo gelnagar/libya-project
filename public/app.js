@@ -2096,17 +2096,18 @@
       var sk = null;
       return words.every(function (w, i) { return t.indexOf(w) >= 0 || (skQ[i] && nm && (sk = sk || window.ATLAS_SKELETON(nm)).indexOf(skQ[i]) >= 0); }) || altF.some(function (a) { return a && t.indexOf(a) >= 0; });
     };
-    var rel = function (title, rest) { var t = fold(title), r = fold(rest), sc = 0, skT = null; words.forEach(function (w, i) { if (t.indexOf(w) >= 0) sc += 3; else if (skQ[i] && (skT = skT || window.ATLAS_SKELETON(title)).indexOf(skQ[i]) >= 0) sc += 3; else if (r.indexOf(w) >= 0) sc += 1; }); if (words.length && t.indexOf(words.join(' ')) >= 0) sc += 4; return sc; };
+    var rel = function (title, rest) { var t = fold(title), r = fold(rest), sc = 0, skT = null; words.forEach(function (w, i) { if (t.indexOf(w) >= 0) sc += 3; else if (skQ[i] && (skT = skT || window.ATLAS_SKELETON(title)).indexOf(skQ[i]) >= 0) sc += 3; else if (r.indexOf(w) >= 0) sc += 1; }); if (words.length && t.indexOf(words.join(' ')) >= 0) sc += 4; if (words.length && (t === words.join(' ') || t.indexOf(words.join(' ') + ' ') === 0 && t.split(' ').length <= words.length + 1)) sc += 6; return sc; };
     var out = [];
     if (termKind === 'all' || termKind === 'people') (window.ATLAS_PEOPLE || []).forEach(function (pp) {
       if (words.length && !match(pp.name + ' ' + (pp.ar || '') + ' ' + pp.role, pp.name)) return;
       if (yf) return;
-      out.push({ k: 'person', tag: 'Person', sort: termKind === 'people' ? 0 : 0.5, sc: rel(pp.name + ' ' + (pp.ar || ''), pp.role), d: '', t: pp.name, sub: pp.role, go: function () { closeTerm(); openPerson(pp); } });
+      out.push({ k: 'person', tag: 'Person', sort: termKind === 'people' ? 0 : 0.5, sc: rel(pp.name + ' ' + (pp.ar || ''), pp.role) + (words.length && words.every(function (w) { return fold(pp.name).split(' ').indexOf(w) >= 0; }) ? 6 : 0), d: '', t: pp.name, sub: pp.role, go: function () { closeTerm(); openPerson(pp); } });
     });
-    if (termKind === 'all' || termKind === 'place') SITES.forEach(function (s) {
+    if (termKind === 'all' || termKind === 'place' || termKind === 'event') SITES.forEach(function (s) {
+      var isEv = siteKind(s) === 'event', oneYear = s.y0 != null && s.y0 === s.y1; if (termKind === 'event' && !isEv && !oneYear) return;   // Events also lists mapped entries dated to a single year; their own type badge is kept
       var r = span(s); if (yf && (r[1] < yf || r[0] > yt)) return;
       if (words.length && !match(s.name + ' ' + (s.ar || '') + ' ' + s.relevance + ' ' + s.text + ' ' + LAYERS[s.layer].label, s.name)) return;
-      out.push({ k: 'place', tag: PLACE_TAG[s.layer] || 'Place', yk: (s.y0 == null ? 9999 : (s.y0 >= 1969 && s.y0 <= 2011 ? 0 : 5000) + s.y0), sort: 0, sc: rel(s.name + ' ' + (s.ar || ''), s.relevance + ' ' + s.text), d: s.period, t: s.name, sub: LAYERS[s.layer].label + ' · ' + s.relevance, go: function () { closeTerm(); focusSite(s); }, s: s });
+      out.push({ k: 'place', tag: isEv ? 'Event' : PLACE_TAG[s.layer] || 'Place', tag2: isEv ? 'On the map · ' + LAYERS[s.layer].label : termKind === 'event' ? 'On the map · dated ' + s.y0 : '', yk: (s.y0 == null ? 9999 : (s.y0 >= 1969 && s.y0 <= 2011 ? 0 : 5000) + s.y0), sort: 0, sc: rel(s.name + ' ' + (s.ar || ''), s.relevance + ' ' + s.text), d: s.period, t: s.name, sub: LAYERS[s.layer].label + ' · ' + s.relevance, go: function () { closeTerm(); focusSite(s); }, s: s });
     });
     if ((termKind === 'all' || termKind === 'area') && !yf) AREAS.forEach(function (a) {
       if (words.length && !match(areaNames(a).join(' ') + ' ' + (a.summary || '') + ' ' + (a.era || ''), areaNames(a).join(' '))) return;
@@ -2118,11 +2119,12 @@
       if (termKind === 'doc' && termSrc !== 'all' && srcGroup(r) !== termSrc) return;
       var y = +(r.d || '0').slice(0, 4); if (yf && (y < yf || y > yt)) return;
       if (words.length && !match(r.t + ' ' + (r.m || '') + ' ' + (r.s || '') + ' ' + (r.k || []).join(' '), r.t)) return;
-      out.push({ k: r.y === 'event' ? 'event' : 'doc', sort: r.y === 'event' ? 1.5 : 2, sc: rel(r.t, (r.m || '') + ' ' + (r.s || '')), d: r.d, t: r.t, sub: (TYPE_LABEL[r.y] || r.y) + ' · ' + (r.s || '') + ' · ' + String(r.m || '').slice(0, 160), go: function () { closeTerm(); openRecord(r); } });
+      out.push({ k: r.y === 'event' ? 'event' : 'doc', rel: termKind === 'people', sort: r.y === 'event' ? 1.5 : 2, sc: rel(r.t, (r.m || '') + ' ' + (r.s || '')), d: r.d, t: r.t, sub: (TYPE_LABEL[r.y] || r.y) + ' · ' + (r.s || '') + ' · ' + String(r.m || '').slice(0, 160), go: function () { closeTerm(); openRecord(r); } });
     });
     if (!words.length && !yf && termKind === 'all') out = out.filter(function (x) { return x.k !== 'doc'; });
+    if (!words.length && !yf && termKind === 'people') out = out.filter(function (x) { return !x.rel; });
     var dk = function (x) { return x.yk != null ? x.yk : String(x.d || ''); }, cmp = function (a, b) { var x = dk(a), y = dk(b); return typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)); };
-    out.sort(function (a, b) { return words.length ? (b.sc - a.sc || a.sort - b.sort || cmp(a, b)) : (a.sort - b.sort || cmp(a, b)); });
+    out.sort(function (a, b) { return (words.length ? (b.sc - a.sc || a.sort - b.sort || cmp(a, b)) : (a.sort - b.sort || cmp(a, b))) || String(a.t).localeCompare(String(b.t)); });
     if (!out.length && words.length && !loose && window.ATLAS_SKELETON) return termResults(q, true);
     return out;
   }
@@ -2147,10 +2149,31 @@
     var res = termResults(q);
     list.innerHTML = '';
     $('term-meta').textContent = (RECORDS ? '' : 'Loading the archive… ') + (q ? res.length + ' found for “' + q + '”' + (termLoose && res.length ? ' (no exact match, so showing names with the same consonants)' : '') : 'Gaddafi years (1969–2011) first. Type a name, place or year to search ' + (RECORDS ? RECORDS.length.toLocaleString() + ' documents' : 'everything') + '.');
-    res.slice(0, 200).forEach(function (x) {
-      list.appendChild(h('button', { class: 'trow k-' + x.k, onclick: x.go }, [h('span', { class: 'tk', text: x.tag || { place: 'Place', area: 'Area', doc: 'Document', event: 'Event' }[x.k] }), h('span', { class: 'td', text: x.d || '' }), h('span', { class: 'tt' }, [h('b', { text: x.t }), h('small', { text: x.sub })])]));
+    var termRow = function (x) { return h('button', { class: 'trow k-' + x.k, onclick: x.go }, [h('span', { class: 'tk', text: x.tag || { place: 'Place', area: 'Area', doc: 'Document', event: 'Event' }[x.k] }), h('span', { class: 'td', text: x.d || '' }), h('span', { class: 'tt' }, [h('b', { text: x.t }), h('small', { text: (x.tag2 ? x.tag2 + ' · ' : '') + x.sub })])]); };
+    var groups = [res];
+    if (termKind === 'people' && q) {   // people first; the events and documents that mention the words follow as their own counted group
+      var ppl = res.filter(function (x) { return !x.rel; }), related = res.filter(function (x) { return x.rel; });
+      groups = [ppl, related];
+      $('term-meta').textContent = (RECORDS ? '' : 'Loading the archive… ') + ppl.length + (ppl.length === 1 ? ' person' : ' people') + ' found for “' + q + '”' + (related.length ? ', and ' + related.length.toLocaleString() + ' related events and documents listed below them' : '') + (termLoose && res.length ? ' (no exact match, so showing names with the same consonants)' : '');
+    }
+    if (termKind === 'event' && q && res.length) { var onMap = res.filter(function (x) { return x.k === 'place'; }).length; $('term-meta').textContent += ' (' + onMap + ' on the map, ' + (res.length - onMap) + ' in the archive)'; }
+    groups.forEach(function (g, gi) {
+      if (gi === 1 && g.length) list.appendChild(h('h4', { class: 'term-group', text: 'Related events and documents (' + g.length.toLocaleString() + ')' }));
+      var shown = 0, more = null;
+      var page = function (focus) {   // 200 at a time, appended in place, so the last result can be reached
+        var first = null; g.slice(shown, shown + 200).forEach(function (x) { var r = termRow(x); if (!first) first = r; list.insertBefore(r, more); }); shown = Math.min(g.length, shown + 200);
+        if (more) { if (shown >= g.length) more.remove(); else more.textContent = 'Show 200 more (' + shown.toLocaleString() + ' of ' + g.length.toLocaleString() + ' shown)'; }
+        if (focus && first) first.focus();
+      };
+      if (g.length > 200) { more = h('button', { class: 'btn term-more', type: 'button', onclick: function () { page(true); } }); list.appendChild(more); }
+      page(false);
     });
-    if (res.length > 200) list.appendChild(h('p', { class: 'd-text muted', text: 'Showing the first 200 of ' + res.length + '. Type a word, a name or a year, or pick a source above, to narrow it down. Add words or a year to narrow it down.' }));
+    if (res.length > 200) list.appendChild(h('p', { class: 'd-text muted', text: 'Type a word, a name or a year, or pick a source above, to narrow it down.' }));
+    if (!res.length && q && RECORDS) {   // say where else the words are found; the query and the filters are never changed silently
+      var was = termKind, other = TERM_KINDS.filter(function (k) { return k[0] !== was && k[0] !== 'overview' && k[0] !== 'source'; }).map(function (k) { termKind = k[0]; var n = termResults(q).length; return n ? [k, n] : null; }).filter(Boolean); termKind = was; termResults(q);
+      list.appendChild(h('div', { class: 'term-empty' }, [h('p', { class: 'd-text muted', text: 'Nothing under this tab matches “' + q + '”.' + (other.length ? ' The same words are found under:' : ' No other tab has a match either. Check the spelling, or try fewer words.') })].concat(
+        other.map(function (o) { return h('button', { class: 'btn', type: 'button', text: o[0][1] + ' (' + o[1].toLocaleString() + ')', onclick: function () { termSource = null; setTermKind(o[0][0]); runTerm(); } }); }))));
+    }
   }
   TERM_KINDS.forEach(function (k) {
     $('term-kinds').appendChild(h('button', { 'aria-pressed': k[0] === termKind ? 'true' : 'false', 'data-k': k[0], text: k[1], onclick: function () {

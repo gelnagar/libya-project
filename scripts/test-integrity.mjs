@@ -9,11 +9,11 @@ const args = process.argv.slice(2), ref = args.find((a) => !a.startsWith('--')) 
 // listed in the output instead of failing; everything else must still be identical.
 const EXPECT = (args.find((a) => a.startsWith('--expect=')) || '').slice(9).split(',').filter(Boolean), expected = (f) => EXPECT.some((e) => f === e || (e.endsWith('/') && f.startsWith(e)));
 const ok = (c, what, extra = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + what + (c || !extra ? '' : '  ' + extra)); };
-const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 30 });
+const git = (...a) => execFileSync('git', ['-c', 'core.quotepath=false', ...a], { encoding: 'utf8', maxBuffer: 1 << 30 });
 const PROTECTED = ['archive', 'public/data', 'public/maps', 'public/place', 'public/fonts', 'public/img', 'public/vendor', 'public/sitemap.xml'];
 
 const changedAll = git('diff', '--name-status', ref, '--', ...PROTECTED).split('\n').filter(Boolean), changed = changedAll.filter((l) => !expected(l.split('\t').pop()));
-if (EXPECT.length) console.log('NOTE  expected to differ (approved data change): ' + (changedAll.filter((l) => expected(l.split('\t').pop())).map((l) => l.split('\t').pop()).join(', ') || 'none did'));
+if (EXPECT.length) console.log('NOTE  expected to differ (approved data change): ' + (Object.entries(changedAll.filter((l) => expected(l.split('\t').pop())).map((l) => l.split('\t').pop()).reduce((o, f) => { const e = EXPECT.find((e) => f === e || (e.endsWith('/') && f.startsWith(e))); o[e] = (o[e] || 0) + 1; return o; }, {})).map(([e, n]) => e + (e.endsWith('/') ? ' (' + n + ' files)' : '')).join(', ') || 'none did'));
 const untracked = git('ls-files', '--others', '--exclude-standard', '--', ...PROTECTED).split('\n').filter(Boolean);
 ok(!changed.length, `protected files identical to ${ref} (${git('ls-files', '--', ...PROTECTED).split('\n').filter(Boolean).length} files)`, changed.slice(0, 8).join('; '));
 ok(!untracked.length, 'no new file inside a protected folder', untracked.slice(0, 8).join('; '));

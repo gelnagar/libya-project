@@ -262,6 +262,7 @@
   var lastOff = {}, lastVis = [];
   function drawLeaders() {
     var z = map.getZoom(), close = z >= 15; leaderLayer.clearLayers();
+    if (REGS.length && z < 9 && !(openedZ != null && z >= openedZ)) return;   // country view: the pins are not drawn, so neither are their lines
     lastVis.forEach(function (s) {
       var o = lastOff[s.id]; if (!o || (o.hub && Math.abs(o.dx) < 4 && Math.abs(o.dy) < 4) || !siteLayer.hasLayer(markers[s.id])) return;
       var lay = LAYERS[s.layer], from = map.unproject(o.p, z), to = map.unproject(L.point(o.p.x + o.dx, o.p.y + o.dy), z), sel = s.id === selected;
@@ -2016,10 +2017,10 @@
     if (docIdsWaiting) return docIdsWaiting;
     docIdsWaiting = fetch('data/docs-index.json').then(function (x) { if (!x.ok) throw new Error(); return x.json(); })
       .then(function (j) { DOC_IDS = {}; (j.ids || []).forEach(function (id) { DOC_IDS[id] = 1; }); return DOC_IDS; })
-      .catch(function () { docIdsWaiting = null; return {}; });
+      .catch(function () { docIdsWaiting = null; return null; });
     return docIdsWaiting;
   }
-  function hasDoc(r) { return loadDocIds().then(function (ids) { return !!(r.f && ids[r.i]); }); }
+  function hasDoc(r) { return loadDocIds().then(function (ids) { return ids ? !!(r.f && ids[r.i]) : (r.f ? null : false); }); }   // null: the list could not be loaded
   function openRecord(r) {
     track('open', 'record:' + (r.id || r.title || ''), r.title || r.name);
     var body = newSheet('Record');
@@ -2058,6 +2059,7 @@
       function () { return 'THIS DOCUMENT\n' + recLine(r) + '\n\n' + (r._full || '') + '\n\nRELATED\n' + recordsFor({ places: r.p || [], words: [] }, 6).filter(function (x) { return x.i !== r.i; }).map(recLine).join('\n'); }), null, null, null);
     hasDoc(r).then(function (yes) {
       if (yes) { readBtn.hidden = false; var dd = textField.querySelector('dd'); if (dd) dd.textContent = 'Full text available'; }
+      else if (yes === null) { readBtn.hidden = false; }   // could not check: offer the button; it says so if the text is not there
       else { readBtn.remove(); if (r.f && full.parentNode) full.parentNode.insertBefore(h('p', { class: 'pp-note', text: 'The full text is not kept on this site. Read it at the source with “Open original”.' }), full); }
       if (yes && !r._full) fetch('data/docs/' + encodeURIComponent(r.i) + '.txt').then(function (x) { return x.ok ? x.text() : ''; }).then(function (t) { r._full = String(t).slice(0, 9000); }).catch(function () {});
     });

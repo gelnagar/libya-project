@@ -549,13 +549,14 @@
   }
   setTimeout(buildEraChips, 0);
   function ensureVisible(s) {
-    var changed = false;
+    var changed = false, said = [];   // what had to change to show the record is said, not done silently
     if (regionOf(s) !== curRegion || !inView[regionOf(s)]) { openRegion(regionOf(s)); changed = true; }
-    if ((timeRange && !(span(s)[1] >= timeRange[0] && span(s)[0] <= timeRange[1])) || (timeYear != null && span(s)[0] > timeYear)) { timeRange = null; timeYear = null; stopPlay(); changed = true; }
-    if (!active[s.layer]) { active[s.layer] = true; inputs[s.layer].checked = true; changed = true; if (typeof syncGroups === 'function') setTimeout(syncGroups, 0); }
-    if (!inPeriod(s)) { var r = span(s); setWhen([Math.min(whenRange[0], r[0]), Math.max(whenRange[1], r[1])], true); changed = true; }
+    if ((timeRange && !(span(s)[1] >= timeRange[0] && span(s)[0] <= timeRange[1])) || (timeYear != null && span(s)[0] > timeYear)) { said.push('the timeline’s ' + (timeYear != null ? 'year ' + timeYear : 'years ' + timeRange.join('–')) + ' was cleared'); timeRange = null; timeYear = null; stopPlay(); changed = true; }
+    if (!active[s.layer]) { said.push('the layer “' + LAYERS[s.layer].label + '” was switched on'); active[s.layer] = true; inputs[s.layer].checked = true; changed = true; if (typeof syncGroups === 'function') setTimeout(syncGroups, 0); }
+    if (!inPeriod(s)) { var r = span(s), was = whenRange.join('–'); setWhen([Math.min(whenRange[0], r[0]), Math.max(whenRange[1], r[1])], true); said.push('the date range was widened from ' + was + ' to ' + whenRange.join('–') + ' (change it back under Layers)'); changed = true; }
     if (!sureOk(s)) { setSure('all', true); changed = true; }
     if (changed) refresh();
+    if (said.length) status('To show this record, ' + said.join('; ') + '.', 9000);
   }
 
   SITES.slice().sort(function (a, b) { return (a.y0 == null ? 9999 : a.y0) - (b.y0 == null ? 9999 : b.y0); }).forEach(function (s) {
@@ -788,7 +789,7 @@
       (UN_DRAW.length ? '  ·  ' + (timeYear != null ? UN_DRAW.filter(function (x) { return timeYear >= x.y0 && timeYear <= x.y1; }).length + ' unmapped' : UN_DRAW.filter(inSel).length + ' of ' + UN_DRAW.length + ' unmapped') : '');
     var readEl = h('span', { class: 'tl-read', text: readText });
     var btn = function (label, title, fn, pressed, off) { return h('button', { type: 'button', title: title, 'aria-label': title, 'aria-pressed': pressed == null ? null : String(!!pressed), disabled: off ? '' : null, text: label, onclick: fn }); };
-    var offN = PIN_OFF.length + UN_OFF.length, offBtn = offN ? btn('Not drawn ' + offN, 'Records that cannot be placed on the timeline: pins with no year, and records with no map position whose date text gives no year, or a year before ' + TL_A + '. Select to list them.', function (e) {
+    var offN = PIN_OFF.length + UN_OFF.length, offBtn = offN ? btn('Not plotted on timeline ' + offN, 'Records that cannot be placed on the timeline: pins with no year, and records with no map position whose date text gives no year, or a year before ' + TL_A + '. Select to list them.', function (e) {
       e.stopPropagation(); tlPopupUn(e.currentTarget, PIN_OFF.map(function (s) { return { s: s }; }).concat(UN_OFF.map(function (x) { return { u: x.u }; }))); }) : null;
     tl.appendChild(h('div', { class: 'tl-head' }, [h('span', { class: 'tl-title', text: 'Timeline' }), readEl,
       h('span', { class: 'tl-hint', title: 'Click a year to step to it. Drag across years for a range; Shift+click extends. Left and right arrows step one year.' }, [

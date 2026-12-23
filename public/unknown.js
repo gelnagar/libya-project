@@ -173,6 +173,7 @@
         h('p', { text: 'People, groups, places and events linked in declassified CIA, FBIS, JPRS and State Department files.' })]),
       h('div', { class: 'iv-tools' }, [
         h('input', { type: 'search', id: 'un-q', placeholder: 'Search objects', 'aria-label': 'Search objects in Intelligence', autocomplete: 'off' }),
+        h('span', { id: 'un-n', class: 'iv-count', role: 'status', 'aria-live': 'polite' }),
         h('button', { class: 'btn primary', type: 'button', id: 'un-back', text: 'Return to map' })])
     ]);
     svg = el('svg', { class: 'iv-svg', role: 'img', 'aria-label': D.nodes.length + ' objects and ' + D.edges.length + ' links' });
@@ -248,8 +249,18 @@
     $id('un-in').onclick = function () { var b = box(); zoomTo(b.w / 2, b.h / 2, 1.5); };
     $id('un-out').onclick = function () { var b = box(); zoomTo(b.w / 2, b.h / 2, 1 / 1.5); };
     var q = $id('un-q');
-    q.addEventListener('input', function () { paint(); });
-    q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { var m = matches(); if (m.length) select(m[0], true); } if (ev.key === 'Escape') { q.value = ''; paint(); } });
+    /* Search highlights, it does not filter: every object stays drawn. The count is shown; Enter steps through the matches
+       (Shift+Enter back); Escape or an emptied box returns to the view the reader had before searching. */
+    var mi = -1, viewBefore = null;
+    function count() {
+      var v = (q.value || '').trim(), m = matches(), el = $id('un-n'); if (!el) return;
+      el.textContent = v.length < 2 ? '' : !m.length ? 'No object matches “' + v + '”. Places on the map are found in the Encyclopedia.' : (mi >= 0 ? (mi + 1) + ' of ' : '') + m.length + (m.length === 1 ? ' match' : ' matches') + ' highlighted' + (mi < 0 && m.length > 1 ? ' · Enter steps through them' : '');
+    }
+    q.addEventListener('input', function () { mi = -1; if ((q.value || '').trim().length >= 2 && !viewBefore) viewBefore = { k: view.k, x: view.x, y: view.y }; if (!(q.value || '').trim() && viewBefore) { view = viewBefore; viewBefore = null; apply(); } paint(); count(); });
+    q.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { var m = matches(); if (m.length) { mi = (mi + (ev.shiftKey ? m.length - 1 : 1)) % m.length; if (mi < 0) mi = 0; select(m[mi], true); count(); } }
+      if (ev.key === 'Escape') { q.value = ''; mi = -1; if (viewBefore) { view = viewBefore; viewBefore = null; apply(); } paint(); count(); }
+    });
     function miniGo(ev) {
       var r = ms.getBoundingClientRect(), w = x1 - x0, hh = y1 - y0, s = Math.min(r.width / w, r.height / hh);
       var wx = x0 + w / 2 + (ev.clientX - r.left - r.width / 2) / s, wy = y0 + hh / 2 + (ev.clientY - r.top - r.height / 2) / s, b = box();
@@ -263,8 +274,8 @@
   }
   function $id(x) { return document.getElementById(x); }
   function matches() {
-    var v = ($id('un-q').value || '').trim().toLowerCase(); if (v.length < 2) return [];
-    var out = []; D.nodes.forEach(function (n, i) { if ((n.name + ' ' + (n.aka || []).join(' ') + (n.grp ? ' ' + n.grp.town : '')).toLowerCase().indexOf(v) >= 0) out.push(i); }); return out;
+    var fold = API.fold || function (x) { return String(x).toLowerCase(); }, v = fold(($id('un-q').value || '').trim()); if (v.length < 2) return [];   // the Encyclopedia's folding: accents, case and Arabic letter forms
+    var out = []; D.nodes.forEach(function (n, i) { if (fold(n.name + ' ' + (n.aka || []).join(' ') + (n.grp ? ' ' + n.grp.town : '')).indexOf(v) >= 0) out.push(i); }); return out;
   }
 
   /* ---------- hover card ---------- */

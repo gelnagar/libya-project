@@ -148,3 +148,45 @@ A map style that swaps the city for a black plane: the people, organisations and
 `scripts/build-unknown.py`. Where Wikimedia Commons has a freely licensed photo or drawing of the same entity (checked against a Wikipedia
 article that mentions Libya), it is shown with its credit; everything else gets a drawn stand-in, never a likeness.
 Rebuild with `python3 scripts/build-unknown.py`; refresh pictures by running the "Find free pictures for The Unknown" workflow.
+
+## Interface structure (December 2026 review)
+
+Written from a read-only audit of commit 05f9b8f6. Line numbers are left out on purpose: search for the names.
+
+### Who owns each piece of state
+All state lives in the single app.js closure; workstation.js and unknown.js read it only through `ATLAS_API`.
+| State | Owner (app.js) | Written by | Observers |
+|---|---|---|---|
+| selection | `var selected` | `markSelected`, via `closePanel('sheet')`, `openSite`, `API.sheet` | `API.onSelect` (workstation `syncStatus`), `shareSync`, `syncRings`, `applyFocus`, timeline `.sel` |
+| region | `curRegion`, `inView`, `opened` | `API.setRegion`, `openRegion`, `refresh()` recomputes `inView` from the map | `visible()`, `syncPlaces`, legend, workstation crumbs/`syncCountry` |
+| layer filters | `active{}` + `inputs{}` | checkboxes, `setInput`, `shareApply` (`off=`) | `visible()`, `refresh`, `drawLegend` |
+| period | year sliders / chips (3515, 722) via `inPeriod` | Layers panel | `visible()` |
+| timeline year | `timeYear`, `timeRange` | `setYear`, timeline drag, `shareApply` (`t=`) | `refresh`, `shareState` |
+| table filters, sort, checked rows | workstation.js `filt`, `sort`, `picked` | table inputs | `drawTable`, `syncStatus`, export |
+| language | `localStorage atlas.lang` → `ATLAS_LANG` (i18n.js:7–10) | `ATLAS_SET_LANG` (reloads the page) | i18n walker, app.js 1634/2230 |
+| theme, text size | `localStorage atlas.theme` (boot.js), `store` | `setTheme` | CSS |
+| address | derived: `shareState()`; written with `history.replaceState` 400ms after changes; read once 600ms after load | — | — |
+
+`markSelected()` assigns `selected` before it calls `API.onSelect`, so observers read the new value. `API.onSelect` and
+`API.onRefresh` are single slots: a second subscriber would replace the first.
+
+### Script order, lazy loads and override rule
+public/index.html order (classic scripts, no defer/module):
+- head: `moved.js` (old-address redirect) → `boot.js` (theme before paint) → leaflet.css, fonts.css → inline style → foundry.css → workstation.css → intel.css.
+- body end: `vendor/leaflet/leaflet.js` → `data/config.js` → `data/sites.js` (creates ATLAS_LAYERS, LEVELS, SITES, LINKS, UNPLACED, DISTRICTS) → region files that each do `ATLAS_SITES = ATLAS_SITES.concat([...])`: benghazi, tripolitania, sirte, fezzan, benghazi-more, tripolitania-more, cyrenaica-more, sirte-more, fezzan-more, approved-1969-2010, approved-benghazi, approved-tripoli → overrides, which must stay last and in this order: `zz-additions.js` (adds approved sentences/sources to existing entries), `zz-icons.js` (sets `icon`, creates ATLAS_ICON_CLASSES), `zz-positions.js` (moves matched entries, creates ATLAS_OFFMAP) → questions, areas, unplaced, links, memorial, overlays, stories, elder-questions, people, panels, grades, regions, speeches → `i18n.js` (needs the data for names; adds the language button) → `when-years.js` → `name-fold.js` → `data/names.js` → `layer-icons.js` → `spread.js` → `admin.js` → `app.js` (creates ATLAS_API at its end) → `unknown-draw.js` → `unknown.js` → `workstation.js` (needs ATLAS_API; sets `onSelect`/`onRefresh`).
+Lazy loads: `data/quotes.js` (first record with sources), `data/records.js` (archive section, Encyclopedia, timeline), `data/sources.js`, `data/connection-notes.js`, `data/unknown.js` → `data/unknown-pics.js` → `data/unknown-links.js` → `unknown-merge.js` (Intelligence), `vendor/maplibre/*` (3D), `data/osm/<key>.json`, `data/buildings/index.json` + tiles, `data/docs/<id>` (reader), `sw.js` (only on Save offline).
+Tests to run after any extraction: cold start, `#p=` deep link, blocked `records.js`, offline start from a saved copy — none of these exists as an automated check today (see 93).
+
+### Style sheets
+Four layers, later wins: (1) inline `<style>` in index.html lines 30–460 (original dark design, `:root` vars `--ink/--bg/--panel/--ring`); (2) foundry.css (`--fy-*`, `html.dark`, Arabic rules 699–763); (3) workstation.css (tokens on `html[data-theme]`, sections 1–10 listed in its header, high specificity `html[data-theme] …`, several `!important`); (4) intel.css. Two theme switches coexist (`html.dark` and `html[data-theme]`), both set by boot.js. Because layers 1–2 are still partly live (e.g. `html.ar .d-ar`), do not delete or reorder; any move must stay inside one file and keep rule order. Safe small step: add new RTL/bidi rules at the end of workstation.css section 10.
+
+### Checks for an interface change
+
+| Check | What it proves |
+|---|---|
+| `node scripts/test-integrity.mjs [ref]` | every research file is byte-for-byte the reference commit's; data globals, records and order are equal |
+| `node scripts/test-ui.mjs` | in a real browser: each eligible entry has a marker, selection status, record fields, search tabs and paging, old links, regions, Arabic order, phone panels (skips if Playwright is absent) |
+| `node scripts/preflight.mjs` | everything else, before any push to main |
+
+`test-text.mjs`, `test-redirect.mjs` and `test-positions.mjs` read `app.js` as text, so moving code between files needs those tests updated in the same change.
+The task index for `scripts/` and the workflows is `scripts/README.md`.

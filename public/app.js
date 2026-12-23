@@ -2008,23 +2008,35 @@
   function titleCase(t) { t = String(t || ''); return /[a-z]/.test(t) ? t : t.toLowerCase().replace(/(^|[\s(\-"“'/])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
   function capFirst(t) { t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); }
   function niceDate(d) { var m = String(d || '').match(/^(\d{4})(?:-(\d\d))?(?:-(\d\d))?/); if (!m) return d || ''; return (m[3] ? +m[3] + ' ' : '') + (m[2] ? MONTHS[+m[2] - 1] + ' ' : '') + m[1]; }
+  /* Which records have a text file on this site (data/docs-index.json, checked by scripts/test-docs.mjs). A record marked f in
+     records.js is offered as full text only if its id is listed there; otherwise its summary and source links stand. */
+  var DOC_IDS = null, docIdsWaiting = null;
+  function loadDocIds() {
+    if (DOC_IDS) return Promise.resolve(DOC_IDS);
+    if (docIdsWaiting) return docIdsWaiting;
+    docIdsWaiting = fetch('data/docs-index.json').then(function (x) { if (!x.ok) throw new Error(); return x.json(); })
+      .then(function (j) { DOC_IDS = {}; (j.ids || []).forEach(function (id) { DOC_IDS[id] = 1; }); return DOC_IDS; })
+      .catch(function () { docIdsWaiting = null; return {}; });
+    return docIdsWaiting;
+  }
+  function hasDoc(r) { return loadDocIds().then(function (ids) { return !!(r.f && ids[r.i]); }); }
   function openRecord(r) {
     track('open', 'record:' + (r.id || r.title || ''), r.title || r.name);
     var body = newSheet('Record');
     markSelected(null);
     var type = capFirst(r.y || 'document');
     ppHead(body, { title: titleCase(r.t), type: 'Archive record · ' + type });
+    var textField;
     ppStatus(body, [ppField('Type', type), ppField('Date', niceDate(r.d), { empty: 'Undated' }), ppField('Origin', r.s), ppField('Collection', r.c),
-      ppField('Rights', r.rt || r.r), ppField('Text', r.f ? 'Full text available' : 'Summary and link only'), ppField('Reference', r.i, { wide: true })]);
+      ppField('Rights', r.rt || r.r), textField = ppField('Text', 'Summary and link to the source'), ppField('Reference', r.i, { wide: true })]);
     var full = h('div', { class: 'pp-fulltext' });
-    var readBtn = null;
-    if (r.f) {
-      readBtn = h('button', { class: 'btn', text: 'Read full text' });
+    var readBtn = h('button', { class: 'btn', text: 'Read full text' }); readBtn.hidden = true;   // shown only once the text is known to be on this site
+    {
       readBtn.onclick = function () {
         readBtn.disabled = true; readBtn.textContent = 'Loading…';
         fetch('data/docs/' + encodeURIComponent(r.i) + '.txt').then(function (x) { if (!x.ok) throw new Error(); return x.text(); })
           .then(function (t) { readBtn.remove(); full.appendChild(h('div', { class: 'fulltext', text: t })); full.scrollIntoView({ behavior: 'smooth', block: 'start' }); })
-          .catch(function () { readBtn.disabled = false; readBtn.textContent = 'Could not load. Try again'; });
+          .catch(function () { readBtn.disabled = false; readBtn.textContent = 'Could not load. Try again, or open the original'; });
       };
     }
     ppActs(body, [r.u ? h('a', { class: 'btn', href: r.u, target: '_blank', rel: 'noopener', text: 'Open original' }) : null,
@@ -2044,7 +2056,11 @@
     body.appendChild(h('p', { class: 'pp-note', text: 'No reporting or source list: a record is itself the source.' }));
     furtherResearch(body, aiBox({ kind: 'archive document', id: r.i, title: r.t, date: r.d, source: r.c || r.s, type: r.y }, ['What does this document tell us, in plain words?', 'Why does this matter for people in Tripoli?', 'What happened next?', 'Who are the people named in it?', 'How reliable is this source?', 'What was going on in Libya at the time?'],
       function () { return 'THIS DOCUMENT\n' + recLine(r) + '\n\n' + (r._full || '') + '\n\nRELATED\n' + recordsFor({ places: r.p || [], words: [] }, 6).filter(function (x) { return x.i !== r.i; }).map(recLine).join('\n'); }), null, null, null);
-    if (r.f && !r._full) fetch('data/docs/' + encodeURIComponent(r.i) + '.txt').then(function (x) { return x.ok ? x.text() : ''; }).then(function (t) { r._full = String(t).slice(0, 9000); }).catch(function () {});
+    hasDoc(r).then(function (yes) {
+      if (yes) { readBtn.hidden = false; var dd = textField.querySelector('dd'); if (dd) dd.textContent = 'Full text available'; }
+      else { readBtn.remove(); if (r.f && full.parentNode) full.parentNode.insertBefore(h('p', { class: 'pp-note', text: 'The full text is not kept on this site. Read it at the source with “Open original”.' }), full); }
+      if (yes && !r._full) fetch('data/docs/' + encodeURIComponent(r.i) + '.txt').then(function (x) { return x.ok ? x.text() : ''; }).then(function (t) { r._full = String(t).slice(0, 9000); }).catch(function () {});
+    });
     openPanel('sheet');
   }
 
@@ -2677,7 +2693,7 @@
         var r = REC_BY_ID[a.id]; if (!r) return { error: 'No record with id ' + a.id };
         var base = { id: r.i, date: r.d, type: r.y, title: r.t, source: r.c || r.s, held_at: r.a || null, places: r.p, summary: r.m, link: r.u, rights: r.rn };
         if (!r.f) return JSON.stringify(base);
-        return fetch('data/docs/' + encodeURIComponent(r.i) + '.txt').then(function (x) { return x.ok ? x.text() : ''; }).then(function (t) { base.full_text = String(t).slice(0, 5000); return JSON.stringify(base); }).catch(function () { return JSON.stringify(base); });
+        return hasDoc(r).then(function (yes) { if (!yes) return JSON.stringify(base); return fetch('data/docs/' + encodeURIComponent(r.i) + '.txt').then(function (x) { return x.ok ? x.text() : ''; }).then(function (t) { base.full_text = String(t).slice(0, 5000); return JSON.stringify(base); }).catch(function () { return JSON.stringify(base); }); });
       });
     },
     get_area: function (a) {

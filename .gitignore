@@ -27,7 +27,6 @@ archive/crest/docs*.jsonl.gz
 archive/crest/test/
 archive/gov/*
 !archive/gov/catalog.json
-public/data/docs/
 !archive/wikipedia/sources.txt
 
 # demo video (scripts/record-demo.ts): generated files

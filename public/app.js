@@ -258,11 +258,26 @@
      icons closer than one icon width are fanned out around their middle, each keeps a thin line back to its true position.
      Below zoom 13 nothing moves (a whole-city view); above ~17 the places separate on their own. */
   var leaderLayer = L.layerGroup().addTo(map);
+  /* A thin line and a dot tie each moved icon to its true point at every zoom; the selected entry's line is drawn stronger. */
+  var lastOff = {}, lastVis = [];
+  function drawLeaders() {
+    var z = map.getZoom(), close = z >= 15; leaderLayer.clearLayers();
+    lastVis.forEach(function (s) {
+      var o = lastOff[s.id]; if (!o || (o.hub && Math.abs(o.dx) < 4 && Math.abs(o.dy) < 4) || !siteLayer.hasLayer(markers[s.id])) return;
+      var lay = LAYERS[s.layer], from = map.unproject(o.p, z), to = map.unproject(L.point(o.p.x + o.dx, o.p.y + o.dy), z), sel = s.id === selected;
+      L.polyline([from, to], { color: sel ? lay.color : '#738091', weight: sel ? 2 : 1, opacity: sel ? 1 : close ? .9 : .5, interactive: false }).addTo(leaderLayer);
+      L.circleMarker(from, { radius: sel ? 3.5 : close ? 2 : 1.5, color: sel ? '#fff' : '#738091', weight: 1, fillColor: lay.color, fillOpacity: 1, opacity: sel || close ? 1 : .7, interactive: false }).addTo(leaderLayer);
+    });
+  }
   function spreadMarkers() {
     var z = map.getZoom(), vis = SITES.filter(function (s) { return siteLayer.hasLayer(markers[s.id]); }), changed = [];
     leaderLayer.clearLayers();
     var pts = vis.map(function (s) { return { s: s, p: map.project([s.lat, s.lon], z), g: -1 }; }), groups = [];
     var city = pts.filter(function (a) { return regionOf(a.s) === 'tripoli'; }), rest = pts.filter(function (a) { return regionOf(a.s) !== 'tripoli'; });
+    /* The layout is worked out over every entry, shown or not, so switching a layer or a year never moves the pins that stay
+       (owner, 23 Dec 2026). Only what is on the map is drawn; positions in the data are never changed. */
+    var allPts = SITES.map(function (s) { return { s: s, p: map.project([s.lat, s.lon], z) }; });
+    city = SITES.filter(function (x) { return regionOf(x) === 'tripoli'; }).map(function (x) { return { s: x, p: map.project([x.lat, x.lon], z), g: -1 }; });   // Tripoli's fans are worked out over every entry too
     if (z >= 13) city.forEach(function (a, i) {
       if (a.g >= 0) return; var g = groups.length; groups.push([a]); a.g = g;
       city.forEach(function (b) { if (b.g < 0 && Math.hypot(b.p.x - a.p.x, b.p.y - a.p.y) < (PRI[a.s.layer] || PRI[b.s.layer] ? 20 : 15)) { b.g = g; groups[g].push(b); } });
@@ -270,11 +285,16 @@
     var off = {};
     /* Outside Tripoli every entry is its own marker at every zoom and none may cover another (owner, Dec 2026): entries with a
        position of their own are placed first, places before events, so they keep their point; the rest take the nearest free spot. */
-    if (rest.length && (z >= (REGS.length ? 9 : 0) || (openedZ != null && z >= openedZ))) {   // an opened region draws its pins at whatever zoom its frame needs   // the country view draws no pins, so there is nothing to lay out
-      var EV = { airstrike: 1, battle: 1, massacre: 1 };
+    /* Outside Tripoli every entry is its own marker at every zoom and none may cover another (owner, Dec 2026): entries with a
+       position of their own are placed first, places before events, so they keep their point; the rest take the nearest free spot.
+       Tripoli is laid out the same way below zoom 13, where its pins used to sit on top of each other; from zoom 13 it keeps its fans.
+       The grid follows the size the icons are drawn at, so no pin moves further than it must. */
+    if (z >= (REGS.length ? 9 : 0) || (openedZ != null && z >= openedZ) || z < 13) {
+      var EV = { airstrike: 1, battle: 1, massacre: 1 }, cell = z <= 10 ? 20 : z <= 12 ? 24 : 26;
       var rank = function (s) { return (s.pos === 'town' ? 4 : 0) + (s.y0 == null ? 0 : EV[s.layer] ? 2 : 1); };
-      var ord = rest.slice().sort(function (a, b) { return rank(a.s) - rank(b.s) || (a.s.y0 || 0) - (b.s.y0 || 0) || (a.s.id < b.s.id ? -1 : 1); });
-      var sp = window.ATLAS_SPREAD(ord.map(function (a) { return { id: a.s.id, x: a.p.x, y: a.p.y }; }), 26);
+      var lay = allPts.filter(function (a) { var tri = regionOf(a.s) === 'tripoli'; return tri ? z < 13 : (z >= (REGS.length ? 9 : 0) || (openedZ != null && z >= openedZ)); });
+      var ord = lay.sort(function (a, b) { return rank(a.s) - rank(b.s) || (a.s.y0 || 0) - (b.s.y0 || 0) || (a.s.id < b.s.id ? -1 : 1); });
+      var sp = window.ATLAS_SPREAD(ord.map(function (a) { return { id: a.s.id, x: a.p.x, y: a.p.y }; }), cell);
       ord.forEach(function (a) { var o = sp[a.s.id]; if (o.dx || o.dy) off[a.s.id] = { dx: o.dx, dy: o.dy, p: a.p }; });
     }
     groups.forEach(function (g) {
@@ -305,13 +325,7 @@
       var left = s.dx < -4;   // icons fanned to the left keep their name on the left, so labels do not cover the neighbours
       m.unbindTooltip().bindTooltip(s.name, { permanent: true, direction: left ? 'left' : 'right', offset: [(left ? -9 : 9) + s.dx, s.dy], className: 'site-label', interactive: false });
     });
-    vis.forEach(function (s) {
-      var o = off[s.id]; if (!o || (o.hub && Math.abs(o.dx) < 4 && Math.abs(o.dy) < 4)) return;
-      var lay = LAYERS[s.layer], from = map.unproject(o.p, z), to = map.unproject(L.point(o.p.x + o.dx, o.p.y + o.dy), z);
-      var close = z >= 15;
-      L.polyline([from, to], { color: '#738091', weight: 1, opacity: close ? .9 : .5, interactive: false }).addTo(leaderLayer);
-      if (close) L.circleMarker(from, { radius: 2, color: '#738091', weight: 1, fillColor: lay.color, fillOpacity: 1, interactive: false }).addTo(leaderLayer);
-    });
+    lastOff = off; lastVis = vis; drawLeaders();
     if (selected && markers[selected]) markSelected(selected);
   }
   map.on('zoomend', spreadMarkers);
@@ -1267,6 +1281,7 @@
   function markSelected(id) {
     document.querySelectorAll('.mk.sel').forEach(function (e) { e.classList.remove('sel'); });
     document.querySelectorAll('#timeline [data-ids]').forEach(function (e) { e.classList.toggle('sel', !!id && (' ' + e.getAttribute('data-ids') + ' ').indexOf(' ' + id + ' ') >= 0); });
+    if (id !== selected && typeof drawLeaders === 'function') { selected = id; try { drawLeaders(); } catch (e) {} }
     selected = id;   // set before the observers run: the status bar and the table read API.selected() inside onSelect
     if (typeof API !== 'undefined' && API && API.onSelect) API.onSelect(id);
     if (typeof shareSync === 'function') shareSync();
@@ -2119,6 +2134,7 @@
   function closeTerm() { $('term').hidden = true; }
   var PLACE_TAG = { detention: 'Prison', security: 'Security', military: 'Base', airstrike: 'Airstrike', battle: 'Fighting', massacre: 'Killing', power: 'Power', landmark: 'Landmark', event: 'Event' };
   var termLoose = false; // the last search found nothing exact and fell back to matching consonants
+  var OCC_ICON = { speech: 1, protest: 1, diplomacy: 1, assembly: 1, decree: 1, battle: 1, massacre: 1, airstrike: 1 };
   function termResults(q, loose) {
     termLoose = !!loose;
     var years = (q.match(/\b(1[89]\d\d|20[0-2]\d)\b(?:\s*[-–]\s*\b(1[89]\d\d|20[0-2]\d)\b)?/) || []);
@@ -2143,10 +2159,13 @@
       out.push({ k: 'person', tag: 'Person', sort: termKind === 'people' ? 0 : 0.5, sc: rel(pp.name + ' ' + (pp.ar || ''), pp.role) + (words.length && words.every(function (w) { return fold(pp.name).split(' ').indexOf(w) >= 0; }) ? 6 : 0), d: '', t: pp.name, sub: pp.role, go: function () { closeTerm(); openPerson(pp); } });
     });
     if (termKind === 'all' || termKind === 'place' || termKind === 'event') SITES.forEach(function (s) {
-      var isEv = siteKind(s) === 'event'; if (termKind === 'event' && !isEv) return;
+      /* Events also lists mapped entries that record a dated occurrence: a speech, rally, visit, session, ruling or attack (the
+         entry's own pictogram class) dated to a single year. Their record type, layer, icon and id are not changed, and they
+         stay under Places as before (owner decision, 23 Dec 2026). */
+      var isEv = siteKind(s) === 'event', occ = !isEv && OCC_ICON[s.icon] && s.y0 != null && s.y0 === s.y1; if (termKind === 'event' && !isEv && !occ) return;
       var r = span(s); if (yf && (r[1] < yf || r[0] > yt)) return;
       if (words.length && !match(s.name + ' ' + (s.ar || '') + ' ' + s.relevance + ' ' + s.text + ' ' + LAYERS[s.layer].label, s.name)) return;
-      out.push({ k: 'place', tag: isEv ? 'Event' : PLACE_TAG[s.layer] || 'Place', tag2: isEv ? 'On the map · ' + LAYERS[s.layer].label : '', yk: (s.y0 == null ? 9999 : (s.y0 >= 1969 && s.y0 <= 2011 ? 0 : 5000) + s.y0), sort: termKind === 'event' ? 1.6 : 0, sc: rel(s.name + ' ' + (s.ar || ''), s.relevance + ' ' + s.text), d: s.period, t: s.name, sub: LAYERS[s.layer].label + ' · ' + s.relevance, go: function () { closeTerm(); focusSite(s); }, s: s });
+      out.push({ k: 'place', tag: isEv ? 'Event' : PLACE_TAG[s.layer] || 'Place', tag2: isEv ? 'On the map · ' + LAYERS[s.layer].label : termKind === 'event' ? 'On the map · ' + ((window.ATLAS_ICON_CLASSES || {})[s.icon] || 'dated occurrence') + ' · listed under Places as ' + (PLACE_TAG[s.layer] || 'Place') : '', yk: (s.y0 == null ? 9999 : (s.y0 >= 1969 && s.y0 <= 2011 ? 0 : 5000) + s.y0), sort: termKind === 'event' ? 1.6 : 0, sc: rel(s.name + ' ' + (s.ar || ''), s.relevance + ' ' + s.text), d: s.period, t: s.name, sub: LAYERS[s.layer].label + ' · ' + s.relevance, go: function () { closeTerm(); focusSite(s); }, s: s });
     });
     if ((termKind === 'all' || termKind === 'area') && !yf) AREAS.forEach(function (a) {
       if (words.length && !match(areaNames(a).join(' ') + ' ' + (a.summary || '') + ' ' + (a.era || ''), areaNames(a).join(' '))) return;

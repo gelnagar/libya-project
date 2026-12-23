@@ -533,6 +533,10 @@ html[data-theme] #timeline .tl-span { height: 2px; opacity: .4; }
 
 /* analyst grades beside citations */
 .grade { display: inline-block; min-width: 20px; margin-inline-end: 6px; padding: 0 3px; border: 1px solid var(--border-strong); border-radius: 2px; font-family: var(--f-mono) !important; font-size: 10px; line-height: 14px; text-align: center; color: var(--text); cursor: help; vertical-align: 1px; }
+button.grade { background: none; color: inherit; line-height: inherit; cursor: pointer; min-height: 0; box-shadow: none; position: relative; }
+button.grade::after { content: ''; position: absolute; inset: -6px -4px; }
+button.grade:focus-visible { outline: 2px solid var(--focus, var(--link)); outline-offset: 2px; }
+.grade-exp { display: block; margin: 4px 0 2px; font-size: 11px; line-height: 1.45; color: var(--text-muted); }
 .grade.g-B, .grade.g-A { border-color: var(--ok); }
 .grade.g-C { border-color: var(--border-strong); }
 .grade.g-D, .grade.g-E { border-color: var(--danger); }

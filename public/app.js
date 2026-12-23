@@ -249,7 +249,7 @@
       if (on) { if (!townLayer.hasLayer(g.ring)) townLayer.addLayer(g.ring); } else townLayer.removeLayer(g.ring);
     });
   }
-  function locLabel(s) { return (s.pos === 'town' ? 'Town centre (site not known), ± ' : s.posBasis === 'inferred' ? 'Estimated, ± ' : '± ') + s.r + ' km'; }
+  function locLabel(s) { return (s.pos === 'town' ? 'Town centre (site not known), ± ' : s.posBasis === 'inferred' ? 'Estimated, ± ' : s.posBasis === 'named' ? 'Named place, ± ' : '± ') + s.r + ' km'; }
 
 
   /* Spread icons that sit on top of each other (Bab al-Aziziya, Abu Salim, the airfield...). Done in screen pixels at the current zoom:
@@ -1251,8 +1251,9 @@
   function markSelected(id) {
     document.querySelectorAll('.mk.sel').forEach(function (e) { e.classList.remove('sel'); });
     document.querySelectorAll('#timeline [data-ids]').forEach(function (e) { e.classList.toggle('sel', !!id && (' ' + e.getAttribute('data-ids') + ' ').indexOf(' ' + id + ' ') >= 0); });
+    selected = id;   // set before the observers run: the status bar and the table read API.selected() inside onSelect
     if (typeof API !== 'undefined' && API && API.onSelect) API.onSelect(id);
-    selected = id; if (typeof shareSync === 'function') shareSync();
+    if (typeof shareSync === 'function') shareSync();
     if (typeof syncRings === 'function') syncRings();
     if (typeof applyFocus === 'function') applyFocus();
     if (!id) return;
@@ -1372,7 +1373,14 @@
   function gradeTag(x, key) {
     var g = x && x.u && GRADES.rel[x.u]; if (!g) return null;
     var c = key && GRADES.cred[key] ? GRADES.cred[key][x.u] : null;
-    return h('span', { class: 'grade g-' + g[0], text: g[0] + (c ? c : ''), title: 'Source: ' + REL_TEXT[g[0]] + ' (' + g[1] + ').' + (c ? ' This entry: ' + CRED_TEXT[c] + '.' : '') + (g[2] ? '' : ' Default grade by type of source, not an individual assessment.') });
+    var tip = 'Source: ' + REL_TEXT[g[0]] + ' (' + g[1] + ').' + (c ? ' This entry: ' + CRED_TEXT[c] + '.' : '') + (g[2] ? '' : ' Default grade by type of source, not an individual assessment.');
+    var b = h('button', { type: 'button', class: 'grade g-' + g[0], text: g[0] + (c ? c : ''), title: tip, 'aria-expanded': 'false', 'aria-label': 'Grade ' + g[0] + (c ? c : '') + '. ' + tip });
+    b.addEventListener('click', function (e) {
+      e.stopPropagation(); var li = b.parentNode, ex = li && li.querySelector('.grade-exp');
+      if (ex) { ex.remove(); b.setAttribute('aria-expanded', 'false'); } else if (li) { li.appendChild(h('small', { class: 'grade-exp', role: 'note', text: tip })); b.setAttribute('aria-expanded', 'true'); }
+    });
+    b.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { e.stopPropagation(); b.click(); } });
+    return b;
   }
   /* Per entry: its evidence level, and who approved it and when (PRD s10, evidence rule 9). Says "not recorded" rather than leaving it out. */
   var LEVEL_WORDS = { documented: 'Documented', testimony: 'Testimony', suspected: 'Suspected', context: 'Context' };
@@ -1382,9 +1390,9 @@
     return h('p', { class: 'evi', text: 'Level: ' + (LEVEL_WORDS[lv] || lv) + '. ' + (rv ? 'Approved by ' + rv[0] + ' on ' + rv[1] + '.' : 'Approval: no reviewer or date is on record for this entry.') });
   }
   function ppSources(body, srcs, quoteKey) {
-    if (!srcs || !srcs.length) return null;
+    if (!srcs || !srcs.length) { if (quoteKey && BY_ID[quoteKey]) ppSec(body, 'Sources', [evidenceLine(quoteKey), h('p', { class: 'pp-note', text: 'No sources are recorded for this entry.' })]); return null; }
     var list = h('ol', { class: 'srcs' }, srcs.map(function (x) { var li = h('li', {}, [gradeTag(x, quoteKey), x.u ? h('a', { href: x.u, target: '_blank', rel: 'noopener', text: x.t }) : x.t]); if (x.u) li.dataset.u = x.u; return li; }));
-    ppSec(body, 'Sources', [pubNote(srcs), evidenceLine(quoteKey), list, list.querySelector('.grade') ? h('p', { class: 'grade-key', text: 'Letter: reliability of the source, A to F. Number: how well this entry is corroborated, 1 to 6. Hover for the meaning.' }) : null]);
+    ppSec(body, 'Sources', [pubNote(srcs), evidenceLine(quoteKey), list, list.querySelector('.grade') ? h('p', { class: 'grade-key', text: 'Letter: reliability of the source, A to F. Number: how well this entry is corroborated, 1 to 6. Select a grade for its meaning.' }) : null]);
     if (quoteKey) loadQuotes().then(function (Q) { addPassages(list, (Q || {})[quoteKey] || {}); });
     return list;
   }
@@ -1417,7 +1425,7 @@
     var srcs = s.sources || [], srcList = null, fn = footnotes(srcs, function () { return srcList; });
     ppHead(body, { icon: glyph(s.layer), title: s.name, ar: s.ar, type: lay.label });
     if (ev) ppStatus(body, [ppField('Occurrence', existPill(s.level)), ppField('Date', P.date || s.period || yrs(s)), ppField('Location', locLabel(s)), P.toll ? ppField('Toll', P.toll) : null, (window.ATLAS_ICON_CLASSES || {})[s.icon] && s.region ? ppField('Kind', window.ATLAS_ICON_CLASSES[s.icon]) : null]);
-    else ppStatus(body, [ppField('Existence', existPill(s.level)), ppField('In use', yrs(s) || s.period), ppField('Location', locLabel(s)), ppField('Present condition', P.condition), (window.ATLAS_ICON_CLASSES || {})[s.icon] && s.region ? ppField('Kind', window.ATLAS_ICON_CLASSES[s.icon]) : null]);
+    else ppStatus(body, [ppField('Existence', existPill(s.level)), ppField('In use', yrs(s) || s.period), s.period && yrs(s) && s.period !== yrs(s) ? ppField('Dates as recorded', s.period) : null, ppField('Location', locLabel(s)), s.posSrc && s.posSrc.t ? ppField('Position taken from', s.posSrc.u ? h('a', { href: s.posSrc.u, target: '_blank', rel: 'noopener', text: s.posSrc.t }) : s.posSrc.t) : null, ppField('Present condition', P.condition), (window.ATLAS_ICON_CLASSES || {})[s.icon] && s.region ? ppField('Kind', window.ATLAS_ICON_CLASSES[s.icon]) : null]);
     ppActs(body, [zoomBtn(s.lat, s.lon), thenNowButton(s.lat, s.lon), streetBtn(s.lat, s.lon, s.name)]);
 
     // assessment: bottom line, then the hand-written chronology (sites, by year) or sequence (events, by day or hour), else the record text.
@@ -1526,21 +1534,24 @@
     if (spotMarker) spotMarker.setLatLng(ll);
     else spotMarker = L.marker(ll, { interactive: false, keyboard: false, zIndexOffset: 1000, icon: L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], html: '<div class="spot"><div class="ping"></div></div>' }) }).addTo(map);
     var dist = nearestDistrict(ll);
-    var near = SITES.map(function (s) { return { s: s, m: map.distance(ll, [s.lat, s.lon]) }; }).filter(function (x) { return x.m < 3000; }).sort(function (a, b) { return a.m - b.m; }).slice(0, 5);
-    var place = { kind: 'spot on the map', lat: +ll.lat.toFixed(5), lon: +ll.lng.toFixed(5), nearestDistrict: dist.name + ' (' + km(dist.m) + ' away)', nearbySites: near.map(function (x) { return x.s.name + ' (' + km(x.m) + ')'; }), address: null };
+    var near = SITES.map(function (s) { return { s: s, m: map.distance(ll, [s.lat, s.lon]) }; }).filter(function (x) { return x.m < 3000; }).sort(function (a, b) { return a.m - b.m || (a.s.id < b.s.id ? -1 : 1); });
+    var nearAll = near; near = nearAll.slice(0, 5);
+    var place = { kind: 'spot on the map', lat: +ll.lat.toFixed(5), lon: +ll.lng.toFixed(5), nearestDistrict: dist.name + ' (' + km(dist.m) + ' away' + (dist.m < 2500 ? ')' : '; a Tripoli reference point, not this spot’s district)'), nearbySites: near.map(function (x) { return x.s.name + ' (' + km(x.m) + ')'; }), address: null };
 
     body.appendChild(h('div', { class: 'idrow' }, [h('span', { text: 'SPOT' }), h('span', { text: ll.lat.toFixed(5) + ', ' + ll.lng.toFixed(5) })]));
     var title = h('h1', { class: 'd-title', text: (areaAt(ll) || {}).a ? areaAt(ll).a.name : dist.m < 2500 ? dist.name : 'Selected spot' });
     var addr = h('div', { class: 'd-ar', text: 'Looking up the address…' });
     body.appendChild(h('div', {}, [title, addr]));
     body.appendChild(h('dl', { class: 'meta' }, [
-      h('dt', { text: 'District' }), h('dd', { text: dist.name + ' · ' + dist.ar + ' · ' + km(dist.m) }),
-      h('dt', { text: 'Nearby' }), h('dd', { text: near.length ? near.length + ' mapped place' + (near.length > 1 ? 's' : '') + ' within 3 km' : 'No mapped places within 3 km' })
+      h('dt', { text: dist.m < 2500 ? 'District' : 'Nearest Tripoli reference point' }), h('dd', { text: dist.name + ' · ' + dist.ar + ' · ' + km(dist.m) + (dist.m < 2500 ? '' : ' away (not this spot’s district)') }),
+      h('dt', { text: 'Nearby' }), h('dd', { text: nearAll.length ? nearAll.length + ' mapped place' + (nearAll.length > 1 ? 's' : '') + ' within 3 km, all layers and years' + (nearAll.length > near.length ? ' · nearest ' + near.length + ' listed below' : '') : 'No mapped places within 3 km' })
     ]));
     if (near.length) {
       var box = h('div', { class: 'links' });
-      near.forEach(function (x) { box.appendChild(h('button', { onclick: function () { focusSite(x.s); } }, [glyph(x.s.layer), h('span', {}, [x.s.name, h('small', { text: km(x.m) + ' away' })])])); });
-      body.appendChild(h('div', { class: 'sec' }, [h('h3', { text: 'Mapped places nearby' }), box]));
+      var nearBtn = function (x) { return h('button', { onclick: function () { focusSite(x.s); } }, [glyph(x.s.layer), h('span', {}, [x.s.name, h('small', { text: km(x.m) + ' away' })])]); };
+      near.forEach(function (x) { box.appendChild(nearBtn(x)); });
+      var moreNear = nearAll.length > near.length ? h('button', { class: 'pp-more', type: 'button', text: 'Show the other ' + (nearAll.length - near.length) + ' within 3 km', onclick: function () { nearAll.slice(near.length).forEach(function (x) { box.appendChild(nearBtn(x)); }); moreNear.remove(); } }) : null;
+      body.appendChild(h('div', { class: 'sec' }, [h('h3', { text: 'Mapped places nearby' }), box, moreNear]));
     }
     var inArea = areaAt(ll);
     if (inArea) {
@@ -1555,7 +1566,7 @@
       body.appendChild(h('div', { class: 'sec' }, [h('h3', { text: 'Known sites nearby' }), mb]));
     }
     var nearName = near.length ? near[0].s.name : null;
-    var spotQs = SPOTQ.filter(function (x) { return nearName || x.indexOf('{n}') < 0; }).map(function (x) { return x.replace(/\{d\}/g, inArea ? inArea.a.name : dist.name).replace(/\{n\}/g, nearName); });
+    var spotQs = SPOTQ.filter(function (x) { return nearName || x.indexOf('{n}') < 0; }).map(function (x) { return x.replace(/\{d\}/g, inArea ? inArea.a.name : dist.m < 2500 ? dist.name : 'this area').replace(/\{n\}/g, nearName); });
     if (inArea) place.area = inArea.a.name;
     add(body, aiBox(place, spotQs, function () { return contextFor({ lat: ll.lat, lon: ll.lng, words: place.address ? [place.address.split(',')[0]] : [] }); }));
     body.appendChild(h('div', { class: 'row-btns' }, [h('button', { class: 'btn', text: 'Ask about another spot', onclick: function () { setPicking(true); } })]));
@@ -1909,7 +1920,7 @@
     var near = inside.length ? inside.map(function (s) { return { s: s, sub: (siteKind(s) === 'event' ? 'Event' : 'Site') + ' inside' + (yrs(s) ? ' · ' + yrs(s) : '') }; })
       : SITES.map(function (s) { return { s: s, m: map.distance(ll, [s.lat, s.lon]) }; }).filter(function (x) { return x.m < 3000; }).sort(function (x, y) { return x.m - y.m; }).slice(0, 5).map(function (x) { return { s: x.s, sub: km(x.m) + ' away' }; });
     near.slice(0, 12).forEach(function (x) { box.appendChild(linkBtn(glyph(x.s.layer), x.s.name, x.sub, function () { focusSite(x.s); })); });
-    if (near.length > 12) box.appendChild(h('p', { class: 'pp-note', text: '+ ' + (near.length - 12) + ' more on the map' }));
+    if (near.length > 12) { var moreIn = h('button', { class: 'pp-more', type: 'button', text: '+ ' + (near.length - 12) + ' more on the map', onclick: function () { near.slice(12).forEach(function (x) { box.insertBefore(linkBtn(glyph(x.s.layer), x.s.name, x.sub, function () { focusSite(x.s); }), moreIn); }); moreIn.remove(); } }); box.appendChild(moreIn); }
     if (box.children.length) { if (!inside.length) conn.appendChild(h('h4', { class: 'pp-sub', text: 'Nearby' })); conn.appendChild(box); }
     ppSlot(conn, 'pp-slot-conn');
 
@@ -1953,7 +1964,7 @@
     var pl = (r.p || []).map(function (id) { return BY_ID[id] ? { s: BY_ID[id] } : AREA_BY_ID[id] ? { a: AREA_BY_ID[id] } : null; }).filter(Boolean);
     if (pl.length) {
       var box = h('div', { class: 'links' });
-      pl.slice(0, 10).forEach(function (x) { box.appendChild(x.s ? linkBtn(glyph(x.s.layer), x.s.name, siteKind(x.s) === 'event' ? 'Event' : 'Site', function () { focusSite(x.s); })
+      pl.forEach(function (x) { box.appendChild(x.s ? linkBtn(glyph(x.s.layer), x.s.name, siteKind(x.s) === 'event' ? 'Event' : 'Site', function () { focusSite(x.s); })
         : linkBtn(areaGlyph(x.a), x.a.name, KIND_LABEL[x.a.kind] || 'Area', function () { goArea(x.a); })); });
       ppSec(body, 'Places it mentions', [box]);
     }
@@ -3270,14 +3281,16 @@
   /* Connection timelines are written by a model and a few come out of order. Each item carries its own written date ("when"),
      so sort by that: year, then month, then day where given. Items with no year go last; ties keep the written order. */
   function whenKey(w) {
-    w = String(w || ''); var y = w.match(/\b(1[89]\d\d|20[0-2]\d)\b/); if (!y) return null;
+    w = String(w || ''); var y = w.match(/\b(1[89]\d\d|20[0-2]\d)(?:s\b|\b)/); if (!y) return null;
     var mo = -1; MONTHS.forEach(function (m, i) { if (mo < 0 && new RegExp('\\b' + m.slice(0, 3), 'i').test(w)) mo = i; });
     var d = mo >= 0 ? w.match(/\b([0-3]?\d)\b(?!\d)/) : null;
     return +y[1] * 10000 + (mo + 1) * 100 + (d && +d[1] <= 31 ? +d[1] : 0);
   }
   function timelineOrder(items) {
-    return items.map(function (t, i) { return { t: t, i: i, k: whenKey(t.when) }; })
-      .sort(function (a, b) { return (a.k == null) - (b.k == null) || (a.k || 0) - (b.k || 0) || a.i - b.i; })
+    if (!Array.isArray(items)) return [];
+    var prev = 0;   // an item with no readable date stays behind the dated item it was written after
+    return items.map(function (t, i) { var k = whenKey(t.when); if (k == null || (k % 10000 === 0 && Math.floor(prev / 10000) === k / 10000)) k = prev; else prev = k; return { t: t, i: i, k: k }; })   // a bare year written after a dated month of the same year stays there
+      .sort(function (a, b) { return a.k - b.k || a.i - b.i; })
       .map(function (x) { return x.t; });
   }
   function connDetail(spec) {

@@ -268,7 +268,7 @@
     var off = {};
     /* Outside Tripoli every entry is its own marker at every zoom and none may cover another (owner, Dec 2026): entries with a
        position of their own are placed first, places before events, so they keep their point; the rest take the nearest free spot. */
-    if (rest.length && z >= (REGS.length ? 9 : 0)) {   // the country view draws no pins, so there is nothing to lay out
+    if (rest.length && (z >= (REGS.length ? 9 : 0) || opened)) {   // an opened region draws its pins at whatever zoom its frame needs   // the country view draws no pins, so there is nothing to lay out
       var EV = { airstrike: 1, battle: 1, massacre: 1 };
       var rank = function (s) { return (s.pos === 'town' ? 4 : 0) + (s.y0 == null ? 0 : EV[s.layer] ? 2 : 1); };
       var ord = rest.slice().sort(function (a, b) { return rank(a.s) - rank(b.s) || (a.s.y0 || 0) - (b.s.y0 || 0) || (a.s.id < b.s.id ? -1 : 1); });
@@ -3960,14 +3960,17 @@
     return q.join('&');
   }
   function shareLink() { var s = shareState(); return location.origin + location.pathname + (s ? '#' + s : ''); }
+  var shareHold = false;   // an address this page could not show on the map is left as it is until the reader moves or opens something
   function shareSync() {
-    if (!shareReady) return; clearTimeout(shareTimer);
+    if (selected) shareHold = false;
+    if (!shareReady || shareHold) return; clearTimeout(shareTimer);
     shareTimer = setTimeout(function () { try { history.replaceState(null, '', shareLink()); } catch (e) {} }, 400);
   }
   function shareApply() {
     var p = {}; String(location.hash || '').replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { try { p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} } });
     if (!Object.keys(p).length) return;
-    if (p.r && /^[a-z]+$/.test(p.r) && p.r !== curRegion && (window.ATLAS_REGIONS || []).some(function (r) { return r.id === p.r; })) { try { API.setRegion(p.r); } catch (e) {} }
+    var pOff = p.p && !BY_ID[p.p] && !AREA_BY_ID[p.p] ? (window.ATLAS_OFFMAP || []).filter(function (x) { return x.id === p.p; })[0] : null;
+    if (p.r && /^[a-z]+$/.test(p.r) && p.r !== curRegion && (window.ATLAS_REGIONS || []).some(function (r) { return r.id === p.r; })) { try { API.setRegion(p.r, !p.p && !p.v); if (!p.p && !p.v) { var rb = (window.ATLAS_REGIONS || []).filter(function (r) { return r.id === p.r; })[0]; if (rb && rb.box && p.r !== 'tripoli') map.fitBounds(rb.box); } } catch (e) {} }   // a link that names only a region opens that region
     if (p.off) { var offs = p.off.split(',').filter(function (k) { return LAYERS[k]; }); Object.keys(LAYERS).forEach(function (k) { active[k] = offs.indexOf(k) < 0; }); try { syncInputs(); } catch (e) {} }
     var m = /^(\d{4})(?:-(\d{4}))?$/.exec(p.t || '');
     if (m) { if (m[2]) { timeYear = null; timeRange = [+m[1], +m[2]]; } else { timeYear = +m[1]; timeRange = null; } }
@@ -3975,8 +3978,11 @@
     var v = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(\d{1,2})$/.exec(p.v || '');
     if (p.p && BY_ID[p.p]) focusSite(BY_ID[p.p]);
     else if (p.p && AREA_BY_ID[p.p]) { var a = AREA_BY_ID[p.p]; map.setView([a.lat, a.lon], 15); openArea(a); }
+    else if (pOff) { shareHold = true; status('This entry is not drawn on the map: its sources name the town, not the site. Opening it in the Intelligence view.', 6000); setTimeout(function () { if (window.ATLAS_UNKNOWN_SELECT) window.ATLAS_UNKNOWN_SELECT(pOff.id); }, 300); }
     else if (v && Math.abs(+v[1]) <= 90 && Math.abs(+v[2]) <= 180) map.setView([+v[1], +v[2]], Math.min(19, +v[3]));
+    if (p.p && !BY_ID[p.p] && !AREA_BY_ID[p.p] && !pOff) { shareHold = true; status('This link names an entry (' + String(p.p).slice(0, 40) + ') that is not in this copy of the map.', 8000); }
   }
+  map.on('dragstart', function () { shareHold = false; });
   function shareCopy() {
     var url = shareLink();
     var done = function () { status('Link copied: it keeps this place, period and layers.'); };
@@ -4007,7 +4013,7 @@
     openTerm: openTerm, openSettings: openSettings, setTheme: setTheme, openSpot: openSpot, openStreet: openStreet, openReportForm: openReportForm, status: status,
     marker: function (id) { return markers[id]; }, timeline: function (on) { setInput('timeline', on == null ? !active.timeline : on); }, timelineOn: function () { return !!active.timeline; },
     home: function () { map.flyToBounds(HOME, { duration: 0.8 }); }, print: function (list) { printBooklet('Places on the map', '', list); },
-    region: function () { return curRegion; }, regionOf: regionOf, regionAt: regionAt, inView: function (s) { return !!inView[regionOf(s)]; }, inViewNames: inViewNames,
+    region: function () { return curRegion; }, regionOpened: function () { return !!opened; }, regionOf: regionOf, regionAt: regionAt, inView: function (s) { return !!inView[regionOf(s)]; }, inViewNames: inViewNames,
     // alone: the reader clicked this region open, so it is listed by itself until they move the map
     setRegion: function (id, alone) { if (id === curRegion && !alone) return; if (alone) openRegion(id); else { curRegion = id; if (opened && opened.id !== id) opened = null; } if (selected && BY_ID[selected] && regionOf(BY_ID[selected]) !== id) closePanel('sheet'); refresh(); },
     onSelect: null, onRefresh: null,

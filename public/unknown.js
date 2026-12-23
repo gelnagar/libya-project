@@ -493,6 +493,12 @@
   }, true);
   window.ATLAS_UNKNOWN_PIC = picSvg;
   window.ATLAS_UNKNOWN_OPEN = open;
+  /* an old link to an entry that has since moved off the map: open this view on that entry */
+  window.ATLAS_UNKNOWN_SELECT = function (id) {
+    open(); var tries = 0;
+    (function go() { var i = D && D.nodes ? D.nodes.findIndex(function (n) { return n.off && n.off.id === id; }) : -1;
+      if (i >= 0 && root && !root.hidden) select(i, true); else if (tries++ < 40) setTimeout(go, 150); })();
+  };
   window.ATLAS_UNKNOWN_CLOSE = close;
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && root && !root.hidden && document.activeElement && document.activeElement.id !== 'un-q' && sel != null) { sel = null; paint(); } });
 })();

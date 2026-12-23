@@ -1500,6 +1500,16 @@
       aiBox({ kind: ev ? 'historical event' : 'historical site', name: s.name, arabic: s.ar, category: lay.label, evidence: LEVELS[s.level], period: s.period, summary: s.relevance + ' ' + s.text, lat: s.lat, lon: s.lon }, QS[s.id] || [],
         function () { return contextFor({ lat: s.lat, lon: s.lon, places: [s.id], words: [s.name].concat(s.ar ? [s.ar] : []).concat(s.aliases || []) }); }),
       { places: [s.id], words: [s.name].concat(s.aliases || []) }, s.name, elderSection(s));
+    /* Where pins sit on top of each other at this zoom (the city below zoom 13), the ones under this pin are listed here, so
+       each can be opened by pointer or keyboard without zooming. Nothing is hidden or merged on the map. */
+    (function () {
+      var z = map.getZoom(), at = function (o) { return map.project([o.lat, o.lon], z).add([o.dx || 0, o.dy || 0]); };
+      var pool = SITES.filter(function (o) { return o !== s && siteLayer.hasLayer(markers[o.id]); }).map(function (o) { return { o: o, p: at(o) }; }), under = [], edge = [at(s)];
+      while (edge.length) { var c = edge.pop(); pool = pool.filter(function (x) { if (Math.abs(x.p.x - c.x) < 14 && Math.abs(x.p.y - c.y) < 14) { under.push(x.o); edge.push(x.p); return false; } return true; }); }   // the whole pile, pin over pin
+      if (!under.length) return;
+      var box = h('div', { class: 'links' }); under.forEach(function (o) { box.appendChild(linkBtn(glyph(o.layer), o.name, (siteKind(o) === 'event' ? 'Event' : 'Site') + (yrs(o) ? ' · ' + yrs(o) : ''), function () { focusSite(o); })); });
+      ppSec(body, 'Under the same spot at this zoom (' + under.length + ')', [h('p', { class: 'pp-note', text: 'These pins overlap this one on the map as it is drawn now. Zooming in separates them.' }), box], 'pp-under');
+    })();
     body.appendChild(h('p', { class: 'pp-ref', dir: 'ltr', text: s.lat.toFixed(4) + ', ' + s.lon.toFixed(4) + (s.ref ? ' · ' + s.ref : '') }));
     openPanel('sheet');
     drawTimeline();

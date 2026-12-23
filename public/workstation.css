@@ -780,3 +780,8 @@ html[data-theme] body.focusing .leaflet-marker-icon.dim .mk { filter: saturate(.
 #sheet-body .pp-full > summary::before { content: '▸ '; } #sheet-body .pp-full[open] > summary::before { content: '▾ '; }
 #sheet-body .pp-back { display: block; margin-top: 4px; }
 .swipe-exit { position: absolute; z-index: 900; bottom: 34px; left: 50%; transform: translateX(-50%); }
+/* Arabic mode (reviewed 23 Dec 2026): readable status bar, values aligned with their labels, English names not cut at their start */
+html[data-theme].ar #statusbar :is(#sb-offline, #sb-share, #sb-stats, #sb-conn, #sb-sel) { font-family: "Noto Sans Arabic", Inter, system-ui, sans-serif !important; }
+html.ar #sheet-body .pp-status dd[dir="auto"] { text-align: right; }
+html.ar .ws-table td[dir="auto"] { text-align: right; }
+html.ar .ws-table td > .ws-name-ar { display: inline-block; max-width: 45%; margin-inline-start: 6px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }

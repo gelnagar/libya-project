@@ -228,7 +228,7 @@
     rows.forEach(function (s, i) {
       var lay = LAYERS[s.layer];
       tb.appendChild(h('tr', { 'data-i': i, 'data-id': s.id, tabindex: '0', title: s.name + (s.ar ? ' · ' + s.ar : '') + ' · ' + LEVELS[s.level] }, [
-        h('td', {}, [h('span', { class: 'g-shp v-' + s.level, html: A.shapeSvg(lay.shape, lay.color) }), s.name, s.ar ? (window.ATLAS_LANG === 'ar' ? h('span', { class: 'ws-name-ar', lang: 'en', dir: 'ltr', 'data-noi18n': '', text: s.name }) : h('span', { class: 'ws-name-ar', lang: 'ar', dir: 'rtl', text: s.ar })) : null]),
+        h('td', { dir: 'auto' }, [h('span', { class: 'g-shp v-' + s.level, html: A.shapeSvg(lay.shape, lay.color) }), s.name, s.ar ? (window.ATLAS_LANG === 'ar' ? h('span', { class: 'ws-name-ar', lang: 'en', dir: 'ltr', 'data-noi18n': '', text: s.name }) : h('span', { class: 'ws-name-ar', lang: 'ar', dir: 'rtl', text: s.ar })) : null]),
         h('td', { text: lay.label }), h('td', { class: 'ws-num', text: String(c0(s.y0)) }), h('td', { class: 'ws-num', text: String(c0(s.y1)) })]));
     });
     if (!rows.length) tb.appendChild(h('tr', {}, [h('td', { colspan: '4', class: 'ws-empty', text: 'No places match. Clear the filters or switch more layers on.' })]));

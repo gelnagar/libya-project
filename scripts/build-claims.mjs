@@ -18,6 +18,7 @@ const DRAFTED = new Set(); // ids of pins written from review candidates under t
 // entries the owner approved one by one, with the date
 const APPROVED = new Map(['tripoli-approved', 'approved-1969-2010', 'approved-benghazi'].map((n) => `archive/review/${n}.json`).filter((f) => fs.existsSync(f)).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).entries.map((e) => [e.entry, { date: e.date, how: !f.includes('1969-2010') ? `approved entry by entry by the owner in chat; the passages are in ${f}` : 'approved by the owner in chat as part of the 1969–2010 list; the passages are in archive/review/approved-1969-2010.json' }])));
 for (const f of fs.existsSync('public/data/regions') ? fs.readdirSync('public/data/regions').filter((x) => x.endsWith('.js') && !x.startsWith('_')).sort() : []) { const before = (W.ATLAS_SITES || []).length, c = { window: W }; vm.runInNewContext(fs.readFileSync(`public/data/regions/${f}`, 'utf8'), c); (W.ATLAS_SITES || []).slice(before).forEach((p) => DRAFTED.add(p.id)); }
+const OFFMAP = W.ATLAS_OFFMAP || []; // entries moved off the map at load by regions/zz-positions.js: still entries, with their own approval
 const SITES = W.ATLAS_SITES || [], AREAS = W.ATLAS_AREAS || [], UNPLACED = W.ATLAS_UNPLACED || [], MORE = W.ATLAS_UNPLACED_MORE || [], PANELS = W.ATLAS_PANELS || {}, QUOTES = W.ATLAS_QUOTES || {}, CONN = W.ATLAS_CONNECTIONS || [];
 const EVENT_LAYERS = new Set(['airstrike', 'battle', 'massacre']);
 const REGION = 'tripoli'; // everything published so far; other regions arrive with their own data files
@@ -40,10 +41,10 @@ function claim(subject, field, src, o = {}) {
 const quote = (id, u) => { const q = QUOTES[id] && u && QUOTES[id][u]; return q ? { before: q.pre || '', text: q.hi || '', after: q.post || '', from: q.t || null, date: q.d || null } : null; };
 
 /* pins: places and events */
-for (const s of SITES) {
+for (const s of SITES.concat(OFFMAP)) {
   const { id, sources: srcs, ...rest } = s;
   const uid = 'site:' + id;
-  subjects.push({ uid, id, class: EVENT_LAYERS.has(s.layer) ? 'event' : 'place', region: s.region || REGION, order: subjects.length, set: 'sites', ...rest });
+  subjects.push({ uid, id, class: EVENT_LAYERS.has(s.layer) ? 'event' : 'place', region: s.region || REGION, order: subjects.length, set: OFFMAP.includes(s) ? 'offmap' : 'sites', ...rest });
   (srcs || []).forEach((x, n) => claim(uid, 'account', x, { n, level: s.level, passage: quote(id, x.u) }));
   const P = PANELS[id];
   if (P) { // hand-written panel: each dated line is its own claim, tied to the numbered sources it cites

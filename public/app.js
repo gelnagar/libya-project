@@ -3399,6 +3399,15 @@
       .sort(function (a, b) { return a.k - b.k || a.i - b.i; })
       .map(function (x) { return x.t; });
   }
+  /* Display only; the stored notes are not changed. A few notes begin a line with a leftover of the model's tool-call wrapper
+     ('\n<parameter name="0">', '">'), and four lists arrived as one line of JSON text. */
+  var NOTE_STRAY = /^(?:\s*<\/?(?:antml:)?(?:parameter|invoke)\b[^>]*>)+\s*|^">\s*/;
+  function noteText(t) { t = String(t == null ? '' : t); var cut = /^">/.test(t); t = t.replace(NOTE_STRAY, ''); if (cut) t = t.replace(/"$/, ''); return /[A-Za-z0-9\u0600-\u06FF]/.test(t) ? t : ''; }
+  function noteItems(a) { var out = []; (Array.isArray(a) ? a : []).forEach(function (t) { t = noteText(t); (/^\["[\s\S]*"\]$/.test(t) ? t.slice(2, -2).split('","') : [t]).forEach(function (x) { if (x) out.push(x); }); }); return out; }
+  /* Notes written before an Intelligence entry was renamed, for links that still exist and have no newer note. Evidence for each:
+     scripts/place_aliases.py ALIAS ('french embassy tripoli' -> bt-1980-embassies; 'tarabulus army barracks east' -> npic-umm-aitiqah-ecm-site-and-tarabulus-army-);
+     the note quotes the same documents the link lists today. */
+  var NOTE_KEY_WAS = { 'u:gafsa|map:bt-1980-embassies': 'u:french embassy tripoli|gafsa', 'u:map:npic-umm-aitiqah-ecm-site-and-tarabulus-army-|palmaria sp howitzer': 'u:palmaria sp howitzer|tarabulus army barracks east' };
   function connDetail(spec) {
     var body = newSheet('Connection'); markSelected(null); curTarget = { isReport: true, code: LINK_ICON };
     var a = spec.ends[0] || { name: '?' }, b = spec.ends[1] || { name: '?' };
@@ -3416,15 +3425,15 @@
         var st = STRENGTH[note.strength] || ['', ''];
         if (note.flag === 'same-entity') slot.appendChild(h('p', { class: 'cn-flag', text: 'These two may be the same ' + (spec.same || 'thing') + ' under different spellings.' }));
         if (note.flag === 'unsupported') slot.appendChild(h('p', { class: 'cn-flag', text: 'The sources do not clearly support this link. Treat it as a lead, not a fact.' }));
-        slot.appendChild(h('p', { class: 'brief', text: note.headline }));
+        slot.appendChild(h('p', { class: 'brief', text: noteText(note.headline) }));
         slot.appendChild(h('div', { class: 'cn-strength s-' + note.strength }, [h('b', { text: st[0] }), h('small', { text: st[1] })]));
-        slot.appendChild(h('p', { class: 'd-text', text: note.explanation }));
-        if ((note.established || []).length) slot.appendChild(section('What the sources show', [list(note.established)]));
-        if ((note.not_established || []).length) slot.appendChild(section('What they do not show', [list(note.not_established)]));
-        if ((note.timeline || []).length) slot.appendChild(section('Timeline', [h('ol', { class: 'cn-tl' }, timelineOrder(note.timeline).map(function (t) { return h('li', {}, [h('b', { text: t.when }), h('span', { text: ' ' + t.what })]); }))]));
+        slot.appendChild(h('p', { class: 'd-text', text: noteText(note.explanation) }));
+        if (noteItems(note.established).length) slot.appendChild(section('What the sources show', [list(noteItems(note.established))]));
+        if (noteItems(note.not_established).length) slot.appendChild(section('What they do not show', [list(noteItems(note.not_established))]));
+        if (Array.isArray(note.timeline) && note.timeline.length) slot.appendChild(section('Timeline', [h('ol', { class: 'cn-tl' }, timelineOrder(note.timeline).map(function (t) { return h('li', {}, [h('b', { text: t.when }), h('span', { text: ' ' + t.what })]); }))]));
         if ((note.quotes || []).length) slot.appendChild(section('In their words', note.quotes.map(function (q) { return h('blockquote', { class: 'cn-quote' }, [h('p', { text: '“' + q.text + '”' }), q.doc ? h('small', { text: q.doc.t }) : null]); })));
-        if (note.context) slot.appendChild(section('Background', [h('p', { class: 'd-text', text: note.context }), h('small', { class: 'cn-aside', text: 'General background, not evidence for this link.' })]));
-        if (note.open_question) slot.appendChild(section('Still open', [h('p', { class: 'd-text', text: note.open_question })]));
+        if (noteText(note.context)) slot.appendChild(section('Background', [h('p', { class: 'd-text', text: noteText(note.context) }), h('small', { class: 'cn-aside', text: 'General background, not evidence for this link.' })]));
+        if (noteText(note.open_question)) slot.appendChild(section('Still open', [h('p', { class: 'd-text', text: noteText(note.open_question) })]));
       } else {
         slot.appendChild(h('p', { class: 'brief', text: (spec.why || [])[0] || '' }));
         (spec.why || []).slice(1, 4).forEach(function (w) { slot.appendChild(h('p', { class: 'd-text', text: w })); });
@@ -3438,7 +3447,7 @@
       slot.appendChild(h('p', { class: 'cn-aside', text: note ? 'Explained by Claude Sonnet from the documents above. It can make mistakes; check the sources.' : '' }));
     }
     openPanel('sheet');
-    loadNotes().then(function (N) { fill(N[spec.key]); });
+    loadNotes().then(function (N) { fill(N[spec.key] || N[NOTE_KEY_WAS[spec.key]]); });
   }
 
   /* ---------- focus mode: when a place is selected, fade everything not linked to it ---------- */

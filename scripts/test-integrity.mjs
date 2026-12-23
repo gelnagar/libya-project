@@ -4,12 +4,16 @@
 // 2. the data scripts, run in the order index.html loads them, give the same globals with the same records in the same order.
 // Writes nothing. A deliberate data change is published separately and is expected to fail here: name the new reference.
 import fs from 'node:fs'; import vm from 'node:vm'; import { execFileSync } from 'node:child_process';
-const ref = process.argv[2] || 'origin/main'; let pass = 0, fail = 0;
+const args = process.argv.slice(2), ref = args.find((a) => !a.startsWith('--')) || 'origin/main'; let pass = 0, fail = 0;
+// --expect=path,path  files a named, owner-approved data change is known to touch (a prefix ending in / covers a folder). They are
+// listed in the output instead of failing; everything else must still be identical.
+const EXPECT = (args.find((a) => a.startsWith('--expect=')) || '').slice(9).split(',').filter(Boolean), expected = (f) => EXPECT.some((e) => f === e || (e.endsWith('/') && f.startsWith(e)));
 const ok = (c, what, extra = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + what + (c || !extra ? '' : '  ' + extra)); };
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 30 });
 const PROTECTED = ['archive', 'public/data', 'public/maps', 'public/place', 'public/fonts', 'public/img', 'public/vendor', 'public/sitemap.xml'];
 
-const changed = git('diff', '--name-status', ref, '--', ...PROTECTED).split('\n').filter(Boolean);
+const changedAll = git('diff', '--name-status', ref, '--', ...PROTECTED).split('\n').filter(Boolean), changed = changedAll.filter((l) => !expected(l.split('\t').pop()));
+if (EXPECT.length) console.log('NOTE  expected to differ (approved data change): ' + (changedAll.filter((l) => expected(l.split('\t').pop())).map((l) => l.split('\t').pop()).join(', ') || 'none did'));
 const untracked = git('ls-files', '--others', '--exclude-standard', '--', ...PROTECTED).split('\n').filter(Boolean);
 ok(!changed.length, `protected files identical to ${ref} (${git('ls-files', '--', ...PROTECTED).split('\n').filter(Boolean).length} files)`, changed.slice(0, 8).join('; '));
 ok(!untracked.length, 'no new file inside a protected folder', untracked.slice(0, 8).join('; '));
@@ -23,7 +27,7 @@ function load(read) {
 }
 const now = load((f) => fs.readFileSync(f, 'utf8')), was = load((f) => git('show', ref + ':' + f));
 ok(JSON.stringify(now.list) === JSON.stringify(was.list), `data scripts load in the same order (${now.list.length})`, 'now: ' + now.list.filter((x, i) => x !== was.list[i]).slice(0, 4).join(', '));
-const keys = [...new Set([...Object.keys(now.out), ...Object.keys(was.out)])].sort(), diff = keys.filter((k) => now.out[k] !== was.out[k]);
+const keys = [...new Set([...Object.keys(now.out), ...Object.keys(was.out)])].sort(), diff = keys.filter((k) => now.out[k] !== was.out[k] && !(k === 'ATLAS_GRADES' && expected('public/data/grades.js')));
 ok(!diff.length, `${keys.length} data globals equal, records and order included`, diff.join(', '));
 const ids = (j) => { try { const v = JSON.parse(j); return Array.isArray(v) ? v.map((x) => x && (x.id || x.i || x.name)).join('\n') : ''; } catch { return ''; } };
 for (const k of ['ATLAS_SITES', 'ATLAS_OFFMAP', 'ATLAS_UNPLACED']) if (was.out[k]) ok(ids(now.out[k]) === ids(was.out[k]), `${k}: ${JSON.parse(now.out[k] || '[]').length} entries, same ids in the same order`);

@@ -1233,19 +1233,27 @@
     document.body.classList.toggle('drawer-open', $('drawer').classList.contains('open'));
     document.body.classList.toggle('sheet-open', $('sheet').classList.contains('open'));
   }
+  var sheetParked = false;
   function openPanel(id) {
     $(id).classList.add('open');
     if (id === 'drawer' && DESKTOP.matches) store.set('drawerOpen', true);
     if (id === 'sheet') { decorateSheet(); $('sheet-body').scrollTop = 0; requestAnimationFrame(function () { $('sheet-body').scrollTop = 0; }); }
     if (id === 'drawer') { $('btn-layers').setAttribute('aria-expanded', 'true'); syncGroups(); }
-    if (!DESKTOP.matches) { if (id === 'sheet') closePanel('drawer'); if (id === 'drawer') closePanel('sheet'); if (!$('chat-panel').hidden) closeChat(); }
+    if (!DESKTOP.matches) {
+      if (id === 'sheet') { sheetParked = false; closePanel('drawer'); }
+      /* on a phone the two panels cannot share the screen: an open record steps aside without losing the selection or its
+         address, and comes back when the drawer closes */
+      if (id === 'drawer') { if (selected && $('sheet').classList.contains('open')) { sheetParked = true; $('sheet').classList.remove('open'); } else closePanel('sheet'); }
+      if (!$('chat-panel').hidden) closeChat();
+    }
     syncBody();
   }
   function closePanel(id) {
     $(id).classList.remove('open');
     if (id === 'drawer' && DESKTOP.matches) store.set('drawerOpen', false);
     if (id === 'drawer') $('btn-layers').setAttribute('aria-expanded', 'false');
-    if (id === 'sheet') { $('sheet').classList.remove('tall'); document.body.classList.remove('sheet-tall'); markSelected(null); linkLayer.clearLayers(); if (spotMarker) { map.removeLayer(spotMarker); spotMarker = null; } }
+    if (id === 'drawer' && sheetParked) { sheetParked = false; if (selected && !DESKTOP.matches) $('sheet').classList.add('open'); }
+    if (id === 'sheet') { sheetParked = false; $('sheet').classList.remove('tall'); document.body.classList.remove('sheet-tall'); markSelected(null); linkLayer.clearLayers(); if (spotMarker) { map.removeLayer(spotMarker); spotMarker = null; } }
     syncBody();
   }
   function markSelected(id) {

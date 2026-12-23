@@ -775,3 +775,4 @@ html[data-theme] .nc-note { width: 100%; box-sizing: border-box; margin-top: 8px
 .term-empty p { flex-basis: 100%; margin: 0 0 4px; }
 /* country view: the hidden pins and district labels no longer take clicks or keyboard focus meant for the region labels */
 html[data-theme] body.country .leaflet-marker-icon:is(:has(> .mk), :has(> .district), :has(> .osm-ic), :has(> .rep), :has(> .hood)) { visibility: hidden; pointer-events: none; }
+html[data-theme] body.focusing .leaflet-marker-icon.dim .mk { filter: saturate(.35); }

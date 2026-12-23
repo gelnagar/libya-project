@@ -316,11 +316,11 @@
   map.on('zoomend', function () { syncRings(); });
   /* Uncertainty rings: only for the selected place and the places connected to it. */
   function ringIds() { var o = {}; if (!selected) return o; o[selected] = 1; if (typeof CONN !== 'undefined') CONN.forEach(function (c) { if (c.a === selected) o[c.b] = 1; else if (c.b === selected) o[c.a] = 1; }); return o; }
-  function syncRings() { var ids = ringIds(); SITES.forEach(function (s) { var r = rings[s.id], want = siteLayer.hasLayer(markers[s.id]) && active.rings && !!ids[s.id]; if (want && !ringLayer.hasLayer(r)) ringLayer.addLayer(r); else if (!want) ringLayer.removeLayer(r); }); }
+  function syncRings() { var ids = ringIds(); SITES.forEach(function (s) { var r = rings[s.id], want = siteLayer.hasLayer(markers[s.id]) && active.rings && !!ids[s.id]; if (want) r.setStyle(s.id === selected ? { weight: 2.2, dashArray: '6 4', fillOpacity: 0.06 } : { weight: 1, dashArray: '2 6', fillOpacity: 0 }); if (want && !ringLayer.hasLayer(r)) ringLayer.addLayer(r); else if (!want) ringLayer.removeLayer(r); }); }
 
   var districtLayer = L.layerGroup();
   DISTRICTS.forEach(function (d) {
-    L.marker([d[2], d[3]], { keyboard: false, title: 'About ' + d[0],
+    L.marker([d[2], d[3]], { keyboard: false, zIndexOffset: -2000, title: 'About ' + d[0],
       icon: L.divIcon({ className: '', iconSize: [160, 34], iconAnchor: [80, 17], html: '<div class="district">' + d[0] + '<span>' + d[1] + '</span></div>' }) })
       .on('click', function () { var a = areaByName(d[0]) || areaByName(d[1]); if (a) openArea(a); else openSpot(L.latLng(d[2], d[3])); }).addTo(districtLayer);
   });
@@ -424,7 +424,7 @@
     $('hist-toggles').appendChild(toggleRow(k, LAYERS[k].label, NOTES[k], active[k], function (v) { active[k] = v; refresh(); }, glyph(k), n));
   });
   [['districts', 'District names', 'English and Arabic, approximate'],
-   ['rings', 'Uncertainty rings', 'Shown for the selected place and the places connected to it'],
+   ['rings', 'Uncertainty rings', 'Dashed ring: the selected place is somewhere inside it. Dotted rings: the places connected to it. A ring marks an area, not a building'],
    ['labels', 'Place names on markers', 'Shown when zoomed in'],
    ['grid', 'Coordinate grid', 'Lines every 0.05°'],
    ['timeline', 'Timeline bar', 'Computer screens only']].forEach(function (d) {
@@ -1429,7 +1429,22 @@
     if (fr.children.length < 2) fr.remove();
     return fr;
   }
-  function zoomBtn(lat, lon, z) { return h('button', { class: 'btn', text: 'Zoom', onclick: function () { map.flyTo([lat, lon], z || 16, { duration: 0.8 }); } }); }
+  function freePad() {   // the part of the map a phone's record sheet covers
+    if (DESKTOP.matches) return [24, 24];
+    var mapEl = $('map').getBoundingClientRect(); return [24, Math.round(Math.min(innerHeight * 0.66, mapEl.height * 0.7)) + 12];
+  }
+  function zoomBtn(lat, lon, z, rKm) {
+    var b = h('button', { class: 'btn', text: rKm ? 'Zoom to area' : 'Zoom', title: rKm ? 'Show the whole area the place lies in (± ' + rKm + ' km). Press again for street level.' : null, onclick: function () {
+      var street = z || 16;
+      if (!rKm) { map.flyTo(aimAbovePanel(lat, lon, street), street, { duration: 0.8 }); return; }
+      var box = L.latLng(lat, lon).toBounds(rKm * 2000), pad = freePad(), fit = Math.min(street, map.getBoundsZoom(box, false, L.point(48, 24 + pad[1])));
+      var atFit = map.getZoom() === fit && map.getBounds().contains(box);
+      if (atFit && fit < street) { map.flyTo(aimAbovePanel(lat, lon, street), street, { duration: 0.8 }); b.textContent = 'Zoom to area'; }
+      else { map.flyToBounds(box, { paddingTopLeft: [24, 24], paddingBottomRight: pad, maxZoom: street, duration: 0.8 }); if (fit < street) b.textContent = 'Zoom to street'; }
+    } });
+    return b;
+  }
+  function showBtn(lat, lon) { return h('button', { class: 'btn', text: 'Show on map', title: 'Bring this place back into view without changing the zoom', onclick: function () { map.panTo(aimAbovePanel(lat, lon, map.getZoom()), { duration: 0.5 }); } }); }
   function streetBtn(lat, lon, name) { return h('button', { class: 'btn', text: 'Street 3D', onclick: function () { openStreet(lat, lon, name || ''); } }); }
 
   function openSite(s) {
@@ -1441,7 +1456,7 @@
     ppHead(body, { icon: glyph(s.layer), title: s.name, ar: s.ar, type: lay.label });
     if (ev) ppStatus(body, [ppField('Occurrence', existPill(s.level)), ppField('Date', P.date || s.period || yrs(s)), ppField('Location', locLabel(s)), P.toll ? ppField('Toll', P.toll) : null, (window.ATLAS_ICON_CLASSES || {})[s.icon] && s.region ? ppField('Kind', window.ATLAS_ICON_CLASSES[s.icon]) : null]);
     else ppStatus(body, [ppField('Existence', existPill(s.level)), ppField('In use', yrs(s) || s.period), s.period && yrs(s) && s.period !== yrs(s) ? ppField('Dates as recorded', s.period) : null, ppField('Location', locLabel(s)), s.posSrc && s.posSrc.t ? ppField('Position taken from', s.posSrc.u ? h('a', { href: s.posSrc.u, target: '_blank', rel: 'noopener', text: s.posSrc.t }) : s.posSrc.t) : null, ppField('Present condition', P.condition), (window.ATLAS_ICON_CLASSES || {})[s.icon] && s.region ? ppField('Kind', window.ATLAS_ICON_CLASSES[s.icon]) : null]);
-    ppActs(body, [zoomBtn(s.lat, s.lon), thenNowButton(s.lat, s.lon), streetBtn(s.lat, s.lon, s.name)]);
+    ppActs(body, [zoomBtn(s.lat, s.lon, null, s.r), showBtn(s.lat, s.lon), thenNowButton(s.lat, s.lon), streetBtn(s.lat, s.lon, s.name)]);
 
     // assessment: bottom line, then the hand-written chronology (sites, by year) or sequence (events, by day or hour), else the record text.
     // Site rows are sorted by year (same-year rows keep the order they were written in, so write them in date order);
@@ -3393,7 +3408,7 @@
     SITES.forEach(function (s) {
       var m = markers[s.id]; if (!siteLayer.hasLayer(m)) return;
       var base = timeYear == null || activeAt(s, timeYear) ? 1 : 0.3;
-      m.setOpacity(keep && !keep[s.id] ? Math.min(base, 0.22) : base);
+      var dim = !!(keep && !keep[s.id]), el = m.getElement(); m.setOpacity(dim ? Math.min(base, 0.5) : base); if (el) el.classList.toggle('dim', dim);
     });
   }
 

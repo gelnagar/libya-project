@@ -779,4 +779,4 @@ html[data-theme] body.focusing .leaflet-marker-icon.dim .mk { filter: saturate(.
 #sheet-body .pp-full > summary { display: inline-block; padding: 4px 10px; border: 1px solid var(--border-strong); font-size: 12px; font-weight: 600; }
 #sheet-body .pp-full > summary::before { content: '▸ '; } #sheet-body .pp-full[open] > summary::before { content: '▾ '; }
 #sheet-body .pp-back { display: block; margin-top: 4px; }
-.swipe-exit { position: absolute; z-index: 900; top: 10px; left: 50%; transform: translateX(-50%); }
+.swipe-exit { position: absolute; z-index: 900; bottom: 34px; left: 50%; transform: translateX(-50%); }

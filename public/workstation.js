@@ -185,7 +185,7 @@
   function buildTable() {
     built = true;
     var body = $('table-body');
-    body.appendChild(h('div', { class: 'ws-tools' }, [h('span', { id: 'tbl-count', dir: 'ltr' }), h('span', { class: 'grow' }),
+    body.appendChild(h('div', { class: 'ws-tools' }, [h('span', { id: 'tbl-count', dir: 'auto' }), h('span', { class: 'grow' }),
       h('button', { class: 'btn ghost', type: 'button', text: 'Clear', title: 'Clear filters and selection', onclick: function () { filt = {}; picked = {}; body.querySelectorAll('tr.f input, tr.f select').forEach(function (i) { i.value = ''; }); drawTable(); paintPicked(); } }),
       h('button', { class: 'btn ghost', type: 'button', id: 'tbl-export', 'aria-haspopup': 'menu', 'aria-expanded': 'false', text: 'Export', onclick: function () { exportMenu($('tbl-export')); } })]));
     var head = h('tr', {}, COLS.map(function (c) { return h('th', { style: 'width:' + c.w, 'data-k': c.k, scope: 'col' }, [h('button', { type: 'button', title: 'Sort by ' + c.t.toLowerCase(), onclick: function () { sort = { k: c.k, d: sort.k === c.k ? -sort.d : 1 }; store.set('tblSort', sort); drawTable(); } }, [h('span', { text: c.t }), h('span', { class: 'ar' })])]); }));

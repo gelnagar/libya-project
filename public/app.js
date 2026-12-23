@@ -186,9 +186,11 @@
     var on = REGS.filter(function (r) { return inView[r.id]; });
     return on.length > 1 && on.length === REGS.length ? 'All regions' : on.map(function (r) { return window.ATLAS_LANG === 'ar' ? r.ar : r.name; }).join(' + ');
   }
+  var openedZ = null;   // the zoom a region was opened at: its pins stay drawn at that zoom and closer
   function openRegion(id) { curRegion = id; opened = { id: id, at: null }; }
   map.on('moveend', function () {
     var c = map.getCenter(), z = map.getZoom(), was = Object.keys(inView).sort().join();
+    if (opened && !opened.at) openedZ = z; else if (openedZ != null && z < openedZ) openedZ = null;
     if (opened) { if (!opened.at) opened.at = { c: c, z: z }; else if (z !== opened.at.z || map.project(c, z).distanceTo(map.project(opened.at.c, z)) > 40) opened = null; }
     if (Object.keys(regionsInView()).sort().join() !== was) refresh();
   });
@@ -268,7 +270,7 @@
     var off = {};
     /* Outside Tripoli every entry is its own marker at every zoom and none may cover another (owner, Dec 2026): entries with a
        position of their own are placed first, places before events, so they keep their point; the rest take the nearest free spot. */
-    if (rest.length && (z >= (REGS.length ? 9 : 0) || opened)) {   // an opened region draws its pins at whatever zoom its frame needs   // the country view draws no pins, so there is nothing to lay out
+    if (rest.length && (z >= (REGS.length ? 9 : 0) || (openedZ != null && z >= openedZ))) {   // an opened region draws its pins at whatever zoom its frame needs   // the country view draws no pins, so there is nothing to lay out
       var EV = { airstrike: 1, battle: 1, massacre: 1 };
       var rank = function (s) { return (s.pos === 'town' ? 4 : 0) + (s.y0 == null ? 0 : EV[s.layer] ? 2 : 1); };
       var ord = rest.slice().sort(function (a, b) { return rank(a.s) - rank(b.s) || (a.s.y0 || 0) - (b.s.y0 || 0) || (a.s.id < b.s.id ? -1 : 1); });
@@ -316,7 +318,7 @@
   map.on('zoomend', function () { syncRings(); });
   /* Uncertainty rings: only for the selected place and the places connected to it. */
   function ringIds() { var o = {}; if (!selected) return o; o[selected] = 1; if (typeof CONN !== 'undefined') CONN.forEach(function (c) { if (c.a === selected) o[c.b] = 1; else if (c.b === selected) o[c.a] = 1; }); return o; }
-  function syncRings() { var ids = ringIds(); SITES.forEach(function (s) { var r = rings[s.id], want = siteLayer.hasLayer(markers[s.id]) && active.rings && !!ids[s.id]; if (want) r.setStyle(s.id === selected ? { weight: 2.2, dashArray: '6 4', fillOpacity: 0.06 } : { weight: 1, dashArray: '2 6', fillOpacity: 0 }); if (want && !ringLayer.hasLayer(r)) ringLayer.addLayer(r); else if (!want) ringLayer.removeLayer(r); }); }
+  function syncRings() { var ids = ringIds(); SITES.forEach(function (s) { var r = rings[s.id], want = siteLayer.hasLayer(markers[s.id]) && active.rings && !!ids[s.id]; if (want) r.setStyle(s.id === selected ? { weight: 2.2, dashArray: '6 4', fillOpacity: 0.06 } : { weight: 1.4, dashArray: '2 5', fillOpacity: 0.02 }); if (want && !ringLayer.hasLayer(r)) ringLayer.addLayer(r); else if (!want) ringLayer.removeLayer(r); }); }
 
   var districtLayer = L.layerGroup();
   DISTRICTS.forEach(function (d) {
@@ -1408,7 +1410,7 @@
     return h('p', { class: 'evi', text: 'Level: ' + (LEVEL_WORDS[lv] || lv) + '. ' + (rv ? 'Approved by ' + rv[0] + ' on ' + rv[1] + '.' : 'Approval: no reviewer or date is on record for this entry.') });
   }
   function ppSources(body, srcs, quoteKey) {
-    if (!srcs || !srcs.length) { if (quoteKey && BY_ID[quoteKey]) ppSec(body, 'Sources', [evidenceLine(quoteKey), h('p', { class: 'pp-note', text: 'No sources are recorded for this entry.' })]); return null; }
+    if (!srcs || !srcs.length) { if (quoteKey && evidenceLine(quoteKey)) ppSec(body, 'Sources', [evidenceLine(quoteKey), h('p', { class: 'pp-note', text: 'No sources are recorded for this entry.' })]); return null; }
     var list = h('ol', { class: 'srcs' }, srcs.map(function (x) { var li = h('li', {}, [gradeTag(x, quoteKey), x.u ? h('a', { href: x.u, target: '_blank', rel: 'noopener', text: x.t }) : x.t]); if (x.u) li.dataset.u = x.u; return li; }));
     ppSec(body, 'Sources', [pubNote(srcs), evidenceLine(quoteKey), list, list.querySelector('.grade') ? h('p', { class: 'grade-key', text: 'Letter: reliability of the source, A to F. Number: how well this entry is corroborated, 1 to 6. Select a grade for its meaning.' }) : null]);
     if (quoteKey) (function fetchPassages() {
@@ -1512,14 +1514,16 @@
       { places: [s.id], words: [s.name].concat(s.aliases || []) }, s.name, elderSection(s));
     /* Where pins sit on top of each other at this zoom (the city below zoom 13), the ones under this pin are listed here, so
        each can be opened by pointer or keyboard without zooming. Nothing is hidden or merged on the map. */
-    (function () {
-      var z = map.getZoom(), at = function (o) { return map.project([o.lat, o.lon], z).add([o.dx || 0, o.dy || 0]); };
-      var pool = SITES.filter(function (o) { return o !== s && siteLayer.hasLayer(markers[o.id]); }).map(function (o) { return { o: o, p: at(o) }; }), under = [], edge = [at(s)];
-      while (edge.length) { var c = edge.pop(); pool = pool.filter(function (x) { if (Math.abs(x.p.x - c.x) < 14 && Math.abs(x.p.y - c.y) < 14) { under.push(x.o); edge.push(x.p); return false; } return true; }); }   // the whole pile, pin over pin
+    var underSlot = h('div', { class: 'pp-under-slot' }); body.appendChild(underSlot);
+    var underFill = function () {
+      if (selected !== s.id || !underSlot.parentNode) return; underSlot.innerHTML = '';
+      var z = map.getZoom(), at = function (o) { return map.project([o.lat, o.lon], z).add([o.dx || 0, o.dy || 0]); }, p0 = at(s);
+      var under = SITES.filter(function (o) { if (o === s || !siteLayer.hasLayer(markers[o.id])) return false; var q = at(o); return Math.abs(q.x - p0.x) < 12 && Math.abs(q.y - p0.y) < 12; });
       if (!under.length) return;
       var box = h('div', { class: 'links' }); under.forEach(function (o) { box.appendChild(linkBtn(glyph(o.layer), o.name, (siteKind(o) === 'event' ? 'Event' : 'Site') + (yrs(o) ? ' · ' + yrs(o) : ''), function () { focusSite(o); })); });
-      ppSec(body, 'Under the same spot at this zoom (' + under.length + ')', [h('p', { class: 'pp-note', text: 'These pins overlap this one on the map as it is drawn now. Zooming in separates them.' }), box], 'pp-under');
-    })();
+      ppSec(underSlot, 'Under the same spot at this zoom (' + under.length + ')', [h('p', { class: 'pp-note', text: 'These pins overlap this one on the map as it is drawn now. Zooming in separates them.' }), box], 'pp-under');
+    };
+    setTimeout(underFill, 1200); map.on('zoomend', function uz() { if (selected !== s.id) { map.off('zoomend', uz); return; } setTimeout(underFill, 50); });
     body.appendChild(h('p', { class: 'pp-ref', dir: 'ltr', text: s.lat.toFixed(4) + ', ' + s.lon.toFixed(4) + (s.ref ? ' · ' + s.ref : '') }));
     openPanel('sheet');
     drawTimeline();
@@ -1586,7 +1590,7 @@
     if (spotMarker) spotMarker.setLatLng(ll);
     else spotMarker = L.marker(ll, { interactive: false, keyboard: false, zIndexOffset: 1000, icon: L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], html: '<div class="spot"><div class="ping"></div></div>' }) }).addTo(map);
     var dist = nearestDistrict(ll);
-    var near = SITES.map(function (s) { return { s: s, m: map.distance(ll, [s.lat, s.lon]) }; }).filter(function (x) { return x.m < 3000; }).sort(function (a, b) { return a.m - b.m || (a.s.id < b.s.id ? -1 : 1); });
+    var near = SITES.map(function (s) { return { s: s, m: map.distance(ll, [s.lat, s.lon]) }; }).filter(function (x) { return x.m < 3000; }).sort(function (a, b) { return a.m - b.m; });
     var nearAll = near; near = nearAll.slice(0, 5);
     var place = { kind: 'spot on the map', lat: +ll.lat.toFixed(5), lon: +ll.lng.toFixed(5), nearestDistrict: dist.name + ' (' + km(dist.m) + ' away' + (dist.m < 2500 ? ')' : '; a Tripoli reference point, not this spot’s district)'), nearbySites: near.map(function (x) { return x.s.name + ' (' + km(x.m) + ')'; }), address: null };
 
@@ -1781,7 +1785,7 @@
       var sc = document.createElement('script');
       sc.src = 'data/records.js';
       sc.onload = function () { recordsFailed = false; RECORDS = window.ATLAS_RECORDS || []; RECORDS.forEach(function (r) { REC_BY_ID[r.i] = r; }); ok(RECORDS); try { drawTimeline(); } catch (e) {} };
-      sc.onerror = function () { recordsFailed = true; recordsWaiting = null; sc.remove(); ok([]); };
+      sc.onerror = function () { recordsFailed = true; RECORDS = []; sc.remove(); ok(RECORDS); };
       document.head.appendChild(sc);
     });
     return recordsWaiting;
@@ -1923,8 +1927,8 @@
     var holder = h('div', { class: 'sec' }, [h('h3', { text: label || 'In the archive' }), h('p', { class: 'd-text muted', text: 'Loading documents…' })]);
     (function fill() { loadRecords().then(function () {
       holder.innerHTML = '';
-      if (recordsFailed && !RECORDS) { holder.appendChild(h('h3', { text: label || 'In the archive' })); holder.appendChild(h('p', { class: 'd-text muted load-failed', role: 'status' }, ['The archive could not be loaded' + (navigator.onLine === false ? ' (you are offline). ' : '. '),
-        h('button', { class: 'pp-more', type: 'button', text: 'Try again', onclick: function () { holder.innerHTML = ''; holder.appendChild(h('h3', { text: label || 'In the archive' })); holder.appendChild(h('p', { class: 'd-text muted', text: 'Loading documents…' })); fill(); } })])); return; }
+      if (recordsFailed) { holder.appendChild(h('h3', { text: label || 'In the archive' })); holder.appendChild(h('p', { class: 'd-text muted load-failed', role: 'status' }, ['The archive could not be loaded' + (navigator.onLine === false ? ' (you are offline). ' : '. '),
+        h('button', { class: 'pp-more', type: 'button', text: 'Try again', onclick: function () { RECORDS = null; recordsWaiting = null; holder.innerHTML = ''; holder.appendChild(h('h3', { text: label || 'In the archive' })); holder.appendChild(h('p', { class: 'd-text muted', text: 'Loading documents…' })); fill(); } })])); return; }
       var recs = recordsFor(opts, 8);
       holder.appendChild(h('h3', { text: (label || 'In the archive') + (recs.length ? ' (' + recs.length + (recs.length === 8 ? '+' : '') + ')' : '') }));
       holder.appendChild(recs.length ? docList(recs, more) : h('p', { class: 'd-text muted', text: 'No documents in the archive mention this yet.' }));
@@ -2139,10 +2143,10 @@
       out.push({ k: 'person', tag: 'Person', sort: termKind === 'people' ? 0 : 0.5, sc: rel(pp.name + ' ' + (pp.ar || ''), pp.role) + (words.length && words.every(function (w) { return fold(pp.name).split(' ').indexOf(w) >= 0; }) ? 6 : 0), d: '', t: pp.name, sub: pp.role, go: function () { closeTerm(); openPerson(pp); } });
     });
     if (termKind === 'all' || termKind === 'place' || termKind === 'event') SITES.forEach(function (s) {
-      var isEv = siteKind(s) === 'event', oneYear = s.y0 != null && s.y0 === s.y1; if (termKind === 'event' && !isEv && !oneYear) return;   // Events also lists mapped entries dated to a single year; their own type badge is kept
+      var isEv = siteKind(s) === 'event'; if (termKind === 'event' && !isEv) return;
       var r = span(s); if (yf && (r[1] < yf || r[0] > yt)) return;
       if (words.length && !match(s.name + ' ' + (s.ar || '') + ' ' + s.relevance + ' ' + s.text + ' ' + LAYERS[s.layer].label, s.name)) return;
-      out.push({ k: 'place', tag: isEv ? 'Event' : PLACE_TAG[s.layer] || 'Place', tag2: isEv ? 'On the map · ' + LAYERS[s.layer].label : termKind === 'event' ? 'On the map · dated ' + s.y0 : '', yk: (s.y0 == null ? 9999 : (s.y0 >= 1969 && s.y0 <= 2011 ? 0 : 5000) + s.y0), sort: 0, sc: rel(s.name + ' ' + (s.ar || ''), s.relevance + ' ' + s.text), d: s.period, t: s.name, sub: LAYERS[s.layer].label + ' · ' + s.relevance, go: function () { closeTerm(); focusSite(s); }, s: s });
+      out.push({ k: 'place', tag: isEv ? 'Event' : PLACE_TAG[s.layer] || 'Place', tag2: isEv ? 'On the map · ' + LAYERS[s.layer].label : '', yk: (s.y0 == null ? 9999 : (s.y0 >= 1969 && s.y0 <= 2011 ? 0 : 5000) + s.y0), sort: termKind === 'event' ? 1.6 : 0, sc: rel(s.name + ' ' + (s.ar || ''), s.relevance + ' ' + s.text), d: s.period, t: s.name, sub: LAYERS[s.layer].label + ' · ' + s.relevance, go: function () { closeTerm(); focusSite(s); }, s: s });
     });
     if ((termKind === 'all' || termKind === 'area') && !yf) AREAS.forEach(function (a) {
       if (words.length && !match(areaNames(a).join(' ') + ' ' + (a.summary || '') + ' ' + (a.era || ''), areaNames(a).join(' '))) return;
@@ -2159,7 +2163,7 @@
     if (!words.length && !yf && termKind === 'all') out = out.filter(function (x) { return x.k !== 'doc'; });
     if (!words.length && !yf && termKind === 'people') out = out.filter(function (x) { return !x.rel; });
     var dk = function (x) { return x.yk != null ? x.yk : String(x.d || ''); }, cmp = function (a, b) { var x = dk(a), y = dk(b); return typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)); };
-    out.sort(function (a, b) { return (words.length ? (b.sc - a.sc || a.sort - b.sort || cmp(a, b)) : (a.sort - b.sort || cmp(a, b))) || String(a.t).localeCompare(String(b.t)); });
+    out.sort(function (a, b) { return (words.length ? (b.sc - a.sc || a.sort - b.sort || cmp(a, b)) : (a.sort - b.sort || cmp(a, b))) });
     if (!out.length && words.length && !loose && window.ATLAS_SKELETON) return termResults(q, true);
     return out;
   }
@@ -2189,9 +2193,8 @@
     if (termKind === 'people' && q) {   // people first; the events and documents that mention the words follow as their own counted group
       var ppl = res.filter(function (x) { return !x.rel; }), related = res.filter(function (x) { return x.rel; });
       groups = [ppl, related];
-      $('term-meta').textContent = (RECORDS ? '' : 'Loading the archive… ') + ppl.length + (ppl.length === 1 ? ' person' : ' people') + ' found for “' + q + '”' + (related.length ? ', and ' + related.length.toLocaleString() + ' related events and documents listed below them' : '') + (termLoose && res.length ? ' (no exact match, so showing names with the same consonants)' : '');
+      $('term-meta').textContent = (RECORDS ? '' : 'Loading the archive… ') + ppl.length + ' found for “' + q + '”' + (termLoose && res.length ? ' (no exact match, so showing names with the same consonants)' : '');
     }
-    if (termKind === 'event' && q && res.length) { var onMap = res.filter(function (x) { return x.k === 'place'; }).length; $('term-meta').textContent += ' (' + onMap + ' on the map, ' + (res.length - onMap) + ' in the archive)'; }
     groups.forEach(function (g, gi) {
       if (gi === 1 && g.length) list.appendChild(h('h4', { class: 'term-group', text: 'Related events and documents (' + g.length.toLocaleString() + ')' }));
       var shown = 0, more = null;
@@ -4049,7 +4052,7 @@
     openTerm: openTerm, openSettings: openSettings, setTheme: setTheme, openSpot: openSpot, openStreet: openStreet, openReportForm: openReportForm, status: status,
     marker: function (id) { return markers[id]; }, timeline: function (on) { setInput('timeline', on == null ? !active.timeline : on); }, timelineOn: function () { return !!active.timeline; },
     home: function () { map.flyToBounds(HOME, { duration: 0.8 }); }, print: function (list) { printBooklet('Places on the map', '', list); },
-    region: function () { return curRegion; }, regionOpened: function () { return !!opened; }, regionOf: regionOf, regionAt: regionAt, inView: function (s) { return !!inView[regionOf(s)]; }, inViewNames: inViewNames,
+    region: function () { return curRegion; }, regionOpened: function () { return openedZ != null && map.getZoom() >= openedZ; }, regionOf: regionOf, regionAt: regionAt, inView: function (s) { return !!inView[regionOf(s)]; }, inViewNames: inViewNames,
     // alone: the reader clicked this region open, so it is listed by itself until they move the map
     setRegion: function (id, alone) { if (id === curRegion && !alone) return; if (alone) openRegion(id); else { curRegion = id; if (opened && opened.id !== id) opened = null; } if (selected && BY_ID[selected] && regionOf(BY_ID[selected]) !== id) closePanel('sheet'); refresh(); },
     onSelect: null, onRefresh: null,

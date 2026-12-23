@@ -491,18 +491,23 @@
     });
     if (swipeEl) swipeEl.style.left = (swipeX * 100) + '%';
   }
+  var swipeExit = null;
   function setSwipe(on) {
     swipeOn = on && OVERLAYS.some(function (o) { return overlayOn[o.id]; });
     if (swipeOn && !swipeEl) {
       swipeEl = h('div', { class: 'swipe', role: 'slider', 'aria-label': 'Compare old map with today', 'aria-valuemin': '0', 'aria-valuemax': '100', tabindex: '0' }, [h('span', { class: 'swipe-l', text: 'Then' }), h('span', { class: 'swipe-r', text: 'Now' })]);
       map.getContainer().appendChild(swipeEl);
+      var leave = function () { OVERLAYS.forEach(function (o) { if (overlayOn[o.id]) setOverlay(o.id, false); }); setSwipe(false); };
+      swipeExit = h('button', { class: 'btn swipe-exit', type: 'button', text: 'Exit comparison', title: 'Leave the old-map comparison; the map stays where it is', onclick: leave });
+      map.getContainer().appendChild(swipeExit); L.DomEvent.disableClickPropagation(swipeExit);
+      swipeEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); leave(); } });
       L.DomEvent.disableClickPropagation(swipeEl);
       var drag = function (e) { var r = map.getContainer().getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX); swipeX = Math.max(0.02, Math.min(0.98, (cx - r.left) / r.width)); swipeEl.setAttribute('aria-valuenow', Math.round(swipeX * 100)); clipOverlays(); };
       var stop = function () { document.removeEventListener('pointermove', drag); document.removeEventListener('pointerup', stop); map.dragging.enable(); };
       swipeEl.addEventListener('pointerdown', function (e) { e.preventDefault(); map.dragging.disable(); document.addEventListener('pointermove', drag); document.addEventListener('pointerup', stop); });
       swipeEl.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { swipeX = Math.max(0.02, Math.min(0.98, swipeX + (e.key === 'ArrowLeft' ? -0.05 : 0.05))); clipOverlays(); e.preventDefault(); } });
     }
-    if (swipeEl) swipeEl.hidden = !swipeOn;
+    if (swipeEl) { swipeEl.hidden = !swipeOn; if (swipeExit) swipeExit.hidden = !swipeOn; swipeEl.setAttribute('aria-valuenow', Math.round(swipeX * 100)); }
     if (inputs['swipe']) inputs['swipe'].checked = swipeOn;
     clipOverlays();
   }
@@ -1359,7 +1364,11 @@
         if (!(n >= 1 && n <= srcs.length)) return h('span', { class: 'pp-un', text: 'source?' });
         return h('button', { class: 'pp-fn', type: 'button', text: String(n), title: srcs[n - 1].t, 'aria-label': 'Source ' + n + ': ' + srcs[n - 1].t, onclick: function () {
           var l = getList(), li = l && l.children[n - 1]; if (!li) return;
+          var from = this, sb = $('sheet-body'), top = sb ? sb.scrollTop : 0;
           li.scrollIntoView({ behavior: 'smooth', block: 'center' }); li.classList.add('pp-hit'); setTimeout(function () { li.classList.remove('pp-hit'); }, 1600);
+          var old = l.querySelector('.pp-back'); if (old) old.remove();
+          var back = h('button', { class: 'pp-more pp-back', type: 'button', text: '↩ Back to the text', onclick: function () { back.remove(); if (sb) sb.scrollTo({ top: top, behavior: 'smooth' }); if (from && from.focus) from.focus({ preventScroll: true }); } });
+          li.appendChild(back); back.focus({ preventScroll: true });
         } });
       });
     };
@@ -3890,8 +3899,9 @@
     return h('button', { class: 'btn', text: 'Then and now (' + o.year + ')', title: o.title, onclick: function () {
       if (overlayOn[o.id] && swipeOn) { setOverlay(o.id, false); setSwipe(false); status('Back to today’s map.', 2500); return; }
       OVERLAYS.forEach(function (x) { if (x.id !== o.id && overlayOn[x.id]) setOverlay(x.id, false); });
-      setOverlay(o.id, true); setSwipe(true);
-      map.flyTo([lat, lon], Math.min((o.maxZoom || 13) >= 15 ? (o.tilesHi ? 17 : 16) : 14, (o.maxZoom || 16) + (o.tilesHi ? 2 : 1)), { duration: 0.8 });
+      swipeX = 0.38;   // the divider starts beside the selected pin, not on top of it
+      setOverlay(o.id, true); setSwipe(true); clipOverlays();
+      map.flyTo(aimAbovePanel(lat, lon, map.getZoom()).equals(L.latLng(lat, lon)) ? [lat, lon] : aimAbovePanel(lat, lon, Math.min((o.maxZoom || 13) >= 15 ? (o.tilesHi ? 17 : 16) : 14, (o.maxZoom || 16) + (o.tilesHi ? 2 : 1))), Math.min((o.maxZoom || 13) >= 15 ? (o.tilesHi ? 17 : 16) : 14, (o.maxZoom || 16) + (o.tilesHi ? 2 : 1)), { duration: 0.8 });
       status(o.title + ': drag the handle across the map — ' + o.year + ' on the left, today on the right. Tap the button again to go back.', 7000);
     } });
   }

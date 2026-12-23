@@ -776,3 +776,7 @@ html[data-theme] .nc-note { width: 100%; box-sizing: border-box; margin-top: 8px
 /* country view: the hidden pins and district labels no longer take clicks or keyboard focus meant for the region labels */
 html[data-theme] body.country .leaflet-marker-icon:is(:has(> .mk), :has(> .district), :has(> .osm-ic), :has(> .rep), :has(> .hood)) { visibility: hidden; pointer-events: none; }
 html[data-theme] body.focusing .leaflet-marker-icon.dim .mk { filter: saturate(.35); }
+#sheet-body .pp-full > summary { display: inline-block; padding: 4px 10px; border: 1px solid var(--border-strong); font-size: 12px; font-weight: 600; }
+#sheet-body .pp-full > summary::before { content: '▸ '; } #sheet-body .pp-full[open] > summary::before { content: '▾ '; }
+#sheet-body .pp-back { display: block; margin-top: 4px; }
+.swipe-exit { position: absolute; z-index: 900; top: 10px; left: 50%; transform: translateX(-50%); }

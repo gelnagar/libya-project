@@ -200,8 +200,17 @@ def refine(path, fmap, ref, spots, n=640, tol=2.5, conf=.3, need=12, log=None):
 _G = {}
 
 def _worker(threads):
-    import torch
-    torch.set_num_threads(threads); match.net()
+    try:
+        import torch
+        torch.set_num_threads(threads); match.net()
+    except Exception:                                        # a pool starts a worker that fails here again and again, for ever; its first job meets the same error and reports it
+        pass
+
+def _keep(path, obj):
+    """Whole file or nothing: a run stopped here leaves no half file for the next one to trip over."""
+    with open(path + '.part', 'w') as f:
+        json.dump(obj, f)
+    os.replace(path + '.part', path)
 
 def _spot(a):
     path, m, d, M, level, i, xy, n = a; m = Moved(Poly.load(m), d)
@@ -272,8 +281,9 @@ def half_sharp(refs, main, sp, m, n, job, keep, workers, say, least=20, most=25)
     own small shift on the film (hills, a bend in the film), so that the 1 m level starts in the right place and does not depend on how good
     the 4 m map happened to be, and the windows that show nothing alike at all, which the 1 m level then leaves out.
     Returns (map, {window: shift in film pixels}, {(window, reference, its version)} without any match). keep: file for the result."""
-    if os.path.exists(keep):
-        c = json.load(open(keep)); return Poly.load(c['map']), {int(i): d for i, d in c['shifts'].items()}, {tuple(q) for q in c['nothing']}
+    known = [[name, version] for name, _, _, version in refs]; c = json.load(open(keep)) if os.path.exists(keep) else {}
+    if c.get('refs') == known:                               # made with these very references; after one is remade or added it is done again
+        return Poly.load(c['map']), {int(i): d for i, d in c['shifts'].items()}, {tuple(q) for q in c['nothing']}
     got, nothing = {}, []
     for j, (name, path, shift, version) in enumerate(refs):
         _G['2m'] = main.halve(2) if j == 0 else Ref(path, main.t.a * 2, shift); todo = [i for i in range(len(sp)) if len(got.get(i, [])) < least]; res = {}
@@ -286,7 +296,7 @@ def half_sharp(refs, main, sp, m, n, job, keep, workers, say, least=20, most=25)
     if len(good) >= 8:
         P = np.vstack(list(good.values())); w = np.concatenate([np.full(len(v), 1 / len(v)) for v in good.values()]); m = Poly(2).fit(P[:, :2], P[:, 2:4], w)
     own = {i: np.median(v[:, 2:4] - m(v[:, :2]), 0).round(2).tolist() for i, v in good.items()}; own = {i: d for i, d in own.items() if math.hypot(*d) < most}
-    json.dump(dict(map=m.dump(), shifts=own, nothing=nothing, windows=len(sp), found=len(good)), open(keep, 'w'))
+    _keep(keep, dict(refs=known, map=m.dump(), shifts=own, nothing=nothing, windows=len(sp), found=len(good)))
     say(f'2 m level: {len(good)} of {len(sp)} windows found, each with its own shift ({np.median([math.hypot(*d) for d in own.values()] or [0]):.1f} film pixels in the middle, {max([math.hypot(*d) for d in own.values()] or [0]):.1f} at most)')
     return m, own, set(nothing)
 
@@ -316,7 +326,7 @@ def fit_frame(paths, bbox, refs, ref13, gsd, work, land=None, turns=PAN, footpri
         P = [p for q in sorted(found) for p in found[q]]
         if len(P) < 100:
             raise RuntimeError(f'too few matches at the 4 m level ({len(P)})')
-        P = np.array(P); m = Poly(2).fit(P[:, :2], P[:, 2:4]); json.dump(dict(segment=seg, map=m.dump(), pairs=len(P), pieces=pieces), open(cj, 'w'))
+        P = np.array(P); m = Poly(2).fit(P[:, :2], P[:, 2:4]); _keep(cj, dict(segment=seg, map=m.dump(), pairs=len(P), pieces=pieces))
         say(f'4 m level: {len(P)} pairs from {sum(1 for v in got.values() if v)} of {len(sp)} windows')
     b = (bbox[0] - margin, bbox[1] - margin, bbox[2] + margin, bbox[3] + margin); sp = on_land(windows(b, main.t, n, step), main.t, n, land)
     m, own, nothing = half_sharp(refs, main, sp, m, n, job, f'{work}/half.json', workers, say)

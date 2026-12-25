@@ -146,7 +146,7 @@ def main(rid):
     w('| Date | Typical error | 95% within | Verdict | Judged on |\n|---|---|---|---|---|')
     for l, v in zip(L, V):
         w(f"| {l['date']} | {f(said(l)['median_m'])} m | {f(said(l)['p95_m'])} m | {v} | {(l.get('checks') or {}).get('judged_on', '-')} |")
-    w('\nThis is what the site tells readers (rounded up): the worst figure that any of the routes below found.\n\n![Coverage and matched windows](coverage.png)\n\nThe pale ground here and "today" in the other pictures: Esri World Imagery (Esri, Maxar, Earthstar Geographics and the GIS User Community). The old pictures: USGS, public domain.\n')
+    w('\nThis is what the site tells readers (rounded up): the worst figure that any measurement below found. What was read by eye is listed further down; it is only good to about 2 m itself.\n\n![Coverage and matched windows](coverage.png)\n\nThe pale ground here and "today" in the other pictures: Esri World Imagery (Esri, Maxar, Earthstar Geographics and the GIS User Community). The old pictures: USGS, public domain.\n')
     w('## Error where the fit had not looked\n\nIn true metres, against the reference picture. The film is matched in windows of 640 m. One window in five was held back before anything was fitted or chosen; the others then took their turn at being left out. Every window counts the same. Each dot on the map above is one window, by its error when it was left out. The picture itself was made afterwards with all of them.\n')
     w('| Date | Frame | Windows (held back) | Held back: typical / RMSE | Every window in turn: typical / RMSE | 90% / 95% within | Worst point | Points left out as wrong | Windows too weak to use |\n|---|---|---|---|---|---|---|---|---|')
     for l in L:

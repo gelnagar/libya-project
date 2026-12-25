@@ -43,7 +43,12 @@ def make(rid, folder, keyfile, n=24, only=None, other=None, spots=None):
     from shapely.geometry import Point, shape
     r = reg.load(rid); key = json.load(open(keyfile)) if spots else {}; side = 1.5 * SIDE if spots else SIDE; site = r['reference']['site']; k = align.scale_at((r['pilot_bbox'][1] + r['pilot_bbox'][3]) / 2); land = reg.land(r); O = other and json.load(open(pl.LAY.format(rid, other))); beside = other[-7:] if other else 'today'
     for p in sorted(glob.glob(pl.LAY.format(rid, only or '*'))):
-        l = json.load(open(p)); rng = np.random.default_rng(); d = f'{folder}/{l["id"]}'; os.makedirs(d, exist_ok=True); cov = shape(l['coverage']).intersection(land); cov = (cov.intersection(shape(O['coverage'])) if O else cov).buffer(-.0009); b = cov.bounds
+        l = json.load(open(p)); rng = np.random.default_rng(); d = f'{folder}/{l["id"]}'; os.makedirs(d, exist_ok=True); k0 = key.get(l['id'], {})
+        if spots and (k0.get('picture_sha256'), k0.get('other_sha256')) != (l['picture']['sha256'], O and O['picture']['sha256']):
+            raise SystemExit(f"{l['id']}: the first pairs were cut from other pictures than these; pairs added to them would be scored against the wrong ones. Start a new folder and key.")
+        if not spots and glob.glob(d + '/answers*.json'):
+            raise SystemExit(f'{d} already holds answers to other pairs: they would be scored against new hidden amounts. Take a new folder.')
+        cov = shape(l['coverage']).intersection(land); cov = (cov.intersection(shape(O['coverage'])) if O else cov).buffer(-.0009); b = cov.bounds
         with rasterio.open(f'{reg.CACHE}/work/{rid}/{l["id"]}.tif') as f, rasterio.open(f'{reg.CACHE}/work/{rid}/{other}.tif' if other else reg.picture(r, site, 17)) as m:
             B = [1] if other else [1, 2, 3]; cell = {}       # spread over the area: the most built-up of some random spots in each of n cells
             for _ in range(0 if spots else 60 * n):
@@ -89,12 +94,15 @@ def score(rid, folder, keyfile):
         p = pl.LAY.format(rid, lay); rec = json.load(open(p)); other = k.get('other'); O = other and json.load(open(pl.LAY.format(rid, other)))
         out[lay] = read = dict(method=f"same ground feature read by eye in the film and in {other or "today's picture"}, the film moved by a hidden amount of up to 17 m", pairs=len(looked), read=len(seen), corners=len(E), unsure=len(any_ - seen), no_common_feature=len(looked - any_), median_m=st.get('median_m'), p90_m=st.get('p90_m'), max_m=st.get('max_m'),
                                bias_east_m=round(float(np.median(E[:, 0])), 2) if len(E) else None, bias_north_m=round(float(np.median(E[:, 1])), 2) if len(E) else None)
-        if O:                                                # that date's own distance from today's picture belongs to the sum
-            read.update(reference=other, other_sha256=k['other_sha256'], median_m_alone=read['median_m'], median_m=round(math.hypot(read['median_m'], O['checks']['against_todays_picture']['median_m']), 2) if len(E) else None)
+        stands = not O or O['picture']['sha256'] == k['other_sha256'] and (O.get('checks') or {}).get('judged_on') == "today's picture" and O['checks']['passed']
+        if O and stands:                                     # that date's own distance from today's picture belongs to the sum
+            own = O['checks']['against_todays_picture']; read.update(reference=other, other_sha256=k['other_sha256'], **{f'{f}_alone': read[f] for f in ('median_m', 'p90_m')}, **{f: round(math.hypot(read[f], own[f]), 2) if len(E) else None for f in ('median_m', 'p90_m')})
         read['rows'] = rows
-        if rec['picture']['sha256'] == k['picture_sha256'] and rec.get('checks') and (not O or O['picture']['sha256'] == k['other_sha256'] and O['checks'].get('judged_on') == "today's picture"):
+        if rec['picture']['sha256'] == k['picture_sha256'] and rec.get('checks') and stands:
             from . import validate
-            rec['checks']['read_by_eye_on_a_checked_date' if O else 'read_by_eye'] = dict(read, picture_sha256=k['picture_sha256']); validate.settle(rec, pl.limits(reg.load(rid))); reg.write_json(p, rec)
+            rec['checks']['read_by_eye_on_a_checked_date' if O else 'read_by_eye'] = dict(read, picture_sha256=k['picture_sha256']); validate.settle(rec, pl.limits(reg.load(rid))); reg.write_json(p, rec); validate.witnesses(reg.load(rid))
+        else:
+            print(lay, 'NOT WRITTEN: its picture, or the date it was read beside, is no longer the one the pairs were cut from')
         print(lay, {x: v for x, v in read.items() if x not in ('rows', 'method')})
     return out
 

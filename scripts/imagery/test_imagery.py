@@ -3,7 +3,7 @@ import contextlib, io, json, os, shutil, sys, tempfile, time, types, unittest
 import numpy as np
 
 TMP = tempfile.mkdtemp(); os.environ['IMAGERY_CACHE'] = TMP
-from . import accuracy as acc, align, film, pipeline as pl, plan, reference as ref, region as reg, tiles, validate
+from . import accuracy as acc, align, blind, film, match, pipeline as pl, plan, reference as ref, region as reg, tiles, validate
 BOX = [20.060, 32.100, 20.072, 32.110]; K = align.scale_at(32.105); C0 = np.array(ref.merc(20.066, 32.105))
 
 def true_map(g):
@@ -30,6 +30,18 @@ def film_file(path):
     v = scene((w[:, 0] - C0[0]) * K, (w[:, 1] - C0[1]) * K).reshape(gx.shape); v[:200] = 3; v[2600:] = 3
     with rasterio.open(path, 'w', driver='GTiff', width=3200, height=2800, count=1, dtype='uint8', tiled=True, compress='deflate') as d:
         d.write(np.clip(v, 0, 255).astype(np.uint8), 1)
+
+def wants_the_matcher(_):
+    return match.loftr(np.zeros((64, 64), np.uint8), np.zeros((64, 64), np.uint8))
+
+@contextlib.contextmanager
+def put(where, **new):
+    """These names stand for something else for a while."""
+    old = {k: getattr(where, k) for k in new}; [setattr(where, k, v) for k, v in new.items()]
+    try:
+        yield
+    finally:
+        [setattr(where, k, v) for k, v in old.items()]
 
 def slow_first(a):
     """Stands in for the matcher on one window of a scan: the right half of the scan would do, the likelier window there takes longer."""
@@ -153,6 +165,68 @@ class Known(unittest.TestCase):
         rec = lambda **c: dict(stated_error=dict(median_m=1.8, p95_m=6.3), checks=dict(tiles=dict(ok=True), **c)); q = validate.settle(rec(against_todays_picture=few, against_a_checked_date=far), lim)
         self.assertEqual(q['verdict'], 'passed'); self.assertEqual(q['error_for_readers'], dict(median_m=1.8, p95_m=6.3)); self.assertEqual(validate.settle(rec(against_todays_picture=many), lim)['verdict'], 'failed')
 
+    LIM = dict(median_m=2.5, p95_m=8.0)
+    GOOD, BAD, THIN = dict(windows=40, points=500, median_m=.8, p95_m=2.0), dict(windows=40, points=500, median_m=4.0, p95_m=12.0), dict(windows=3, points=20, median_m=1.0, p95_m=2.0)
+
+    @contextlib.contextmanager
+    def dates(self, today, beside):
+        """A made-up place whose dates measure as told: today[layer] against today's picture, beside(a, b) film against film."""
+        d = tempfile.mkdtemp(dir=TMP) + '/'; asked = []
+        with put(pl, LAY=d + '{}/{}.json', MAN=d + '{}.json'), put(validate, picture_of=lambda r, i: f'/x/{i}.tif', tiles_ok=lambda r, i: dict(ok=True), between=lambda r, a, b, w=4: dict(other=b, points=0, windows=0),
+                edition=lambda r, i, s, w=4: asked.append(i) or dict(today[i], reference=s), date=lambda r, a, b, w=4: dict(beside(a, b), reference=b)):
+            for i in today:
+                reg.write_json(pl.LAY.format('x', i), dict(id=i, date=i[2:6], picture=dict(sha256='picture of ' + i), stated_error=dict(median_m=1.5, p95_m=5.0)))
+            r = dict(id='x', reference=dict(site='now'), layers=[dict(id=i) for i in today]); yield r, asked, lambda **k: {i: c['verdict'] for i, c in validate.run(r, say=self.QUIET, **k).items()}
+
+    def test_a_verdict_falls_with_the_date_it_rests_on(self):
+        T = {'x-1966-01': self.THIN, 'x-1976-08': self.GOOD}; a, b = T
+        with self.dates(T, lambda *_: self.GOOD) as (r, asked, run):
+            self.assertEqual(run(), {a: 'passed', b: 'passed'}); T[b] = self.BAD; self.assertEqual(run(only=[b], force=True), {b: 'failed'}); self.assertEqual(run(), {a: 'not judged', b: 'failed'}); self.assertEqual(run(), {a: 'not judged', b: 'failed'})
+            q = json.load(open(pl.LAY.format('x', a)))['checks']; self.assertFalse(q['passed']); self.assertEqual(q['confidence'], 'none'); T[b] = self.GOOD; self.assertEqual(run(only=[b], force=True), {b: 'passed'}); self.assertEqual(run(), {a: 'passed', b: 'passed'})
+            z = json.load(open(pl.LAY.format('x', b))); z['picture']['sha256'] = 'another picture'; reg.write_json(pl.LAY.format('x', b), z); self.assertEqual(validate.witnesses(r, say=self.QUIET), [a]); self.assertEqual(json.load(open(pl.LAY.format('x', a)))['checks']['verdict'], 'not judged')
+            self.assertEqual(run(), {a: 'passed', b: 'passed'}); asked.clear(); self.assertEqual(run(), {a: 'passed', b: 'passed'}); self.assertEqual(asked, [])      # settled again, and nothing measured twice
+
+    def test_a_date_read_by_eye_falls_with_its_witness_too(self):
+        T = {'x-1966-01': self.THIN, 'x-1976-08': self.GOOD}; a, b = T
+        with self.dates(T, lambda *_: self.THIN) as (r, _, run):
+            self.assertEqual(run(), {a: 'not judged', b: 'passed'}); z = json.load(open(pl.LAY.format('x', a))); z['checks']['read_by_eye_on_a_checked_date'] = dict(read=9, median_m=2.0, p90_m=3.0, reference=b, other_sha256='picture of ' + b, picture_sha256='picture of ' + a); validate.settle(z, self.LIM)
+            reg.write_json(pl.LAY.format('x', a), z); self.assertEqual(z['checks']['verdict'], 'passed'); self.assertEqual(run(), {a: 'passed', b: 'passed'}); T[b] = self.BAD; run(only=[b], force=True); self.assertEqual(run(), {a: 'not judged', b: 'failed'})
+
+    def test_the_date_that_shares_enough_is_the_witness(self):
+        T = {'x-1966-01': self.THIN, 'x-1970-01': self.GOOD, 'x-1976-08': self.GOOD}; much = {'x-1970-01': dict(self.GOOD, windows=10, points=40), 'x-1976-08': dict(self.GOOD, windows=9, points=60)}
+        with self.dates(T, lambda _, b: much[b]) as (_, _, run):
+            self.assertEqual(set(run().values()), {'passed'}); self.assertIn('x-1976-08', json.load(open(pl.LAY.format('x', 'x-1966-01')))['checks']['judged_on'])
+
+    def test_what_readers_are_told_and_how_sure_that_is(self):
+        rec = lambda names=('today',), **c: validate.settle(dict(stated_error=dict(median_m=1.5, p95_m=3.0), alignment=[dict(matched_against=list(names))], checks=dict(tiles=dict(ok=True), **c)), self.LIM); eye = lambda n: dict(read=n, median_m=2.4, p90_m=4.0)
+        q = rec(against_todays_picture=self.GOOD, read_by_eye=eye(9)); self.assertEqual((q['confidence'], q['error_for_readers']), ('high', dict(median_m=1.5, p95_m=3.0)))
+        q = rec(against_todays_picture=self.THIN, read_by_eye=eye(9)); self.assertEqual((q['confidence'], q['error_for_readers']), ('medium', dict(median_m=2.4, p95_m=4.0)))      # the eye alone decides, so its figure is told
+        on = dict(self.GOOD, reference='x-1976-08'); self.assertEqual(rec(against_todays_picture=self.THIN, against_a_checked_date=on)['confidence'], 'medium')
+        self.assertEqual(rec(('today', 'x-1976-08'), against_todays_picture=self.THIN, against_a_checked_date=on)['confidence'], 'low'); self.assertEqual(rec(('today', 'x-1976-08'), against_todays_picture=self.THIN, against_a_checked_date=on, read_by_eye_on_a_checked_date=eye(9))['confidence'], 'medium')      # judged on what it was lined up with
+
+    def test_new_pairs_are_never_scored_as_old_ones(self):
+        d = tempfile.mkdtemp(dir=TMP) + '/'; i = 'x-1976-08'; key = d + 'key.json'; spots = d + 'spots.json'; json.dump([], open(spots, 'w')); region = dict(id='x', reference=dict(site='now'), pilot_bbox=BOX)
+        with put(pl, LAY=d + '{}/{}.json'), put(reg, load=lambda _: region, land=lambda _: None), contextlib.redirect_stdout(io.StringIO()):
+            reg.write_json(pl.LAY.format('x', i), dict(id=i, picture=dict(sha256='new'))); json.dump({i: dict(picture_sha256='old', points=[])}, open(key, 'w'))
+            with self.assertRaises(SystemExit):
+                blind.make('x', d + 'pairs', key, spots=spots)
+            os.makedirs(f'{d}pairs/{i}', exist_ok=True); json.dump([], open(f'{d}pairs/{i}/answers-a.json', 'w'))
+            with self.assertRaises(SystemExit):
+                blind.make('x', d + 'pairs', d + 'another.json')
+
+    def test_a_missing_package_is_said_and_not_waited_for(self):
+        from . import __main__ as cli
+        def none():
+            raise ModuleNotFoundError("No module named 'kornia'", name='kornia')
+        with put(match, net=none), self.assertRaises(ModuleNotFoundError) as c:
+            align._pool(wants_the_matcher, [1, 2, 3], 2, print)
+        self.assertEqual(c.exception.name, 'kornia'); build = lambda *_: none()
+        with put(pl, build=build, MAN=TMP + '/none-{}.json'), put(reg, load=lambda _: dict(id='x', layers=[dict(id='x-1976-08')])), put(sys, argv=['x', 'process', '--region', 'x']), self.assertRaises(ModuleNotFoundError):
+            cli.main()
+
+    def test_short_names(self):
+        self.assertEqual([reg.ident(n) for n in ('Al Bayda', 'Benghazi', 'Ras al-Hilal', 'Jalal Town')], ['bayda', 'benghazi', 'ras-al-hilal', 'jalal-town'])
+
     def test_water_is_no_evidence(self):
         rng = np.random.default_rng(2); grey = np.r_[rng.uniform(90, 200, 300), rng.uniform(12, 24, 40)]; self.assertEqual((~acc.dry(grey)).nonzero()[0].tolist(), list(range(300, 340)))      # dark places go, whatever their error
         self.assertTrue(acc.dry(rng.uniform(90, 200, 50)).all()); self.assertEqual(len(acc.dry([])), 0)                                                                                          # a town without water loses nothing
@@ -179,6 +253,8 @@ class Known(unittest.TestCase):
             m, own, nothing = align.half_sharp(ref, main, sp, far, 640, lambda level, i, xy, n: (i, xy, n), keep, 1, self.QUIET); self.assertEqual(nothing, {(12, 'today', '')}); self.assertNotIn(12, own)
             c = np.array([t * (x + 320, y + 320) for x, y in sp]); off = lambda i: np.hypot(*(m(c[i:i + 1])[0] + own[i] - true_map(c[i:i + 1])[0] - (6.0 * (i == 7), 0))); self.assertLess(max(off(i) for i in own), .6); self.assertGreater(own[7][0], 5)
             align._pool = None; again = align.half_sharp(ref, main, sp, far, 640, None, keep, 1, self.QUIET); self.assertEqual(again[1:], (own, nothing)); np.testing.assert_allclose(again[0](c), m(c))      # taken up from the file
+            with self.assertRaises(TypeError):                 # a reference was remade: the level is done again (here without a pool, so it stops)
+                align.half_sharp([('today', '', (0, 0), 'remade')], main, sp, far, 640, lambda level, i, xy, n: (i, xy, n), keep, 1, self.QUIET)
         finally:
             align._pool = old
 

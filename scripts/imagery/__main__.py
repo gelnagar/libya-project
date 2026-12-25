@@ -65,6 +65,8 @@ def main():
             if not a.layer or l['id'] in a.layer:
                 try:
                     q = pipeline.build(r, l, man, a.workers, a.force, say); say(l['id'], 'done:', q['coverage_land_km2'], 'km2 of land,', q['tiles']['files'], 'tiles')
+                except ModuleNotFoundError:                   # nothing can be made without it: say how to install it (below)
+                    raise
                 except Exception as e:                        # one bad frame does not stop the others, but the run ends in error
                     say(l['id'], 'FAILED:', e); bad.append(l['id'])
         sys.exit(1 if bad else 0)

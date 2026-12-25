@@ -1,6 +1,6 @@
 """The single writer: takes what the parallel jobs produced (one folder each) and puts it into the repository, then rebuilds the shared lists."""
 import json, os, shutil, sys
-from . import export, pipeline as pl, region as reg
+from . import export, pipeline as pl, region as reg, validate
 
 def main(rid, folders):
     man = pl.Manifest(rid)
@@ -22,7 +22,8 @@ def main(rid, folders):
             for k, t in json.load(open(p))['tasks'].items():
                 if t.get('updated', '') >= man.d['tasks'].get(k, {}).get('updated', ''):
                     man.d['tasks'][k] = t
-    reg.write_json(man.path, man.d); export.run(reg.load(rid))
+    reg.write_json(man.path, man.d); validate.witnesses(reg.load(rid), man)      # each job knew the other dates only as they were before
+    export.run(reg.load(rid))
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2:])

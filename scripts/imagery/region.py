@@ -10,7 +10,7 @@ COVER = 'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_
 
 def ident(name):
     """'Al Bayda' -> 'bayda': the short name used for files."""
-    return ''.join(c if c.isalnum() else '-' for c in name.lower()).strip('-').replace('al-', '', 1)
+    return ''.join(c if c.isalnum() else '-' for c in name.lower()).strip('-').removeprefix('al-')
 
 def load(rid):
     p = f'{ROOT}/archive/imagery/regions/{ident(rid)}.json'

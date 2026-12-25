@@ -72,10 +72,14 @@ def date(r, lay, other, workers=4):
 def enough(e):
     return (e or {}).get('windows', 0) >= ENOUGH['windows'] and e.get('points', 0) >= ENOUGH['points']
 
+def standing(e):
+    """Evidence from another date counts only as long as that date stands (witnesses)."""
+    return None if not e or e.get('witness_fell') else e
+
 def verdict(rec, lim):
     """('passed' | 'failed' | 'not judged', on what). A typical error over the limit speaks against a layer from three windows on; the 95%
     figure, and anything that speaks for a layer, needs enough evidence."""
-    c = rec['checks']; t, d = c.get('against_todays_picture') or {}, c.get('against_a_checked_date'); Y = [c[k] for k in EYES if c.get(k)]; eye = math.hypot(lim['median_m'], EYE)
+    c = rec['checks']; t, d = c.get('against_todays_picture') or {}, standing(c.get('against_a_checked_date')); Y = [y for y in (standing(c.get(k)) for k in EYES) if y]; eye = math.hypot(lim['median_m'], EYE)
     if not c['tiles']['ok']:
         return 'failed', 'its tiles'
     if not pl.within(rec, lim):
@@ -94,11 +98,35 @@ def verdict(rec, lim):
     return 'not judged', f"only {t.get('windows', 0)} windows in common with today's picture"
 
 def settle(rec, lim):
-    """Verdict, and the error readers are told: the worst that any route found, figure by figure."""
-    c = rec['checks']; c['verdict'], c['judged_on'] = verdict(rec, lim); c['passed'] = c['verdict'] == 'passed'; c['limits'] = lim
-    seen = [e for e in (c.get('against_todays_picture'), c.get('against_a_checked_date')) if e and e.get('windows', 0) >= 3]
+    """Verdict, and the error readers are told: the worst that any measurement found, figure by figure. What was read by eye is only good
+    to about 2 m itself: it is listed beside the measurements and enters the figure only where the layer rests on it."""
+    c = rec['checks']; c['verdict'], c['judged_on'] = verdict(rec, lim); c['passed'] = c['verdict'] == 'passed'; c['limits'] = lim; Y = [y for y in (standing(c.get(k)) for k in EYES) if y and y['read']]
+    seen = [e for e in (c.get('against_todays_picture'), standing(c.get('against_a_checked_date'))) if e and e.get('windows', 0) >= 3]
     c['error_for_readers'] = dict(median_m=max([rec['stated_error']['median_m']] + [e['median_m'] for e in seen]), p95_m=max([rec['stated_error']['p95_m']] + [e['p95_m'] for e in seen if enough(e)]))
-    c['confidence'] = 'low' if not c['passed'] else 'high' if c['judged_on'] == "today's picture" and rec['stated_error']['p95_m'] <= 4 else 'medium'; return c
+    if c['judged_on'] == 'reading by eye' and Y:
+        c['error_for_readers'] = {k: max([v] + [y[k.replace('95', '90')] for y in Y]) for k, v in c['error_for_readers'].items()}
+    # a film lined up with another date and judged on that same date has not been shown right by anything that saw neither: low, unless enough places were read by eye
+    leans = c['judged_on'].split(',')[0] in {n for a in rec.get('alignment', []) for n in a.get('matched_against', [])} and not any(y['read'] >= ENOUGH['windows'] for y in Y)
+    c['confidence'] = 'none' if not c['passed'] else 'low' if leans else 'high' if c['judged_on'] == "today's picture" and rec['stated_error']['p95_m'] <= 4 else 'medium'; return c
+
+def witnesses(r, man=None, say=print):
+    """A layer judged on another date, by measurement or by eye, stands only as long as that date does: the same picture, itself passed on
+    today's. Where it does not, that evidence is kept but marked, the verdict is made anew and the check is due again (it looks for another
+    witness). Returns the layers whose evidence changed. Called after every check, every reading by eye and every cloud run."""
+    lim = pl.limits(r); man = man or pl.Manifest(r['id']); out = []; L = {l['id']: json.load(open(p)) for l in r['layers'] if os.path.exists(p := pl.LAY.format(r['id'], l['id']))}
+    good = {i: q['picture']['sha256'] for i, q in L.items() if (q.get('checks') or {}).get('passed') and q['checks']['judged_on'] == "today's picture" and q['checks']['picture_sha256'] == q['picture']['sha256']}
+    for i, q in L.items():
+        c = q.get('checks') or {}; was = json.dumps(c, sort_keys=True)
+        for e in (c.get('against_a_checked_date'), c.get('read_by_eye_on_a_checked_date')):
+            if e:
+                e.pop('witness_fell', None)
+                if good.get(e['reference']) != e.get('other_sha256'):
+                    e['witness_fell'] = True
+        if json.dumps(c, sort_keys=True) != was:
+            settle(q, lim); reg.write_json(pl.LAY.format(r['id'], i), q); out.append(i); say(i, c['verdict'].upper(), 'on', c['judged_on'], '- a date it was judged on has changed')
+            if f'validate:{i}' in man.d['tasks']:
+                man.put(f'validate:{i}', state='due again', passed=c['passed'], verdict=c['verdict'], confidence=c['confidence'])
+    return out
 
 def _corners(a):
     """One window of two finished pictures: corners both show, as (x, y) steps in pixels and the brightness around each."""
@@ -152,7 +180,8 @@ def tiles_ok(r, lay):
                 edge_step=round(float(np.mean(jump)), 2), inner_step=round(float(np.mean(inner)), 2), ok=not bad and want == have and min(psnr) > 24)
 
 def run(r, only=None, workers=4, say=print, force=False):
-    """Checks every layer (or those named). Returns {layer: its checks}, from the record if nothing has changed since they were made; with force all is measured again."""
+    """Checks every layer (or those named). Returns {layer: its checks}, from the record if nothing has changed since they were made; with force these
+    layers are measured again (a date one of them is judged on keeps its own record unless it is among them)."""
     lim = pl.limits(r); man = pl.Manifest(r['id']); site = r['reference']['site']; load = lambda i: json.load(open(pl.LAY.format(r['id'], i)))
     ids = sorted((l['id'] for l in r['layers'] if os.path.exists(pl.LAY.format(r['id'], l['id']))), key=lambda i: load(i)['date'], reverse=True)      # newest first: older film may need a newer date as its witness
     sha = {j: load(j)['picture']['sha256'] for j in ids}; here = [j for j in ids if picture_of(r, j)]; now = set()      # now: checked in this run
@@ -167,35 +196,43 @@ def run(r, only=None, workers=4, say=print, force=False):
             for q in kept(x).get('against_other_dates', []):
                 if q['other'] == y and q.get('other_sha256') == sha[y]:
                     return dict(q, other=j, other_sha256=sha[j], **{b: turn * q[b] + 0.0 for b in ('bias_east_m', 'bias_north_m') if b in q})
+    def others(i):
+        """The other dates that passed on today's picture: {layer: its picture}."""
+        return {j: sha[j] for j in here if j != i and kept(j).get('passed') and kept(j)['judged_on'] == "today's picture"}
     def witness(i, e):
         """Too little in common with today's picture: the nearest dates that passed on it stand in, until one shares enough."""
         best = None; year = lambda j: int(j[-7:-3])
-        for j in sorted((j for j in here if j != i and kept(j).get('passed') and kept(j)['judged_on'] == "today's picture"), key=lambda j: abs(year(j) - year(i))):
+        for j in sorted(others(i), key=lambda j: abs(year(j) - year(i))):
             q = dict(date(r, i, j, workers), other_sha256=sha[j]); own = load(j)['checks']['against_todays_picture']
             for f in ('median_m', 'p95_m', 'rmse_m'):        # its own distance from today's picture belongs to the sum
                 if f in q:
                     q[f + '_alone'], q[f] = q[f], round(math.hypot(q[f], own[f]), 2)
-            best = q if best is None or q['windows'] > best['windows'] else best
             if enough(q):
-                break
+                return q
+            best = q if best is None or q['windows'] > best['windows'] else best
         return best
-    for i in ids:
-        if only and i not in only:
-            continue
-        if not (picture_of(r, i) or '').endswith(f'{i}.tif'):
-            say(i, 'its lossless picture is not on this machine; its checks stay as they are'); continue
-        def check():
-            rec = load(i); old = kept(i); e = old['against_todays_picture'] if (old.get('against_todays_picture') or {}).get('reference') == site else edition(r, i, site, workers)
-            near = [known(i, j) or dict(between(r, i, j, workers), other_sha256=sha[j]) for j in here if j != i]; c = dict(version=pl.VERSION, picture_sha256=sha[i], against_todays_picture=e, against_other_dates=near, tiles=tiles_ok(r, i))
-            if not enough(e):
-                c['against_a_checked_date'] = witness(i, e)
-            for q in EYES:                                   # what somebody read stays, as long as it was read on these very pictures
-                y = (rec.get('checks') or {}).get(q)
-                if y and y['picture_sha256'] == sha[i] and y.get('other_sha256') in (None, sha.get(y.get('reference'))):
-                    c[q] = y
-            rec['checks'] = c; settle(rec, lim); reg.write_json(pl.LAY.format(r['id'], i), rec); now.add(i); f = lambda q: {k: v for k, v in (q or {}).items() if k not in ('method', 'other_sha256', 'reference')}
-            say(i, c['verdict'].upper(), 'on', c['judged_on']); say("   against today's picture", f(e)); c.get('against_a_checked_date') and say('   against', c['against_a_checked_date']['reference'], f(c['against_a_checked_date']))
-            [say('   corners shared with', q['other'], {k: q.get(k) for k in ('points', 'windows', 'median_m', 'p95_m', 'bias_east_m', 'bias_north_m')}) for q in near]; say('   tiles', c['tiles'])
-            return dict(passed=c['passed'], verdict=c['verdict'], confidence=c['confidence'])
-        man.run(f'validate:{i}', [sha[i], sorted([j, sha[j]] for j in here), site, lim, ENOUGH], [pl.LAY.format(r['id'], i)], check, force, layer=i, depends=[f'tiles:{i}'])
+    def go(force):
+        for i in ids:
+            if only and i not in only:
+                continue
+            if not (picture_of(r, i) or '').endswith(f'{i}.tif'):
+                say(i, 'its lossless picture is not on this machine; its checks stay as they are'); continue
+            def check():
+                rec = load(i); old = kept(i); e = old['against_todays_picture'] if (old.get('against_todays_picture') or {}).get('reference') == site else edition(r, i, site, workers)
+                near = [known(i, j) or dict(between(r, i, j, workers), other_sha256=sha[j]) for j in here if j != i]; c = dict(version=pl.VERSION, picture_sha256=sha[i], against_todays_picture=e, against_other_dates=near, tiles=tiles_ok(r, i))
+                if not enough(e):
+                    c['against_a_checked_date'], c['dates_there_were'] = witness(i, e), others(i)
+                for q in EYES:                                   # what somebody read stays, as long as it was read on these very pictures
+                    y = (rec.get('checks') or {}).get(q)
+                    if y and y['picture_sha256'] == sha[i] and y.get('other_sha256') in (None, sha.get(y.get('reference'))):
+                        c[q] = y
+                rec['checks'] = c; settle(rec, lim); reg.write_json(pl.LAY.format(r['id'], i), rec); now.add(i); f = lambda q: {k: v for k, v in (q or {}).items() if k not in ('method', 'other_sha256', 'reference')}
+                say(i, c['verdict'].upper(), 'on', c['judged_on']); say("   against today's picture", f(e)); c.get('against_a_checked_date') and say('   against', c['against_a_checked_date']['reference'], f(c['against_a_checked_date']))
+                [say('   corners shared with', q['other'], {k: q.get(k) for k in ('points', 'windows', 'median_m', 'p95_m', 'bias_east_m', 'bias_north_m')}) for q in near]; say('   tiles', c['tiles'])
+                return dict(passed=c['passed'], verdict=c['verdict'], confidence=c['confidence'])
+            new = kept(i).get('verdict') == 'not judged' and kept(i).get('dates_there_were') != others(i)      # a date has passed since that could stand in
+            man.run(f'validate:{i}', [sha[i], sorted([j, sha[j]] for j in here), site, lim, ENOUGH], [pl.LAY.format(r['id'], i)], check, force or new, layer=i, depends=[f'tiles:{i}'])
+    go(force)
+    if witnesses(r, man, say):                               # a date fell that others were judged on: they look for another
+        now.update(ids); go(False); witnesses(r, man, say)
     return {i: load(i).get('checks') or dict(passed=False, verdict='not judged') for i in ids if not only or i in only}

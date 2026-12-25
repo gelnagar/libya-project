@@ -1,0 +1,108 @@
+{
+ "entityId": "D3C1215-200378A004",
+ "dataset": "declassiii",
+ "date": "1979-04-30",
+ "camera": "A",
+ "resolution": "2 to 4 feet",
+ "mission": "1215-2",
+ "footprint": [
+  [
+   19.395,
+   32.031
+  ],
+  [
+   20.37,
+   31.935
+  ],
+  [
+   20.402,
+   32.099
+  ],
+  [
+   19.407,
+   32.197
+  ],
+  [
+   19.395,
+   32.031
+  ]
+ ],
+ "browse": "https://ims.cr.usgs.gov/browse/declass3/1215-2/00378/A/D3C1215-200378A004.jpg",
+ "licence": "Public domain (U.S. government work)",
+ "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+ "cache": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+ "archive": {
+  "bytes": 1823249332,
+  "stated_bytes": 1823249332,
+  "sha256": "f770c7c3ed53598302a23877c841ab7fdd9da1959bc76bae3352e906b90f7080"
+ },
+ "segments": [
+  {
+   "file": "D3C1215-200378A004_a.tif",
+   "width": 37389,
+   "height": 24867,
+   "dtype": "Byte",
+   "bytes": 560752264,
+   "sha256": "aa185d9bfe960129472af16c972d6c1bdf862cff38dffc4f82079f7591fbb7ed",
+   "original": {
+    "bytes": 929774104,
+    "sha256": "a99b600820ff8aff314f9a0b8c83b159fd5599d96d686924b27b853c2bbc6c84",
+    "pixel_checksum": [
+     5119
+    ]
+   }
+  },
+  {
+   "file": "D3C1215-200378A004_b.tif",
+   "width": 37389,
+   "height": 24867,
+   "dtype": "Byte",
+   "bytes": 499959684,
+   "sha256": "ef8fc8b5f1efcdf2f3f02fd0676f49650aaf9e062bd5bdd1ba650234b541a276",
+   "original": {
+    "bytes": 929772832,
+    "sha256": "80dcc6b2c501de1f5b396d1b159f974fc2e6d178f75befdfb3041ed837177dcd",
+    "pixel_checksum": [
+     48722
+    ]
+   }
+  },
+  {
+   "file": "D3C1215-200378A004_c.tif",
+   "width": 37389,
+   "height": 24867,
+   "dtype": "Byte",
+   "bytes": 309927711,
+   "sha256": "ecb9c7e910a45ee013fe7f38f7cd2af5893bc2ab4b9f57df1d5f1b1e3809e2af",
+   "original": {
+    "bytes": 929951496,
+    "sha256": "0849d2e779c74dc5fceb45e24c141ae8e7c2dbedd99ab58f78acbe2c24e481bc",
+    "pixel_checksum": [
+     47534
+    ]
+   }
+  },
+  {
+   "file": "D3C1215-200378A004_d.tif",
+   "width": 37389,
+   "height": 24867,
+   "dtype": "Byte",
+   "bytes": 318792118,
+   "sha256": "b3e51b43ef8e1bdef14c7587649403103946b552bbfba81b56f2eff16d3e19dc",
+   "original": {
+    "bytes": 929951496,
+    "sha256": "29d462382823955dbdfd3d4a681dbd4d9cd3f551e20ead23edb4752ef6158cb0",
+    "pixel_checksum": [
+     37545
+    ]
+   }
+  }
+ ],
+ "acquired": "2026-12-25T02:49:39+00:00",
+ "timing_s": {
+  "order": 104,
+  "download": 32,
+  "store_and_upload": 110
+ },
+ "api_requests": 8
+}

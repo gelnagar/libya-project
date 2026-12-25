@@ -953,19 +953,20 @@
   },
   "read_by_eye_on_a_checked_date": {
    "method": "same ground feature read by eye in the film and in benghazi-1976-08, the film moved by a hidden amount of up to 17 m",
-   "pairs": 16,
-   "read": 1,
-   "corners": 2,
+   "pairs": 48,
+   "read": 30,
+   "corners": 58,
    "unsure": 4,
-   "no_common_feature": 11,
-   "median_m": 1.37,
-   "p90_m": 1.96,
-   "max_m": 1.96,
-   "bias_east_m": 1.31,
-   "bias_north_m": 0.75,
+   "no_common_feature": 14,
+   "median_m": 1.82,
+   "p90_m": 3.49,
+   "max_m": 4.35,
+   "bias_east_m": 0.24,
+   "bias_north_m": -0.6,
    "reference": "benghazi-1976-08",
    "other_sha256": "0072f25dc498707e47dca23cddd7e582077cadd135f4b4ee024d528d46555850",
-   "median_m_alone": 1.1,
+   "median_m_alone": 1.62,
+   "p90_m_alone": 3.12,
    "rows": [
     {
      "point": "02",
@@ -1156,6 +1157,1070 @@
      "error_m": 4.14,
      "sure": 0.4,
      "counts": false
+    },
+    {
+     "point": "17",
+     "lon": 20.073006,
+     "lat": 32.07562,
+     "feature": "South-west corner of the large walled plot in the south-east, foot of the south wall where it meets the west wall",
+     "moved": [
+      1.62,
+      -3.86
+     ],
+     "read": [
+      2.3,
+      -2.4
+     ],
+     "error_east_m": 0.68,
+     "error_north_m": 1.46,
+     "error_m": 1.61,
+     "sure": 0.7,
+     "counts": true
+    },
+    {
+     "point": "17",
+     "lon": 20.073006,
+     "lat": 32.07562,
+     "feature": "South-east corner of the walled compound in the west, foot of the south wall",
+     "moved": [
+      1.62,
+      -3.86
+     ],
+     "read": [
+      1.1,
+      -2.5
+     ],
+     "error_east_m": -0.52,
+     "error_north_m": 1.36,
+     "error_m": 1.46,
+     "sure": 0.7,
+     "counts": true
+    },
+    {
+     "point": "18",
+     "lon": 20.079083,
+     "lat": 32.092045,
+     "feature": "Walled plot in the west: upper end of the thin inner wall line where it meets the long northern shed",
+     "moved": [
+      9.06,
+      1.07
+     ],
+     "read": [
+      7.0,
+      -0.7
+     ],
+     "error_east_m": -2.06,
+     "error_north_m": -1.77,
+     "error_m": 2.72,
+     "sure": 0.72,
+     "counts": true
+    },
+    {
+     "point": "18",
+     "lon": 20.079083,
+     "lat": 32.092045,
+     "feature": "South outer corner of the same plot, where the south edge of the shed crosses the light strip along the east wall",
+     "moved": [
+      9.06,
+      1.07
+     ],
+     "read": [
+      7.3,
+      -1.0
+     ],
+     "error_east_m": -1.76,
+     "error_north_m": -2.07,
+     "error_m": 2.72,
+     "sure": 0.72,
+     "counts": true
+    },
+    {
+     "point": "19",
+     "lon": 20.064696,
+     "lat": 32.065365,
+     "feature": "Centre of the star-shaped path crossing (ring) in the garden",
+     "moved": [
+      -5.81,
+      -10.42
+     ],
+     "read": [
+      -6.1,
+      -12.1
+     ],
+     "error_east_m": -0.29,
+     "error_north_m": -1.68,
+     "error_m": 1.7,
+     "sure": 0.93,
+     "counts": true
+    },
+    {
+     "point": "19",
+     "lon": 20.064696,
+     "lat": 32.065365,
+     "feature": "Centre of the round bed with a white kerb",
+     "moved": [
+      -5.81,
+      -10.42
+     ],
+     "read": [
+      -6.7,
+      -11.7
+     ],
+     "error_east_m": -0.89,
+     "error_north_m": -1.28,
+     "error_m": 1.56,
+     "sure": 0.93,
+     "counts": true
+    },
+    {
+     "point": "20",
+     "lon": 20.064498,
+     "lat": 32.066713,
+     "feature": "Centre of the round bed with a white kerb",
+     "moved": [
+      -7.93,
+      4.51
+     ],
+     "read": [
+      -9.0,
+      3.3
+     ],
+     "error_east_m": -1.07,
+     "error_north_m": -1.21,
+     "error_m": 1.62,
+     "sure": 0.93,
+     "counts": true
+    },
+    {
+     "point": "20",
+     "lon": 20.064498,
+     "lat": 32.066713,
+     "feature": "Centre of the star-shaped path crossing further south",
+     "moved": [
+      -7.93,
+      4.51
+     ],
+     "read": [
+      -8.4,
+      2.8
+     ],
+     "error_east_m": -0.47,
+     "error_north_m": -1.71,
+     "error_m": 1.77,
+     "sure": 0.93,
+     "counts": true
+    },
+    {
+     "point": "21",
+     "lon": 20.065894,
+     "lat": 32.067004,
+     "feature": "Centre of the round bed with a white kerb in the south-west",
+     "moved": [
+      2.31,
+      -2.9
+     ],
+     "read": [
+      1.1,
+      -4.2
+     ],
+     "error_east_m": -1.21,
+     "error_north_m": -1.3,
+     "error_m": 1.78,
+     "sure": 0.9,
+     "counts": true
+    },
+    {
+     "point": "21",
+     "lon": 20.065894,
+     "lat": 32.067004,
+     "feature": "Centre of the round place in the north-eastern garden",
+     "moved": [
+      2.31,
+      -2.9
+     ],
+     "read": [
+      2.0,
+      -4.7
+     ],
+     "error_east_m": -0.31,
+     "error_north_m": -1.8,
+     "error_m": 1.83,
+     "sure": 0.9,
+     "counts": true
+    },
+    {
+     "point": "22",
+     "lon": 20.081772,
+     "lat": 32.073234,
+     "feature": "North-west corner of the walled orchard, foot of the wall",
+     "moved": [
+      4.44,
+      5.5
+     ],
+     "read": [
+      5.0,
+      4.2
+     ],
+     "error_east_m": 0.56,
+     "error_north_m": -1.3,
+     "error_m": 1.42,
+     "sure": 0.72,
+     "counts": true
+    },
+    {
+     "point": "22",
+     "lon": 20.081772,
+     "lat": 32.073234,
+     "feature": "South-west corner of the same orchard, just south of the step in the west wall",
+     "moved": [
+      4.44,
+      5.5
+     ],
+     "read": [
+      4.8,
+      4.5
+     ],
+     "error_east_m": 0.36,
+     "error_north_m": -1.0,
+     "error_m": 1.06,
+     "sure": 0.72,
+     "counts": true
+    },
+    {
+     "point": "23",
+     "lon": 20.08408,
+     "lat": 32.07249,
+     "feature": "North-east corner of the long walled plot",
+     "moved": [
+      -6.82,
+      -11.12
+     ],
+     "read": [
+      -2.5,
+      -11.1
+     ],
+     "error_east_m": 4.32,
+     "error_north_m": 0.02,
+     "error_m": 4.32,
+     "sure": 0.6,
+     "counts": true
+    },
+    {
+     "point": "23",
+     "lon": 20.08408,
+     "lat": 32.07249,
+     "feature": "South-east corner of the same plot",
+     "moved": [
+      -6.82,
+      -11.12
+     ],
+     "read": [
+      -4.3,
+      -9.5
+     ],
+     "error_east_m": 2.52,
+     "error_north_m": 1.62,
+     "error_m": 3.0,
+     "sure": 0.6,
+     "counts": true
+    },
+    {
+     "point": "24",
+     "lon": 20.059214,
+     "lat": 32.084623,
+     "feature": "East corner of the walled plot, where the north-east wall meets the thin south-east wall",
+     "moved": [
+      11.07,
+      7.51
+     ],
+     "read": [
+      11.4,
+      6.3
+     ],
+     "error_east_m": 0.33,
+     "error_north_m": -1.21,
+     "error_m": 1.25,
+     "sure": 0.62,
+     "counts": true
+    },
+    {
+     "point": "25",
+     "lon": 20.058376,
+     "lat": 32.085381,
+     "feature": "Fork of the light footpath in the north-east, where a branch leaves to the north-east",
+     "moved": [
+      0.8,
+      1.91
+     ],
+     "read": [
+      1.3,
+      2.2
+     ],
+     "error_east_m": 0.5,
+     "error_north_m": 0.29,
+     "error_m": 0.58,
+     "sure": 0.85,
+     "counts": true
+    },
+    {
+     "point": "25",
+     "lon": 20.058376,
+     "lat": 32.085381,
+     "feature": "Crossing of the straight north-south footpath and the straight diagonal footpath, both extended",
+     "moved": [
+      0.8,
+      1.91
+     ],
+     "read": [
+      1.5,
+      2.6
+     ],
+     "error_east_m": 0.7,
+     "error_north_m": 0.69,
+     "error_m": 0.98,
+     "sure": 0.85,
+     "counts": true
+    },
+    {
+     "point": "26",
+     "lon": 20.06468,
+     "lat": 32.08425,
+     "feature": "South-east corner of the villa plot wall, sunny side",
+     "moved": [
+      11.88,
+      6.48
+     ],
+     "read": [
+      9.7,
+      4.6
+     ],
+     "error_east_m": -2.18,
+     "error_north_m": -1.88,
+     "error_m": 2.88,
+     "sure": 0.92,
+     "counts": true
+    },
+    {
+     "point": "26",
+     "lon": 20.06468,
+     "lat": 32.08425,
+     "feature": "West end of the same plot's south wall, at the gate",
+     "moved": [
+      11.88,
+      6.48
+     ],
+     "read": [
+      10.0,
+      4.9
+     ],
+     "error_east_m": -1.88,
+     "error_north_m": -1.58,
+     "error_m": 2.46,
+     "sure": 0.92,
+     "counts": true
+    },
+    {
+     "point": "27",
+     "lon": 20.062471,
+     "lat": 32.058481,
+     "feature": "South-west corner of the walled garden, white fence line meets south wall",
+     "moved": [
+      -9.07,
+      -5.7
+     ],
+     "read": [
+      -10.4,
+      -7.3
+     ],
+     "error_east_m": -1.33,
+     "error_north_m": -1.6,
+     "error_m": 2.08,
+     "sure": 0.88,
+     "counts": true
+    },
+    {
+     "point": "27",
+     "lon": 20.062471,
+     "lat": 32.058481,
+     "feature": "North-west corner of the garden block at the road junction, edges extended because the corner is rounded",
+     "moved": [
+      -9.07,
+      -5.7
+     ],
+     "read": [
+      -10.3,
+      -6.3
+     ],
+     "error_east_m": -1.23,
+     "error_north_m": -0.6,
+     "error_m": 1.37,
+     "sure": 0.88,
+     "counts": true
+    },
+    {
+     "point": "29",
+     "lon": 20.083182,
+     "lat": 32.079726,
+     "feature": "North-east corner of the big walled compound",
+     "moved": [
+      7.96,
+      10.66
+     ],
+     "read": [
+      9.8,
+      10.7
+     ],
+     "error_east_m": 1.84,
+     "error_north_m": 0.04,
+     "error_m": 1.84,
+     "sure": 0.83,
+     "counts": true
+    },
+    {
+     "point": "29",
+     "lon": 20.083182,
+     "lat": 32.079726,
+     "feature": "North-west corner of the same compound",
+     "moved": [
+      7.96,
+      10.66
+     ],
+     "read": [
+      10.2,
+      9.7
+     ],
+     "error_east_m": 2.24,
+     "error_north_m": -0.96,
+     "error_m": 2.44,
+     "sure": 0.83,
+     "counts": true
+    },
+    {
+     "point": "30",
+     "lon": 20.055371,
+     "lat": 32.080731,
+     "feature": "North end of the compound's north-west wall",
+     "moved": [
+      -9.13,
+      7.68
+     ],
+     "read": [
+      -9.6,
+      7.7
+     ],
+     "error_east_m": -0.47,
+     "error_north_m": 0.02,
+     "error_m": 0.47,
+     "sure": 0.65,
+     "counts": true
+    },
+    {
+     "point": "30",
+     "lon": 20.055371,
+     "lat": 32.080731,
+     "feature": "West corner, where the north-west wall line meets the inner edge of the bright lane along the south-west wall",
+     "moved": [
+      -9.13,
+      7.68
+     ],
+     "read": [
+      -9.6,
+      6.9
+     ],
+     "error_east_m": -0.47,
+     "error_north_m": -0.78,
+     "error_m": 0.91,
+     "sure": 0.65,
+     "counts": true
+    },
+    {
+     "point": "31",
+     "lon": 20.086668,
+     "lat": 32.081761,
+     "feature": "North-east corner of the garden bed in the south-west",
+     "moved": [
+      -7.01,
+      -5.12
+     ],
+     "read": [
+      -4.9,
+      -3.5
+     ],
+     "error_east_m": 2.11,
+     "error_north_m": 1.62,
+     "error_m": 2.66,
+     "sure": 0.93,
+     "counts": true
+    },
+    {
+     "point": "31",
+     "lon": 20.086668,
+     "lat": 32.081761,
+     "feature": "West corner of the field wall, at the gap between two wall ends",
+     "moved": [
+      -7.01,
+      -5.12
+     ],
+     "read": [
+      -4.6,
+      -3.9
+     ],
+     "error_east_m": 2.41,
+     "error_north_m": 1.22,
+     "error_m": 2.7,
+     "sure": 0.93,
+     "counts": true
+    },
+    {
+     "point": "32",
+     "lon": 20.065938,
+     "lat": 32.087246,
+     "feature": "South corner of the walled plot, sunny side",
+     "moved": [
+      -2.68,
+      -0.67
+     ],
+     "read": [
+      -3.1,
+      -1.4
+     ],
+     "error_east_m": -0.42,
+     "error_north_m": -0.73,
+     "error_m": 0.84,
+     "sure": 0.78,
+     "counts": true
+    },
+    {
+     "point": "32",
+     "lon": 20.065938,
+     "lat": 32.087246,
+     "feature": "Left end of the gap in the gate front wall of the south-west compound",
+     "moved": [
+      -2.68,
+      -0.67
+     ],
+     "read": [
+      -2.3,
+      -1.7
+     ],
+     "error_east_m": 0.38,
+     "error_north_m": -1.03,
+     "error_m": 1.1,
+     "sure": 0.78,
+     "counts": true
+    },
+    {
+     "point": "33",
+     "lon": 20.064314,
+     "lat": 32.091993,
+     "feature": "middle of the gate gap in the long southern wall",
+     "moved": [
+      -3.69,
+      -5.92
+     ],
+     "read": [
+      -0.6,
+      -5.5
+     ],
+     "error_east_m": 3.09,
+     "error_north_m": 0.42,
+     "error_m": 3.12,
+     "sure": 0.75,
+     "counts": true
+    },
+    {
+     "point": "33",
+     "lon": 20.064314,
+     "lat": 32.091993,
+     "feature": "south corner of the southern walled plot, where its south-west and east walls meet",
+     "moved": [
+      -3.69,
+      -5.92
+     ],
+     "read": [
+      -1.0,
+      -6.5
+     ],
+     "error_east_m": 2.69,
+     "error_north_m": -0.58,
+     "error_m": 2.75,
+     "sure": 0.75,
+     "counts": true
+    },
+    {
+     "point": "34",
+     "lon": 20.053338,
+     "lat": 32.101368,
+     "feature": "wall corner beside the gate near the road",
+     "moved": [
+      6.04,
+      -2.69
+     ],
+     "read": [
+      5.2,
+      -3.9
+     ],
+     "error_east_m": -0.84,
+     "error_north_m": -1.21,
+     "error_m": 1.47,
+     "sure": 0.7,
+     "counts": true
+    },
+    {
+     "point": "34",
+     "lon": 20.053338,
+     "lat": 32.101368,
+     "feature": "corner of the plot across the road",
+     "moved": [
+      6.04,
+      -2.69
+     ],
+     "read": [
+      4.5,
+      -4.4
+     ],
+     "error_east_m": -1.54,
+     "error_north_m": -1.71,
+     "error_m": 2.3,
+     "sure": 0.7,
+     "counts": true
+    },
+    {
+     "point": "35",
+     "lon": 20.055802,
+     "lat": 32.103722,
+     "feature": "notch in the south-east edge of the causeway, just before its second bulge",
+     "moved": [
+      3.91,
+      0.03
+     ],
+     "read": [
+      1.5,
+      -1.9
+     ],
+     "error_east_m": -2.41,
+     "error_north_m": -1.93,
+     "error_m": 3.09,
+     "sure": 0.74,
+     "counts": true
+    },
+    {
+     "point": "35",
+     "lon": 20.055802,
+     "lat": 32.103722,
+     "feature": "north-west tip of the quay",
+     "moved": [
+      3.91,
+      0.03
+     ],
+     "read": [
+      1.0,
+      -3.2
+     ],
+     "error_east_m": -2.91,
+     "error_north_m": -3.23,
+     "error_m": 4.35,
+     "sure": 0.74,
+     "counts": true
+    },
+    {
+     "point": "36",
+     "lon": 20.051852,
+     "lat": 32.103083,
+     "feature": "centre of the foot circle of the north-western round tank (foot, not roof)",
+     "moved": [
+      -4.96,
+      -10.7
+     ],
+     "read": [
+      -7.0,
+      -13.4
+     ],
+     "error_east_m": -2.04,
+     "error_north_m": -2.7,
+     "error_m": 3.38,
+     "sure": 0.7,
+     "counts": true
+    },
+    {
+     "point": "36",
+     "lon": 20.051852,
+     "lat": 32.103083,
+     "feature": "south corner of the low bank around the tanks",
+     "moved": [
+      -4.96,
+      -10.7
+     ],
+     "read": [
+      -6.9,
+      -13.5
+     ],
+     "error_east_m": -1.94,
+     "error_north_m": -2.8,
+     "error_m": 3.41,
+     "sure": 0.7,
+     "counts": true
+    },
+    {
+     "point": "37",
+     "lon": 20.073454,
+     "lat": 32.111455,
+     "feature": "south corner of the large walled plot",
+     "moved": [
+      4.49,
+      7.04
+     ],
+     "read": [
+      4.7,
+      7.9
+     ],
+     "error_east_m": 0.21,
+     "error_north_m": 0.86,
+     "error_m": 0.89,
+     "sure": 0.72,
+     "counts": true
+    },
+    {
+     "point": "37",
+     "lon": 20.073454,
+     "lat": 32.111455,
+     "feature": "west corner of the same plot",
+     "moved": [
+      4.49,
+      7.04
+     ],
+     "read": [
+      4.9,
+      6.5
+     ],
+     "error_east_m": 0.41,
+     "error_north_m": -0.54,
+     "error_m": 0.68,
+     "sure": 0.72,
+     "counts": true
+    },
+    {
+     "point": "38",
+     "lon": 20.075966,
+     "lat": 32.10492,
+     "feature": "west corner of the walled orchard plot, foot of the wall",
+     "moved": [
+      -10.8,
+      -5.71
+     ],
+     "read": [
+      -11.4,
+      -7.0
+     ],
+     "error_east_m": -0.6,
+     "error_north_m": -1.29,
+     "error_m": 1.42,
+     "sure": 0.66,
+     "counts": true
+    },
+    {
+     "point": "38",
+     "lon": 20.075966,
+     "lat": 32.10492,
+     "feature": "south corner of the walled orchard plot, foot of the wall",
+     "moved": [
+      -10.8,
+      -5.71
+     ],
+     "read": [
+      -11.1,
+      -6.9
+     ],
+     "error_east_m": -0.3,
+     "error_north_m": -1.19,
+     "error_m": 1.23,
+     "sure": 0.66,
+     "counts": true
+    },
+    {
+     "point": "39",
+     "lon": 20.061652,
+     "lat": 32.109755,
+     "feature": "north-east corner of the southernmost dark court on the east side of the long building, brought down to ground level",
+     "moved": [
+      -1.32,
+      -8.6
+     ],
+     "read": [
+      -0.8,
+      -8.5
+     ],
+     "error_east_m": 0.52,
+     "error_north_m": 0.1,
+     "error_m": 0.53,
+     "sure": 0.55,
+     "counts": true
+    },
+    {
+     "point": "40",
+     "lon": 20.061782,
+     "lat": 32.111251,
+     "feature": "foot of the north-east corner of the southern long building",
+     "moved": [
+      -10.89,
+      2.48
+     ],
+     "read": [
+      -11.3,
+      2.9
+     ],
+     "error_east_m": -0.41,
+     "error_north_m": 0.42,
+     "error_m": 0.59,
+     "sure": 0.62,
+     "counts": true
+    },
+    {
+     "point": "40",
+     "lon": 20.061782,
+     "lat": 32.111251,
+     "feature": "foot of the north-east corner of the northern building",
+     "moved": [
+      -10.89,
+      2.48
+     ],
+     "read": [
+      -10.5,
+      2.2
+     ],
+     "error_east_m": 0.39,
+     "error_north_m": -0.28,
+     "error_m": 0.48,
+     "sure": 0.62,
+     "counts": true
+    },
+    {
+     "point": "41",
+     "lon": 20.047388,
+     "lat": 32.120678,
+     "feature": "North-west corner of the quay, at ground level",
+     "moved": [
+      -11.59,
+      1.18
+     ],
+     "read": [
+      -9.6,
+      2.8
+     ],
+     "error_east_m": 1.99,
+     "error_north_m": 1.62,
+     "error_m": 2.57,
+     "sure": 0.82,
+     "counts": true
+    },
+    {
+     "point": "41",
+     "lon": 20.047388,
+     "lat": 32.120678,
+     "feature": "South-east corner of the long warehouse, brought down from roof edge to foot",
+     "moved": [
+      -11.59,
+      1.18
+     ],
+     "read": [
+      -10.2,
+      3.1
+     ],
+     "error_east_m": 1.39,
+     "error_north_m": 1.92,
+     "error_m": 2.37,
+     "sure": 0.82,
+     "counts": true
+    },
+    {
+     "point": "42",
+     "lon": 20.052791,
+     "lat": 32.117204,
+     "feature": "South-east corner of the pier",
+     "moved": [
+      0.73,
+      11.07
+     ],
+     "read": [
+      1.0,
+      11.3
+     ],
+     "error_east_m": 0.27,
+     "error_north_m": 0.23,
+     "error_m": 0.35,
+     "sure": 0.88,
+     "counts": true
+    },
+    {
+     "point": "42",
+     "lon": 20.052791,
+     "lat": 32.117204,
+     "feature": "Inner corner where the pier meets the long quay",
+     "moved": [
+      0.73,
+      11.07
+     ],
+     "read": [
+      1.6,
+      10.8
+     ],
+     "error_east_m": 0.87,
+     "error_north_m": -0.27,
+     "error_m": 0.91,
+     "sure": 0.88,
+     "counts": true
+    },
+    {
+     "point": "43",
+     "lon": 20.075642,
+     "lat": 32.094331,
+     "feature": "North corner of the large walled compound, foot of the wall",
+     "moved": [
+      -10.1,
+      6.14
+     ],
+     "read": [
+      -10.5,
+      5.4
+     ],
+     "error_east_m": -0.4,
+     "error_north_m": -0.74,
+     "error_m": 0.84,
+     "sure": 0.72,
+     "counts": true
+    },
+    {
+     "point": "43",
+     "lon": 20.075642,
+     "lat": 32.094331,
+     "feature": "North corner of the southern walled compound, foot of the wall",
+     "moved": [
+      -10.1,
+      6.14
+     ],
+     "read": [
+      -10.6,
+      6.8
+     ],
+     "error_east_m": -0.5,
+     "error_north_m": 0.66,
+     "error_m": 0.83,
+     "sure": 0.72,
+     "counts": true
+    },
+    {
+     "point": "44",
+     "lon": 20.07188,
+     "lat": 32.124189,
+     "feature": "North corner of the walled compound, foot of the wall",
+     "moved": [
+      -9.71,
+      -6.29
+     ],
+     "read": [
+      -9.4,
+      -4.5
+     ],
+     "error_east_m": 0.31,
+     "error_north_m": 1.79,
+     "error_m": 1.82,
+     "sure": 0.78,
+     "counts": true
+    },
+    {
+     "point": "44",
+     "lon": 20.07188,
+     "lat": 32.124189,
+     "feature": "Inner corner of the L-shaped building, at its foot",
+     "moved": [
+      -9.71,
+      -6.29
+     ],
+     "read": [
+      -8.0,
+      -4.3
+     ],
+     "error_east_m": 1.71,
+     "error_north_m": 1.99,
+     "error_m": 2.62,
+     "sure": 0.78,
+     "counts": true
+    },
+    {
+     "point": "45",
+     "lon": 20.070819,
+     "lat": 32.12505,
+     "feature": "North corner of the walled compound, foot of the wall",
+     "moved": [
+      1.19,
+      -3.21
+     ],
+     "read": [
+      1.7,
+      -1.8
+     ],
+     "error_east_m": 0.51,
+     "error_north_m": 1.41,
+     "error_m": 1.5,
+     "sure": 0.75,
+     "counts": true
+    },
+    {
+     "point": "45",
+     "lon": 20.070819,
+     "lat": 32.12505,
+     "feature": "White house in the north-west, mean of three of its corners at the foot",
+     "moved": [
+      1.19,
+      -3.21
+     ],
+     "read": [
+      1.0,
+      -1.6
+     ],
+     "error_east_m": -0.19,
+     "error_north_m": 1.61,
+     "error_m": 1.62,
+     "sure": 0.75,
+     "counts": true
+    },
+    {
+     "point": "48",
+     "lon": 20.083314,
+     "lat": 32.105267,
+     "feature": "T-junction of the lane's south-east wall with the first cross wall, foot of the wall",
+     "moved": [
+      -8.11,
+      9.8
+     ],
+     "read": [
+      -5.7,
+      9.2
+     ],
+     "error_east_m": 2.41,
+     "error_north_m": -0.6,
+     "error_m": 2.48,
+     "sure": 0.65,
+     "counts": true
+    },
+    {
+     "point": "48",
+     "lon": 20.083314,
+     "lat": 32.105267,
+     "feature": "South-east corner of the walled garden on the north-south street, foot of the wall",
+     "moved": [
+      -8.11,
+      9.8
+     ],
+     "read": [
+      -4.7,
+      8.7
+     ],
+     "error_east_m": 3.41,
+     "error_north_m": -1.1,
+     "error_m": 3.58,
+     "sure": 0.65,
+     "counts": true
     }
    ],
    "picture_sha256": "da3fc08b7884abd45c3874f19455f4b9640637c3c1c2bb94e8c19c0e6e12e550"

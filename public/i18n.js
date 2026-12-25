@@ -216,6 +216,7 @@
     "zoom in to see it": "قرّب الخريطة لتظهر",
     "no picture here": "لا توجد صورة هنا",
     "loading": "جارٍ التحميل",
+    "could not load": "تعذّر التحميل",
     "Zoom out": "تصغير",
     "From year": "من سنة",
     "To year": "إلى سنة",

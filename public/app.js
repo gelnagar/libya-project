@@ -465,17 +465,27 @@
     for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) if (hasTile(o.id, lv, x, y)) return true;
     return false;
   }
+  /* listed pictures that could not be fetched (no connection): asked for again when the connection is back or the map is moved */
+  var overlayMissed = {};
+  function missed(id) { return overlayMissed[id] = (overlayMissed[id] || []).filter(function (t) { return t.parentNode && !t.naturalWidth; }); }
+  function askAgain() { Object.keys(overlayMissed).forEach(function (id) { var T = missed(id); overlayMissed[id] = []; T.forEach(function (t) { t.src = t.src; }); }); }
+  window.addEventListener('online', askAgain);
   var badgeWas = '';
   function syncYearBadge() {
-    var el = $('yearbadge'), parts = OVERLAYS.filter(function (o) { return overlayOn[o.id]; }).map(function (o) {
-      var l = overlayLayers[o.id], state = map && map.getZoom() < OVERLAY_Z ? 'zoom in to see it' : !overlayInView(o) ? 'no picture here' : overlayBusy[o.id] && !(l && l._noTilesToLoad()) ? 'loading' : '';
-      return [o.region || '', o.year + ' map', state];
+    var el = $('yearbadge'), parts = [];   // [city, its years, state]: layers of one city that are in the same state share one entry
+    OVERLAYS.filter(function (o) { return overlayOn[o.id]; }).forEach(function (o) {
+      var l = overlayLayers[o.id], state = map && map.getZoom() < OVERLAY_Z ? 'zoom in to see it' : !overlayInView(o) ? 'no picture here' : overlayBusy[o.id] && !(l && l._noTilesToLoad()) ? 'loading' : missed(o.id).length ? 'could not load' : '';
+      var p = parts.filter(function (p) { return p[0] === (o.region || 'Tripoli') && p[2] === state; })[0];
+      if (p) p[1].push(o.year + ' map'); else parts.push([o.region || 'Tripoli', [o.year + ' map'], state]);
     });
+    var named = parts.some(function (p) { return p[0] !== 'Tripoli'; });   // Tripoli's own maps are named only beside another city's
     el.hidden = !parts.length;
     if (JSON.stringify(parts) === badgeWas) return;   // it is read aloud on every change, so only on a change
     badgeWas = JSON.stringify(parts); el.innerHTML = '';
     parts.forEach(function (p, i) {   // pieces of their own, so each can be translated
-      if (i) el.append(' · '); if (p[0]) el.append(h('span', { text: p[0] }), ' '); el.append(h('span', { text: p[1] })); if (p[2]) el.append(': ', h('span', { text: p[2] }));
+      if (i) el.append(' · '); if (named) el.append(h('span', { text: p[0] }), ' ');
+      p[1].forEach(function (y, j) { if (j) el.append(parts.length > 1 ? ', ' : ' · '); el.append(h('span', { text: y })); });
+      if (p[2]) el.append(': ', h('span', { text: p[2] }));
     });
   }
   /* how far a layer's picture is from what the map shows (0: in view), and the way there if it cannot be seen from here */
@@ -516,6 +526,7 @@
       var lopt = { layerId: o.id, bounds: L.latLngBounds(o.bounds), minZoom: OVERLAY_Z, minNativeZoom: o.minNative, maxNativeZoom: o.maxZoom, maxZoom: 19, opacity: overlayOpacity[id] != null ? overlayOpacity[id] : 0.85, attribution: o.attribution, zIndex: 50, tileSize: o.tileSize || 256, zoomOffset: o.zoomOffset || 0 };   // 512 px tiles: tile zoom = map zoom - 1
       overlayLayers[id] = o.tilesHi ? new HiLayer(tileUrl(o.tiles), tileUrl(o.tilesHi), lopt) : new OldTiles(tileUrl(o.tiles), lopt);
       overlayLayers[id].on('loading', function () { overlayBusy[id] = setTimeout(syncYearBadge, 400); }).on('load remove', function (e) { if (e.type === 'remove') this._loading = false; clearTimeout(overlayBusy[id]); delete overlayBusy[id]; syncYearBadge(); });   // a fast load shows nothing; a layer taken off while loading would never say "loading" again
+      if (TILES[id]) overlayLayers[id].on('tileerror', function (e) { missed(id).push(e.tile); });
       tileFallback(overlayLayers[id]); if (overlayLayers[id]._hi) tileFallback(overlayLayers[id]._hi);
     }
     if (on) overlayLayers[id].addTo(map); else map.removeLayer(overlayLayers[id]);
@@ -560,7 +571,7 @@
     clipOverlays();
   }
   map.on('move zoom resize viewreset zoomend moveend', clipOverlays);
-  map.on('moveend', syncYearBadge);
+  map.on('moveend', function () { askAgain(); syncYearBadge(); });
   if (OVERLAYS.length) {
     var hb = h('button', { 'data-key': 'historical', style: 'grid-column:1 / -1', 'aria-pressed': 'false', 'aria-haspopup': 'dialog', onclick: function () { $('hist-modal').hidden = false; $('hist-close').focus(); showPlaceLayers(); } },
       [h('span', { class: 'thumb', style: 'background:#14171c url(img/federation-1971.jpg) 60% 40% / cover no-repeat;height:170px' }), h('span', { class: 'nm', text: 'Historical Satellite Data' }), h('small', { text: 'Declassified film and old maps, 1943–1990' })]);
@@ -573,7 +584,7 @@
       var up = function () { head.classList.remove('dragging'); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); };
       head.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; e.preventDefault(); sx = e.clientX; sy = e.clientY; ox = dx; oy = dy; head.classList.add('dragging'); document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); });
     })();
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('hist-modal').hidden) closeHist(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('hist-modal').hidden) { e.stopPropagation(); closeHist(); hb.focus(); } }, true);   // only the list closes, not the Layers panel behind it, and the keyboard is back where it was
     /* one heading per city, so two cities' 1976 pictures cannot be taken for each other; the dialog opens at the city in view */
     var placeOf = function (o) { return o.region || 'Tripoli'; }, placeHead = {};
     var showPlaceLayers = function () {

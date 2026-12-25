@@ -26,6 +26,7 @@
     if (drawerOpen() && tab === t) { $('drawer-close').click(); return; }
     setTab(t);
     if (!drawerOpen()) $('btn-layers').click();
+    if (!drawerOpen()) $('btn-layers').onclick();   // pressed with Enter or Space, the button may not click itself a second time
   }
   // the Layers button keeps its own handler in app.js; step in first so it can also switch tabs
   $('btn-layers').addEventListener('click', function (e) { if (e.isTrusted || e.detail) { e.stopImmediatePropagation(); railTab('layers'); } }, true);

@@ -1,0 +1,208 @@
+{
+ "machine": "4 processor cores, 16 GB of memory, no graphics card; each run alone on the machine",
+ "matchers_side_by_side": [
+  {
+   "matchers": 1,
+   "cores_each": 4,
+   "windows": 4,
+   "seconds": 19.5,
+   "windows_per_minute": 12.3,
+   "memory_mb": 1830
+  },
+  {
+   "matchers": 2,
+   "cores_each": 2,
+   "windows": 4,
+   "seconds": 17.9,
+   "windows_per_minute": 13.4,
+   "memory_mb": 3691
+  },
+  {
+   "matchers": 4,
+   "cores_each": 1,
+   "windows": 4,
+   "seconds": 16.3,
+   "windows_per_minute": 14.7,
+   "memory_mb": 7281
+  }
+ ],
+ "benghazi_four_dates_from_scratch": {
+  "seconds": 1997,
+  "cpu_seconds": 6999,
+  "processors_busy": 0.88,
+  "photographed_km2": 135.8,
+  "land_km2": 119.0,
+  "seconds_per_km2": 14.7,
+  "km2_per_hour": 245,
+  "memory_peak_mb": 6357,
+  "largest_process_mb": 1886,
+  "by_step": {
+   "match": 1958,
+   "picture": 81,
+   "tiles": 40
+  },
+  "by_date": {
+   "1966-01": 530,
+   "1976-08": 425,
+   "1979-04": 455,
+   "1984-07": 670
+  },
+  "tiles": 1412,
+  "tile_mb": 55.2,
+  "tiles_per_second": 35.1
+ },
+ "downloads": {
+  "scenes": 5,
+  "gb": 14.3,
+  "api_requests": 32,
+  "downloaded_twice": 0,
+  "seconds": {
+   "D3C1219-100075A008": {
+    "order": 85,
+    "download": 183,
+    "store_and_upload": 293
+   },
+   "DZB00402400026H020001": {
+    "order": 24,
+    "download": 232,
+    "store_and_upload": 118
+   },
+   "D3C1219-100075A007": {
+    "order": 125,
+    "download": 71,
+    "store_and_upload": 230
+   },
+   "D3C1212-200449A004": {
+    "order": 24,
+    "download": 139,
+    "store_and_upload": 111
+   },
+   "D3C1215-200378A004": {
+    "order": 104,
+    "download": 32,
+    "store_and_upload": 110
+   }
+  },
+  "note": "The old way kept no scans: 34 runs of its download workflow (26 good) for six layers, a full download each time."
+ },
+ "same_film_old_and_new": {
+  "film": "KH-9 HEXAGON, 13 August 1983, Tripoli",
+  "window": [
+   13.1592,
+   32.8329,
+   13.1967,
+   32.9073
+  ],
+  "ruler": "LoFTR on the finished picture against the picture the map shows today, whole windows of 640 m, nothing left out",
+  "old": {
+   "record_said": "about 8 m",
+   "windows_tried": 75,
+   "points": 388,
+   "windows": 38,
+   "rmse_m": 6.73,
+   "median_m": 1.86,
+   "p90_m": 9.7,
+   "p95_m": 15.54,
+   "max_m": 25.51,
+   "bias_east_m": -0.25,
+   "bias_north_m": 0.23,
+   "worst_window_m": 18.56,
+   "windows_over_3_m": 14,
+   "tiles": {
+    "tiles": 144,
+    "covered": 0.947
+   }
+  },
+  "new": {
+   "windows_tried": 75,
+   "points": 613,
+   "windows": 61,
+   "rmse_m": 1.92,
+   "median_m": 1.13,
+   "p90_m": 2.14,
+   "p95_m": 3.65,
+   "max_m": 8.04,
+   "bias_east_m": -0.08,
+   "bias_north_m": 0.68,
+   "worst_window_m": 6.86,
+   "windows_over_3_m": 2,
+   "land_km2": 25.52,
+   "offset_m": [
+    -0.7,
+    -6.04
+   ],
+   "offset_s": 137,
+   "match_s": 367,
+   "fit_s": 2.0,
+   "picture_s": 5.3,
+   "tiles_s": 6.1,
+   "cpu_s": 1905,
+   "control_squares": 1006,
+   "map": "polynomial 2 + terrain",
+   "stated_error": {
+    "median_m": 1.25,
+    "p95_m": 4.39,
+    "rmse_m": 2.11,
+    "checked_windows": 61,
+    "held_back_windows": 10
+   },
+   "film_pixel_m": 1.063,
+   "tiles": 219,
+   "bytes": 9048854
+  },
+  "timing": "offset_s, match_s and fit_s were taken while other light work used the machine. The steps from film to tiles were timed alone, the new way as the middle of three runs."
+ },
+ "film_to_tiles_same_window": {
+  "old": {
+   "warp_s": 35.7,
+   "tiles_s": 6.7,
+   "cpu_s": 125.1,
+   "tiles": 223,
+   "bytes": 5015236,
+   "temporary_bytes": 830952396
+  },
+  "new": {
+   "warp_s": 5.3,
+   "tiles_s": 6.1,
+   "tiles": 219,
+   "bytes": 9048854,
+   "temporary_bytes": 22183153
+  }
+ },
+ "website": {
+  "old": {
+   "first_load": {
+    "ready": 841,
+    "requests": 56,
+    "bytes": 1748658
+   },
+   "layer_1983_in_13_views": {
+    "requests": 112,
+    "misses": 6,
+    "bytes": 3940022,
+    "median_ms": 202,
+    "slowest_ms": 257,
+    "views_without_picture": 2
+   }
+  },
+  "new": {
+   "first_load": {
+    "ready": 883,
+    "requests": 56,
+    "bytes": 1718654
+   },
+   "layer_1983_in_13_views": {
+    "requests": 116,
+    "misses": 0,
+    "bytes": 4046282,
+    "median_ms": 206,
+    "slowest_ms": 299,
+    "views_without_picture": 0
+   }
+  }
+ },
+ "not_measured": [
+  "How long a person waited for the old frame fitting by hand.",
+  "Loading times on a real phone network: the browser figures are from this machine with 40 ms added to every answer."
+ ]
+}

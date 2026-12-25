@@ -779,7 +779,16 @@ html[data-theme] body.focusing .leaflet-marker-icon.dim .mk { filter: saturate(.
 #sheet-body .pp-full > summary { display: inline-block; padding: 4px 10px; border: 1px solid var(--border-strong); font-size: 12px; font-weight: 600; }
 #sheet-body .pp-full > summary::before { content: '▸ '; } #sheet-body .pp-full[open] > summary::before { content: '▾ '; }
 #sheet-body .pp-back { display: block; margin-top: 4px; }
-.swipe-exit { position: absolute; z-index: 900; bottom: 34px; left: 50%; transform: translateX(-50%); }
+.swipe-exit { position: absolute; z-index: 1001; bottom: 34px; left: 50%; transform: translateX(-50%); }
+/* on a computer the credits keep clear of the AI guide's box in the corner */
+@media (min-width: 1100px) { html[data-theme] .leaflet-control-attribution { max-width: calc(100vw - 540px); } }
+/* with several old pictures on, their credits filled a third of a phone's map and lay over the button above: three lines, the rest by scrolling */
+@media (max-width: 760px), (max-height: 480px) {
+  html[data-theme] .leaflet-control-attribution { max-height: 50px; overflow-y: auto; }
+  .swipe-exit { bottom: 58px; }
+}
+/* English titles and notes in the Arabic list keep their full stops at the end */
+[dir="rtl"] .omap .t, [dir="rtl"] .omap .t small { unicode-bidi: plaintext; text-align: right; }
 /* Arabic mode (reviewed 23 Dec 2026): readable status bar, values aligned with their labels, English names not cut at their start */
 html[data-theme].ar #statusbar :is(#sb-offline, #sb-share, #sb-stats, #sb-conn, #sb-sel, #sb-data) { font-family: "Noto Sans Arabic", Inter, system-ui, sans-serif !important; }
 html.ar #sheet-body .pp-status dd[dir="auto"] { text-align: right; }

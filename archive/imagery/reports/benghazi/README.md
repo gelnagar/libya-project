@@ -11,7 +11,7 @@ Written by `python3 -m scripts.imagery report --region benghazi` from the layer 
 | 1979-04-30 | 0.95 m | 4.16 m | passed | today's picture |
 | 1984-07-11 | 1.19 m | 4.83 m | passed | today's picture |
 
-This is what the site tells readers (rounded up): the worst figure that any of the routes below found.
+This is what the site tells readers (rounded up): the worst figure that any measurement below found. What was read by eye is listed further down; it is only good to about 2 m itself.
 
 ![Coverage and matched windows](coverage.png)
 
@@ -64,7 +64,7 @@ Other windows than the fit's, and today's edition of the picture instead of the 
 
 | Date | Against today's picture: windows, typical / 95% | Against a date that passed: windows, typical / 95% (its own error added) | Corners shared with the other dates (typical) | Same corner read by eye beside today's picture, the film moved by a hidden amount (typical) | Tiles |
 |---|---|---|---|---|---|
-| 1966-01-21 | 3: 1.14 / 2.03 m | 1976-08, 49: 1.22 / 2.82 m | 1984-07: - m; 1979-04: - m; 1976-08: 1.48 m (1 windows) | - m (0 of 12 spots; 10 had nothing in common, 2 read but unsure); beside 1976-08: 1.37 m (1 of 16 spots; 11 had nothing in common, 4 read but unsure) | 761 files, 0 unreadable, 0 missing |
+| 1966-01-21 | 3: 1.14 / 2.03 m | 1976-08, 49: 1.22 / 2.82 m | 1984-07: - m; 1979-04: - m; 1976-08: 1.48 m (1 windows) | - m (0 of 12 spots; 10 had nothing in common, 2 read but unsure); beside 1976-08: 1.82 m (30 of 48 spots; 14 had nothing in common, 4 read but unsure) | 761 files, 0 unreadable, 0 missing |
 | 1976-08-28 | 33: 0.82 / 1.99 m | not needed | 1984-07: 1.32 m (28 windows); 1979-04: 1.09 m (54 windows); 1966-01: 1.48 m (1 windows) | 1.43 m (4 of 12 spots; 7 had nothing in common, 1 read but unsure) | 217 files, 0 unreadable, 0 missing |
 | 1979-04-30 | 51: 0.83 / 1.74 m | not needed | 1984-07: 1.19 m (29 windows); 1976-08: 1.09 m (54 windows); 1966-01: - m | 1.46 m (7 of 12 spots; 4 had nothing in common, 1 read but unsure) | 217 files, 0 unreadable, 0 missing |
 | 1984-07-11 | 48: 0.75 / 1.82 m | not needed | 1979-04: 1.19 m (29 windows); 1976-08: 1.32 m (28 windows); 1966-01: - m | 2.21 m (7 of 12 spots; 3 had nothing in common, 2 read but unsure) | 217 files, 0 unreadable, 0 missing |

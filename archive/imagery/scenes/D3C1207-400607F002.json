@@ -1,0 +1,198 @@
+{
+ "entityId": "D3C1207-400607F002",
+ "dataset": "declassiii",
+ "date": "1974-02-03",
+ "camera": "F",
+ "resolution": "2 to 4 feet",
+ "mission": "1207-4",
+ "footprint": [
+  [
+   20.481,
+   32.911
+  ],
+  [
+   24.103,
+   32.432
+  ],
+  [
+   24.101,
+   32.655
+  ],
+  [
+   20.566,
+   33.124
+  ],
+  [
+   20.481,
+   32.911
+  ]
+ ],
+ "browse": "https://ims.cr.usgs.gov/browse/declass3/1207-4/00607/F/D3C1207-400607F002.jpg",
+ "licence": "Public domain (U.S. government work)",
+ "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+ "cache": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+ "archive": {
+  "bytes": 5989911274,
+  "stated_bytes": 5989911274,
+  "sha256": "6838d71ef303d4d58b4f0453e143604385d592c77700913fc3fd8866c3e2bc32"
+ },
+ "segments": [
+  {
+   "file": "D3C1207-400607F002_a.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 506150999,
+   "sha256": "7ec76cc4fe9f2b60bd17df2f42ddd0eb4b2de40f15e0ab6af0704d2dd3062fcc",
+   "original": {
+    "bytes": 925010944,
+    "sha256": "21e0278832c0fe232f78d2dee582c75396e24c416ec1ab9d7c880b4745391d5a",
+    "pixel_checksum": [
+     13823
+    ]
+   }
+  },
+  {
+   "file": "D3C1207-400607F002_b.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 536484920,
+   "sha256": "b07c4d3b1fdfe08227b43ac1c9d4bd507a30a8d30004543e9bf7e898783eee4d",
+   "original": {
+    "bytes": 925010460,
+    "sha256": "9bbfe6acac99830ec14ba8a7ead7b79d123427d378a2cd8ea98208c32438d98c",
+    "pixel_checksum": [
+     54964
+    ]
+   }
+  },
+  {
+   "file": "D3C1207-400607F002_c.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 606356186,
+   "sha256": "b5d8cc380b80023527ea0f9c7e32aae83aa7c75b7c4a488c364439e194f3b50f",
+   "original": {
+    "bytes": 925190153,
+    "sha256": "399bad86ce3fa571bdcbe88ef82dce55d7f7da34fdc5a57859a5264360ad0860",
+    "pixel_checksum": [
+     39518
+    ]
+   }
+  },
+  {
+   "file": "D3C1207-400607F002_d.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 650075547,
+   "sha256": "f46f530e9c248957a34392bf90b20142fb8076a622b67801024a7fa464fe61c6",
+   "original": {
+    "bytes": 925190153,
+    "sha256": "c73e352e3e9bf1a68f0d8b3e984926997867c48c333c8baab9db3bbcd7449fbe",
+    "pixel_checksum": [
+     12365
+    ]
+   }
+  },
+  {
+   "file": "D3C1207-400607F002_e.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 711789796,
+   "sha256": "7e6cfe23cac0cb63479fec7e4188da905b03d1d031cbeead3bb7f4abcb61ae04",
+   "original": {
+    "bytes": 925190153,
+    "sha256": "9309a4578a055c0d46f766318003aeb72d7b4df5730877d5be99a115a11c40c7",
+    "pixel_checksum": [
+     33835
+    ]
+   }
+  },
+  {
+   "file": "D3C1207-400607F002_f.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 695153427,
+   "sha256": "e59a5fc64f4eedc994e45307c5062951d67fa4f19684eef0be472a8b97137670",
+   "original": {
+    "bytes": 925190153,
+    "sha256": "f74331c52619d7e99a689912b3cf92f717919abb6a3391a760e303954d36b280",
+    "pixel_checksum": [
+     31901
+    ]
+   }
+  },
+  {
+   "file": "D3C1207-400607F002_g.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 515536832,
+   "sha256": "dff14f94e278cf83cdea610f2a7d8fe48a645e1a47387796577f7ec1819dd271",
+   "original": {
+    "bytes": 925190153,
+    "sha256": "dcab5a1277fb6e2b81cef35ecdf7f605ba4e554c48e93d3dbe8e98c321a93a35",
+    "pixel_checksum": [
+     63400
+    ]
+   }
+  },
+  {
+   "file": "D3C1207-400607F002_h.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 464595972,
+   "sha256": "ca8bb155c629867d31b643c2deac73a332e80bde59f60883fc8491345e46c888",
+   "original": {
+    "bytes": 925190153,
+    "sha256": "8f42ce94b7fc6ac2aa9627952b605a1b50324b448a8874219656405ee30907e3",
+    "pixel_checksum": [
+     64041
+    ]
+   }
+  },
+  {
+   "file": "D3C1207-400607F002_i.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 558278009,
+   "sha256": "4dd20b408dfa1bb43791ec0f6e3f229eb259ca553acdcce6757786d38f5c8c72",
+   "original": {
+    "bytes": 925190153,
+    "sha256": "67e4e0d3cf6fe01c603a816869a91684f0633338a63c496eff214a22613c6b53",
+    "pixel_checksum": [
+     45852
+    ]
+   }
+  },
+  {
+   "file": "D3C1207-400607F002_j.tif",
+   "width": 37280,
+   "height": 24812,
+   "dtype": "Byte",
+   "bytes": 491266801,
+   "sha256": "c16896c2875ea9f5a21a84a0190e88ff9a6e95f206243261364cbc9bce0db6de",
+   "original": {
+    "bytes": 925190153,
+    "sha256": "34c691587aa662e7db0a8e6749544b6e96b9a16af794150aca44ca19a6746ad2",
+    "pixel_checksum": [
+     2525
+    ]
+   }
+  }
+ ],
+ "acquired": "2026-12-25T17:29:24+00:00",
+ "timing_s": {
+  "order": 127,
+  "download": 340,
+  "store_and_upload": 301
+ },
+ "api_requests": 9
+}

@@ -1,0 +1,93 @@
+{
+ "entityId": "DZB00402500026H025001",
+ "dataset": "declassii",
+ "date": "1966-02-17",
+ "camera": "KH-7 High Resolution Surveillance",
+ "resolution": "2 to 4 feet",
+ "mission": "4025",
+ "footprint": [
+  [
+   21.565,
+   32.582
+  ],
+  [
+   21.765,
+   32.55
+  ],
+  [
+   21.882,
+   33.015
+  ],
+  [
+   21.682,
+   33.05
+  ],
+  [
+   21.565,
+   32.582
+  ]
+ ],
+ "browse": "https://ims.cr.usgs.gov/browse/declassii/004025/00026/DZB00402500026H025001-01292.jpg",
+ "licence": "Public domain (U.S. government work)",
+ "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+ "cache": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+ "archive": {
+  "bytes": 3277475512,
+  "stated_bytes": 3277475512,
+  "sha256": "b7d38c88c603cdbd7e07ec4ba6cedd3831ad4548a167262a74254bfdde1afdd9"
+ },
+ "segments": [
+  {
+   "file": "DZB00402500026H025001_a.tif",
+   "width": 37156,
+   "height": 35942,
+   "dtype": "Byte",
+   "bytes": 1051280294,
+   "sha256": "37091c2c30b4244694490ce6d9a649ff34cf2d24176702606a9518442fc5d889",
+   "original": {
+    "bytes": 1335485156,
+    "sha256": "32dbcdb1029c3a4a889c280819f04e7e9d7bdeef0bd460186bb0b8469df8e90b",
+    "pixel_checksum": [
+     21121
+    ]
+   }
+  },
+  {
+   "file": "DZB00402500026H025001_b.tif",
+   "width": 37156,
+   "height": 35942,
+   "dtype": "Byte",
+   "bytes": 1135997016,
+   "sha256": "6f2996db3432fa76cc6668ba99287215f33887d5cda14886378bcba299445b11",
+   "original": {
+    "bytes": 1335487176,
+    "sha256": "d272c5c33b00cab80c1bd667df5002b09e6b2cb72485b419f82fca08543d1b67",
+    "pixel_checksum": [
+     6875
+    ]
+   }
+  },
+  {
+   "file": "DZB00402500026H025001_c.tif",
+   "width": 37156,
+   "height": 35942,
+   "dtype": "Byte",
+   "bytes": 1090365370,
+   "sha256": "477e8f1503bba5b62d897b1fad067db206bf1d388a7a6f877b0ce84d58a3973c",
+   "original": {
+    "bytes": 1335488172,
+    "sha256": "7c6b7bdbec5197effc185a2ec1c223c2ec04d1d6962e8eac8fcfe5f5be3c0316",
+    "pixel_checksum": [
+     58064
+    ]
+   }
+  }
+ ],
+ "acquired": "2026-12-25T17:21:57+00:00",
+ "timing_s": {
+  "order": 23,
+  "download": 148,
+  "store_and_upload": 169
+ },
+ "api_requests": 4
+}

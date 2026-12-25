@@ -1,0 +1,78 @@
+{
+ "entityId": "DZB00403700010H012001",
+ "dataset": "declassii",
+ "date": "1967-05-23",
+ "camera": "KH-7 High Resolution Surveillance",
+ "resolution": "2 to 4 feet",
+ "mission": "4037",
+ "footprint": [
+  [
+   15.05,
+   32.215
+  ],
+  [
+   15.232,
+   32.2
+  ],
+  [
+   15.265,
+   32.5
+  ],
+  [
+   15.082,
+   32.515
+  ],
+  [
+   15.05,
+   32.215
+  ]
+ ],
+ "browse": "https://ims.cr.usgs.gov/browse/declassii/004037/00010/DZB00403700010H012001-00593.jpg",
+ "licence": "Public domain (U.S. government work)",
+ "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+ "cache": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+ "archive": {
+  "bytes": 1396678275,
+  "stated_bytes": 1396678275,
+  "sha256": "13d4260825a971b7fc62fb0abd0d480ca41c5c1c9bdba471927ed4258184aedd"
+ },
+ "segments": [
+  {
+   "file": "DZB00403700010H012001_a.tif",
+   "width": 36089,
+   "height": 35934,
+   "dtype": "Byte",
+   "bytes": 373318932,
+   "sha256": "1846e6dfa43a6eb7a1e7dc6d98fc7b38fc6b5c5b74fdb29d8d4c6b15b3a080a0",
+   "original": {
+    "bytes": 1296842220,
+    "sha256": "11430351bd255c32e8c9d9aa20a26cb87e1c2458081031322de00c3ce3fef0c4",
+    "pixel_checksum": [
+     65199
+    ]
+   }
+  },
+  {
+   "file": "DZB00403700010H012001_b.tif",
+   "width": 36089,
+   "height": 35934,
+   "dtype": "Byte",
+   "bytes": 944071447,
+   "sha256": "bc941b4e71d6ad567fd1509c5780246e9cafc55e66250ddcbd767bf05ddeb608",
+   "original": {
+    "bytes": 1296849068,
+    "sha256": "af2a32ba3fa7e5a46888b8180a657c6e155c37036aa25ec5b6b8de42e623ff91",
+    "pixel_checksum": [
+     1534
+    ]
+   }
+  }
+ ],
+ "acquired": "2026-12-25T17:50:06+00:00",
+ "timing_s": {
+  "order": 45,
+  "download": 1062,
+  "store_and_upload": 87
+ },
+ "api_requests": 5
+}

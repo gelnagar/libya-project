@@ -1,0 +1,6 @@
+# USGS frames to keep in the shared cache, one per line. A frame already cached is skipped.
+DZB00402400026H020001   # 21 Jan 1966, KH-7, Benghazi
+D3C1212-200449A004      # 28 Aug 1976, KH-9, Benghazi
+D3C1215-200378A004      # 30 Apr 1979, KH-9, Benghazi
+D3C1219-100075A007      # 11 Jul 1984, KH-9, Benghazi north
+D3C1219-100075A008      # 11 Jul 1984, KH-9, Benghazi south

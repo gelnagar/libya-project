@@ -1,0 +1,49 @@
+name: Imagery download (into the shared cache)
+# Downloads each USGS frame in archive/imagery/acquire-queue.txt once, one job per frame, and stores it without loss on the
+# "usgs-scenes" release. Frames already there are skipped. Never runs for main, and never touches the site.
+on: { workflow_dispatch: {}, push: { branches-ignore: [main], paths: [archive/imagery/acquire-queue.txt] } }
+permissions: { contents: write }
+concurrency: { group: imagery-acquire, cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { scenes: '${{ steps.q.outputs.scenes }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - id: q
+        run: echo "scenes=$(sed 's/#.*//' archive/imagery/acquire-queue.txt | xargs -n1 | jq -Rnc '[inputs | select(length > 0)]')" >> "$GITHUB_OUTPUT"
+  frame:
+    needs: plan
+    if: needs.plan.outputs.scenes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { scene: '${{ fromJson(needs.plan.outputs.scenes) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin python3-gdal >/dev/null
+      - run: sudo mkdir -p /mnt/usgs && sudo chown "$USER" /mnt/usgs && df -h / /mnt
+      - run: python3 -u -m scripts.imagery.acquire --scene "$SCENE"
+        env:
+          SCENE: ${{ matrix.scene }}
+          USGS_USERNAME: '${{ secrets.USGS_USERNAME || vars.USGS_USERNAME }}'
+          USGS_TOKEN: '${{ secrets.USGS_TOKEN || vars.USGS_TOKEN }}'
+          USGS_WORK: /mnt/usgs
+          GH_TOKEN: '${{ github.token }}'
+  record:
+    needs: frame
+    if: always() && needs.frame.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - run: python3 -m scripts.imagery.acquire --record
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/imagery/scenes 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Imagery cache: frame records"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 5)); done; exit 1

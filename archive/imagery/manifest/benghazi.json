@@ -4,7 +4,7 @@
   "match:D3C1215-200378A004": {
    "state": "done",
    "inputs": "8d89e2fd0a0ace99",
-   "worker": 29540,
+   "worker": 2471,
    "attempt": 1,
    "version": 4,
    "layer": "benghazi-1979-04",
@@ -19,27 +19,27 @@
    "depends": [
     "acquire:D3C1215-200378A004"
    ],
-   "updated": "2026-12-25T07:05:10Z",
-   "seconds": 330.6,
+   "updated": "2026-12-25T08:21:54Z",
+   "seconds": 441.1,
    "output": [
     "cache:work/benghazi/D3C1215-200378A004-c18f5f28/pairs.npz"
    ],
    "error": null,
    "pairs": 21407,
-   "seconds_all_runs": 331
+   "seconds_all_runs": 441
   },
   "picture:benghazi-1979-04": {
    "state": "done",
    "inputs": "3d3bb9368a27b3ae",
-   "worker": 29540,
+   "worker": 2471,
    "attempt": 1,
    "version": 4,
    "layer": "benghazi-1979-04",
    "depends": [
     "match:D3C1215-200378A004"
    ],
-   "updated": "2026-12-25T07:05:21Z",
-   "seconds": 8.5,
+   "updated": "2026-12-25T08:22:03Z",
+   "seconds": 6.7,
    "output": [
     "cache:work/benghazi/benghazi-1979-04.tif",
     "cache:work/benghazi/benghazi-1979-04.json"

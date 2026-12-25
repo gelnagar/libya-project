@@ -9,7 +9,7 @@ window.ATLAS_OVERLAYS = [
   "source": "Princeton University Library, record princeton-zk51vj17s",
   "page": "https://maps.princeton.edu/catalog/princeton-zk51vj17s",
   "license": "U.S. government work, public domain",
-  "tiles": "maps/ams-1962/{z}/{x}/{y}.webp?v=32dfce48",
+  "tiles": "maps/ams-1962/{z}/{x}/{y}.webp?v=a2aec9b9",
   "bounds": [
    [
     32.8578633,
@@ -33,10 +33,10 @@ window.ATLAS_OVERLAYS = [
   "source": "USGS EarthExplorer, declassified satellite imagery, frame DZB00402500075H027001",
   "page": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data",
   "license": "Public domain (U.S. government work)",
-  "tiles": "maps/kh7-1966/{z}/{x}/{y}.webp?v=7a2f8ead",
+  "tiles": "maps/kh7-1966/{z}/{x}/{y}.webp?v=ae727675",
   "tileSize": 512,
   "zoomOffset": -1,
-  "tilesHi": "maps/kh7-1966/{z}/{x}/{y}.webp?v=7a2f8ead",
+  "tilesHi": "maps/kh7-1966/{z}/{x}/{y}.webp?v=ae727675",
   "bounds": [
    [
     32.8348739,
@@ -88,10 +88,10 @@ window.ATLAS_OVERLAYS = [
   "source": "USGS EarthExplorer, declassified satellite imagery, frame D3C1204-300332F003",
   "page": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data",
   "license": "Public domain (U.S. government work)",
-  "tiles": "maps/kh9-1972-nov/{z}/{x}/{y}.webp?v=a1a4262e",
+  "tiles": "maps/kh9-1972-nov/{z}/{x}/{y}.webp?v=09b9dc14",
   "tileSize": 512,
   "zoomOffset": -1,
-  "tilesHi": "maps/kh9-1972-nov/{z}/{x}/{y}.webp?v=a1a4262e",
+  "tilesHi": "maps/kh9-1972-nov/{z}/{x}/{y}.webp?v=09b9dc14",
   "bounds": [
    [
     32.7603859,
@@ -115,10 +115,10 @@ window.ATLAS_OVERLAYS = [
   "source": "USGS EarthExplorer, declassified satellite imagery, frame D3C1203-100014A002",
   "page": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data",
   "license": "Public domain (U.S. government work)",
-  "tiles": "maps/kh9-1972-jul/{z}/{x}/{y}.webp?v=fcc51428",
+  "tiles": "maps/kh9-1972-jul/{z}/{x}/{y}.webp?v=c868cf4a",
   "tileSize": 512,
   "zoomOffset": -1,
-  "tilesHi": "maps/kh9-1972-jul/{z}/{x}/{y}.webp?v=fcc51428",
+  "tilesHi": "maps/kh9-1972-jul/{z}/{x}/{y}.webp?v=c868cf4a",
   "bounds": [
    [
     32.7986169,
@@ -142,10 +142,10 @@ window.ATLAS_OVERLAYS = [
   "source": "USGS EarthExplorer, declassified satellite imagery, frame D3C1211-400762F005",
   "page": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data",
   "license": "Public domain (U.S. government work)",
-  "tiles": "maps/kh9-1976-north/{z}/{x}/{y}.webp?v=4303eb32",
+  "tiles": "maps/kh9-1976-north/{z}/{x}/{y}.webp?v=34657dca",
   "tileSize": 512,
   "zoomOffset": -1,
-  "tilesHi": "maps/kh9-1976-north/{z}/{x}/{y}.webp?v=4303eb32",
+  "tilesHi": "maps/kh9-1976-north/{z}/{x}/{y}.webp?v=34657dca",
   "bounds": [
    [
     32.8608179,
@@ -169,10 +169,10 @@ window.ATLAS_OVERLAYS = [
   "source": "USGS EarthExplorer, declassified satellite imagery, frame D3C1211-400762F006",
   "page": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data",
   "license": "Public domain (U.S. government work)",
-  "tiles": "maps/kh9-1976-south/{z}/{x}/{y}.webp?v=54ff93d0",
+  "tiles": "maps/kh9-1976-south/{z}/{x}/{y}.webp?v=bb52b67c",
   "tileSize": 512,
   "zoomOffset": -1,
-  "tilesHi": "maps/kh9-1976-south/{z}/{x}/{y}.webp?v=54ff93d0",
+  "tilesHi": "maps/kh9-1976-south/{z}/{x}/{y}.webp?v=bb52b67c",
   "bounds": [
    [
     32.7513149,
@@ -223,7 +223,7 @@ window.ATLAS_OVERLAYS = [
   "note": "Landsat 1–2 MSS, false colour (vegetation shows red). Taken 1977-04-04. About 30 m detail (60 m): it shows how far the city had spread, not individual buildings.",
   "source": "USGS Landsat via Microsoft Planetary Computer",
   "license": "Public domain (USGS)",
-  "tiles": "maps/landsat-1970s/{z}/{x}/{y}.webp?v=6ff7d423",
+  "tiles": "maps/landsat-1970s/{z}/{x}/{y}.webp?v=de5757b6",
   "bounds": [
    [
     32.7,
@@ -275,10 +275,10 @@ window.ATLAS_OVERLAYS = [
   "source": "USGS EarthExplorer, declassified satellite imagery, frame D3C1218-100323A003",
   "page": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data",
   "license": "Public domain (U.S. government work)",
-  "tiles": "maps/kh9-1983/{z}/{x}/{y}.webp?v=79202a01",
+  "tiles": "maps/kh9-1983/{z}/{x}/{y}.webp?v=7c30674f",
   "tileSize": 512,
   "zoomOffset": -1,
-  "tilesHi": "maps/kh9-1983/{z}/{x}/{y}.webp?v=79202a01",
+  "tilesHi": "maps/kh9-1983/{z}/{x}/{y}.webp?v=7c30674f",
   "bounds": [
    [
     32.7554919,
@@ -329,7 +329,7 @@ window.ATLAS_OVERLAYS = [
   "note": "Landsat 5 TM, natural colour. Taken 1985-06-23. About 30 m detail: it shows how far the city had spread, not individual buildings.",
   "source": "USGS Landsat via Microsoft Planetary Computer",
   "license": "Public domain (USGS)",
-  "tiles": "maps/landsat-1984/{z}/{x}/{y}.webp?v=15e998b3",
+  "tiles": "maps/landsat-1984/{z}/{x}/{y}.webp?v=36aa8482",
   "bounds": [
    [
     32.7,
@@ -375,7 +375,7 @@ window.ATLAS_OVERLAYS = [
   "note": "Landsat 5/7, natural colour. Taken 2004-06-27. About 30 m detail: it shows how far the city had spread, not individual buildings.",
   "source": "USGS Landsat via Microsoft Planetary Computer",
   "license": "Public domain (USGS)",
-  "tiles": "maps/landsat-2003/{z}/{x}/{y}.webp?v=4311477e",
+  "tiles": "maps/landsat-2003/{z}/{x}/{y}.webp?v=869f6c3a",
   "bounds": [
    [
     32.7,

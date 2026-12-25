@@ -75,5 +75,6 @@ jq -c '.[]' archive/maps/overlays.json | while read -r m; do
   ts=$(jq -r '.tilesize // 256' <<<"$m")   # 512 px tiles: one tile-zoom lower covers the same ground, in a quarter of the files
   gdal2tiles.py -q --xyz -z "$zooms" -w none -r bilinear --tiledriver=WEBP --webp-quality=80 --tilesize="$ts" --processes=4 "$tilesrc" "public/maps/$id"
   gdalinfo -json "work/$id.3857.tif" | jq '.wgs84Extent' > "public/maps/$id/extent.json" || true
-  find "public/maps/$id" -name '*.png' | wc -l > "public/maps/$id/done"
+  n=$(find "public/maps/$id" -name '*.webp' | wc -l); [ "$n" -gt 0 ] || { echo "$id: no tiles were made" >&2; exit 1; }
+  echo "$n" > "public/maps/$id/done"
 done

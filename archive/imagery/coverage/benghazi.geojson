@@ -1,0 +1,169 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       20.046014785766587,
+       32.13099519195006
+      ],
+      [
+       20.046014785766587,
+       32.05398998194656
+      ],
+      [
+       20.087985992431626,
+       32.05398998194656
+      ],
+      [
+       20.087985992431626,
+       32.13099519195006
+      ],
+      [
+       20.046014785766587,
+       32.13099519195006
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "benghazi-1966-01",
+    "title": "Benghazi, January 1966 (KH-7 GAMBIT)",
+    "date": "1966-01-21",
+    "native_pixel_m": 0.816,
+    "delivered_pixel_m": 0.506,
+    "land_km2": 29.73,
+    "typical_error_m": 1.98,
+    "error_95_percent_m": 6.3,
+    "checked": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       20.04592895507811,
+       32.13099519195006
+      ],
+      [
+       20.04592895507811,
+       32.0540627275782
+      ],
+      [
+       20.087985992431626,
+       32.0540627275782
+      ],
+      [
+       20.087985992431626,
+       32.13099519195006
+      ],
+      [
+       20.04592895507811,
+       32.13099519195006
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "benghazi-1976-08",
+    "title": "Benghazi, August 1976 (KH-9 HEXAGON)",
+    "date": "1976-08-28",
+    "native_pixel_m": 0.818,
+    "delivered_pixel_m": 1.012,
+    "land_km2": 29.75,
+    "typical_error_m": 1.09,
+    "error_95_percent_m": 4.41,
+    "checked": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       20.04592895507811,
+       32.13099519195006
+      ],
+      [
+       20.04592895507811,
+       32.0540627275782
+      ],
+      [
+       20.087985992431626,
+       32.0540627275782
+      ],
+      [
+       20.087985992431626,
+       32.13099519195006
+      ],
+      [
+       20.04592895507811,
+       32.13099519195006
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "benghazi-1979-04",
+    "title": "Benghazi, April 1979 (KH-9 HEXAGON)",
+    "date": "1979-04-30",
+    "native_pixel_m": 0.811,
+    "delivered_pixel_m": 1.012,
+    "land_km2": 29.75,
+    "typical_error_m": 0.95,
+    "error_95_percent_m": 4.16,
+    "checked": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       20.04592895507811,
+       32.13099519195006
+      ],
+      [
+       20.04592895507811,
+       32.0540627275782
+      ],
+      [
+       20.087985992431626,
+       32.0540627275782
+      ],
+      [
+       20.087985992431626,
+       32.13099519195006
+      ],
+      [
+       20.04592895507811,
+       32.13099519195006
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "benghazi-1984-07",
+    "title": "Benghazi, July 1984 (KH-9 HEXAGON)",
+    "date": "1984-07-11",
+    "native_pixel_m": 0.901,
+    "delivered_pixel_m": 1.012,
+    "land_km2": 29.75,
+    "typical_error_m": 1.19,
+    "error_95_percent_m": 4.83,
+    "checked": true
+   }
+  }
+ ]
+}

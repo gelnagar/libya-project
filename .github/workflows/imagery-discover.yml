@@ -5,14 +5,16 @@ permissions: { contents: write }
 concurrency: { group: imagery-discover, cancel-in-progress: false }
 jobs:
   search:
+    if: github.ref_name != 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ github.ref_name }}' }
       - run: python3 -m scripts.imagery.discover $(sed 's/#.*//' archive/imagery/discover-queue.txt | xargs -n1 -r printf -- '--region %s ')
-        env: { USGS_USERNAME: '${{ secrets.USGS_USERNAME || vars.USGS_USERNAME }}', USGS_TOKEN: '${{ secrets.USGS_TOKEN || vars.USGS_TOKEN }}' }
-      - run: |
+        env: { USGS_USERNAME: '${{ secrets.USGS_USERNAME }}', USGS_TOKEN: '${{ secrets.USGS_TOKEN }}' }
+      - if: always()    # what was found is kept even if one of the archives did not answer; the run still ends in error
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add archive/imagery/catalog

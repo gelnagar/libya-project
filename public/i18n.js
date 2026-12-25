@@ -116,6 +116,7 @@
     [/^Ask me anything about Tripoli under Gaddafi[\s\S]*$/, 'اسألني أي شيء عن طرابلس في عهد القذافي وما قبله وما بعده، أو اطلب مني ما أعرضه. أبحث في أرشيف الوثائق وفي الإنترنت، وأستطيع تغيير الخريطة لك، وإن لم يكن الشيء موجودًا بعد أساعدك في طلب البحث عنه.'],
     [/^Stop (\d+) of (\d+)$/, 'المحطة $1 من $2'],
     [/^Then and now \((\d{4})\)$/, 'الأمس واليوم ($1)'],
+    [/^(\d{4}) map$/, 'خريطة $1'],
     [/^On this day, (\d+) (\w+) (\d{4})$/, 'في مثل هذا اليوم، $1 $2 $3'],
     [/^Recording… (\S+) \(up to 3 minutes\)$/, 'جارٍ التسجيل… $1 (حتى 3 دقائق)'],
     [/^(\d+) mapped places? within ([\d.]+) km · the pin stays on this device only$/, '$1 مكان على الخريطة ضمن $2 كم · العلامة تبقى على هذا الجهاز فقط'],
@@ -212,6 +213,9 @@
     "Map data (GeoJSON)": "بيانات الخريطة (GeoJSON)",
     "Printable booklet": "كتيّب للطباعة",
     "Zoom in": "تكبير",
+    "zoom in to see it": "قرّب الخريطة لتظهر",
+    "no picture here": "لا توجد صورة هنا",
+    "loading": "جارٍ التحميل",
     "Zoom out": "تصغير",
     "From year": "من سنة",
     "To year": "إلى سنة",
@@ -290,6 +294,7 @@
     (window.ATLAS_DISTRICTS || []).forEach(function (d) { if (d[1] && !AR[d[0]]) AR[d[0]] = d[1]; });
     (window.ATLAS_STORIES || []).forEach(function (st) { if (st.ar) AR[st.title] = st.ar; });
     (window.ATLAS_PEOPLE || []).forEach(function (pp) { if (pp.ar) AR[pp.name] = pp.ar; });
+    (window.ATLAS_REGIONS || []).forEach(function (r) { if (r.ar && !AR[r.name]) AR[r.name] = r.ar; });
   }
   addNames();
   var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE)$/;

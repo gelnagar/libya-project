@@ -1,0 +1,57 @@
+{
+ "id": "bayda",
+ "name": "Bayda",
+ "centre": [
+  21.7417,
+  32.7664
+ ],
+ "centre_source": "https://en.wikipedia.org/wiki/Bayda,_Libya",
+ "bbox": [
+  21.6717,
+  32.7064,
+  21.8117,
+  32.8264
+ ],
+ "layers": [
+  {
+   "id": "bayda-1974-02",
+   "title": "Bayda, February 1974 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1207-400607F002"
+   ],
+   "level": 16
+  },
+  {
+   "id": "bayda-1967-06",
+   "title": "Bayda, June 1967 (KH-7 GAMBIT)",
+   "scenes": [
+    "DZB00403800042H024001"
+   ],
+   "level": 17
+  },
+  {
+   "id": "bayda-1966-02",
+   "title": "Bayda, February 1966 (KH-7 GAMBIT)",
+   "scenes": [
+    "DZB00402500026H025001"
+   ],
+   "level": 17
+  }
+ ],
+ "pilot_bbox": [
+  21.7208,
+  32.738,
+  21.7636,
+  32.7943
+ ],
+ "area_km2": 25.0,
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718"
+ },
+ "land_use": {
+  "urban": 0.488,
+  "suburban": 0.249,
+  "rural": 0.263
+ }
+}

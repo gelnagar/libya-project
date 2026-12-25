@@ -1,0 +1,41 @@
+{
+ "id": "sabha",
+ "name": "Sabha",
+ "centre": [
+  14.4264,
+  27.0389
+ ],
+ "centre_source": "https://en.wikipedia.org/wiki/Sabha,_Libya",
+ "bbox": [
+  14.3564,
+  26.9789,
+  14.4964,
+  27.0989
+ ],
+ "layers": [
+  {
+   "id": "sabha-1967-02",
+   "title": "Sabha, February 1967 (KH-7 GAMBIT)",
+   "scenes": [
+    "DZB00403600010H022001"
+   ],
+   "level": 17
+  }
+ ],
+ "pilot_bbox": [
+  14.4139,
+  26.9996,
+  14.4643,
+  27.0447
+ ],
+ "area_km2": 25.0,
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718"
+ },
+ "land_use": {
+  "urban": 0.507,
+  "suburban": 0.316,
+  "rural": 0.177
+ }
+}

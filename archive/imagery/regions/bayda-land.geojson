@@ -1,0 +1,35 @@
+{
+ "type": "Feature",
+ "properties": {
+  "source": "OpenStreetMap coastline",
+  "licence": "(c) OpenStreetMap contributors, ODbL 1.0",
+  "simplified_m": 5
+ },
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     21.6517,
+     32.6864
+    ],
+    [
+     21.6517,
+     32.8464
+    ],
+    [
+     21.8317,
+     32.8464
+    ],
+    [
+     21.8317,
+     32.6864
+    ],
+    [
+     21.6517,
+     32.6864
+    ]
+   ]
+  ]
+ }
+}

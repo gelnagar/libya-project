@@ -1,0 +1,57 @@
+{
+ "id": "sirte",
+ "name": "Sirte",
+ "centre": [
+  16.5886,
+  31.205
+ ],
+ "centre_source": "https://en.wikipedia.org/wiki/Sirte",
+ "bbox": [
+  16.5186,
+  31.145,
+  16.6586,
+  31.265
+ ],
+ "layers": [
+  {
+   "id": "sirte-1979-05",
+   "title": "Sirte, May 1979 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1215-200427F003"
+   ],
+   "level": 16
+  },
+  {
+   "id": "sirte-1974-11",
+   "title": "Sirte, November 1974 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1209-200166A003"
+   ],
+   "level": 16
+  },
+  {
+   "id": "sirte-1971-06",
+   "title": "Sirte, June 1971 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1201-200142A001"
+   ],
+   "level": 16
+  }
+ ],
+ "pilot_bbox": [
+  16.5627,
+  31.1657,
+  16.6152,
+  31.2108
+ ],
+ "area_km2": 25.0,
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718"
+ },
+ "land_use": {
+  "urban": 0.43,
+  "suburban": 0.311,
+  "rural": 0.259
+ }
+}

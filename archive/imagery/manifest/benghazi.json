@@ -3,10 +3,10 @@
  "tasks": {
   "match:D3C1215-200378A004": {
    "state": "done",
-   "inputs": "f0d828f95fd45b0a",
-   "worker": 4590,
+   "inputs": "8d89e2fd0a0ace99",
+   "worker": 29540,
    "attempt": 1,
-   "version": 1,
+   "version": 4,
    "layer": "benghazi-1979-04",
    "extent": [
     20.046,
@@ -19,26 +19,27 @@
    "depends": [
     "acquire:D3C1215-200378A004"
    ],
-   "updated": "2026-12-25T03:13:34Z",
-   "seconds": 1.1,
+   "updated": "2026-12-25T07:05:10Z",
+   "seconds": 330.6,
    "output": [
-    "cache:work/benghazi/D3C1215-200378A004/pairs.npz"
+    "cache:work/benghazi/D3C1215-200378A004-c18f5f28/pairs.npz"
    ],
    "error": null,
-   "pairs": 21592
+   "pairs": 21407,
+   "seconds_all_runs": 331
   },
   "picture:benghazi-1979-04": {
    "state": "done",
-   "inputs": "b55c1ec85d3ed26f",
-   "worker": 4590,
+   "inputs": "3d3bb9368a27b3ae",
+   "worker": 29540,
    "attempt": 1,
-   "version": 1,
+   "version": 4,
    "layer": "benghazi-1979-04",
    "depends": [
     "match:D3C1215-200378A004"
    ],
-   "updated": "2026-12-25T03:14:21Z",
-   "seconds": 16.0,
+   "updated": "2026-12-25T07:05:21Z",
+   "seconds": 8.5,
    "output": [
     "cache:work/benghazi/benghazi-1979-04.tif",
     "cache:work/benghazi/benghazi-1979-04.json"
@@ -48,22 +49,325 @@
   },
   "tiles:benghazi-1979-04": {
    "state": "done",
-   "inputs": "b78d8eeae5c5f84c",
-   "worker": 4590,
+   "inputs": "3e826861ca58494b",
+   "worker": 29540,
    "attempt": 1,
-   "version": 1,
+   "version": 4,
    "layer": "benghazi-1979-04",
    "depends": [
     "picture:benghazi-1979-04"
    ],
-   "updated": "2026-12-25T03:14:29Z",
-   "seconds": 7.8,
+   "updated": "2026-12-25T07:05:28Z",
+   "seconds": 6.9,
    "output": [
     "public/maps/benghazi-1979-04/index.json"
    ],
    "error": null,
    "files": 217,
-   "bytes": 10867594
+   "bytes": 10861974
+  },
+  "match:D3C1212-200449A004": {
+   "state": "done",
+   "inputs": "dab030601e76fe0e",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1976-08",
+   "extent": [
+    20.046,
+    32.054,
+    20.088,
+    32.131
+   ],
+   "source": "D3C1212-200449A004",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1212-200449A004"
+   ],
+   "updated": "2026-12-25T07:12:19Z",
+   "seconds": 410.6,
+   "error": null,
+   "output": [
+    "cache:work/benghazi/D3C1212-200449A004-c18f5f28/pairs.npz"
+   ],
+   "pairs": 58275,
+   "seconds_all_runs": 410
+  },
+  "match:DZB00402400026H020001": {
+   "state": "done",
+   "inputs": "6bfb2eec1142d3ed",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1966-01",
+   "extent": [
+    20.046,
+    32.054,
+    20.088,
+    32.131
+   ],
+   "source": "DZB00402400026H020001",
+   "priority": 1,
+   "depends": [
+    "acquire:DZB00402400026H020001"
+   ],
+   "updated": "2026-12-25T07:32:18Z",
+   "seconds": 497.5,
+   "output": [
+    "cache:work/benghazi/DZB00402400026H020001-c18f5f28/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 8115,
+   "seconds_all_runs": 498
+  },
+  "picture:benghazi-1976-08": {
+   "state": "done",
+   "inputs": "22906a2b09878b6b",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1976-08",
+   "depends": [
+    "match:D3C1212-200449A004"
+   ],
+   "updated": "2026-12-25T07:12:38Z",
+   "seconds": 8.3,
+   "output": [
+    "cache:work/benghazi/benghazi-1976-08.tif",
+    "cache:work/benghazi/benghazi-1976-08.json"
+   ],
+   "error": null,
+   "km2": 29.75
+  },
+  "tiles:benghazi-1976-08": {
+   "state": "done",
+   "inputs": "aa13080a85e98d43",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1976-08",
+   "depends": [
+    "picture:benghazi-1976-08"
+   ],
+   "updated": "2026-12-25T07:12:44Z",
+   "seconds": 6.1,
+   "output": [
+    "public/maps/benghazi-1976-08/index.json"
+   ],
+   "error": null,
+   "files": 217,
+   "bytes": 10317754
+  },
+  "picture:benghazi-1966-01": {
+   "state": "done",
+   "inputs": "24a024395bfd4ed9",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1966-01",
+   "depends": [
+    "match:DZB00402400026H020001"
+   ],
+   "updated": "2026-12-25T07:32:32Z",
+   "seconds": 11.5,
+   "output": [
+    "cache:work/benghazi/benghazi-1966-01.tif",
+    "cache:work/benghazi/benghazi-1966-01.json"
+   ],
+   "error": null,
+   "km2": 29.73
+  },
+  "tiles:benghazi-1966-01": {
+   "state": "done",
+   "inputs": "06b36515007a6555",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1966-01",
+   "depends": [
+    "picture:benghazi-1966-01"
+   ],
+   "updated": "2026-12-25T07:32:54Z",
+   "seconds": 20.8,
+   "output": [
+    "public/maps/benghazi-1966-01/index.json"
+   ],
+   "error": null,
+   "files": 761,
+   "bytes": 21413000
+  },
+  "validate:benghazi-1979-04": {
+   "state": "done",
+   "inputs": "e7743e8eccc58232",
+   "worker": 30970,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1979-04",
+   "depends": [
+    "tiles:benghazi-1979-04"
+   ],
+   "updated": "2026-12-25T07:45:42Z",
+   "seconds": 275.4,
+   "output": [
+    "archive/imagery/layers/benghazi/benghazi-1979-04.json"
+   ],
+   "error": null,
+   "passed": true,
+   "confidence": "medium",
+   "verdict": "passed"
+  },
+  "validate:benghazi-1976-08": {
+   "state": "done",
+   "inputs": "f4d3fea51eb81956",
+   "worker": 30970,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1976-08",
+   "depends": [
+    "tiles:benghazi-1976-08"
+   ],
+   "updated": "2026-12-25T07:49:48Z",
+   "seconds": 246.5,
+   "output": [
+    "archive/imagery/layers/benghazi/benghazi-1976-08.json"
+   ],
+   "error": null,
+   "passed": true,
+   "confidence": "medium",
+   "verdict": "passed"
+  },
+  "validate:benghazi-1966-01": {
+   "state": "done",
+   "inputs": "889571e1526a9cc0",
+   "worker": 30970,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1966-01",
+   "depends": [
+    "tiles:benghazi-1966-01"
+   ],
+   "updated": "2026-12-25T07:57:28Z",
+   "seconds": 460.0,
+   "output": [
+    "archive/imagery/layers/benghazi/benghazi-1966-01.json"
+   ],
+   "error": null,
+   "passed": true,
+   "confidence": "medium",
+   "verdict": "passed"
+  },
+  "match:D3C1219-100075A008": {
+   "state": "done",
+   "inputs": "f9e90b1d896cd427",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1984-07",
+   "extent": [
+    20.046,
+    32.054,
+    20.088,
+    32.131
+   ],
+   "source": "D3C1219-100075A008",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1219-100075A008"
+   ],
+   "updated": "2026-12-25T07:19:48Z",
+   "seconds": 423.5,
+   "output": [
+    "cache:work/benghazi/D3C1219-100075A008-c18f5f28/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 23150,
+   "seconds_all_runs": 423
+  },
+  "match:D3C1219-100075A007": {
+   "state": "done",
+   "inputs": "131c2b069b413c6b",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1984-07",
+   "extent": [
+    20.046,
+    32.054,
+    20.088,
+    32.131
+   ],
+   "source": "D3C1219-100075A007",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1219-100075A007"
+   ],
+   "updated": "2026-12-25T07:22:58Z",
+   "seconds": 185.4,
+   "output": [
+    "cache:work/benghazi/D3C1219-100075A007-c18f5f28/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 6073,
+   "seconds_all_runs": 185
+  },
+  "picture:benghazi-1984-07": {
+   "state": "done",
+   "inputs": "7f44d6056f84af0d",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1984-07",
+   "depends": [
+    "match:D3C1219-100075A008",
+    "match:D3C1219-100075A007"
+   ],
+   "updated": "2026-12-25T07:23:53Z",
+   "seconds": 54.5,
+   "output": [
+    "cache:work/benghazi/benghazi-1984-07.tif",
+    "cache:work/benghazi/benghazi-1984-07.json"
+   ],
+   "error": null,
+   "km2": 29.75
+  },
+  "tiles:benghazi-1984-07": {
+   "state": "done",
+   "inputs": "e25844a5b53404d4",
+   "worker": 29540,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1984-07",
+   "depends": [
+    "picture:benghazi-1984-07"
+   ],
+   "updated": "2026-12-25T07:24:00Z",
+   "seconds": 6.4,
+   "output": [
+    "public/maps/benghazi-1984-07/index.json"
+   ],
+   "error": null,
+   "files": 217,
+   "bytes": 12588346
+  },
+  "validate:benghazi-1984-07": {
+   "state": "done",
+   "inputs": "d53551406671864f",
+   "worker": 30970,
+   "attempt": 1,
+   "version": 4,
+   "layer": "benghazi-1984-07",
+   "depends": [
+    "tiles:benghazi-1984-07"
+   ],
+   "updated": "2026-12-25T07:41:06Z",
+   "seconds": 433.8,
+   "output": [
+    "archive/imagery/layers/benghazi/benghazi-1984-07.json"
+   ],
+   "error": null,
+   "passed": true,
+   "confidence": "medium",
+   "verdict": "passed"
   }
  }
 }

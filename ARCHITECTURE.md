@@ -86,7 +86,7 @@ erDiagram
 | Unknown entity (person, group or outside place linked in the files) | `archive/crest/extract*.jsonl` → `public/data/unknown.js` (`scripts/build-unknown.py`; free pictures via `scripts/unknown-photos.mjs`) | 259 entities, 247 links |
 | Report (added by family) | Cloudflare KV `reports:v1` | live |
 | OSM feature (today's map data) | `public/data/osm/*.json` | ~3,700 items in 14 files |
-| Overlay (old map or satellite image) | `public/data/overlays.js` + `public/maps/` | 10 |
+| Overlay (old map or satellite image) | `public/data/overlays.js` + `public/maps/` | 15 |
 
 Evidence level is one of `documented`, `testimony`, `suspected` or `context`. Record rights is `public-domain` (full text shown), `cc-by-sa` (full text shown), or `link-only` (summary and link only).
 
@@ -120,7 +120,7 @@ flowchart LR
 
 **Labels:** after each zoom or pan, labels are placed in priority order (sites, then districts), and any label whose box overlaps one already placed is hidden.
 
-**Overlays:** IIIF scan → ground control points from the map's corner coordinates (ED50) → `gdalwarp` → WebP tiles, zoom 12–17.
+**Overlays:** paper map: IIIF scan → ground control points from the map's corner coordinates (ED50) → `gdalwarp` → WebP tiles, zoom 12–17. Satellite film: USGS scan → matched with a 2014 picture → fitted and checked → WebP tiles (`scripts/imagery`; guide in its `README.md`).
 
 ## All-Libya work
 

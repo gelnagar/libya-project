@@ -13,7 +13,7 @@ This project does four plain things with that pile:
 1. **Reads it** with a small AI that fills in a form: *where, when, what, and the exact sentence that proves it.*
 2. **Checks the AI** with ordinary code. If the "exact sentence" is not really in the document, the finding is thrown out.
 3. **Admits doubt.** Every pin carries an evidence level and a grade. If only the town is known, the pin sits on the town with a wide circle, not a falsely precise dot.
-4. **Puts it on a map**, laid over declassified spy-satellite film from 1966, 1972, 1976 and 1983, so you can see the same ground then and now.
+4. **Puts it on a map**, laid over declassified spy-satellite film from 1966 to 1984, so you can see the same ground then and now.
 
 ## The Tripoli Ontology
 
@@ -47,7 +47,7 @@ Here is the same fact on the live map: Jdeida prison, with its circle of doubt, 
 | You want to… | Use… |
 |---|---|
 | See what happened where | A pin. Layers: detention, security, military, airstrikes, battles, killings and repression, power, landmarks |
-| See the city as it was | The old-film layers (1966 · 1972 · 1976 · 1983) against today's imagery |
+| See the city as it was | The old-film layers against today's imagery: Tripoli 1966 · 1972 · 1976 · 1983, Benghazi 1966 · 1976 · 1979 · 1984 |
 | Follow events in order | The timeline: drag the year and pins appear and fade |
 | Know how sure we are | The grade beside each source (A–F) and each entry (1–6) |
 | See who is linked to whom | The link view of people, places and organisations |

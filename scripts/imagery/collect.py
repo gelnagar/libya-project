@@ -10,7 +10,9 @@ def main(rid, folders):
             take += [os.path.join(root, f) for f in files]
         for root, _, files in os.walk(f'{d}/archive/imagery/layers'):
             for f in files:                                 # a job hands over its own layer and that layer's control files, nothing else
-                p = os.path.join(root, f); take.append(p); take += [f"{d}/{a['control_file']}" for a in json.load(open(p))['alignment']]
+                p = os.path.join(root, f); l = json.load(open(p)); take.append(p); take += [f"{d}/{a['control_file']}" for a in l['alignment']]; r = reg.load(rid)
+                if r['reference'].get('offset_m') is None:  # a new place: how far the two editions lie apart was measured on that machine
+                    r['reference'] = l['reference']; reg.save(r)
         for x in {os.path.relpath(p, f'{d}/public/maps').split(os.sep)[0] for p in take if p.startswith(f'{d}/public/maps')}:
             shutil.rmtree(f'{reg.ROOT}/public/maps/{x}', ignore_errors=True)
         for p in take:

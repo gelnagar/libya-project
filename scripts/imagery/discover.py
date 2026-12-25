@@ -1,7 +1,7 @@
 """Search the declassified film (CORONA/ARGON/LANYARD, GAMBIT, HEXAGON) over a region and record which frames are scanned and free.
   python3 -m scripts.imagery.discover --region benghazi
 Writes archive/imagery/catalog/<region>.json. Orders and downloads nothing."""
-import argparse, collections, datetime, json, os
+import argparse, collections, datetime, json, os, sys
 from .usgs_api import Client
 
 DATASETS = ('corona2', 'declassii', 'declassiii')
@@ -24,12 +24,16 @@ def discover(region, client):
             opts = client.options(ds, list(scenes))
             out += [row(ds, s, opts.get(i, [])) for i, s in scenes.items()]
         except Exception as e:
-            errors.append(f'{ds}: {client.scrub(e)}')
+            errors.append(f'{ds}: {client.scrub(e)}'); p = f'{HERE}/catalog/{region["id"]}.json'
+            if os.path.exists(p):                            # a failed search must not empty the list: what was known stays
+                out += [s for s in json.load(open(p))['scenes'] if s['dataset'] == ds]
     return sorted(out, key=lambda r: (r['date'], r['entityId'])), errors
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--region', required=True, action='append')
-    for rid in ap.parse_args().region:
+def main(regions=None):
+    if regions is None:
+        ap = argparse.ArgumentParser(); ap.add_argument('--region', required=True, action='append'); regions = ap.parse_args().region
+    bad = 0
+    for rid in regions:
         region = json.load(open(f'{HERE}/regions/{rid}.json'))
         with Client() as c:
             rows, errors = discover(region, c)
@@ -42,9 +46,11 @@ def main():
         with open(f'{HERE}/catalog/{rid}.json', 'w') as f:
             f.write(json.dumps({'region': rid, 'bbox': region['bbox'], 'checked': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
                                 'requests': n, 'counts': dict(count), 'errors': errors})[:-1] + ', "scenes": [\n' + ',\n'.join(json.dumps(r) for r in keep) + '\n]}\n')
-        print(rid, dict(count), 'requests', n, 'errors', errors)
+        print(rid, dict(count), 'requests', n, 'errors', errors); bad += len(errors)
         for r in free[:80]:
             print(' ', r['dataset'], r['date'], r['entityId'], r['camera'], r['resolution'], round(r['bytes'] / 1e9, 2), 'GB')
 
+    return 1 if bad else 0
+
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

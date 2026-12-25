@@ -414,6 +414,9 @@ html.has-chat { --chat-h: calc(66px + var(--bot)); }
 @media (max-width: 480px) { #btn-settings { display: none; } }
 .omap { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .omap:last-child { border-bottom: 0; }
+.omap-place { margin: 14px 0 0; font: 700 .95em var(--f-ui); scroll-margin-top: 48px; }
+.modal.float .panel-head { position: sticky; top: 0; z-index: 2; }
+.omap-place:first-child { margin-top: 0; }
 .omap .row { display: flex; align-items: center; gap: 12px; }
 .omap input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--accent); margin: 0; flex: none; }
 .omap .t { flex: 1; font-family: var(--f-ui); font-weight: 700; line-height: 1.25; }
@@ -493,7 +496,7 @@ details.more[open] > summary::after { content: '–'; }
 <div id="status" class="status" role="status" hidden></div>
 <div id="credit" class="credit" role="alert" hidden><p id="credit-msg"></p><button class="btn" id="credit-x">Hide</button></div>
 <div class="hud" id="hud" aria-hidden="true"></div>
-<div class="yearbadge" id="yearbadge" hidden></div>
+<div class="yearbadge" id="yearbadge" role="status" hidden></div>
 <div id="timeline" role="group" aria-label="Timeline of events"></div>
 <footer id="statusbar" aria-label="Status"><span id="sb-pos" title="Position under the pointer">–</span><span id="sb-zoom" title="Zoom level">Z–</span><span id="sb-sel" title="Selected, and places shown out of all places"></span><span class="grow"></span><span id="sb-data" title="When the place data was last published">DATA –</span><span id="sb-conn" title="Connection and access"></span></footer>
 

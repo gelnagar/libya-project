@@ -1,0 +1,57 @@
+{
+ "id": "misrata",
+ "name": "Misrata",
+ "centre": [
+  15.092,
+  32.3775
+ ],
+ "centre_source": "https://en.wikipedia.org/wiki/Misrata",
+ "bbox": [
+  15.022,
+  32.3175,
+  15.162,
+  32.4375
+ ],
+ "layers": [
+  {
+   "id": "misrata-1973-03",
+   "title": "Misrata, March 1973 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1205-100055A011"
+   ],
+   "level": 16
+  },
+  {
+   "id": "misrata-1972-07",
+   "title": "Misrata, July 1972 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1203-100014A004"
+   ],
+   "level": 16
+  },
+  {
+   "id": "misrata-1967-05",
+   "title": "Misrata, May 1967 (KH-7 GAMBIT)",
+   "scenes": [
+    "DZB00403700010H012001"
+   ],
+   "level": 17
+  }
+ ],
+ "pilot_bbox": [
+  15.0592,
+  32.3247,
+  15.0965,
+  32.3901
+ ],
+ "area_km2": 25.0,
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718"
+ },
+ "land_use": {
+  "urban": 0.92,
+  "suburban": 0.059,
+  "rural": 0.021
+ }
+}

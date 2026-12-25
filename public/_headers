@@ -37,3 +37,8 @@
 
 /corrections.html
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Old-map tiles: kept by the browser for a week instead of being asked about again on every visit. Every layer carries a
+# version in its address (data/overlays.js), so a rebuilt layer is never mixed with an old one.
+/maps/*
+  Cache-Control: public, max-age=604800

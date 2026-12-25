@@ -6,9 +6,11 @@ on:
   # manual only: a push that changes thousands of files kept starting full rebuilds by accident
   workflow_dispatch: { inputs: { only: { description: 'Pick ids to run, comma separated (blank = all)', required: false, default: '' } } }
 permissions: { contents: write }
-concurrency: { group: usgs-download, cancel-in-progress: false }
+# one group per branch, shared with maps.yml: both write public/data/overlays.js
+concurrency: { group: 'maps-${{ github.ref_name }}', cancel-in-progress: false }
 jobs:
   frames:
+    if: github.ref_name != 'main'   # a push to main is live at once: build on a branch, look at it, then merge
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -23,33 +25,39 @@ jobs:
       - name: Download, find Tripoli, cut out
         run: python3 scripts/usgs-download.py
         env:
-          USGS_USERNAME: '${{ secrets.USGS_USERNAME || vars.USGS_USERNAME }}'
-          USGS_TOKEN: '${{ secrets.USGS_TOKEN || vars.USGS_TOKEN }}'
+          USGS_USERNAME: '${{ secrets.USGS_USERNAME }}'
+          USGS_TOKEN: '${{ secrets.USGS_TOKEN }}'
           USGS_WORK: /mnt/usgs
           USGS_ONLY: '${{ inputs.only }}'
           GH_TOKEN: '${{ github.token }}'
       - name: Line up with today's imagery
         run: python3 scripts/usgs-register.py
         env:
-          USGS_USERNAME: '${{ secrets.USGS_USERNAME || vars.USGS_USERNAME }}'
-          USGS_TOKEN: '${{ secrets.USGS_TOKEN || vars.USGS_TOKEN }}'
+          USGS_USERNAME: '${{ secrets.USGS_USERNAME }}'
+          USGS_TOKEN: '${{ secrets.USGS_TOKEN }}'
           USGS_WORK: /mnt/usgs
           USGS_ONLY: '${{ inputs.only }}'
           GH_TOKEN: '${{ github.token }}'
       - name: Tile
+        env:
+          ONLY: '${{ inputs.only }}'
         run: |
-          ids='${{ inputs.only }}'; [ -n "$ids" ] || ids=$(jq -r 'map(.id) | join(",")' archive/maps/usgs-picks.json)
+          ids="$ONLY"; [ -n "$ids" ] || ids=$(jq -r 'map(.id) | join(",")' archive/maps/usgs-picks.json)
           OVERLAY_ONLY="$ids" ./scripts/build-overlays.sh
-        continue-on-error: true
       - name: Keep the sharpest tiles near the pinned sites only
-        run: python3 scripts/prune-hi-tiles.py 16300
+        run: python3 scripts/prune-hi-tiles.py
       - run: node scripts/build-overlays-index.mjs && node --check public/data/overlays.js && node --check public/app.js
+      # the reports are kept whatever happened; tiles and the layer list only when every step before this one succeeded
       - if: always()
+        env:
+          BUILT: '${{ job.status }}'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # one path at a time: a single missing path would make git add skip all of them
-          for p in archive/maps/preview/usgs archive/maps/overlays.json archive/maps/usgs-download-status.json archive/maps/usgs-register-status.json public/maps public/data/overlays.js; do [ -e "$p" ] && git add "$p"; done
+          paths='archive/maps/preview/usgs archive/maps/usgs-download-status.json archive/maps/usgs-register-status.json'
+          [ "$BUILT" = success ] && paths="$paths archive/maps/overlays.json public/maps public/data/overlays.js"
+          for p in $paths; do [ -e "$p" ] && git add "$p"; done
           if git diff --cached --quiet; then echo none; exit 0; fi
           git commit -m "Declassified satellite frames: cut, lined up and tiled"
           # other jobs (map overlays, research slices) push to the same branch; retry instead of failing on a race

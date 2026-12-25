@@ -1,0 +1,74 @@
+{
+ "id": "tripoli",
+ "name": "Tripoli",
+ "centre": [
+  13.1875,
+  32.8875
+ ],
+ "centre_source": "https://en.wikipedia.org/wiki/Tripoli,_Libya",
+ "bbox": [
+  13.1175,
+  32.8275,
+  13.2575,
+  32.9475
+ ],
+ "layers": [
+  {
+   "id": "tripoli-1983-08",
+   "title": "Tripoli, August 1983 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1218-100323A003"
+   ],
+   "level": 16
+  },
+  {
+   "id": "tripoli-1976-03",
+   "title": "Tripoli, March 1976 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1211-400762F006",
+    "D3C1211-400762F005"
+   ],
+   "level": 16
+  },
+  {
+   "id": "tripoli-1972-11",
+   "title": "Tripoli, November 1972 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1204-300332F003"
+   ],
+   "level": 16
+  },
+  {
+   "id": "tripoli-1972-07",
+   "title": "Tripoli, July 1972 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1203-100014A002"
+   ],
+   "level": 16
+  },
+  {
+   "id": "tripoli-1966-02",
+   "title": "Tripoli, February 1966 (KH-7 GAMBIT)",
+   "scenes": [
+    "DZB00402500075H027001"
+   ],
+   "level": 17
+  }
+ ],
+ "pilot_bbox": [
+  13.1592,
+  32.8329,
+  13.1967,
+  32.9073
+ ],
+ "area_km2": 25.0,
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718"
+ },
+ "land_use": {
+  "urban": 0.886,
+  "suburban": 0.091,
+  "rural": 0.023
+ }
+}

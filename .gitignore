@@ -3,6 +3,7 @@
 .dev.vars
 .wrangler/
 AUDIT.md
+!archive/imagery/AUDIT.md
 archive/review/candidates.json
 archive/review/speeches.json
 public/data/regions/_*.js

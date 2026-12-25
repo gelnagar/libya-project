@@ -283,7 +283,7 @@ html[data-theme] .status { padding: 4px 8px; font-size: 12px; z-index: 1260; bor
 html[data-theme] .tip { padding: 8px; gap: 8px; border-left: 2px solid var(--accent); font-size: 12px; }
 html[data-theme] .credit { background: var(--bg-raised); color: var(--text); border-bottom: 1px solid var(--warn); font-size: 12px; font-weight: 400; padding-top: 4px; padding-bottom: 4px; z-index: 1128; }
 html[data-theme] .credit.out { border-bottom-color: var(--danger); }
-html[data-theme] .yearbadge { padding: 0 8px; height: 24px; line-height: 22px; background: var(--bg-panel); border: 1px solid var(--border); font-size: 11px; font-weight: 500; }
+html[data-theme] .yearbadge { padding: 0 8px; min-height: 24px; max-width: calc(100vw - 84px); line-height: 22px; background: var(--bg-panel); border: 1px solid var(--border); font-size: 11px; font-weight: 500; }
 /* modals are rare and plain */
 html[data-theme] .modal, html[data-theme] .term { background: color-mix(in srgb, var(--bg-app) 72%, transparent); }
 html[data-theme] .modal.float { background: none !important; }

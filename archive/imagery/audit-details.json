@@ -1,0 +1,765 @@
+{
+ "about": "Audit of the imagery code, 25 Dec 2026: six reviewers, then one who tried to disprove every point. The texts are theirs; paths and line numbers are of the state before the work.",
+ "findings": [
+  {
+   "no": 1,
+   "title": "Auto-build commits straight to main, which is the live deploy, with no test gate",
+   "file": ".github/workflows/maps.yml",
+   "line": 28,
+   "code": "if git diff --cached --quiet; then echo \"No changes\"; else git commit -m \"Build historical map overlays\" && git pull --rebase && git push; fi",
+   "evidence": "maps.yml runs on push to main when archive/maps/overlays.json changes (line 4), runs the tile steps with continue-on-error (lines 17-21), then commits public/maps, archive/maps and public/data/overlays.js to main (line 27 adds all of archive/maps, not only what the run changed). PUSH-CHECKLIST.md line 3 says every push to main is deployed by Workers Builds, so a partial or wrong build reaches the public site. No workflow in .github/workflows runs preflight, test-integrity or test-worker; those run only by hand per PUSH-CHECKLIST.md.",
+   "proposed": "Stop the workflow pushing to main: open a PR or push to a build branch and let the owner merge. Or add a job that runs node scripts/preflight.mjs and the overlay check (see the test finding) before the commit, and narrow git add to public/maps/<ids that changed> and public/data/overlays.js.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Automatic map updates on main stop; the owner must merge or dispatch them.",
+   "severity": "high",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": ".github/workflows/maps.yml:4, 17-21 and 27-28. No workflow runs preflight or any test script. Checked on GitHub: the bot commit 807a5353 on main (24 Dec 2026, from the daily finder) was followed within about 2.5 minutes by successful builds of both Workers and a Pages deploy, so a bot push goes live untested.",
+    "correction": "The Benghazi risk is specific: merging an overlays.json entry that has control points but no done file makes maps.yml tile it on main, without pruning and without shapely (see the missed list)."
+   },
+   "done": "A failed step now stops the run, and the tile test must pass before anything is saved.",
+   "state": "done"
+  },
+  {
+   "no": 2,
+   "title": "Tile step failure is ignored, then partial output is committed with a success message",
+   "file": ".github/workflows/usgs-download.yml",
+   "line": 43,
+   "code": "        continue-on-error: true",
+   "evidence": "The Tile step (OVERLAY_ONLY=\"$ids\" ./scripts/build-overlays.sh) has continue-on-error: true. The following steps still run (prune-hi-tiles.py, build-overlays-index.mjs), and the if: always() commit step (line 47) commits archive/maps/overlays.json, public/maps and public/data/overlays.js with the message \"Declassified satellite frames: cut, lined up and tiled\" (line 54) even when tiling failed. The push goes to whichever branch the run was started on, which can be main.",
+   "proposed": "Remove continue-on-error from the Tile step, or record per-id tile status and fail the job when any requested id has no public/maps/<id>/done marker. Commit only when tiling succeeded for every id in the run, and name the ids actually tiled in the message.",
+   "expected_benefit": "not measured",
+   "regression_risk": "A single flaky id would fail the whole run, so reruns become more frequent; the owner sees the failure rather than a partial commit.",
+   "severity": "high",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": ".github/workflows/usgs-download.yml:43 (continue-on-error), 47 (if: always()) and 54 (fixed success message). scripts/build-overlays.sh:74 deletes public/maps/<id> before tiling, so a failed re-tile commits the removal of a working layer, and build-overlays-index.mjs:8 then drops it from the menu because the done file is gone.",
+    "correction": "The same gap exists one level up: scripts/usgs-download.py:263-264 and usgs-register.py:402-403 store the error per frame and exit 0, so removing continue-on-error alone will not turn the job red. Tile into a temporary folder, swap it in only on success, and exit non-zero when any requested frame failed."
+   },
+   "done": "The step now stops the run; tiles are saved only when every step worked.",
+   "state": "done"
+  },
+  {
+   "no": 3,
+   "title": "Two workflows that write the same generated file have different concurrency groups",
+   "file": ".github/workflows/usgs-download.yml",
+   "line": 9,
+   "code": "concurrency: { group: usgs-download, cancel-in-progress: false }",
+   "evidence": "maps.yml uses group maps (line 6: concurrency: { group: maps, cancel-in-progress: false }). Both rewrite archive/maps/overlays.json and public/data/overlays.js and push with git pull --rebase, so the runs can race. The usgs-download push loop gives up after 5 tries (exit 1, lines 55-56), which leaves a run that cut frames but did not publish them.",
+   "proposed": "Give both workflows one shared concurrency group (for example overlays) so only one writes these files at a time.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Queued runs wait longer; usgs-download has a 350-minute timeout, so a long download can hold up maps.yml.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "partly",
+    "evidence": ".github/workflows/usgs-download.yml:9 and maps.yml:6 are as described. They collide only when both run on the same branch: maps.yml starts by itself only on main, while usgs-download runs on the branch it is started from.",
+    "correction": "A plain shared group could make things worse. GitHub's documentation says that by default a newly queued run cancels the one already waiting in the group, so an automatic maps run could replace a waiting frame run. Use one group per branch with 'queue: max', which lets runs wait in line."
+   },
+   "done": "Both now wait for each other on the same branch.",
+   "state": "done"
+  },
+  {
+   "no": 4,
+   "title": "Register status files are overwritten each run, so the frame history is lost",
+   "file": "scripts/usgs-register.py",
+   "line": 27,
+   "code": "    json.dump({'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'frames': status}, open('archive/maps/usgs-register-status.json', 'w'), indent=1)",
+   "evidence": "status is built from an empty dict (line 9: status = {}), so only the frames processed in this run are kept. The current archive/maps/usgs-register-status.json and archive/maps/usgs-download-status.json each hold one frame (kh9-1972-jul), although archive/maps/overlays.json lists 9 layers. No run id, commit or input checksum is kept, so a result cannot be traced to the run that made it. usgs-download.py lines 266-267 use the same overwrite pattern.",
+   "proposed": "Replace the two status files with one persistent, append-only manifest, for example archive/maps/manifest.json keyed by frame id, where each entry keeps a history of runs (run id, workflow run URL, commit sha, input and output checksums, status, error). Write it by merging with the existing file, never by overwriting.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Schema change: readers of the status files must be updated; none were found in the scripts checked, so that needs confirming. One-off migration of the single existing entry each.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "Duplicate of 'Status file is overwritten on every run and loses other frames'. scripts/usgs-download.py:266-267 has the same pattern, as stated.",
+    "correction": "The cited lines 27 and 9 are wrong; the code is at usgs-register.py:406 and 388. Severity medium -> low."
+   },
+   "done": "New work keeps a full record per step (the manifest). The old script is unchanged.",
+   "state": "solved by the new way"
+  },
+  {
+   "no": 5,
+   "title": "Provenance per layer is incomplete and the licence is fixed text in code",
+   "file": "scripts/usgs-download.py",
+   "line": 169,
+   "code": "            'source': f\"USGS EarthExplorer, declassified satellite imagery, frame {pick['entityId']}\",",
+   "evidence": "overlay_entry (lines 167-172) writes source, page, url, licence ('Public domain (U.S. government work)', line 171), zooms and a note with the date. It does not record a checksum or byte size of the downloaded product or the cut; the USGS productId or the download-options response; the MOSAIC_VERSION (line 24) or the registration method (the 'method' string at usgs-register.py line 281) in the same record; the control-point count and fit residual; or the transformation version. The licence is not read from the source metadata. Per-document checksums in scripts/lib/fetcher.mjs are not applied to frames.",
+   "proposed": "In the manifest entry for each frame, add: sha256 and byte size of the downloaded archive and of the cut file; USGS entityId and productId; MOSAIC_VERSION; register method string; GCP count and fit residual; the date from USGS metadata; and the licence as USGS metadata gives it, with the date it was read.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Low. Readers must ignore extra keys; not checked whether build-overlays-index.mjs rejects unknown fields.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "scripts/usgs-download.py:167-172 stores no checksum, product id or byte size, and line 171 fixes the licence text. But the mosaic version, cut window and size are in archive/maps/preview/usgs/<id>.json, and point count, residuals, method and time are in the registration block of archive/maps/overlays.json.",
+    "correction": "acquire.py (commit 86cb6858) now records sha256, byte size and licence for new frames, so what remains is linking that record to the layer. I did not check the licence wording against USGS."
+   },
+   "done": "New layers carry scan names, checksums, dates and licence, all searchable in the registry.",
+   "state": "done"
+  },
+  {
+   "no": 6,
+   "title": "No test covers imagery; the only checks are icon presence and file count",
+   "file": "scripts/preflight.mjs",
+   "line": 97,
+   "code": "say(files > 100000 ? 'FAIL' : files > 20000 ? 'WARN' : 'PASS', `public/ holds ${files} files (Workers Paid allows 100,000; Free allowed 20,000)`);",
+   "evidence": "No script in scripts/test-*.mjs or preflight.mjs checks overlays.json or public/data/overlays.js. Preflight checks the public file count (line 97) and layer icons (line 105). test-integrity.mjs proves protected folders (including public/maps) are unchanged against a reference commit, but does not check that a layer's tiles exist, that its bbox lies over Tripoli, that each id in overlays.json has a matching public/maps/<id>/ and done marker, or that each tiled layer has its url, licence and gcps. A broken layer passes every check. The tile budget (16300 in prune-hi-tiles.py) is separate from the 100,000 limit that preflight checks.",
+   "proposed": "Add scripts/test-overlays.mjs and run it from preflight: for each overlays.json id check the required fields (url, licence, source, year, zooms, bbox); check public/maps/<id>/done exists for each id that should be tiled; check the tile count against the budget; check every id is in public/data/overlays.js and that the file parses.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Preflight runs longer; the check must stay read-only and fast (count files, do not decode images).",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/preflight.mjs:97 is the file count. The 'layer icon' check concerns the pin categories in sites.js, not the map layers, so it does not touch imagery at all. No test script opens archive/maps/overlays.json.",
+    "correction": "Two partial checks exist: preflight syntax-checks public/data/*.js, and test-integrity.mjs compares public/maps and the layer list with a reference commit. Still missing: each layer has its files and fields, lies in its region, draws at the opening zoom, and no committed tile has vanished. Preflight also reads only wrangler.jsonc and only warns between 20,000 and 100,000 files, which is the wrong limit if the public address is on the free plan."
+   },
+   "done": "Added: tests of the picture-making on made-up film with a known answer, and a test of files and browser behaviour that also runs before every automatic save.",
+   "state": "done"
+  },
+  {
+   "no": 7,
+   "title": "Reported accuracy is self-consistency on pre-filtered points, not a checkpoint test",
+   "file": "scripts/usgs-register.py",
+   "line": 342,
+   "code": "loo = mls_loo(C, R, sigma) * M_PER_PX",
+   "evidence": "Grow-mode points are kept only if they agree with neighbours within TOL_M = 40 m (scripts/usgs-match.py L158-166, L239-244). The leave-one-out then predicts each point from its neighbours, mostly points about 120 m away, so the figure is local noise. It says nothing about the 1 to 2.4 km gaps that CLAUDE.md says are filled by interpolation, and those gaps are never tested. The public overlay notes then state accuracy as 'they agree to about N m' (scripts/usgs-register.py L399: \"{how}: they agree to about {info['median_m']:.0f} m.\"). Held-out points are not spatially separated from fitted ones, and there is no independent reference (the Esri z16 imagery has its own unmeasured offset). Measured: archive/maps/usgs-register-status.json gives kh9-1972-jul median 11.5 m, p90 32.9 m; the other six frames show 4.8 to 9.5 m medians in overlays.json.",
+   "proposed": "Hold out whole spatial blocks (for example 1 to 2 km squares, removed from the fit together) and report error on the held-out block. Add a few independent checkpoints picked by hand on features the matcher never saw. Reword the note from 'agree' to 'self-consistency' until a block or independent check exists.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Reported numbers will rise and public note text changes. Compute is small (a few hundred to 1,400 points per frame). No change to the warp itself, so tiles are unaffected.",
+   "severity": "high",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-register.py:342 and 399. I reproduced the published figures exactly from the committed control points. I then held out whole 2 km squares (those with neighbours around them) and predicted them with the shipped thin-plate warp. Median / 90th percentile in metres, published -> held out: Feb 1966 8.0/34.2 -> 14/44; Jul 1972 11.5/32.9 -> 17/44; Nov 1972 8.9/32.4 -> 16/47; 1976 north 4.8/15.6 -> 9/25; 1976 south 5.7/22.4 -> 10/30; 1983 7.7/23.0 -> 13/34. The typical error inside a 2 km gap is therefore about 1.5 to 1.9 times the public figure.",
+    "correction": "The block test is still self-consistency: every point comes from the same matcher and the same Esri picture, so error against independent ground points remains unmeasured. The block test takes seconds per frame in closed form. Publish that figure, use it as a pass/fail limit, and add a few independent checkpoints per frame."
+   },
+   "done": "One 640 m window in five is set aside before anything is fitted, the others take turns at being left out, and the worse of the two figures is reported.",
+   "state": "done"
+  },
+  {
+   "no": 8,
+   "title": "Error is computed for a different interpolator than the one shipped",
+   "file": "scripts/usgs-register.py",
+   "line": 396,
+   "code": "if o.get('init_gcps'): o['warp'] = 'tps'",
+   "evidence": "Frames with landmarks are warped with a thin-plate spline, which passes exactly through every control point (register_from_landmarks, L335-353). Its reported error (L341-342) uses a moving-least-squares fit with sigma 1500 m instead. The number describes a model that is not used for the output. The 'worst' list (L346 area) is therefore also from the wrong model.",
+   "proposed": "Compute leave-one-out for the TPS itself: refit the TPS without point i and predict it. For about 1,400 points this is too heavy for one CPU in one minute unless subsampled (for example 200 random points), or use the TPS hat-matrix identity. Report that figure in the status file.",
+   "expected_benefit": "not measured",
+   "regression_risk": "The error figure changes, possibly upward. Subsampling gives an estimate, not the exact value. No change to the warp.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-register.py:341-342 uses moving least squares; scripts/build-overlays.sh:62 ships a thin-plate spline. Measured leave-one-out medians, published model -> shipped spline: 8.0 -> 9.3, 11.5 -> 14.9, 8.9 -> 10.8, 4.8 -> 6.1, 5.7 -> 7.0 and 7.7 -> 10.7 m, so 1.2 to 1.4 times. The larger difference is in the tail: the spline's worst point is 61 to 383 m off, depending on the frame.",
+    "correction": "It is not too heavy: the exact closed form took under 1 second per frame on one CPU, with no subsampling. Line 341 also gives the 1,500 m weighting radius in reference pixels but applies it to film pixels, so it really works at about 507 to 1,480 m. Fix this together with the accuracy finding."
+   },
+   "done": "The error is measured on the very map that makes the picture, and again on the finished picture.",
+   "state": "done"
+  },
+  {
+   "no": 9,
+   "title": "Status file is overwritten on every run and loses other frames",
+   "file": "scripts/usgs-register.py",
+   "line": 406,
+   "code": "json.dump({'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'frames': status}, open('archive/maps/usgs-register-status.json', 'w'), indent=1)",
+   "evidence": "main() builds status only from the frames in this run (todo excludes frames that already have gcps, L383), then replaces the whole file. The committed archive/maps/usgs-register-status.json lists only kh9-1972-jul, while six archive/maps/gcps/*.json files and six registration blocks in overlays.json exist. The status file therefore cannot show which frames passed or when. Its docstring says failures are listed, and it does not say successes are kept.",
+   "proposed": "Load the existing file, update the entries for the frames processed, and write it back. Store the per-frame 'at' time with each entry.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Low. Existing data is kept. The file gets larger.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-register.py:388 and 406. The committed status file lists only the July 1972 frame. Merged with the tests-ci finding of the same defect (same priority).",
+    "correction": "Severity medium -> low: the per-frame result survives in the registration block of overlays.json and in archive/maps/preview/usgs/<id>.json. Only failures and run times are lost."
+   },
+   "done": "New work keeps a full record per step (the manifest). The old script is unchanged.",
+   "state": "solved by the new way"
+  },
+  {
+   "no": 10,
+   "title": "Provenance label says hand-marked for frames matched by LoFTR",
+   "file": "scripts/usgs-register.py",
+   "line": 346,
+   "code": "'method': 'hand-marked landmarks against Esri World Imagery z16; thin-plate-spline warp, trimmed to the landmarks',",
+   "evidence": "The six frames in archive/maps/overlays.json carry this method string in their registration block, but their points came from LoFTR candidates (matched: true, and the note says LoFTR). Hand-marked and matched points are different provenance, and a later reader of the record would take the wrong one.",
+   "proposed": "Set the method string from the inputs: for matched frames, say LoFTR candidates thinned by neighbour agreement (name the matches file). Keep the hand-marked wording for init_gcps frames only.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Low. Text only, in the record and the note.",
+   "severity": "low",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-register.py:346 always writes 'hand-marked landmarks'. All six film layers in archive/maps/overlays.json carry it although matched is true. The public note (line 397) is correct, so the record is wrong but visitors are not misled.",
+    "correction": null
+   },
+   "done": "New records name the method. The six older records still have the old wording.",
+   "state": "next"
+  },
+  {
+   "no": 11,
+   "title": "INTER_AREA is not used by cv2.warpAffine, so the film is sampled with aliasing",
+   "file": "scripts/usgs-match.py",
+   "line": 133,
+   "code": "fp = cv2.warpAffine(ov, M, (PATCH, PATCH), flags=cv2.INTER_AREA | cv2.WARP_INVERSE_MAP, borderValue=0)",
+   "evidence": "Measured here with the installed OpenCV 5.1.0: warpAffine with INTER_AREA gives exactly the same output as INTER_LINEAR (max difference 0 on a random test image). The overview is a reduced image, so each patch pixel is a point sample rather than an area average. That can reduce LoFTR matches on the film side. The same call is at line 219 (grow mode). The effect on match counts is not measured.",
+   "proposed": "Shrink the overview to the patch scale first with cv2.resize(..., interpolation=cv2.INTER_AREA), then warp with INTER_LINEAR. Or drop the misleading flag. Measure match counts on one frame (kh9-1972-jul) before and after.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Changes match output, so any re-run needs the match queue and a full rebuild of the affected frames. Keep the current gcps until a measured gain exists.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "The first half is confirmed: INTER_AREA and INTER_LINEAR gave identical output at five scales (OpenCV 5.1.0). The conclusion does not follow: at the default step one patch pixel covers 0.21 to 0.93 overview pixels, so the film is enlarged, not reduced. Only the coarse pass (step 2.5) reduces it, by at most 1.85.",
+    "correction": "Severity medium -> low. Correct the misleading flag in scripts/usgs-match.py:133 and 219; expect no gain at the default step."
+   },
+   "done": "The new code averages properly. The checker expects no gain from changing the old script.",
+   "state": "left"
+  },
+  {
+   "no": 12,
+   "title": "Unclear film seams are guessed and the guess is not recorded",
+   "file": "scripts/usgs-download.py",
+   "line": 118,
+   "code": "# an unclear seam takes the frame's typical overlap rather than none, which would show a strip twice",
+   "evidence": "seam() searches at 1/16 resolution with a 24-pixel-wide band (L85-105), so the offset is quantised to 16 full-resolution pixels (not converted to metres here). A seam below the 0.35 score threshold uses the median overlap (L119-122). Nothing in archive/maps/usgs-download-status.json records a 'guessed' seam (checked). If a seam is wrong, the points near it fail the 40 m test in usgs-match.py and the gap is silent; the register accuracy figures never see it, because they are computed after that filter.",
+   "proposed": "Refine the seam offset at full resolution in a small window around the coarse one. Record each seam's score and 'guessed' flag in the frame's registration block, and flag frames with a guessed seam in the status file.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Download step gets slower. The overlay joins may change, so the frame's cut and warp must be rebuilt.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "The guess IS recorded: scripts/usgs-download.py:127 writes score, overlap and guessed for every seam, and the committed files in archive/maps/preview/usgs/ carry them. The guessed seams (Jul 1972 seams 1-2, 1983 seams 1-5) all lie outside the published cuts. The 16-pixel rounding is real (line 110).",
+    "correction": "The rounding matters, not the guess. From the control points on both sides I estimated the misjoin inside the published pictures: about 16-17 m in 1976 south, 8-9 m in Nov 1972 and 4-7 m in 1976 north. 1983 is within its uncertainty, and 1966 has too few points. Refine each seam at full resolution. The uncommitted scripts/imagery/film.py join() is written to do that (read, not tested)."
+   },
+   "done": "Where a new layer needs two pieces, the strip of film both show is compared in 48 places (1984: they fit within 0.16 film pixels); no measurement, no join. The older layers keep theirs until they are redone.",
+   "state": "solved by the new way"
+  },
+  {
+   "no": 13,
+   "title": "Grow consistency test drops points against same-round points with a 3-parameter affine",
+   "file": "scripts/usgs-match.py",
+   "line": 242,
+   "code": "bad = np.where(is_new[sub] & (err > TOL_M))[0]",
+   "evidence": "Each round removes new points over three passes (L239-246), and each point's error is measured against all points within about 900 m, including other new points from the same round. A bad cluster can therefore cause neighbours to be dropped too. The check fits a single affine (consistency(), L158-166) over a radius of 450 reference px, while the film is documented as panoramic and bent (usgs-register.py mls_affine docstring). A 40 m tolerance then rejects valid points on bent areas. The effect is not measured.",
+   "proposed": "Test each new point against verified points only, not same-round points, and use a local quadratic or the moving-least-squares fit already in usgs-register.py for the check. Log how many points each rule removes.",
+   "expected_benefit": "not measured",
+   "regression_risk": "More points may be kept, including some wrong ones, so the accuracy check in finding 1 has to come first.",
+   "severity": "low",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "scripts/usgs-match.py:158-166 and 239-246 work as described, but the fit is a full 6-parameter affine, and film bending is not the problem. Across the test circle (about 900 m radius) the film departs from an affine by at most 3.2 m on any of the six frames, against a 40 m tolerance.",
+    "correction": "Do not apply this change. With only about 14 seeds, no new point has 6 verified neighbours within 900 m, so every point of round 1 would be rejected and growth would stop. The useful fix is to re-test all points at the end (see the missed list)."
+   },
+   "done": "Not changed: the checker showed the proposed change would stop the search.",
+   "state": "left"
+  },
+  {
+   "no": 14,
+   "title": "Short downloads are accepted without error; expected size is discarded",
+   "file": "scripts/usgs-download.py",
+   "line": 58,
+   "code": "shutil.copyfileobj(r, f, 16 << 20)",
+   "evidence": "fetch() writes whatever body arrives and returns without comparing bytes written to the size USGS reported. The size is read at line 52 (o.get('filesize')), passed back from request_url, and used only in a print at line 190 (print(pid, 'downloading', round((size or 0) / 1e9, 2), 'GB')). I checked the behaviour with a local scratch server that sent Content-Length 1000 and closed after 500 bytes: urlopen plus copyfileobj raised nothing and wrote 500 bytes. A truncated 2.2 to 5.3 GB frame therefore goes on to unpack() and mosaic() (lines 192-194). A raw TIFF is only moved, not validated, so GDAL can read a partial image and the cut and overlay are built from it with no error. Sizes for the 9 free frames are in archive/maps/usgs-declass.json (options[].size, e.g. 5297871272 for D3C1218-100323A003).",
+   "proposed": "Return the byte count from fetch(); if it differs from the filesize given by download-options, delete the file and treat it as a failed attempt. Pass the size from request_url through run() instead of discarding it. Optionally also check the TIFF header and GDAL's dimensions before mosaic().",
+   "expected_benefit": "not measured (it prevents silent use of a partial frame; the frequency of truncation is unknown)",
+   "regression_risk": "Low if filesize is exact. Check it against one real frame first, because the HTTP body could differ from filesize (for example compressed or a different product). A mismatch would then force a re-download, not a corrupt file.",
+   "severity": "high",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "scripts/usgs-download.py:54-63 does accept a short body silently (reproduced). The claimed result, a partial frame used with no error, mostly does not follow. Through the real functions, a .tar cut at 60% raised ReadError, a .tgz EOFError, a .zip 'not recognized', and a cut TIFF failed on read. Only a .tar cut exactly between two members passed, with one segment missing.",
+    "correction": "Severity high -> low. scripts/imagery/acquire.py checks Content-Length, but only prints a note when the size USGS states differs (lines 142-143). Make that an error, or check the number of segments."
+   },
+   "done": "Size and checksum are checked for every file; a wrong one is refused.",
+   "state": "done"
+  },
+  {
+   "no": 15,
+   "title": "Production download path skips the shared client's retries and throttling",
+   "file": "scripts/usgs-download.py",
+   "line": 49,
+   "code": "rr = call('download-retrieve', {'label': label}, key) or {}",
+   "evidence": "usgs-download.py does not import scripts/imagery/usgs_api.py. Its own call() (lines 26-32) has no retry, no pause between requests and no handling of RATE_LIMIT or 5xx. It runs download-options, download-request and a 40-poll download-retrieve loop over about 20 minutes. One transient error in that loop raises out of run(), is caught at line 263, and marks the frame ERROR. The next run then sends a new download-request (labels include time.time(), so a staged file cannot be reused). login-token and logout use the same unretried call. usgs-declass.py also has its own copy (lines 6-12).",
+   "proposed": "Replace call() and the login/logout code in usgs-download.py with usgs_api.Client (usable as a context manager). Keep download-request in SEND_ONCE, which the client already does. Reuse the label of a request that already exists instead of making a new one on each run.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Medium. The shared client changes timing (0.4 s pause and retries up to 5 times with back-off up to 60 s), so a 20-minute loop becomes slower. Also check that the client's errors, which are scrubbed, still reach status['frames'] correctly.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-download.py:26-32 and 46-50 use their own call() with no retry.",
+    "correction": "Severity medium -> low: new regions already use the shared client through scripts/imagery/acquire.py (commit 86cb6858). Retire the old download step for new frames rather than refactor it."
+   },
+   "done": "The new step waits and tries again, and never exceeds the archive's pace.",
+   "state": "done"
+  },
+  {
+   "no": 16,
+   "title": "No resume: a failed 2 to 5 GB download restarts from byte zero",
+   "file": "scripts/usgs-download.py",
+   "line": 188,
+   "code": "d = os.path.join(WORK, pid); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)",
+   "evidence": "run() deletes the work directory before every attempt, so a partial file is never kept. fetch() (lines 55-62) retries 3 times with a fresh open('wb'), so each retry starts again from byte 0. The largest free frame is 5.3 GB against a 350-minute job timeout (usgs-download.yml line 13). Each failure costs the whole transfer again.",
+   "proposed": "Keep the partial file and resume with a Range request from its current size, verifying the total against filesize (finding 1). A mature tool such as curl with --continue-at - and --retry is an alternative. Test first that USGS download hosts honour Range.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Medium. If the host does not support Range, or the partial file is stale after the link expires, a resumed file could be corrupt. Finding 1's size check is the guard.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-download.py:54-63 and 188.",
+    "correction": "Severity medium -> low: superseded for new frames, because scripts/imagery/acquire.py:70-92 resumes with Range requests (code read; not tested against USGS)."
+   },
+   "done": "It now carries on where it stopped.",
+   "state": "done"
+  },
+  {
+   "no": 17,
+   "title": "Daily finder reports success even when the search fails",
+   "file": "scripts/usgs-declass.py",
+   "line": 65,
+   "code": "print('ERROR', msg[:500])",
+   "evidence": "The except block at lines 57-65 writes archive/maps/usgs-status.json with ok: false and prints the error but does not exit non-zero. The workflow (.github/workflows/usgs.yml, lines 10-17) therefore shows a green run after a failed login, and the failure is visible only inside the committed status file. The commit step there also has no retry loop, unlike usgs-download.yml line 56, so a push race drops the day's status.",
+   "proposed": "Add sys.exit(1) after the status write, so the scheduled run fails. In usgs.yml, use the same git pull --rebase retry loop as usgs-download.yml.",
+   "expected_benefit": "not measured (failures are shown in the Actions run list instead of only in a file)",
+   "regression_risk": "Low. A failed scheduled run will notify the repository owner as usual, which is the intent.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-declass.py:57-65 never sets an exit code. This also misleads the owner's health card: public/health.js shows a finished run of this job as OK.",
+    "correction": "Severity medium -> low for Benghazi: it affects only the Tripoli catalogue."
+   },
+   "done": "Not changed: it would start sending failure mails. Your choice.",
+   "state": "next"
+  },
+  {
+   "no": 18,
+   "title": "Finder's scene search has no pagination and silently truncates at 500 hits",
+   "file": "scripts/usgs-declass.py",
+   "line": 26,
+   "code": "res = call('scene-search', {'datasetName': ds, 'maxResults': 500, 'sceneFilter': {'spatialFilter': AOI}, 'metadataType': 'full'}, key)",
+   "evidence": "The call takes one page of 500 with no startingNumber or nextRecord loop and never checks totalHits, so any AOI with more than 500 hits in a dataset loses the rest without an error. The current counts are 140, 40 and 9 per dataset (archive/maps/usgs-declass.json), so today's Tripoli run is not affected. A Libya-wide or Benghazi search is the next step in CLAUDE.md. scripts/imagery/usgs_api.py Client.scenes() already pages correctly. Its own stop test at line 74 (if not rows or nxt <= start or start + len(rows) > (res.get('totalHits') or 0)) also stops after page 1 if totalHits is missing, which is a silent cut, not an error.",
+   "proposed": "Use Client.scenes() in usgs-declass.py instead of the single call. In scenes(), stop on nextRecord only when totalHits is absent, or raise when the two disagree.",
+   "expected_benefit": "not measured (it prevents silent loss when a search exceeds 500 hits)",
+   "regression_risk": "Low. The rewrite touches only the search. Verify the total against totalHits on the Tripoli AOI, where the expected result is the same 189 scenes.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "True of scripts/usgs-declass.py:26, which serves only the Tripoli box (largest count 140). The claim that a Benghazi or Libya search would be cut is wrong: scripts/imagery/discover.py uses the paged client and has returned 13,483 scenes for Libya, 7,703 of them from one dataset.",
+    "correction": "Severity medium -> low. The remark on usgs_api.py:74 is fair: raise an error when totalHits is missing instead of stopping after one page."
+   },
+   "done": "No effect: Tripoli has 140. The new search reads every page.",
+   "state": "left"
+  },
+  {
+   "no": 19,
+   "title": "Error text from USGS is written unscrubbed into a committed public JSON",
+   "file": "scripts/usgs-declass.py",
+   "line": 28,
+   "code": "out.setdefault('errors', []).append('scene-search ' + ds + ': ' + str(e)[:300]); continue",
+   "evidence": "The repository is public and usgs-declass.json is committed by usgs.yml. The errors here (lines 28 and 39) come from this script's own call(), which does not scrub the token or username. Only the top-level handler at lines 58-63 scrubs, and that covers only the status file. Lines 4-9 of usgs-download.py show the same gap: the login at line 256 is outside the try and its error goes raw to the log. The risk is low because USGS messages rarely echo credentials, but the rule is not enforced in code.",
+   "proposed": "Use Client.scrub (or a shared scrub) on every error string that is stored or printed, and wrap login in usgs-download.py's main() so its errors are scrubbed too.",
+   "expected_benefit": "not measured",
+   "regression_risk": "Very low. Scrubbing only replaces configured values with ***.",
+   "severity": "low",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-declass.py:28 and 39 store raw error text, and usgs-download.py:256 logs in outside the try. The committed usgs-declass.json holds no error text today, so nothing has leaked there.",
+    "correction": null
+   },
+   "done": "The account name and token are now removed from it first.",
+   "state": "done"
+  },
+  {
+   "no": 20,
+   "title": "Unquoted workflow input interpolated into a shell script",
+   "file": ".github/workflows/usgs-download.yml",
+   "line": 41,
+   "code": "ids='${{ inputs.only }}'; [ -n \"$ids\" ] || ids=$(jq -r 'map(.id) | join(\",\")' archive/maps/usgs-picks.json)",
+   "evidence": "The workflow_dispatch input is pasted directly into the run script, so a value containing a single quote or $(...) runs as shell. Only users with write access can dispatch the workflow, and this job holds contents: write, so the exposure is limited. The same pattern appears in usgs-match.yml line 61 (commit message built from matrix.job.frame), though that value is set by whoever edits the queue file.",
+   "proposed": "Pass the input through env (for example ONLY: ${{ inputs.only }} under env:) and read \"$ONLY\" in the script. The env: form is already used for USGS_ONLY on line 29.",
+   "expected_benefit": "not measured (removes a shell injection path)",
+   "regression_risk": "None expected. The variable is read the same way.",
+   "severity": "low",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": ".github/workflows/usgs-download.yml:41, and the same pattern in the commit message of usgs-match.yml:61. Only people who can already push can use it, so low is right.",
+    "correction": null
+   },
+   "done": "It is now passed on safely.",
+   "state": "done"
+  },
+  {
+   "no": 21,
+   "title": "prune-hi-tiles silently deletes every sharp tile of a non-Tripoli layer",
+   "file": "scripts/prune-hi-tiles.py",
+   "line": 40,
+   "code": "def near(R): return [min(math.hypot(x - px, y - py) for px, py in P) < R if P else False for x, y in T]",
+   "evidence": "Line 19 keeps only pins inside a Tripoli box (`if l in KEEP and 32.70 < float(a) < 32.96 and 13.0 < float(b) < 13.42]`). For Benghazi (32.12 N, 20.06 E) no pin passes, so P is empty and near() returns False for every tile. The removal loop at line 48 (`if not k: os.remove(path); removed += 1`) then deletes the zoom-16 (1 m) tiles of every such layer, with no warning and no failure exit. A standalone reproduction of the pin filter and near() with only Benghazi input gave 0 pins and 0 tiles kept (run in scratch, not in the repo). Also the sharp level is dropped, so build-overlays-index.mjs then omits tilesHi for those layers. Even with Benghazi pins present, the Tripoli-centred projection at line 21 is fine (distance is translation-invariant) but only pins inside the Tripoli box count.",
+   "proposed": "Replace the fixed box with the pins of the region being processed (or all KEEP pins across Libya), and make the script exit non-zero when a layer has tiles but no pins in reach. Print the chosen radius per layer.",
+   "expected_benefit": "Not measured. Prevents silent loss of the 1 m level for every new region.",
+   "regression_risk": "Tripoli output changes if the pin set widens; check by comparing the file list before and after on the current build (count and names) before merging.",
+   "severity": "high",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/prune-hi-tiles.py:19, 40 and 47-48. I ran the real script on a throwaway copy holding the tile set of the Benghazi pilot: all 144 level-16 tiles were deleted, exit code 0. The script prunes whatever a layer's last level is (line 26), so a test layer tiled only to level 15 lost all 50 of its level-15 tiles, which are the base picture. Merged with the raster-tiles finding of the same defect (same priority).",
+    "correction": "The pin list is not empty: 65 Tripoli pins are used, all about 650 km away. Dropping the box is not enough, because the script reads only public/data/sites.js, which holds 0 Benghazi pins; the 117 Benghazi pins (100 in the kept categories) are in public/data/regions/. The regex also misses 11 of the 76 Tripoli pins it should find. Read the evaluated site list with all regions included, and fail when a layer has tiles but no pin in reach."
+   },
+   "done": "It now stops and deletes nothing if published tiles would go. Tried on a copy: it would have removed 3,179.",
+   "state": "done"
+  },
+  {
+   "no": 22,
+   "title": "Frame registration hard-codes Tripoli's reference window, city crop and coastline",
+   "file": "scripts/usgs-register.py",
+   "line": 23,
+   "code": "CITY = (13.09, 32.78, 13.32, 32.92)  # the part of each frame that is cut out and tiled (Tripoli as it was in the 1970s-80s)",
+   "evidence": "AOI (line 22, also line 20 of usgs-match.py), CITY and COAST (line 24) are Tripoli-only. reference() (line 42) fetches today's imagery only over AOI, so a Benghazi frame is matched against no reference. locate() (line 164) returns None when the coastline score is below 0.6, and the frame then fails with no gcps. The coast template is the Tripoli shoreline, which runs as a long straight stretch (aperture risk of a non-unique slide; not measured). The angle search in coast_fit assumes a roughly north-south pass and a film long axis near east-west (comment near line 136); that is unverified for Benghazi frames.",
+   "proposed": "Move AOI, CITY and COAST into a per-region table keyed by region id, passed into reference(), locate() and coast_fit(). Keep the Tripoli values as the default so existing output is byte-identical. Test one Benghazi frame by hand before enabling it in the workflow.",
+   "expected_benefit": "Not measured. Without it, Benghazi frames cannot register at all.",
+   "regression_risk": "A threading mistake could change Tripoli results; diff archive/maps/gcps/*.json for the existing kh9 and kh7 frames before and after. Benghazi coast may not fit uniquely.",
+   "severity": "high",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-register.py:22-24 and scripts/usgs-match.py:20. Simulated with Benghazi coordinates: grow matching tried 0 patches, wrote no file, printed 'no frontier left' and exited 0, which is a green job. Registration from control points then crashed in the check picture (line 369, empty resize); lines 402-403 caught the error, the frame got no control points, and the exit code was again 0.",
+    "correction": "The mechanism differs from the report. When control points are given, which is the only route that has worked, the coastline search is skipped, so the silent failure is the window in usgs-match.py, not locate(). Do not port the coastline template to Benghazi (see the missed list). The uncommitted modules scripts/imagery/align.py and reference.py from another session take the area as a parameter; I read them but did not test them."
+   },
+   "done": "The new way takes any place in Libya; nothing in it names a city.",
+   "state": "solved by the new way"
+  },
+  {
+   "no": 23,
+   "title": "USGS catalogue search covers only Tripoli and writes one fixed file",
+   "file": "scripts/usgs-declass.py",
+   "line": 18,
+   "code": "AOI = {'filterType': 'mbr', 'lowerLeft': {'latitude': 32.80, 'longitude': 13.05}, 'upperRight': {'latitude': 32.95, 'longitude': 13.35}}",
+   "evidence": "A Benghazi catalogue search would find nothing in this box. Line 50 (`json.dump(out, open('archive/maps/usgs-declass.json', 'w'), indent=1)`) writes to a fixed path, so a Benghazi run overwrites the committed Tripoli catalogue (recoverable from git, but the owner's catalogue would be lost from the working tree). usgs-status.json (lines 57 and 64) is also shared between runs.",
+   "proposed": "Take the bounding box from a region argument or table and write archive/maps/usgs-declass-<region>.json and usgs-status-<region>.json.",
+   "expected_benefit": "Not measured. Prevents overwrite and enables the Benghazi search.",
+   "regression_risk": "Workflow inputs and any consumer of usgs-declass.json must follow the new name; update usgs-declass readers first.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "refuted",
+    "evidence": "The quoted lines are right for usgs-declass.py, the daily Tripoli check, but that is not the search used for new regions. scripts/imagery/discover.py takes a region file and writes archive/imagery/catalog/<region>.json. It has already run for Benghazi (184 scenes, 12 free to download, 24.9 GB) and Libya (13,483 scenes, 194 free).",
+    "correction": "No change is needed for Benghazi."
+   },
+   "done": "Wrong as stated: the new search already took any region.",
+   "state": "left"
+  },
+  {
+   "no": 24,
+   "title": "Metres-per-pixel uses Tripoli's latitude",
+   "file": "scripts/usgs-register.py",
+   "line": 30,
+   "code": "M_PER_PX = 156543.03392 * math.cos(math.radians(32.85)) / 2 ** Z",
+   "evidence": "The same constant appears at usgs-match.py line 24 (cos 32.85) and in matches-to-gcps.py line 9 (`kx, ky = 111320 * math.cos(math.radians(32.88)), 110900`) and prune-hi-tiles.py lines 21 and 34 (cos 32.88). Computed: cos(32.12)/cos(32.85) = 1.008, so a Benghazi frame's metres are about 0.8 per cent off, roughly 16 m over 2 km. This affects the step sizes and the leave-one-out error reported in metres. Not a failure, but it is wrong.",
+   "proposed": "Compute the cosine from the region's centre latitude in one shared helper (or pass the latitude in), and use it in all four files.",
+   "expected_benefit": "Removes an about 0.8 per cent scale error for Benghazi (computed, not measured on a frame).",
+   "regression_risk": "Tripoli values move by a few hundredths of a per cent if the centre becomes 32.88 or the region centre; expect tiny gcps differences only.",
+   "severity": "low",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-register.py:30, usgs-match.py:24, matches-to-gcps.py:9 and prune-hi-tiles.py:21 and 34. Computed error in stated metres: 0.8% at Benghazi, about 12% at 19.5 N in the far south.",
+    "correction": "It changes reported metres, search radii and tolerances, not where the picture lands. Low for Benghazi; fix it before any southern region."
+   },
+   "done": "The new way uses each place's own latitude.",
+   "state": "solved by the new way"
+  },
+  {
+   "no": 25,
+   "title": "Map home view, reset and grid are fixed to Tripoli",
+   "file": "public/app.js",
+   "line": 9,
+   "code": "var HOME = L.latLngBounds([32.79, 13.08], [32.91, 13.30]);",
+   "evidence": "HOME is used by fitBounds at line 101, by reset-view at line 2885 and by 'Showing all of Tripoli' at line 2649, so with a Benghazi region open these fly the user back to Tripoli. The grid at lines 348-349 spans only lat 32.55 to 33.0 and lon 12.8 to 13.6, so it is not drawn at Benghazi. The buildings fetch at line 1240 (`var c = L.latLng(32.888, 13.185)`) and the memorial pin at line 3337 are Tripoli-only, and THUMB_X at line 133 is Tripoli-centred. The region system (REGS filtered by r.box at line 168, regionAt at line 172) already exists and is the right place to get bounds.",
+   "proposed": "Make reset-view and the whole-city action use the current region's box (curRegion record), generate the grid from that box, and fetch buildings only for the Tripoli region. Keep HOME equal to Tripoli's box so Tripoli is unchanged.",
+   "expected_benefit": "Not measured. Users in Benghazi would stop being flown back to Tripoli.",
+   "regression_risk": "A region without a box would have no reset target; fall back to HOME.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "public/app.js:9, 101, 348-349, 1240, 2649 and 2885 are Tripoli-only as described. But the desktop home button and H key already fly to the open region (public/workstation.js:316), and the reset button is labelled 'Show all of Tripoli' (index.html:530), so it does what it says.",
+    "correction": "Line 3337 is the default position of the 'Remember someone' form, not a pin. Severity medium -> low. It is not an imagery problem: layers are drawn from their own bounds."
+   },
+   "done": "Partly right, and not about imagery. Left alone.",
+   "state": "left"
+  },
+  {
+   "no": 26,
+   "title": "One sharp-tile budget is shared by all of Libya",
+   "file": "scripts/prune-hi-tiles.py",
+   "line": 9,
+   "code": "BUDGET = int(sys.argv[1]) if len(sys.argv) > 1 else 16300",
+   "evidence": "The budget is the whole of public/ minus the other files (line 37, `allowed = BUDGET - others`). With more regions, each region's sharp radius shrinks, including Tripoli's, with no per-region report. CLAUDE.md states that the account now allows 100,000 static files per Worker version, so the 16,300 default is a choice, and that choice now trades Tripoli's detail against Benghazi's.",
+   "proposed": "Set the budget per region or as an explicit owner decision in one config file, and print the radius each region receives.",
+   "expected_benefit": "Not measured; makes the trade-off visible.",
+   "regression_risk": "Raising the budget increases deploy size; CLAUDE.md says to check the file count before any deploy over 20,000.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/prune-hi-tiles.py:9 and 37 set one ceiling for the whole of public/. .github/workflows/usgs-download.yml:45 passes 16300 and runs on every run, even when tiling failed or the run only made an overview. public/ already holds 17,487 files (7,935 sharp tiles, 9,552 others). Read-only simulation on the live tree: the next run for ANY frame leaves room for 6,748 sharp tiles, picks a 3.5 km radius and deletes 1,427 committed Tripoli sharp tiles. With 500 or 1,000 extra lower-level files it deletes 2,258; with 2,000 extra, 3,766. With a budget of 20,000 it deletes none.",
+    "correction": "Severity medium -> high: this damages the live Tripoli layers on the first Benghazi run, not at some later date. Put the budget in one committed setting per region, and stop with an error when a run would delete tiles that are already committed. Which ceiling applies depends on the account question (first item in the missed list)."
+   },
+   "done": "Explained in the report; the test now counts the files.",
+   "state": "done"
+  },
+  {
+   "no": 27,
+   "title": "Tripoli-only labels in the USGS download step",
+   "file": "scripts/usgs-download.py",
+   "line": 43,
+   "code": "label = f\"tripoli-{pick['id']}-{int(time.time())}\"",
+   "evidence": "Cosmetic only. Line 162 also titles the release 'Declassified satellite frames over Tripoli', and the module docstring (lines 2 and 4-6) says it cuts out Tripoli. These mislead maintainers when Benghazi frames are added, and the request label is the only place a region is visible on USGS's side.",
+   "proposed": "Build the label and release title from the pick's region field, and update the docstring.",
+   "expected_benefit": "Not measured; naming clarity only.",
+   "regression_risk": "None to data; the release title change applies only at creation.",
+   "severity": "low",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-download.py:43 and 162. Cosmetic only, as the auditor says.",
+    "correction": null
+   },
+   "done": "Cosmetic. Left alone.",
+   "state": "left"
+  },
+  {
+   "no": 28,
+   "title": "prune-hi-tiles.py silently deletes all sharp tiles for any site outside the Tripoli box (Benghazi)",
+   "file": "scripts/prune-hi-tiles.py",
+   "line": 19,
+   "code": "if l in KEEP and 32.70 < float(a) < 32.96 and 13.0 < float(b) < 13.42]",
+   "evidence": "Pins are kept only inside a hard-coded Tripoli box, and the projection origin is fixed at 13.2 E / 32.88 N (line 21). A Benghazi layer (32.12 N, 20.06 E) contributes no pins, so its zoom-16 tiles are hundreds of km from every Tripoli pin. Line 40 then returns all False when P is empty (`if P else False`), so the first radius (8 km) 'keeps' 0 tiles and lines 47-48 delete every sharp tile. The script prints the counts but never stops. Check: the regex matches 108 of the 140 `layer:` lines in public/data/sites.js (not checked why the other 32 are skipped); 75 of the 108 are in KEEP and 65 of those fall in the box. Only the Tripoli pins are used, so a Benghazi layer would be pruned away even if Tripoli pins were present.",
+   "proposed": "Take pins from every site in Libya (drop the box), derive the projection origin from the data (or per region), and exit with an error if the pin count is zero or below an expected floor. Compute the radius search with numpy or scipy cKDTree instead of the 17 x tiles x pins pure-Python loops in lines 40-44 (not measured; the loop is the likely cost once Libya-wide tile counts are used). Make the budget and radius per region, or state that the budget is shared.",
+   "expected_benefit": "Prevents silent deletion of the sharp level for the next city; the speed-up is not measured.",
+   "regression_risk": "Libya-wide pins change the chosen radius for the live Tripoli set (expect a smaller radius for the same budget); the file count must be re-checked before deploy; a pin-count floor could block a valid run if sites are removed.",
+   "severity": "high",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "Duplicate of 'prune-hi-tiles silently deletes every sharp tile of a non-Tripoli layer': same file, same lines, confirmed by the same run. Its pin counts check out (the regex finds 108 pins, 75 in the kept categories, 65 in the box).",
+    "correction": "Its fix ('drop the box') would still find no Benghazi pins, because they are not in sites.js. The numpy or k-d tree speed-up is not needed for correctness and was not measured."
+   },
+   "done": "It now stops and deletes nothing if published tiles would go. Tried on a copy: it would have removed 3,179.",
+   "state": "done"
+  },
+  {
+   "no": 29,
+   "title": "coverage-cutline.py falls back to a padded convex hull (about 300 m, no hole filling) when shapely is missing",
+   "file": "scripts/coverage-cutline.py",
+   "line": 33,
+   "code": "ring.append([x + (x - cx) / d * 0.0033, y + (y - cy) / d * 0.0027])",
+   "evidence": "The ImportError branch (line 21) ignores RADIUS and CLOSE and returns a convex hull padded by a fixed 0.0033 deg lon (about 310 m) and 0.0027 deg lat (about 300 m), not the 450 m zone in the docstring and CLAUDE.md. The hull covers gaps between points with stretched film, which the module docstring (lines 2-4) and CLAUDE.md say must not happen. build-overlays.sh line 61 pipes into this script for every tps layer. shapely is installed in usgs-download.yml (line 18) but not in maps.yml's apt line (`gdal-bin python3-gdal python3-numpy jq unzip file pngquant`), and maps.yml runs build-overlays.sh. The trap is latent: all six kh9 layers already have done markers, so maps.yml skips them; it fires when a tps layer is rebuilt there. The fallback is silent. Whether the runner image ships shapely was not checked.",
+   "proposed": "Add python3-shapely to the maps.yml apt install, and make the ImportError branch exit non-zero (`sys.exit(\"shapely required\")`) instead of producing a different cutline. Delete the hand-rolled hull.",
+   "expected_benefit": "Correct cutline in every environment; no bespoke geometry code. Not measured.",
+   "regression_risk": "A missing package now fails the layer loudly instead of producing an output; the apt install adds a few seconds to CI.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/coverage-cutline.py:21-34. shapely is installed in usgs-download.yml:18 but not in maps.yml:13. This container has no shapely, so I ran the real fallback on the committed control points: exit 0, nothing on stderr. The outline covers 272 km2 where the proper zone is about 151 (Jul 1972), 385 against 288 (Nov 1972), 368 against 270 (1976 south), 444 against 376 (1983) and 103 against 83 (1966). The proper-zone figures are my own 60 m grid estimate. The surplus is film stretched far from any control point.",
+    "correction": "It is not latent for Benghazi: it fires on main as soon as an entry with control points and no done file is merged. Fail loudly instead of falling back."
+   },
+   "done": "The fallback is gone and the helper is always installed. The outline of the 1983 layer is identical.",
+   "state": "done"
+  },
+  {
+   "no": 30,
+   "title": "Rebuild gate checks only that the done file exists, so edits to a layer's parameters are silently ignored",
+   "file": "scripts/build-overlays.sh",
+   "line": 13,
+   "code": "[ -f \"public/maps/$id/done\" ] && { echo \"$id already tiled\"; continue; }",
+   "evidence": "gcps, warp, zooms, tilesize, gcp_srs and url in archive/maps/overlays.json are not part of the check, so changing them for an existing layer never rebuilds it. maps.yml runs on every push that touches overlays.json (maps.yml line 4), finds the done file, and commits nothing. The only way to rebuild is to delete public/maps/<id>/done by hand. This is the rebuild path the owner would rely on when a control point changes.",
+   "proposed": "Write a hash of the layer's build inputs (url, gcps, gcp_srs, warp, zooms, tilesize, script version) into done, and rebuild when the stored hash differs from the current one.",
+   "expected_benefit": "Removes silent staleness; not measured.",
+   "regression_risk": "A parameter change now triggers a full layer rebuild in CI; maps.yml has a 60-minute timeout, and a large kh9 rebuild may approach it (not measured). Existing done files would need a one-time rewrite.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/build-overlays.sh:13.",
+    "correction": "Two more gates have the same gap: scripts/usgs-download.py:185 returns as soon as the id is in overlays.json, and scripts/usgs-register.py:383 skips any frame that already has control points. A corrected control point therefore needs three manual resets. One hash of the inputs, checked in all three places, covers it."
+   },
+   "done": "New work notices any change in what went in and redoes only that step.",
+   "state": "solved by the new way"
+  },
+  {
+   "no": 31,
+   "title": "Overview tiles are re-encoded from lossy WebP children, so low-zoom tiles pass through about six lossy encodes",
+   "file": "scripts/build-overlays.sh",
+   "line": 76,
+   "code": "gdal2tiles.py -q --xyz -z \"$zooms\" -w none -r bilinear --tiledriver=WEBP --webp-quality=80 --tilesize=\"$ts\" --processes=4 \"$tilesrc\" \"public/maps/$id\"",
+   "evidence": "gdal2tiles builds each overview from the already-written child tiles by default (overviewquery = False, osgeo_utils/gdal2tiles.py around line 2103), reading them back with `dsquerytile = gdal.Open(base_tile_path, gdal.GA_ReadOnly)` (around line 1508) and re-encoding at WebP q80. For a kh9 layer (zooms 11-16) a pixel at zoom 11 has been through about six WebP encodes, plus the JPEG cut at q88 in usgs-download.py line 233 (`creationOptions=['COMPRESS=JPEG', 'JPEG_QUALITY=88', ...]`). The lowest zooms are the ones a visitor sees most, so the loss compounds there. Not measured (no PSNR or visual comparison was made).",
+   "proposed": "Option A: raise the base quality or use `--webp-lossless` for the overview levels and compare file bytes and a visual sample. Option B: generate each zoom from the warped 3857 raster in one step (one resample, one encode) instead of cascading from tiles; this needs a small script because gdal2tiles does not offer it. Measure first on one layer.",
+   "expected_benefit": "Fewer lossy generations at the zoom levels seen most; not measured.",
+   "regression_risk": "Lossless or higher-quality overviews enlarge the files, which matters for the site file budget and the 512-px tile sizes (not measured); Option B adds code to maintain.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "The cascade is real: gdal2tiles reads its own child tiles. Measured on a November 1972 sample at quality 80: the cascade costs 0.9 to 1.2 dB against a single encode (35.8-36.6 against 36.8-37.4 dB) and does not build up with depth.",
+    "correction": "Severity medium -> low. Not worth a custom tiler or lossless files; drop it."
+   },
+   "done": "New tiles are compressed once. Not worth redoing the old ones (about 1 dB).",
+   "state": "solved by the new way"
+  },
+  {
+   "no": 32,
+   "title": "Landmark changes re-download and re-cut the whole multi-GB frame",
+   "file": "scripts/usgs-download.py",
+   "line": 186,
+   "code": "if not pick.get('crop') and not pick.get('gcps_frame') and not pick.get('gcps_file') and meta.get('mosaic_version') == MOSAIC_VERSION and meta.get('overview'):",
+   "evidence": "Any pick with landmarks ('gcps_frame' or 'gcps_file') skips the overview shortcut, so run() deletes the work directory (line 188), requests the frame again from USGS (line 189, which can wait up to 20 minutes for staging, lines 46-48), downloads it (line 191; the workflow comment says frames are 2-5 GB), re-joins the film (line 194), and re-makes the preview (line 197). The work directory is deleted again at line 247. Each halving of the cut in the loop at lines 231-235 also re-runs gdal.Translate from the full VRT. Not measured: download and staging times.",
+   "proposed": "Keep the joined VRT (or a window of the raw film) between runs, keyed by entityId and MOSAIC_VERSION, for example in an Actions cache (10 GB limit) or a release asset; reuse it when only landmarks change. Compute the cut factor once instead of re-running the translate in the loop.",
+   "expected_benefit": "Avoids a multi-GB download and up to a 20-minute staging wait per landmark edit; not measured.",
+   "regression_risk": "Stale cache if the mosaic code changes (mitigated by MOSAIC_VERSION); cache size limits may not fit 2-5 GB frames; extra CI storage.",
+   "severity": "low",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/usgs-download.py:186-191 and 247. By design every new frame is downloaded at least twice: once for the overview, and again once control points exist.",
+    "correction": "Largely solved for new frames: scripts/imagery/acquire.py (commit 86cb6858) stores the original segments once, losslessly, on a release. Point the cut step at that cache instead of adding another one."
+   },
+   "done": "Every scan is downloaded once into a shared store.",
+   "state": "solved by the new way"
+  },
+  {
+   "no": 33,
+   "title": "Intermediates are uncompressed full-size copies, and the expand step hides errors",
+   "file": "scripts/build-overlays.sh",
+   "line": 34,
+   "code": "gdal_translate -q -expand rgb \"$src\" \"work/$id.rgb.tif\" 2>/dev/null || cp \"$src\" \"work/$id.rgb.tif\"",
+   "evidence": "The palette expansion (line 34) and the GCP assignment (line 56, `gdal_translate -q -a_srs \"$gsrs\" $args \"$in\" \"work/$id.gcp.tif\"`) each write a full-size uncompressed, untiled copy of the scan. Only the tps warp (line 62) uses DEFLATE; the non-tps warps (lines 64 and 67) write uncompressed. Line 34 discards gdal's stderr and falls back to cp, so a corrupt download or a failed expand is not reported where it happens and surfaces later as a confusing error. Disk use not measured.",
+   "proposed": "Use `gdal_translate -of VRT` for the expand and the GCP assignment so gdalwarp reads the source through VRT chains with no extra copies. For any remaining intermediate, add `-co COMPRESS=DEFLATE -co TILED=YES`. Remove `2>/dev/null` and the cp fallback, or log when the fallback is used.",
+   "expected_benefit": "Fewer full-size writes and less scratch disk; the saving is not measured.",
+   "regression_risk": "VRT files reference the source path, so the source must stay in work/ until tiling ends; low risk otherwise.",
+   "severity": "low",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "scripts/build-overlays.sh:34 and 56. Tested on a small grey TIFF: -expand rgb fails with 'band 1 has no color table', so for film the cp fallback is the normal path and the first copy stays compressed (22 kB). The control-point step does write an uncompressed copy (4.0 MB for 4 million pixels).",
+    "correction": "Do not remove the fallback or treat its use as an error, because every grey film frame needs it. Using -of VRT for the control-point step is worthwhile before larger frames."
+   },
+   "done": "Partly right; the new way writes one compressed picture.",
+   "state": "solved by the new way"
+  },
+  {
+   "no": 34,
+   "title": "The done marker counts .png files in a WebP pipeline, so it records 0 for every layer",
+   "file": "scripts/build-overlays.sh",
+   "line": 78,
+   "code": "find \"public/maps/$id\" -name '*.png' | wc -l > \"public/maps/$id/done\"",
+   "evidence": "Tiles are written as WebP (line 76, --tiledriver=WEBP), so the count is always 0. Checked: every existing public/maps/*/done file contains 0. Nothing reads the number (build-overlays-index.mjs line 8 checks only that the file exists), so there is no tile-count check at all. Line 77 (`... | jq '.wgs84Extent' > \"public/maps/$id/extent.json\" || true`) also hides failures of the extent write. Together, an empty or partial output is still marked done.",
+   "proposed": "Count '*.webp' and fail the layer when the count is zero (or below the expected count for the zoom range). Remove `|| true` from line 77 or log the failure.",
+   "expected_benefit": "Catches empty or partial tile sets before the index publishes them; not measured.",
+   "regression_risk": "Low; a stricter check may flag a layer that currently publishes with few tiles, which is then a real finding.",
+   "severity": "low",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "scripts/build-overlays.sh:78. The seven layers built by this script hold 0.",
+    "correction": "Not 'every layer': the four Landsat layers hold a date written by another script. If gdal2tiles fails, set -e stops the script before the marker is written. The real gap is a run that finishes with few or no tiles. Count *.webp and fail on zero."
+   },
+   "done": "It counts the right files, and an empty layer now stops the run.",
+   "state": "done"
+  },
+  {
+   "no": 35,
+   "title": "Map tiles revalidate on every use (no Cache-Control rule for /maps/)",
+   "file": "public/_headers",
+   "line": 10,
+   "code": "# Owner and form pages stay out of search results; the map and place pages may be indexed (worker.js, robots.txt).",
+   "evidence": "_headers has no /maps/* rule. A live HEAD of an existing tile (kh9-1983/15/17570/13207.webp) returned `cache-control: public, max-age=0, must-revalidate` with an ETag, so the browser sends a conditional request for each tile each time it is drawn, including every pan and every return visit. The map has about 13,170 tile files (199 MB at levels 15 and up, 261 MB for public/maps).",
+   "proposed": "Add a /maps/* rule, e.g. `Cache-Control: public, max-age=86400, must-revalidate`, or put a version segment in the folder name so a rebuild can use a long max-age safely.",
+   "expected_benefit": "not measured (needs a browser run counting 304 responses per pan)",
+   "regression_risk": "After a deploy that changes a tile under the same URL, returning visitors can see the old tile for up to max-age. A version segment or a short max-age avoids this.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "public/_headers has no /maps/ rule, and Cloudflare documents max-age=0, must-revalidate as the default. Measured on a local server with that header (Leaflet in Chromium): after the first load of each area, panning back and forth three times sent no request for tiles that exist. A page reload sent 18 conditional requests for 18 tiles, and none with max-age=86400.",
+    "correction": "'Including every pan' is wrong for tiles that exist; only a reload or return visit revalidates, and the answers carry no picture. Severity medium -> low. Put a version in the folder name before using a long max-age, because tiles are rebuilt under the same address."
+   },
+   "done": "Tiles may now be kept for 7 days; every layer has a version in its address, so a changed one is fetched anew.",
+   "state": "done"
+  },
+  {
+   "no": 36,
+   "title": "Absent tiles return 404 through the Worker, with no caching",
+   "file": "worker/worker.js",
+   "line": 895,
+   "code": "out.headers.set('Cache-Control', /\\/(vendor|data\\/osm)\\//.test(path) ? 'private, max-age=86400' : 'private, no-cache');",
+   "evidence": "Leaflet requests every tile inside each frame's bounds at map zoom 17 and up, and about 18% of those level-16 cells have no file (1,805 of 9,856 across the six sharp layers; kh9-1983 alone has 557 of 2,405). A live request for absent kh9-1983/16/35140/26414.webp returned 404 with `cache-control: private, no-cache`, which is this Worker line, so each such request reaches the Worker and is repeated on every pan. The cost per request is not measured.",
+   "proposed": "Stop requesting tiles that do not exist: write a small per-layer coverage index at build time (one bit per cell per level, a few hundred bytes for kh9-1983) and have HiLayer or createTile return BLANK_TILE for absent cells without a network call. As a smaller step, let the Worker send a long max-age for 404s under /maps/.",
+   "expected_benefit": "not measured; it removes the 1,805 in-frame absent level-16 requests per full pass over every layer, and the per-pan 404 traffic",
+   "regression_risk": "A stale coverage index hides tiles that do exist, so it must be generated in the same build step as the tiles and checked by preflight. The Worker change affects only error responses.",
+   "severity": "medium",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "worker/worker.js:895 sets 'private, no-cache'. Line 877 also counts every such request as a 'page' with a database write, because only misses reach the Worker. Measured on a local server that copies the headers (Leaflet in Chromium): tiles that exist were fetched once, while absent ones were asked for again on every pan (5 to 9 per pan at the western edge of the 1983 layer). 1,805 of 9,740 level-16 cells inside the layers' bounds are absent; none are absent at levels 11 to 15.",
+    "correction": "The total is 9,740 cells, not 9,856. It matters more than stated: it inflates the visit counts, and it uses up the free plan's 100,000 requests a day if the public address is on that plan. Best fix: a per-layer list of existing tiles written by the tiling step. A long max-age on /maps/ 404s is the smaller step."
+   },
+   "done": "The map now knows which tiles exist and never asks for others.",
+   "state": "done"
+  },
+  {
+   "no": 37,
+   "title": "Fully transparent tiles make up a large share of the file count but little of the bytes",
+   "file": "public/data/overlays.js",
+   "line": 187,
+   "code": "\"tiles\": \"maps/kh9-1983/{z}/{x}/{y}.webp\",",
+   "evidence": "In random samples of 120 to 150 files per level, 22% to 55% of tiles are fully transparent (for example kh9-1972-jul level 15, 53%; kh9-1983 level 16, 22%), but only about 1% of bytes (estimated 2.4 MB of 199 MB at levels 15 and up). Empty tiles therefore take up file count, which is the budget in CLAUDE.md, and each one is still requested. Estimates come from samples, not a full scan.",
+   "proposed": "In the build that writes public/maps (prune-hi-tiles.py and the collector), skip fully transparent tiles and record them in the coverage index from the previous finding, so both the file count and the requests fall.",
+   "expected_benefit": "file count: sample-based estimate of 35% to 55% of tiles per layer; byte saving about 1%, not measured in full",
+   "regression_risk": "A tile that is partly transparent would be kept (the test is for alpha only fully zero). Dropping a tile without the coverage index creates the 404 path in the previous finding.",
+   "severity": "low",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "Full scan instead of samples: 4,547 of 13,148 tiles (34.6%) are fully transparent, 2.5 of 235.2 MB; 4,262 of them are in the six film layers. File count is the scarce resource: one layer over the whole box in archive/imagery/regions/benghazi.json needs up to 5,078 files at levels 11-16, or 1,338 without level 16.",
+    "correction": "Severity low -> medium. No custom code is needed: the installed gdal2tiles (GDAL 3.8.4) has -x/--exclude for transparent tiles. Ship it together with the absent-tile finding, otherwise it adds up to 4,547 more addresses that answer 404. The cited line is only the address template; the cause is scripts/build-overlays.sh:76."
+   },
+   "done": "New layers write none, and the map no longer counts the old ones as pictures. Deleting them would free 4,547 files of the 20,000 allowed; that changes published files, so it waits for you.",
+   "state": "next"
+  },
+  {
+   "no": 38,
+   "title": "No loading state, and missing tiles look the same as loading tiles",
+   "file": "public/app.js",
+   "line": 477,
+   "code": "layer.on('tileerror', function (e) {",
+   "evidence": "The only tileerror listener feeds the tileBase fallback (tileFallback). Nothing listens to loading or load on overlay layers, and only the sharp HiLayer sets errorTileUrl (line 464); the base layer at line 486 has none. A visitor who pans to a gap sees blank space, the same as a tile still loading or a layer that has no coverage there. CLAUDE.md says gaps stay empty on purpose, so this is a usability gap, not a fault.",
+   "proposed": "Listen to loading and load on the overlay layer and show a short status line in the Layers row (for example 'loading' and 'no picture for this part of the map'). The coverage index from the second finding gives the 'no picture' state without waiting for a 404.",
+   "expected_benefit": "not measured (user-facing; no timing or count taken)",
+   "regression_risk": "Low. A status line can flicker while pans trigger many tiles; debounce it.",
+   "severity": "low",
+   "checker": {
+    "verdict": "confirmed",
+    "evidence": "public/app.js:475-481 is the only tile listener for these layers, and it is active only when tileBase is set. Nothing listens for loading or load.",
+    "correction": "There is a live example (see the missed list): at the opening view on a phone, a ticked film layer draws nothing and says nothing."
+   },
+   "done": "The label now says \"loading\" or \"no picture here\".",
+   "state": "done"
+  },
+  {
+   "no": 39,
+   "title": "Acquisition date is not in the attribution string",
+   "file": "scripts/build-overlays-index.mjs",
+   "line": 19,
+   "code": "attribution: `${m.title.split('(')[0].trim()} — ${m.source}` });",
+   "evidence": "The attribution Leaflet shows is built from the title and source only. The taken date (for example 'Taken 1966-02-20') appears only in the note text of the Layers row, and the map badge shows just the year ('1966 map'). The date is therefore not shown on the map while the layer is on. Checked in public/data/overlays.js: kh7-1966 attribution is 'Spy satellite, February 1966 — USGS EarthExplorer, declassified satellite imagery, frame DZB00402500075H027001'.",
+   "proposed": "Add the taken date to the attribution in the generator, for example 'Taken 1966-02-20', and regenerate overlays.js with scripts/build-overlays-index.mjs.",
+   "expected_benefit": "not measured (display change only)",
+   "regression_risk": "Low. Attribution text gets longer in the bottom-right control; check it on phone width.",
+   "severity": "low",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "scripts/build-overlays-index.mjs:19 builds the string from title and source, as described. But the title already gives month and year for three of the six film layers (February 1966, July 1972, November 1972). Only 1976 north, 1976 south and 1983 show just the year. The full date is in the note in the Layers list.",
+    "correction": "A small text change; low."
+   },
+   "done": "New layers show it there. The older ones have it in their description.",
+   "state": "done"
+  },
+  {
+   "no": 40,
+   "title": "CLAUDE.md describes a level-16 pruning state that the tree no longer matches",
+   "file": "CLAUDE.md",
+   "line": 74,
+   "code": "the live build of 21 Oct 2026 kept 0.8 km, 16,286 files",
+   "evidence": "Measured on disk: level-16 files cover 72% to 97% of each frame's grid cells (kh9-1972-nov 1,760 files, 32.1 MB; kh9-1983 1,848 files, 40.3 MB), not a 0.8 km radius around the pins. public/maps holds 13,170 files, and public has 17,487 in all. CLAUDE.md line 179 still says 'about 12,000 of the 20,000 files'. The file budget decisions in CLAUDE.md depend on these counts, so they should be re-stated from a fresh count.",
+   "proposed": "Re-count with a short script (files and MB per layer and level) and update the 'Tile format' paragraph and the site-size notes in CLAUDE.md. Do not change the pruning script on the strength of this note alone.",
+   "expected_benefit": "documentation accuracy; no runtime change",
+   "regression_risk": "None to the site. The counts go stale again after the next prune.",
+   "severity": "low",
+   "checker": {
+    "verdict": "partly",
+    "evidence": "CLAUDE.md:179 ('about 12,000 of the 20,000 files', written 13 Dec 2026) is stale: the count is 17,487. Line 74 is a dated record of the 21 Oct 2026 build, not a claim about today; sharp tiles now reach 6.6 km from the pins.",
+    "correction": "The conflict that matters is between line 75 (Workers Paid, 100,000 files) and line 179 (free plan, 20,000). Both can be true, for two different Cloudflare accounts; see the first item in the missed list."
+   },
+   "done": "Updated.",
+   "state": "done"
+  }
+ ]
+}

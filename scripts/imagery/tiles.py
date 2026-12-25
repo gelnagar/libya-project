@@ -27,10 +27,10 @@ def _block(a):
         d = np.minimum(P[:, 1] - (y1 + s1 * P[:, 0]), (y2 + s2 * P[:, 0]) - P[:, 1]) - f['trim']; d = np.minimum(d, np.minimum(P[:, 0], f.get('x_max', W) - P[:, 0]))
         if d.max() <= 0:
             continue
-        up = lambda v: cv2.remap(v.reshape(gx.shape).astype(np.float32), ix / s, iy / s, cv2.INTER_LINEAR)
+        up = lambda v: align.enlarge(v.reshape(gx.shape), n, n, s)
         D = up(d); fx, fy = up(P[:, 0]), up(P[:, 1]); x0, y0 = int(fx.min()) - 4, int(fy.min()) - 4
         r = film.read(f['path'], x0, y0, int(fx.max()) - x0 + 8, int(fy.max()) - y0 + 8).astype(np.float32)
-        v = cv2.remap(r, fx - x0 - .5, fy - y0 - .5, cv2.INTER_CUBIC) * f.get('gain', 1.0) + f.get('offset', 0.0)
+        v = cv2.remap(r, (fx - x0 - .5).astype(np.float32), (fy - y0 - .5).astype(np.float32), cv2.INTER_CUBIC) * f.get('gain', 1.0) + f.get('offset', 0.0)
         m = (D > 0) & (D > far); out[m] = v[m]; far[m] = D[m]
     X = tt.a * (ix + .5) + tt.c; Y = tt.e * (iy + .5) + tt.f; (bx0, by0), (bx1, by1) = reference.merc(*bbox[:2]), reference.merc(*bbox[2:])
     ok = (far > 0) & (X >= bx0) & (X <= bx1) & (Y >= by0) & (Y <= by1); lo, hi = _W['tone']
@@ -64,6 +64,21 @@ def picture(frames, bbox, level, out, tones, shift=(0.0, 0.0), workers=4, block=
                 w, h = min(block, nx * TILE - x), min(block, ny * TILE - y)
                 d.write(v[:h, :w], 1, window=Window(x, y, w, h)); d.write(m[:h, :w], 2, window=Window(x, y, w, h))
     os.replace(tmp, out)
+
+def join(folder, out):
+    """The sharpest level of a finished set of tiles as one picture (grey + alpha), for machines that do not have the lossless one."""
+    import cv2, rasterio
+    from rasterio.transform import from_origin
+    if not os.path.exists(out):
+        I = json.load(open(folder + '/index.json')); z = max(I, key=int); T = [(int(x), y) for x, R in I[z].items() for a, b in R for y in range(a, b + 1)]
+        x0, y0 = min(t[0] for t in T), min(t[1] for t in T); nx, ny = max(t[0] for t in T) - x0 + 1, max(t[1] for t in T) - y0 + 1; s = 2 * reference.HALF / 2 ** int(z) / TILE; A = np.zeros((2, ny * TILE, nx * TILE), np.uint8)
+        for x, y in T:
+            v = cv2.imread(f'{folder}/{z}/{x}/{y}.webp', cv2.IMREAD_UNCHANGED); w = (slice((y - y0) * TILE, (y - y0 + 1) * TILE), slice((x - x0) * TILE, (x - x0 + 1) * TILE)); A[0][w] = v[:, :, 0]; A[1][w] = v[:, :, 3] if v.shape[2] == 4 else 255
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with rasterio.open(out + '.part', 'w', driver='GTiff', width=nx * TILE, height=ny * TILE, count=2, dtype='uint8', crs='EPSG:3857', transform=from_origin(x0 * TILE * s - reference.HALF, reference.HALF - y0 * TILE * s, s, s), compress='deflate', tiled=True) as d:
+            d.write(A)
+        os.replace(out + '.part', out)
+    return out
 
 def cut(src, folder, levels, quality=80):
     """Cut every level from the lossless picture (each tile is encoded once). Fully empty tiles are not written.

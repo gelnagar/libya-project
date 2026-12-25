@@ -22,10 +22,10 @@ def registry():
         r = json.load(open(p)); e = S.setdefault(r['entityId'], dict(scene=r['entityId'], collection=r['dataset'], date=r['date'], footprint=r['footprint'], regions=[]))
         e.update(state='in the shared cache', original=dict(where=r['cache'], sha256_download=r['archive']['sha256'], files=[dict(name=os.path.basename(s['file']), width=s['width'], height=s['height'], bytes=s['bytes'], sha256=s['sha256']) for s in r['segments']]))
     for l in layers():
-        ok = (l.get('checks') or {}).get('passed')
+        ok = (l.get('checks') or {}).get('passed'); err = (l.get('checks') or {}).get('error_for_readers') or l['stated_error']
         for a in l['alignment']:
-            e = S.setdefault(a['scene'], dict(scene=a['scene'], collection=l['collection'], date=l['date'], regions=[])); e['state'] = 'aligned and checked' if ok else 'aligned, not yet checked'
-            e.setdefault('layers', []).append(dict(layer=l['id'], region=l['region'], native_pixel_m=a['film_pixel_m'], delivered_pixel_m=l['delivered_pixel_m'], crs=l['crs'], map=a['map'], control_points=a['control_squares'], control_file=a['control_file'], checkpoints=a['checkpoint_error'],
+            e = S.setdefault(a['scene'], dict(scene=a['scene'], collection=l['collection'], date=l['date'], regions=[])); e['state'] = 'aligned and checked' if ok else 'aligned, ' + (l.get('checks') or {}).get('verdict', 'not yet checked')
+            e.setdefault('layers', []).append(dict(layer=l['id'], region=l['region'], native_pixel_m=a['film_pixel_m'], delivered_pixel_m=l['delivered_pixel_m'], crs=l['crs'], map=a['map'], control_points=a['control_squares'], control_file=a['control_file'], checkpoints=a['checkpoint_error'], stated_error=err, judged_on=(l.get('checks') or {}).get('judged_on'),
                                                  coverage_land_km2=l['coverage_land_km2'], bbox=l['bbox'], processing_version=l['processing_version'], tiles=l['tiles'], picture_sha256=l['picture']['sha256'], record=os.path.relpath(pl.LAY.format(l['region'], l['id']), reg.ROOT)))
     for m in json.load(open(reg.ROOT + '/archive/maps/overlays.json')):         # the six Tripoli film layers made with the older method
         f = m.get('source', '').rsplit('frame ', 1)
@@ -40,6 +40,8 @@ def registry():
 
 def search(near=None, start=None, end=None, collection=None, state=None):
     from shapely.geometry import Point, Polygon
+    if not os.path.exists(REG):                              # the search works before anything was exported, too
+        registry()
     out = []
     for e in json.load(open(REG))['scenes']:
         d = e.get('date') or ''
@@ -50,7 +52,7 @@ def search(near=None, start=None, end=None, collection=None, state=None):
 
 def outlines(rid):
     L = layers(rid); reg.write_json(f'{reg.ROOT}/archive/imagery/coverage/{rid}.geojson', dict(type='FeatureCollection', features=[dict(type='Feature', geometry=l['coverage'], properties=dict(layer=l['id'], title=l['title'], date=l['date'], native_pixel_m=min(l['film_pixel_m']), delivered_pixel_m=l['delivered_pixel_m'], land_km2=l['coverage_land_km2'],
-                  checkpoint_median_m=max(a['checkpoint_error']['median_m'] for a in l['alignment']), checkpoint_p95_m=max(a['checkpoint_error']['p95_m'] for a in l['alignment']), checked=bool((l.get('checks') or {}).get('passed')))) for l in L])); return len(L)
+                  **{'typical_error_m': e['median_m'], 'error_95_percent_m': e['p95_m']}, checked=bool((l.get('checks') or {}).get('passed')))) for l in L for e in [(l.get('checks') or {}).get('error_for_readers') or l['stated_error']]])); return len(L)
 
 def run(r, say=print):
     n = outlines(r['id']); c = registry(); say(f'coverage: {n} layers; registry: {c}')

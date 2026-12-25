@@ -1,0 +1,65 @@
+{
+ "id": "derna",
+ "name": "Derna",
+ "centre": [
+  22.6361,
+  32.7636
+ ],
+ "centre_source": "https://en.wikipedia.org/wiki/Derna,_Libya",
+ "bbox": [
+  22.5661,
+  32.7036,
+  22.7061,
+  32.8236
+ ],
+ "layers": [
+  {
+   "id": "derna-1984-07",
+   "title": "Derna, July 1984 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1219-100183F002"
+   ],
+   "level": 16
+  },
+  {
+   "id": "derna-1978-07",
+   "title": "Derna, July 1978 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1214-300831F003"
+   ],
+   "level": 16
+  },
+  {
+   "id": "derna-1977-07",
+   "title": "Derna, July 1977 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1213-100061A003"
+   ],
+   "level": 16
+  },
+  {
+   "id": "derna-1974-02",
+   "title": "Derna, February 1974 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1207-400607F002"
+   ],
+   "level": 16
+  }
+ ],
+ "pilot_bbox": [
+  22.5736,
+  32.7433,
+  22.6484,
+  32.7816
+ ],
+ "area_km2": 25.0,
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718"
+ },
+ "land_use": {
+  "urban": 0.343,
+  "suburban": 0.149,
+  "rural": 0.508
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "zawiya",
+ "name": "Zawiya",
+ "centre": [
+  12.7278,
+  32.7522
+ ],
+ "centre_source": "https://en.wikipedia.org/wiki/Zawiya,_Libya",
+ "bbox": [
+  12.6578,
+  32.6922,
+  12.7978,
+  32.8122
+ ],
+ "layers": [
+  {
+   "id": "zawiya-1978-04",
+   "title": "Zawiya, April 1978 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1214-100222F003"
+   ],
+   "level": 16
+  },
+  {
+   "id": "zawiya-1976-03",
+   "title": "Zawiya, March 1976 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1211-400762F007"
+   ],
+   "level": 16
+  },
+  {
+   "id": "zawiya-1972-07",
+   "title": "Zawiya, July 1972 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1203-100014A002"
+   ],
+   "level": 16
+  }
+ ],
+ "pilot_bbox": [
+  12.6973,
+  32.7391,
+  12.7507,
+  32.7842
+ ],
+ "area_km2": 25.0,
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718"
+ },
+ "land_use": {
+  "urban": 0.907,
+  "suburban": 0.093,
+  "rural": 0.0
+ }
+}

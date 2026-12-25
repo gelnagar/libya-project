@@ -449,19 +449,49 @@
   });
   /* historical map overlays (see archive/maps/overlays.json) */
   var OVERLAYS = window.ATLAS_OVERLAYS || [], overlayLayers = {}, overlayOn = store.get('omaps', {}), overlayOpacity = store.get('omapsOp', {});
-  function syncYearBadge() {
-    var on = OVERLAYS.filter(function (o) { return overlayOn[o.id]; });
-    $('yearbadge').hidden = !on.length;
-    $('yearbadge').textContent = on.map(function (o) { return o.year + ' map'; }).join(' · ');
+  /* Tiles that exist, by layer (data/overlays.js). The map asks only for those, and the year label can tell "still loading" from
+     "no picture was taken here". A layer without a list is asked for everywhere, as before. */
+  var TILES = window.ATLAS_OVERLAY_TILES || {}, overlayBusy = {};
+  function hasTile(id, z, x, y) {
+    var t = TILES[id], c = t && t[z] && t[z][x];
+    return !t || !!c && c.some(function (r) { return y >= r[0] && y <= r[1]; });
   }
+  var OVERLAY_Z = 9;   // the layers are drawn from this zoom on
+  function overlayInView(o) {
+    if (map && map.getZoom() < OVERLAY_Z) return false;
+    var t = TILES[o.id]; if (!t || !map) return true;
+    var z = Math.max(o.minNative || 0, Math.min(o.maxZoom, Math.round(map.getZoom()))), size = o.tileSize || 256, b = map.getPixelBounds(), k = Math.pow(2, z - map.getZoom()), lv = z + (o.zoomOffset || 0);
+    var x0 = Math.floor(b.min.x * k / size), x1 = Math.floor(b.max.x * k / size), y0 = Math.floor(b.min.y * k / size), y1 = Math.floor(b.max.y * k / size);
+    for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) if (hasTile(o.id, lv, x, y)) return true;
+    return false;
+  }
+  var badgeWas = '';
+  function syncYearBadge() {
+    var el = $('yearbadge'), parts = OVERLAYS.filter(function (o) { return overlayOn[o.id]; }).map(function (o) {
+      var l = overlayLayers[o.id], state = map && map.getZoom() < OVERLAY_Z ? 'zoom in to see it' : !overlayInView(o) ? 'no picture here' : overlayBusy[o.id] && !(l && l._noTilesToLoad()) ? 'loading' : '';
+      return [o.region || '', o.year + ' map', state];
+    });
+    el.hidden = !parts.length;
+    if (JSON.stringify(parts) === badgeWas) return;   // it is read aloud on every change, so only on a change
+    badgeWas = JSON.stringify(parts); el.innerHTML = '';
+    parts.forEach(function (p, i) {   // pieces of their own, so each can be translated
+      if (i) el.append(' · '); if (p[0]) el.append(h('span', { text: p[0] }), ' '); el.append(h('span', { text: p[1] })); if (p[2]) el.append(': ', h('span', { text: p[2] }));
+    });
+  }
+  /* how far a layer's picture is from what the map shows (0: in view), and the way there if it cannot be seen from here */
+  function overlayAway(o) { return overlayInView(o) ? 0 : 1 + map.distance(map.getCenter(), L.latLngBounds(o.bounds).getCenter()); }
+  function showOverlayArea(o) { if (map.getZoom() < OVERLAY_Z || !map.getBounds().intersects(o.bounds)) map.flyToBounds(o.bounds, { duration: 0.8 }); }
   function markHistButton() { var b = document.querySelector('#basemaps [data-key="historical"]'); if (b) b.setAttribute('aria-pressed', OVERLAYS.some(function (o) { return overlayOn[o.id]; }) ? 'true' : 'false'); }
   /* some old layers have zoom-17 tiles only near the pinned sites (the site's file limit); this keeps the zoom-16 layer everywhere
      and draws the sharper tiles over it at zoom 17+, so the layer never goes blank where those tiles are missing */
   var BLANK_TILE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-  var HiLayer = L.TileLayer.extend({
+  var OldTiles = L.TileLayer.extend({
+    _isValidTile: function (c) { return L.TileLayer.prototype._isValidTile.call(this, c) && hasTile(this.options.layerId, c.z + (this.options.zoomOffset || 0), c.x, c.y); }
+  });
+  var HiLayer = OldTiles.extend({
     initialize: function (url, hiUrl, opts) {
       L.TileLayer.prototype.initialize.call(this, url, opts);
-      this._hi = L.tileLayer(hiUrl, L.extend({}, opts, { minZoom: 17, maxNativeZoom: 17, errorTileUrl: BLANK_TILE, zIndex: (opts.zIndex || 50) + 1 }));
+      this._hi = new OldTiles(hiUrl, L.extend({}, opts, { minZoom: 17, minNativeZoom: 17, maxNativeZoom: 17, errorTileUrl: BLANK_TILE, zIndex: (opts.zIndex || 50) + 1 }));
     },
     onAdd: function (m) { L.TileLayer.prototype.onAdd.call(this, m); this._hi.addTo(m); },
     onRemove: function (m) { m.removeLayer(this._hi); L.TileLayer.prototype.onRemove.call(this, m); },
@@ -483,8 +513,9 @@
     var o = OVERLAYS.filter(function (x) { return x.id === id; })[0]; if (!o) return false;
     overlayOn[id] = !!on; store.set('omaps', overlayOn);
     if (!overlayLayers[id]) {
-      var lopt = { bounds: L.latLngBounds(o.bounds), minZoom: 9, maxNativeZoom: o.maxZoom, maxZoom: 19, opacity: overlayOpacity[id] != null ? overlayOpacity[id] : 0.85, attribution: o.attribution, zIndex: 50, tileSize: o.tileSize || 256, zoomOffset: o.zoomOffset || 0 };   // 512 px tiles: tile zoom = map zoom - 1
-      overlayLayers[id] = o.tilesHi ? new HiLayer(tileUrl(o.tiles), tileUrl(o.tilesHi), lopt) : L.tileLayer(tileUrl(o.tiles), lopt);
+      var lopt = { layerId: o.id, bounds: L.latLngBounds(o.bounds), minZoom: OVERLAY_Z, minNativeZoom: o.minNative, maxNativeZoom: o.maxZoom, maxZoom: 19, opacity: overlayOpacity[id] != null ? overlayOpacity[id] : 0.85, attribution: o.attribution, zIndex: 50, tileSize: o.tileSize || 256, zoomOffset: o.zoomOffset || 0 };   // 512 px tiles: tile zoom = map zoom - 1
+      overlayLayers[id] = o.tilesHi ? new HiLayer(tileUrl(o.tiles), tileUrl(o.tilesHi), lopt) : new OldTiles(tileUrl(o.tiles), lopt);
+      overlayLayers[id].on('loading', function () { overlayBusy[id] = setTimeout(syncYearBadge, 400); }).on('load remove', function (e) { if (e.type === 'remove') this._loading = false; clearTimeout(overlayBusy[id]); delete overlayBusy[id]; syncYearBadge(); });   // a fast load shows nothing; a layer taken off while loading would never say "loading" again
       tileFallback(overlayLayers[id]); if (overlayLayers[id]._hi) tileFallback(overlayLayers[id]._hi);
     }
     if (on) overlayLayers[id].addTo(map); else map.removeLayer(overlayLayers[id]);
@@ -529,8 +560,9 @@
     clipOverlays();
   }
   map.on('move zoom resize viewreset zoomend moveend', clipOverlays);
+  map.on('moveend', syncYearBadge);
   if (OVERLAYS.length) {
-    var hb = h('button', { 'data-key': 'historical', style: 'grid-column:1 / -1', 'aria-pressed': 'false', 'aria-haspopup': 'dialog', onclick: function () { $('hist-modal').hidden = false; $('hist-close').focus(); } },
+    var hb = h('button', { 'data-key': 'historical', style: 'grid-column:1 / -1', 'aria-pressed': 'false', 'aria-haspopup': 'dialog', onclick: function () { $('hist-modal').hidden = false; $('hist-close').focus(); showPlaceLayers(); } },
       [h('span', { class: 'thumb', style: 'background:#14171c url(img/federation-1971.jpg) 60% 40% / cover no-repeat;height:170px' }), h('span', { class: 'nm', text: 'Historical Satellite Data' }), h('small', { text: 'Declassified film and old maps, 1943–1990' })]);
     $('basemaps').appendChild(hb);
     var closeHist = function () { $('hist-modal').hidden = true; };
@@ -542,17 +574,27 @@
       head.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; e.preventDefault(); sx = e.clientX; sy = e.clientY; ox = dx; oy = dy; head.classList.add('dragging'); document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); });
     })();
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('hist-modal').hidden) closeHist(); });
-    OVERLAYS.forEach(function (o) {
+    /* one heading per city, so two cities' 1976 pictures cannot be taken for each other; the dialog opens at the city in view */
+    var placeOf = function (o) { return o.region || 'Tripoli'; }, placeHead = {};
+    var showPlaceLayers = function () {
+      var el = placeHead[placeOf(OVERLAYS.slice().sort(function (a, b) { return overlayAway(a) - overlayAway(b); })[0])];
+      if (el && el !== $('old-maps').firstChild && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); else $('hist-modal').querySelector('.modal-box').scrollTop = 0;
+    };
+    OVERLAYS.map(placeOf).filter(function (p, i, a) { return a.indexOf(p) === i; }).sort(function (a, b) { return (b === 'Tripoli') - (a === 'Tripoli') || (a < b ? -1 : 1); }).forEach(function (place, i, all) {
+      if (all.length > 1) $('old-maps').appendChild(placeHead[place] = h('h3', { class: 'omap-place', text: place }));
+      OVERLAYS.filter(function (o) { return placeOf(o) === place; }).forEach(addOverlayRow);
+    });
+    function addOverlayRow(o) {
       var cb = h('input', { type: 'checkbox', id: 'om-' + o.id }); inputs['om-' + o.id] = cb;
-      var rng = h('input', { type: 'range', min: '0.2', max: '1', step: '0.05', value: String(overlayOpacity[o.id] != null ? overlayOpacity[o.id] : 0.85), 'aria-label': 'Opacity of the ' + o.year + ' layer' });
-      cb.addEventListener('change', function () { setOverlay(o.id, cb.checked); if (cb.checked && !map.getBounds().intersects(o.bounds)) map.flyToBounds(o.bounds, { duration: 0.8 }); });
+      var rng = h('input', { type: 'range', min: '0.2', max: '1', step: '0.05', value: String(overlayOpacity[o.id] != null ? overlayOpacity[o.id] : 0.85), 'aria-label': 'Opacity: ' + o.title });
+      cb.addEventListener('change', function () { setOverlay(o.id, cb.checked); if (cb.checked) showOverlayArea(o); });
       rng.addEventListener('input', function () { overlayOpacity[o.id] = +rng.value; store.set('omapsOp', overlayOpacity); if (overlayLayers[o.id]) overlayLayers[o.id].setOpacity(+rng.value); });
       $('old-maps').appendChild(h('div', { class: 'omap' }, [
         h('label', { class: 'row', for: 'om-' + o.id }, [cb, h('span', { class: 't' }, [o.title, h('small', { text: o.note || o.source })]), h('span', { class: 'yr', text: String(o.year) })]),
         h('div', { class: 'op' }, [h('span', { text: 'Opacity' }), rng])
       ]));
       if (overlayOn[o.id]) setOverlay(o.id, true);
-    });
+    }
     $('old-maps').appendChild(toggleRow('swipe', 'Swipe against current imagery', 'Drag the handle: historical layer left, current imagery right', false, function (v) { setSwipe(v); }));
   }
   // Time period: the same historical periods as the timeline; one at a time, or all years
@@ -2673,12 +2715,11 @@
     set_historical_map: function (a) {
       if (!OVERLAYS.length) return { error: 'No historical maps are available yet.' };
       if (a.id === 'none' || a.show === false) { OVERLAYS.forEach(function (o) { if (a.id === 'none' || o.id === a.id) setOverlay(o.id, false); }); ui.mapChanged = true; ui.log.push('Historical map hidden'); return 'Historical maps hidden.'; }
-      var o = OVERLAYS.filter(function (x) { return x.id === a.id || String(x.year) === String(a.year); })[0];
+      var o = OVERLAYS.filter(function (x) { return x.id === a.id || String(x.year) === String(a.year); }).sort(function (x, y) { return (y.id === a.id) - (x.id === a.id) || overlayAway(x) - overlayAway(y); })[0];   // two cities can have a layer of the same year: the one in view first, then the nearest
       if (!o) return { error: 'Unknown map. Available: ' + OVERLAYS.map(function (x) { return x.id + ' (' + x.year + ')'; }).join(', ') };
       setOverlay(o.id, true);
       if (a.opacity) { overlayOpacity[o.id] = Math.max(0.2, Math.min(1, +a.opacity)); overlayLayers[o.id].setOpacity(overlayOpacity[o.id]); }
-      if (!map.getBounds().intersects(o.bounds)) map.flyToBounds(o.bounds, { duration: 0.8 });
-      ui.mapChanged = true; ui.log.push('Showing the ' + o.year + ' map');
+      showOverlayArea(o); ui.mapChanged = true; ui.log.push('Showing the ' + o.year + ' map');
       return 'Showing ' + o.title + '.';
     },
     search_archive: function (a) {
@@ -3939,7 +3980,11 @@
 
   /* ---------- then and now: the old map or satellite over today, with the swipe handle ---------- */
   function overlayFor(lat, lon) {
-    var inb = function (o) { return lat >= o.bounds[0][0] && lat <= o.bounds[1][0] && lon >= o.bounds[0][1] && lon <= o.bounds[1][1]; };
+    var inb = function (o) {
+      if (!(lat >= o.bounds[0][0] && lat <= o.bounds[1][0] && lon >= o.bounds[0][1] && lon <= o.bounds[1][1])) return false;
+      var z = o.maxZoom + (o.zoomOffset || 0), q = map.project([lat, lon], z).divideBy(256).floor();
+      return hasTile(o.id, z, q.x, q.y);   // a real picture there, not only inside the frame's box
+    };
     // the sharpest image covering the place (old city plans and spy-satellite frames before Landsat), newest first on ties
     return OVERLAYS.filter(inb).sort(function (a, b) { return (b.maxZoom || 0) - (a.maxZoom || 0) || b.year - a.year; })[0] || null;
   }

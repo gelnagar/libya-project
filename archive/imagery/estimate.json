@@ -1,0 +1,161 @@
+{
+ "measured": [
+  {
+   "layer": "benghazi-1966-01",
+   "level": 17,
+   "km2": 33.9,
+   "files": 761,
+   "mb": 21.41,
+   "match_seconds": 498,
+   "other_seconds": 492,
+   "scan_gb": 1.99,
+   "download_gb": 2.4
+  },
+  {
+   "layer": "benghazi-1976-08",
+   "level": 16,
+   "km2": 33.9,
+   "files": 217,
+   "mb": 10.32,
+   "match_seconds": 410,
+   "other_seconds": 261,
+   "scan_gb": 1.66,
+   "download_gb": 1.82
+  },
+  {
+   "layer": "benghazi-1979-04",
+   "level": 16,
+   "km2": 33.9,
+   "files": 217,
+   "mb": 10.86,
+   "match_seconds": 331,
+   "other_seconds": 291,
+   "scan_gb": 1.69,
+   "download_gb": 1.82
+  },
+  {
+   "layer": "benghazi-1984-07",
+   "level": 16,
+   "km2": 33.9,
+   "files": 217,
+   "mb": 12.59,
+   "match_seconds": 608,
+   "other_seconds": 495,
+   "scan_gb": 8.97,
+   "download_gb": 8.25
+  }
+ ],
+ "rates": {
+  "match_seconds_per_km2": 13.3,
+  "other_seconds_per_km2": 10.3,
+  "tile_mb_per_km2": 0.332,
+  "tile_files_per_km2": 6.4
+ },
+ "land_km2": 1626379,
+ "sharp_free_frames": 144,
+ "dates": 48,
+ "land_seen_at_least_once_km2": 270216,
+ "share_of_land": 0.166,
+ "scans_to_download_gb": 568,
+ "cities": {
+  "bayda": {
+   "name": "Bayda",
+   "dates": [
+    "1966-02-17",
+    "1967-06-07",
+    "1974-02-03"
+   ]
+  },
+  "benghazi": {
+   "name": "Benghazi",
+   "dates": [
+    "1966-01-21",
+    "1976-08-28",
+    "1979-04-30",
+    "1984-07-11"
+   ]
+  },
+  "derna": {
+   "name": "Derna",
+   "dates": [
+    "1974-02-03",
+    "1977-07-06",
+    "1978-07-02",
+    "1984-07-21"
+   ]
+  },
+  "misrata": {
+   "name": "Misrata",
+   "dates": [
+    "1967-05-23",
+    "1972-07-08",
+    "1973-03-14"
+   ]
+  },
+  "sabha": {
+   "name": "Sabha",
+   "dates": [
+    "1967-02-03"
+   ]
+  },
+  "sirte": {
+   "name": "Sirte",
+   "dates": [
+    "1971-06-24",
+    "1974-11-22",
+    "1979-05-04"
+   ]
+  },
+  "tobruk": {
+   "name": "Tobruk",
+   "dates": [
+    "1976-08-29"
+   ]
+  },
+  "tripoli": {
+   "name": "Tripoli",
+   "dates": [
+    "1966-02-20",
+    "1972-07-08",
+    "1972-11-07",
+    "1976-03-20",
+    "1983-08-13"
+   ]
+  },
+  "zawiya": {
+   "name": "Zawiya",
+   "dates": [
+    "1972-07-08",
+    "1976-03-20",
+    "1978-04-11"
+   ]
+  }
+ },
+ "city_windows": {
+  "layers": 27,
+  "km2": 915,
+  "machine_hours": 6.0,
+  "hours_on_20_cloud_machines": 0.3,
+  "tile_gb": 0.3,
+  "tile_files": 5858
+ },
+ "everything_once": {
+  "km2": 270216,
+  "machine_hours": 1771.4,
+  "hours_on_20_cloud_machines": 88.6,
+  "tile_gb": 89.7,
+  "tile_files": 1729382
+ },
+ "every_date": {
+  "km2": 402976,
+  "machine_hours": 2641.7,
+  "hours_on_20_cloud_machines": 132.1,
+  "tile_gb": 133.8,
+  "tile_files": 2579048
+ },
+ "notes": [
+  "Areas from the archive's own frame outlines, which are off by a few km.",
+  "Matching time assumes the same dense matching as in a city; open desert needs far fewer windows.",
+  "Land outside these frames has no free sharp picture: for it there is only Landsat or the coarser film."
+ ]
+}

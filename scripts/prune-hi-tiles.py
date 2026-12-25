@@ -1,12 +1,16 @@
 """Keep the sharpest tile level of the 512-pixel satellite layers only near the pinned sites, so the whole site fits a file budget.
 
-The budget dates from the free plan (20,000 files; the Workers Builds log of 21 Oct 2026 shows 37,275 refused with code 10304). The account is now on Workers Paid (100,000 files, owner 15 Nov 2026), so the budget is a choice, not a limit. The layers are tiled in full
-(tile level zmax is about 1 m a pixel, shown at map zoom 17), and this script then deletes the zmax tiles that are farther than R from
-every pin. R is the largest radius whose tiles still keep the whole of public/ inside the budget.
-  python3 scripts/prune-hi-tiles.py [budget=16300]
+The account that serves the public address takes at most 20,000 files (a build log of 21 Oct 2026 shows 37,275 refused with code 10304),
+so the budget leaves a little room below that. The layers are tiled in full (tile level zmax is about 1 m a pixel, shown at map zoom 17),
+and this script then deletes the zmax tiles that are farther than R from every pin. R is the largest radius whose tiles still keep the
+whole of public/ inside the budget.
+  python3 scripts/prune-hi-tiles.py [budget=19500] [--delete-published]
+It stops, and deletes nothing, when the chosen radius would take away tiles that are already in the repository (another region's
+layers can use up the budget); --delete-published says that this is really wanted.
 Pins are the detention / security / killings / power / military / landmark sites in public/data/sites.js."""
-import json, math, os, re, sys
-BUDGET = int(sys.argv[1]) if len(sys.argv) > 1 else 16300
+import json, math, os, re, subprocess, sys
+FORCE = '--delete-published' in sys.argv; ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+BUDGET = int(ARGS[0]) if ARGS else 19500
 KEEP = {'detention', 'security', 'massacre', 'power', 'military', 'landmark'}
 RADII = [8, 6, 5, 4.5, 4, 3.5, 3, 2.5, 2.2, 2, 1.8, 1.5, 1.2, 1, 0.8, 0.6, 0.4]
 
@@ -44,6 +48,10 @@ for R in RADII:
     if k <= allowed: chosen = R; break
 if chosen is None: chosen = RADII[-1]
 keep = near(chosen); removed = 0
+known = set(subprocess.run(['git', 'ls-files', '-z', 'public/maps'], capture_output=True, text=True).stdout.split('\0'))
+lost = [p for (p, _, _), k in zip(tiles, keep) if not k and p in known]
+if lost and not FORCE:
+    sys.exit(f'STOPPED, nothing deleted: a radius of {chosen} km would remove {len(lost)} tiles that are already published (first: {lost[0]}). Raise the budget, or add --delete-published.')
 for (path, _, _), k in zip(tiles, keep):
     if not k: os.remove(path); removed += 1
 for o in layers:   # drop emptied folders

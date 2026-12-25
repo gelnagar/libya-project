@@ -185,7 +185,7 @@
   function buildTable() {
     built = true;
     var body = $('table-body');
-    body.appendChild(h('div', { class: 'ws-tools' }, [h('span', { id: 'tbl-count' }), h('span', { class: 'grow' }),
+    body.appendChild(h('div', { class: 'ws-tools' }, [h('span', { id: 'tbl-count', dir: 'auto' }), h('span', { class: 'grow' }),
       h('button', { class: 'btn ghost', type: 'button', text: 'Clear', title: 'Clear filters and selection', onclick: function () { filt = {}; picked = {}; body.querySelectorAll('tr.f input, tr.f select').forEach(function (i) { i.value = ''; }); drawTable(); paintPicked(); } }),
       h('button', { class: 'btn ghost', type: 'button', id: 'tbl-export', 'aria-haspopup': 'menu', 'aria-expanded': 'false', text: 'Export', onclick: function () { exportMenu($('tbl-export')); } })]));
     var head = h('tr', {}, COLS.map(function (c) { return h('th', { style: 'width:' + c.w, 'data-k': c.k, scope: 'col' }, [h('button', { type: 'button', title: 'Sort by ' + c.t.toLowerCase(), onclick: function () { sort = { k: c.k, d: sort.k === c.k ? -sort.d : 1 }; store.set('tblSort', sort); drawTable(); } }, [h('span', { text: c.t }), h('span', { class: 'ar' })])]); }));
@@ -228,7 +228,7 @@
     rows.forEach(function (s, i) {
       var lay = LAYERS[s.layer];
       tb.appendChild(h('tr', { 'data-i': i, 'data-id': s.id, tabindex: '0', title: s.name + (s.ar ? ' · ' + s.ar : '') + ' · ' + LEVELS[s.level] }, [
-        h('td', {}, [h('span', { class: 'g-shp v-' + s.level, html: A.shapeSvg(lay.shape, lay.color) }), s.name, s.ar ? h('span', { class: 'ws-name-ar', lang: 'ar', dir: 'rtl', text: s.ar }) : null]),
+        h('td', { dir: 'auto' }, [h('span', { class: 'g-shp v-' + s.level, html: A.shapeSvg(lay.shape, lay.color) }), s.name, s.ar ? (window.ATLAS_LANG === 'ar' ? h('span', { class: 'ws-name-ar', lang: 'en', dir: 'ltr', 'data-noi18n': '', text: s.name }) : h('span', { class: 'ws-name-ar', lang: 'ar', dir: 'rtl', text: s.ar })) : null]),
         h('td', { text: lay.label }), h('td', { class: 'ws-num', text: String(c0(s.y0)) }), h('td', { class: 'ws-num', text: String(c0(s.y1)) })]));
     });
     if (!rows.length) tb.appendChild(h('tr', {}, [h('td', { colspan: '4', class: 'ws-empty', text: 'No places match. Clear the filters or switch more layers on.' })]));
@@ -242,7 +242,14 @@
   }
 
   /* ---------- export ---------- */
-  function exportSet() { var p = pickedList(); return p.length ? p : (rows.length && !$('table-body').hidden && drawerOpen() ? rows : SITES.filter(A.visible)); }
+  /* What an export holds, in this order: the checked rows; else the table as filtered, when the Table is the open tab (an empty
+     table exports nothing, it is never swapped for the whole map); else every place shown on the map. */
+  function exportScope() {
+    var p = pickedList(); if (p.length) return { k: 'picked', list: p, what: p.length === 1 ? 'checked row' : 'checked rows' };
+    if (built && !$('table-body').hidden && drawerOpen()) return { k: 'table', list: rows, what: rows.length === 1 ? 'table row (as filtered)' : 'table rows (as filtered)' };
+    var m = SITES.filter(A.visible); return { k: 'map', list: m, what: (m.length === 1 ? 'place' : 'places') + ' shown on the map' };
+  }
+  function exportSet() { return exportScope().list; }
   function download(name, type, text) {
     var a = h('a', { href: URL.createObjectURL(new Blob([text], { type: type })), download: name }); document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -250,14 +257,14 @@
   function csvCell(v) { v = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function props(s) { return { id: s.id, name: s.name, name_ar: s.ar || '', type: LAYERS[s.layer].label, evidence: LEVELS[s.level], from: c0(s.y0), to: c0(s.y1), period: s.period || '', uncertainty_km: s.r, lat: s.lat, lon: s.lon,
     sources: (s.sources || []).map(function (x) { return x.u || x.t; }).join(' | ') }; }
-  function exportCsv() { var list = exportSet().map(props), keys = Object.keys(list[0] || props(SITES[0]));
-    download('tripoli-places.csv', 'text/csv;charset=utf-8', '﻿' + [keys.join(',')].concat(list.map(function (p) { return keys.map(function (k) { return csvCell(p[k]); }).join(','); })).join('\r\n')); A.status(list.length + ' places exported as CSV.', 3000); }
-  function exportGeo() { var list = exportSet();
-    download('tripoli-places.geojson', 'application/geo+json', JSON.stringify({ type: 'FeatureCollection', features: list.map(function (s) { var p = props(s); delete p.lat; delete p.lon; return { type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: p }; }) }, null, 1)); A.status(list.length + ' places exported as GeoJSON.', 3000); }
+  function exportCsv() { var sc = exportScope(); if (!sc.list.length) { A.status('Nothing to export: the table has no rows. Clear its filters, or close the Table to export the map.', 5000); return; } var list = sc.list.map(props), keys = Object.keys(list[0] || props(SITES[0]));
+    download('tripoli-places.csv', 'text/csv;charset=utf-8', '﻿' + [keys.join(',')].concat(list.map(function (p) { return keys.map(function (k) { return csvCell(p[k]); }).join(','); })).join('\r\n')); A.status(list.length + ' ' + sc.what + ' exported as CSV.', 3000); }
+  function exportGeo() { var sc = exportScope(), list = sc.list; if (!list.length) { A.status('Nothing to export: the table has no rows. Clear its filters, or close the Table to export the map.', 5000); return; }
+    download('tripoli-places.geojson', 'application/geo+json', JSON.stringify({ type: 'FeatureCollection', features: list.map(function (s) { var p = props(s); delete p.lat; delete p.lon; return { type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: p }; }) }, null, 1)); A.status(list.length + ' ' + sc.what + ' exported as GeoJSON.', 3000); }
   function exportMenu(anchor) {
     if (menuEl) { closeMenu(); return; }
-    var n = exportSet().length, what = Object.keys(picked).length ? 'selected' : 'shown';
-    openMenu([{ hd: n + ' places ' + what + ', each with its sources' }, ['Spreadsheet (CSV)', '', exportCsv], ['Map data (GeoJSON)', '', exportGeo], ['Printable booklet', '', function () { A.print(exportSet()); }]], 0, 0, anchor);
+    var sc = exportScope(), n = sc.list.length, mapN = SITES.filter(A.visible).length;
+    openMenu([{ hd: n ? 'Exports ' + n + ' ' + sc.what + ', each with its sources' : 'The table has no rows, so there is nothing to export. Clear its filters, or close the Table to export the ' + mapN + ' shown on the map.' }].concat(n ? [['Spreadsheet (CSV)', '', exportCsv], ['Map data (GeoJSON)', '', exportGeo], ['Printable booklet', '', function () { A.print(exportSet()); }]] : []), 0, 0, anchor);
   }
   $('btn-export').onclick = function () { exportMenu($('btn-export')); };
   function copy(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { A.status('Copied ' + t, 2500); }, function () { A.status(t, 6000); }); }
@@ -302,7 +309,7 @@
 
   /* ---------- country view: one marker per region, with what is published and what the archive holds ---------- */
   var REGIONS = window.ATLAS_REGIONS || [], regionLayer = L.layerGroup(), COUNTRY_Z = 9;
-  function inCountry() { return REGIONS.length > 0 && map.getZoom() < COUNTRY_Z; }
+  function inCountry() { return REGIONS.length > 0 && map.getZoom() < COUNTRY_Z && !(A.regionOpened && A.regionOpened()); }   // a region the reader has just opened shows its pins even when its frame only fits at a low zoom
   function curRegionRec() { return REGIONS.filter(function (r) { return r.id === A.region(); })[0] || null; }
   // open a published region: its pins replace the last region's, and the map moves to its frame
   function openRegion(r) { A.setRegion(r.id, true); if (r.id === 'tripoli' || !r.box) A.home(); else map.flyToBounds(r.box, { duration: 0.9 }); }
@@ -343,7 +350,7 @@
     if (on && !map.hasLayer(regionLayer)) regionLayer.addTo(map); else if (!on && map.hasLayer(regionLayer)) map.removeLayer(regionLayer);
     crumb(A.selected() ? (SITES.filter(function (x) { return x.id === A.selected(); })[0] || {}).name : '');
   }
-  if (REGIONS.length) { map.setMinZoom(5); map.on('zoomend', syncCountry); }
+  if (REGIONS.length) { map.setMinZoom(5); map.on('zoomend', syncCountry); map.on('moveend', syncCountry); }   // moveend too: that is when the map forgets which region was opened
   // the open region follows the map: when the middle of the screen is inside another published region, that region opens.
   // Outside every region, nothing changes.
   function followMap() {

@@ -174,3 +174,4 @@ html[data-theme] .un-pic .badge path, html[data-theme] .un-pic .badge circle, ht
 html[data-theme] #unknown .iv-n .pl .frame { stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
 html[data-theme] .un-pic.drawn .frame { stroke-width: 5; }
 html[data-theme] .un-pic .paper, html[data-theme] #unknown .iv-n .paper { fill: #f6f7f9; }
+.iv-count { font-size: 11px; color: var(--text-muted); max-width: 46ch; align-self: center; }

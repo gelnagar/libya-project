@@ -173,6 +173,7 @@
         h('p', { text: 'People, groups, places and events linked in declassified CIA, FBIS, JPRS and State Department files.' })]),
       h('div', { class: 'iv-tools' }, [
         h('input', { type: 'search', id: 'un-q', placeholder: 'Search objects', 'aria-label': 'Search objects in Intelligence', autocomplete: 'off' }),
+        h('span', { id: 'un-n', class: 'iv-count', role: 'status', 'aria-live': 'polite' }),
         h('button', { class: 'btn primary', type: 'button', id: 'un-back', text: 'Return to map' })])
     ]);
     svg = el('svg', { class: 'iv-svg', role: 'img', 'aria-label': D.nodes.length + ' objects and ' + D.edges.length + ' links' });
@@ -248,8 +249,18 @@
     $id('un-in').onclick = function () { var b = box(); zoomTo(b.w / 2, b.h / 2, 1.5); };
     $id('un-out').onclick = function () { var b = box(); zoomTo(b.w / 2, b.h / 2, 1 / 1.5); };
     var q = $id('un-q');
-    q.addEventListener('input', function () { paint(); });
-    q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { var m = matches(); if (m.length) select(m[0], true); } if (ev.key === 'Escape') { q.value = ''; paint(); } });
+    /* Search highlights, it does not filter: every object stays drawn. The count is shown; Enter steps through the matches
+       (Shift+Enter back); Escape or an emptied box returns to the view the reader had before searching. */
+    var mi = -1, viewBefore = null;
+    function count() {
+      var v = (q.value || '').trim(), m = matches(), el = $id('un-n'); if (!el) return;
+      el.textContent = v.length < 2 ? '' : !m.length ? 'No object matches “' + v + '”. Places on the map are found in the Encyclopedia.' : (mi >= 0 ? (mi + 1) + ' of ' : '') + m.length + (m.length === 1 ? ' match' : ' matches') + ' highlighted' + (mi < 0 && m.length > 1 ? ' · Enter steps through them' : '');
+    }
+    q.addEventListener('input', function () { mi = -1; if ((q.value || '').trim().length >= 2 && !viewBefore) viewBefore = { k: view.k, x: view.x, y: view.y }; if (!(q.value || '').trim() && viewBefore) { view = viewBefore; viewBefore = null; apply(); } paint(); count(); });
+    q.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { var m = matches(); if (m.length) { mi = (mi + (ev.shiftKey ? m.length - 1 : 1)) % m.length; if (mi < 0) mi = 0; select(m[mi], true); count(); } }
+      if (ev.key === 'Escape') { q.value = ''; mi = -1; if (viewBefore) { view = viewBefore; viewBefore = null; apply(); } paint(); count(); }
+    });
     function miniGo(ev) {
       var r = ms.getBoundingClientRect(), w = x1 - x0, hh = y1 - y0, s = Math.min(r.width / w, r.height / hh);
       var wx = x0 + w / 2 + (ev.clientX - r.left - r.width / 2) / s, wy = y0 + hh / 2 + (ev.clientY - r.top - r.height / 2) / s, b = box();
@@ -263,8 +274,8 @@
   }
   function $id(x) { return document.getElementById(x); }
   function matches() {
-    var v = ($id('un-q').value || '').trim().toLowerCase(); if (v.length < 2) return [];
-    var out = []; D.nodes.forEach(function (n, i) { if ((n.name + ' ' + (n.aka || []).join(' ') + (n.grp ? ' ' + n.grp.town : '')).toLowerCase().indexOf(v) >= 0) out.push(i); }); return out;
+    var fold = API.fold || function (x) { return String(x).toLowerCase(); }, v = fold(($id('un-q').value || '').trim()); if (v.length < 2) return [];   // the Encyclopedia's folding: accents, case and Arabic letter forms
+    var out = []; D.nodes.forEach(function (n, i) { if (fold(n.name + ' ' + (n.aka || []).join(' ') + (n.grp ? ' ' + n.grp.town : '')).indexOf(v) >= 0) out.push(i); }); return out;
   }
 
   /* ---------- hover card ---------- */
@@ -385,14 +396,16 @@
     var text = String(s.text || '').replace(/\s*Mapped at the centre of [^:]+: the document names the town, not the site\./, '').replace(/; it is mapped at the centre of [^,.]+, not at a specific building\./, '.');
     API.sheet('No map position', picSvg(n, 40), function (body) {
       body.appendChild(h('div', {}, [h('h1', { class: 'd-title', text: s.name })]));
-      body.appendChild(API.facts([['Kind', L.label || s.layer], ['Date', s.period || ''], ['Town', g.town + (g.region.name !== g.town ? ' · ' + g.region.name : '')],
+      body.appendChild(API.facts([['Kind', L.label || s.layer], ['Evidence', (API.levels || {})[s.level] || s.level || ''], ['Date', s.period || ''], ['Town', g.town + (g.region.name !== g.town ? ' · ' + g.region.name : '')],
         ['Position', 'Not known. The documents name the town, not the site, so this entry is not drawn on the map.'], ['Object ID', caseNo(i)]]));
+      if (s.relevance && s.relevance !== s.name && text.indexOf(s.relevance) < 0) body.appendChild(h('p', { class: 'd-text', text: s.relevance }));
       body.appendChild(h('p', { class: 'd-text', text: text }));
       if (s.offWhy) body.appendChild(API.section('Why no site', [h('p', { class: 'd-text', text: s.offWhy }),
         h('p', { class: 'd-text muted small', text: 'This note was written by a machine reading on ' + s.offDate + ' that looked for a named place in OpenStreetMap. It has not been checked by a person.' })]));
-      var list = h('ol', { class: 'srcs un-docs' });
-      (s.sources || []).forEach(function (d) { list.appendChild(h('li', {}, [d.u ? h('a', { href: d.u, target: '_blank', rel: 'noopener', text: d.t }) : h('span', { text: d.t })])); });
-      body.appendChild(API.section('Source documents', [list]));
+      if (API.sources) API.sources(body, s.sources || [], s.id);   // the same list as on the map: grades, stored passages, level and approval
+      else { var list = h('ol', { class: 'srcs un-docs' });
+        (s.sources || []).forEach(function (d) { list.appendChild(h('li', {}, [d.u ? h('a', { href: d.u, target: '_blank', rel: 'noopener', text: d.t }) : h('span', { text: d.t })])); });
+        body.appendChild(API.section('Source documents', [list])); }
       body.appendChild(h('div', { class: 'row-btns' }, [h('button', { class: 'btn', text: 'All ' + g.list.length + ' in ' + g.town, onclick: function () { select(g.hub, true); } }),
         h('button', { class: 'btn', text: 'Show ' + g.town + ' on the map', onclick: function () { townOnMap(g); } })]));
     });
@@ -491,6 +504,12 @@
   }, true);
   window.ATLAS_UNKNOWN_PIC = picSvg;
   window.ATLAS_UNKNOWN_OPEN = open;
+  /* an old link to an entry that has since moved off the map: open this view on that entry */
+  window.ATLAS_UNKNOWN_SELECT = function (id) {
+    open(); var tries = 0;
+    (function go() { var i = D && D.nodes ? D.nodes.findIndex(function (n) { return n.off && n.off.id === id; }) : -1;
+      if (i >= 0 && root && !root.hidden) select(i, true); else if (tries++ < 40) setTimeout(go, 150); })();
+  };
   window.ATLAS_UNKNOWN_CLOSE = close;
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && root && !root.hidden && document.activeElement && document.activeElement.id !== 'un-q' && sel != null) { sel = null; paint(); } });
 })();

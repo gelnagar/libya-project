@@ -128,8 +128,140 @@
     [/^(\d+) found for “(.*)”$/, 'وُجد $1 لـ «$2»'],
     [/^within about ([\d.]+) km$/, 'في حدود $1 كم تقريبًا'],
     [/^Completed (\d{4})$/, 'اكتمل $1'],
-    [/^Throughout (\d{4})–(\d{4})$/, 'طوال $1–$2']
+    [/^Throughout (\d{4})–(\d{4})$/, 'طوال $1–$2'],
+    // December 2026 review: counts and headings built from a number (wording checked by an Arabic reviewer, 23 Dec 2026)
+    [/^(\d+) of (\d+) places$/, "الأماكن: $1 من $2"],
+    [/^Documented links \((\d+)\)$/, "صلات موثّقة ($1)"],
+    [/^In the archive \((\d+\+?)\)$/, "في الأرشيف ($1)"],
+    [/^\+ (\d+) more accounts?$/, "شهادات أخرى ($1)"],
+    [/^Show 200 more \(([\d,]+) of ([\d,]+) shown\)$/, "اعرض 200 أخرى (المعروض $1 من $2)"],
+    [/^Show the other (\d+) within 3 km$/, "اعرض البقية ($1) ضمن 3 كم"],
+    [/^Related events and documents \(([\d,]+)\)$/, "أحداث ووثائق ذات صلة ($1)"],
+    [/^Not plotted on timeline (\d+)$/, "غير مرسومة على الخط الزمني: $1"],
+    [/^Under the same spot at this zoom \((\d+)\)$/, "في النقطة نفسها عند هذا التكبير ($1)"],
+    [/^Estimated, ± ([\d.]+) km$/, "تقديري، ± $1 كم"],
+    [/^Named place, ± ([\d.]+) km$/, "مكان مذكور بالاسم، ± $1 كم"],
+    [/^± ([\d.]+) km$/, "± $1 كم"],
+    [/^Look up “(.*)” in the Encyclopedia$/, "ابحث عن «$1» في الموسوعة"],
+    [/^One publisher only: (\S+)\. Not yet backed by a second, independent source\.$/, "ناشر واحد فقط: $1. لم يؤيّده بعدُ مصدر ثانٍ مستقل."],
+    [/^Town centre \(site not known\), ± ([\d.]+) km$/, "مركز المدينة (الموقع غير معروف)، ± $1 كم"],
+    [/^DATA (\d{4}-\d\d-\d\d \d\d:\d\dZ)$/, "البيانات ⁦$1⁩"]
   ];
+  /* Interface labels added in the December 2026 review and checked for consistency with the dictionary above.
+     Research text, source titles and quotations are never translated here. */
+  var AR_MORE = {
+    "Occurrence": "وقوع الحدث",
+    "Toll": "حصيلة الضحايا",
+    "Location": "الموقع",
+    "Existence": "وجود الموقع",
+    "In use": "فترة الاستخدام",
+    "Present condition": "الحالة الراهنة",
+    "Dates as recorded": "التواريخ كما وردت",
+    "Position taken from": "مصدر تحديد الموقع",
+    "Kind": "النوع",
+    "Confirmed": "مؤكَّد",
+    "Reported": "حسب الروايات",
+    "Unconfirmed": "غير مؤكَّد",
+    "Context": "سياق",
+    "Not recorded": "غير مسجَّل",
+    "Zoom": "قرّب",
+    "Zoom to area": "قرّب إلى المنطقة",
+    "Zoom to street": "قرّب إلى الشارع",
+    "Show on map": "اعرضه على الخريطة",
+    "Street 3D": "منظر ثلاثي الأبعاد للشارع",
+    "Assessment": "التقييم",
+    "Reporting": "الشهادات",
+    "Connected": "أماكن وأحداث مرتبطة",
+    "Sources": "المصادر",
+    "Further research": "لمزيد من البحث",
+    "Full record": "السجل الكامل",
+    "Conflicting reporting": "روايات متضاربة",
+    "Read the passage": "اقرأ المقطع",
+    "Hide the passage": "أخفِ المقطع",
+    "No supporting passage stored for this source.": "لا يوجد مقطع داعم محفوظ لهذا المصدر.",
+    "No sources are recorded for this entry.": "لا توجد مصادر مسجَّلة لهذا المدخل.",
+    "Try again": "حاول مجددًا",
+    "Letter: reliability of the source, A to F. Number: how well this entry is corroborated, 1 to 6. Select a grade for its meaning.": "الحرف: موثوقية المصدر، من A إلى F. الرقم: مدى تأييد مصادر أخرى لهذا المدخل، من 1 إلى 6. اختر درجة لمعرفة معناها.",
+    "Loading documents…": "جارٍ تحميل الوثائق…",
+    "No documents in the archive mention this yet.": "لا توجد بعد وثائق في الأرشيف تذكر هذا.",
+    "Site": "موقع",
+    "Name": "الاسم",
+    "Type": "النوع",
+    "Table": "الجدول",
+    "Clear": "مسح",
+    "Export": "تصدير",
+    "Visitor": "زائر",
+    "Copy link": "انسخ الرابط",
+    "Save offline": "احفظ للاستخدام دون اتصال",
+    "Libya": "ليبيا",
+    "Map": "الخريطة",
+    "District": "الحيّ",
+    "Nearby": "بالقرب",
+    "Nearest Tripoli reference point": "أقرب نقطة مرجعية في طرابلس",
+    "Mapped places nearby": "أماكن قريبة على الخريطة",
+    "District names": "أسماء الأحياء",
+    "Uncertainty rings": "دوائر هامش الخطأ",
+    "Place names on markers": "أسماء الأماكن على العلامات",
+    "Coordinate grid": "شبكة الإحداثيات",
+    "Timeline bar": "شريط الخط الزمني",
+    "Search objects": "ابحث في الكيانات",
+    "Return to map": "العودة إلى الخريطة",
+    "Fit everything": "اعرض الكل",
+    "Object types": "أنواع الكيانات",
+    "Spreadsheet (CSV)": "جدول بيانات (CSV)",
+    "Map data (GeoJSON)": "بيانات الخريطة (GeoJSON)",
+    "Printable booklet": "كتيّب للطباعة",
+    "Zoom in": "تكبير",
+    "Zoom out": "تصغير",
+    "From year": "من سنة",
+    "To year": "إلى سنة",
+    "Evidence": "الدليل",
+    "Date": "التاريخ",
+    "Town": "المدينة",
+    "Position": "الموقع على الخريطة",
+    "Why no site": "لماذا الموقع غير معروف",
+    "No witness accounts recorded for this event yet.": "لا توجد شهادات مسجَّلة عن هذا الحدث بعد.",
+    "No witness accounts recorded for this site yet.": "لا توجد شهادات مسجَّلة عن هذا الموقع بعد.",
+    "No witness accounts recorded for this area yet.": "لا توجد شهادات مسجَّلة عن هذه المنطقة بعد.",
+    "Also in the atlas as:": "يرد في الأطلس أيضًا باسم:",
+    "source?": "المصدر؟",
+    "No source given for this line yet": "لم يُذكر مصدر لهذا السطر بعد",
+    "Bring this place back into view without changing the zoom": "أعد هذا المكان إلى مجال الرؤية دون تغيير التكبير",
+    "Report": "تقرير",
+    "Tripoli": "طرابلس",
+    "Search places, people, documents, years": "ابحث في الأماكن والأشخاص والوثائق والسنوات",
+    "Search places, people, documents and years": "ابحث في الأماكن والأشخاص والوثائق والسنوات",
+    "Table of places": "جدول الأماكن",
+    "Intelligence: people and groups in the files": "الاستخبارات: أشخاص وجماعات في الملفات",
+    "Account and settings": "الحساب والإعدادات",
+    "Filter": "تصفية",
+    "Clear filters and selection": "امسح المرشحات والتحديد",
+    "SEL": "المحدَّد",
+    "SHOWN": "المعروض",
+    "ONLINE  READ-ONLY": "متصل · للقراءة فقط",
+    "ONLINE  FAMILY": "متصل · العائلة",
+    "OFFLINE": "غير متصل",
+    "Visitor counts": "أعداد الزوار",
+    "Selected, and places shown out of all places": "المحدَّد، والأماكن المعروضة من مجموع الأماكن",
+    "Position under the pointer": "الإحداثيات تحت المؤشر",
+    "Zoom level": "مستوى التكبير",
+    "When the place data was last published": "تاريخ آخر نشر لبيانات الأماكن",
+    "Copy a link that keeps the selected place, period and layers": "انسخ رابطًا يحفظ المكان المحدَّد والفترة والطبقات",
+    "objects": "كيانات",
+    "links": "صلات",
+    "with no known site": "بلا موقع معروف",
+    "People, groups, places and events linked in declassified CIA, FBIS, JPRS and State Department files.": "أشخاص وجماعات وأماكن وأحداث تربط بينها ملفات رُفعت عنها السرية من CIA و FBIS و JPRS ووزارة الخارجية الأمريكية.",
+    "Click to filter": "انقر للتصفية",
+    "Covert work": "العمل السري",
+    "Officials": "مسؤولون",
+    "Dissidents": "معارضون",
+    "Gunmen": "مسلحون",
+    "Organisations": "منظمات",
+    "Countries": "دول",
+    "Site not known": "الموقع غير معروف",
+    "Unidentified": "غير محدَّد الهوية"
+  };
+  Object.keys(AR_MORE).forEach(function (k) { if (!AR[k]) AR[k] = AR_MORE[k]; });
   var STARTERS_AR = ['أين احتُجز السجناء السياسيون؟', 'ماذا تقول الوثائق الأمريكية عن غارة 1986؟', 'اعرض لي المجازر فقط', 'ما هو باب العزيزية؟', 'خذني إلى بن عاشور على صور القمر الصناعي'];
   window.ATLAS_STARTERS_AR = STARTERS_AR;
 
@@ -161,14 +293,16 @@
   }
   addNames();
   var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE)$/;
+  /* a year range inside an Arabic sentence keeps its order (1984–2011, not 2011–1984): wrapped in invisible isolate marks */
+  function iso(x) { return String(x).replace(/(\d{3,4}\s?[–-]\s?\d{2,4})/g, '\u2066$1\u2069'); }
   function tr(t) {
     var k = t.trim(); if (!k) return null;
-    if (AR[k]) return t.replace(k, AR[k]);
-    for (var i = 0; i < RX.length; i++) if (RX[i][0].test(k)) return t.replace(k, k.replace(RX[i][0], RX[i][1]));
+    if (AR[k]) return t.replace(k, iso(AR[k]));
+    for (var i = 0; i < RX.length; i++) if (RX[i][0].test(k)) return t.replace(k, iso(k.replace(RX[i][0], RX[i][1])));
     return null;
   }
   function skipEl(el) { return el.closest && el.closest('.md, .d-text, .dated, .brief, .qr p, .cn-quote, [data-noi18n]'); }
-  var AUTO = '.brief, .d-text, .dated, .md, .srcs, .cn-quote, .sc-lead, .trow small, .yc-open';
+  var AUTO = '.brief, .d-text, .dated, .md, .srcs, .cn-quote, .sc-lead, .trow small, .yc-open, .pp-bl, .pp-chron li, .pp-acct p, .pp-acct .who, .pp-conflict p, .conn-row p, .pp-empty, .pp-note, .one-pub, .evi, .grade-key, .grade-exp, .elder-q li, .links small, .no-qr, .qr-btn, .trow .td, .trow .tt > b, .iv-title p, .iv-note';
   function walk(node) {
     if (node.nodeType === 1 && node.matches && node.matches(AUTO)) node.setAttribute('dir', 'auto');
     if (node.nodeType === 1 && node.querySelectorAll) node.querySelectorAll(AUTO).forEach(function (e) { e.setAttribute('dir', 'auto'); });
@@ -187,9 +321,10 @@
     new MutationObserver(function (muts) {
       muts.forEach(function (m) {
         if (m.type === 'characterData') { walk(m.target); return; }
+        if (m.type === 'attributes') { attrs(m.target); return; }   // a tooltip or label set after the element was added
         m.addedNodes.forEach(walk);
       });
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'aria-label', 'placeholder'] });
     document.title = 'طرابلس: مصادر مفتوحة';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

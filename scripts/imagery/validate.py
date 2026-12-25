@@ -151,17 +151,19 @@ def tiles_ok(r, lay):
     return dict(files=len(have), listed=len(want), missing=len(want - have), extra=len(have - want), unreadable=len(bad), psnr_db=round(float(np.median(psnr)), 1), psnr_worst_db=round(float(min(psnr)), 1),
                 edge_step=round(float(np.mean(jump)), 2), inner_step=round(float(np.mean(inner)), 2), ok=not bad and want == have and min(psnr) > 24)
 
-def run(r, only=None, workers=4, say=print):
-    """Checks every layer (or those named). Returns {layer: its checks}, from the record if nothing has changed since they were made."""
+def run(r, only=None, workers=4, say=print, force=False):
+    """Checks every layer (or those named). Returns {layer: its checks}, from the record if nothing has changed since they were made; with force all is measured again."""
     lim = pl.limits(r); man = pl.Manifest(r['id']); site = r['reference']['site']; load = lambda i: json.load(open(pl.LAY.format(r['id'], i)))
     ids = sorted((l['id'] for l in r['layers'] if os.path.exists(pl.LAY.format(r['id'], l['id']))), key=lambda i: load(i)['date'], reverse=True)      # newest first: older film may need a newer date as its witness
-    sha = {j: load(j)['picture']['sha256'] for j in ids}; here = [j for j in ids if picture_of(r, j)]
+    sha = {j: load(j)['picture']['sha256'] for j in ids}; here = [j for j in ids if picture_of(r, j)]; now = set()      # now: checked in this run
     def kept(j):
         """Checks made on this very picture by the present rules; others are not taken over."""
-        c = load(j).get('checks') or {}; return c if c.get('picture_sha256') == sha[j] and c.get('version') == pl.VERSION else {}
+        c = {} if force and j not in now and (not only or j in only) else load(j).get('checks') or {}; return c if c.get('picture_sha256') == sha[j] and c.get('version') == pl.VERSION else {}
     def known(i, j):
         """This pair as measured before on these very pictures, from either side."""
         for x, y, turn in ((i, j, 1), (j, i, -1)):
+            if force and x not in now:
+                continue
             for q in kept(x).get('against_other_dates', []):
                 if q['other'] == y and q.get('other_sha256') == sha[y]:
                     return dict(q, other=j, other_sha256=sha[j], **{b: turn * q[b] + 0.0 for b in ('bias_east_m', 'bias_north_m') if b in q})
@@ -191,9 +193,9 @@ def run(r, only=None, workers=4, say=print):
                 y = (rec.get('checks') or {}).get(q)
                 if y and y['picture_sha256'] == sha[i] and y.get('other_sha256') in (None, sha.get(y.get('reference'))):
                     c[q] = y
-            rec['checks'] = c; settle(rec, lim); reg.write_json(pl.LAY.format(r['id'], i), rec); f = lambda q: {k: v for k, v in (q or {}).items() if k not in ('method', 'other_sha256', 'reference')}
+            rec['checks'] = c; settle(rec, lim); reg.write_json(pl.LAY.format(r['id'], i), rec); now.add(i); f = lambda q: {k: v for k, v in (q or {}).items() if k not in ('method', 'other_sha256', 'reference')}
             say(i, c['verdict'].upper(), 'on', c['judged_on']); say("   against today's picture", f(e)); c.get('against_a_checked_date') and say('   against', c['against_a_checked_date']['reference'], f(c['against_a_checked_date']))
             [say('   corners shared with', q['other'], {k: q.get(k) for k in ('points', 'windows', 'median_m', 'p95_m', 'bias_east_m', 'bias_north_m')}) for q in near]; say('   tiles', c['tiles'])
             return dict(passed=c['passed'], verdict=c['verdict'], confidence=c['confidence'])
-        man.run(f'validate:{i}', [sha[i], sorted([j, sha[j]] for j in here), site, lim, ENOUGH], [pl.LAY.format(r['id'], i)], check, layer=i, depends=[f'tiles:{i}'])
+        man.run(f'validate:{i}', [sha[i], sorted([j, sha[j]] for j in here), site, lim, ENOUGH], [pl.LAY.format(r['id'], i)], check, force, layer=i, depends=[f'tiles:{i}'])
     return {i: load(i).get('checks') or dict(passed=False, verdict='not judged') for i in ids if not only or i in only}

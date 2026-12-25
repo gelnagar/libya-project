@@ -1,2 +1,3 @@
 # "<region> <layer>" per line; pushing a change to this file on a work branch starts the job
-benghazi benghazi-1979-04
+# "again" after it: matched and checked anew, saved work or not
+benghazi benghazi-1979-04 again

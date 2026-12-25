@@ -4,7 +4,7 @@
   discover   search the USGS archive for the region (needs USGS_USERNAME and USGS_TOKEN)
   acquire    download the region's scenes that are not in the shared cache yet (same credentials)
   process    align the film and cut tiles; carries on where it stopped (--layer, --workers, --force, --area-km2)
-  validate   the independent checks
+  validate   the independent checks; not repeated for a picture already checked, unless --force
   export     registry, coverage outlines and the site's layer list
   report     accuracy, coverage and resolution with pictures
   status     what is done, running and left (--watch, --json); without --region every place that has work
@@ -70,7 +70,7 @@ def main():
         sys.exit(1 if bad else 0)
     if a.command == 'validate':
         from . import validate
-        res = validate.run(r, a.layer, a.workers, say); [say(i, c['verdict']) for i, c in res.items()]; sys.exit(0 if res and all(c['passed'] for c in res.values()) else 1)
+        res = validate.run(r, a.layer, a.workers, say, a.force); [say(i, c['verdict']) for i, c in res.items()]; sys.exit(0 if res and all(c['passed'] for c in res.values()) else 1)
     if a.command == 'export':
         from . import export
         export.run(r, say)

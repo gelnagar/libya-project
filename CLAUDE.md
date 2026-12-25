@@ -72,7 +72,7 @@ The October 2026 research slices (1969–2010 by period, then before 1969, an ar
 - **What it does:** `python3 -m scripts.imagery discover | acquire | plan | process | validate | export | status | registry | estimate | report --region <id>`. USGS searches and downloads run only in GitHub Actions, started by pushing the queue files `archive/imagery/{discover,acquire,process}-queue.txt` on a work branch; none of it runs on `main`. Every scan is downloaded once and kept, unchanged, in the `usgs-scenes` release of this repository.
 - **Records:** `archive/imagery/registry.json` (every free scene over Libya and what was done with it), `layers/<region>/<layer>.json` (alignment, error, checksums), `control/` (every point), `manifest/` (every step), `coverage/`, `reports/<region>/`, `AUDIT.md`, `REPORT.md`, `benchmarks.json`. Do not edit them by hand.
 - **Error:** measured where the fit had not looked, whole 640 m windows at a time, then again on the finished picture. A layer that does not pass (typical error over 2.5 m, 95% over 8 m, or too little to go by) is not offered on the map: `scripts/build-overlays-index.mjs` leaves it out.
-- **Benghazi pilot (Dec 2026):** `benghazi-1966-01`, `benghazi-1976-08`, `benghazi-1979-04`, `benghazi-1984-07`, 25 km² around the city, before which the site had no historical picture of Benghazi.
+- **Benghazi pilot (Dec 2026):** `benghazi-1966-01`, `benghazi-1976-08`, `benghazi-1979-04`, `benghazi-1984-07`, about 30 km² of the city on each date (25 were asked for), before which the site had no historical picture of Benghazi.
 - Tests: `python3 -m unittest scripts.imagery.test_imagery` and `node scripts/test-imagery.mjs`.
 
 The older Tripoli layers:

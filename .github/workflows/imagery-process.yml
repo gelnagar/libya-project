@@ -1,5 +1,6 @@
 # Aligns film layers and cuts their tiles, one machine per layer, then one job writes everything into the branch.
-# Start it by listing layers in archive/imagery/process-queue.txt on a work branch ("<region> <layer>" per line). Never runs on main.
+# Start it by listing layers in archive/imagery/process-queue.txt on a work branch ("<region> <layer>" per line; with "again" after it
+# everything is matched and checked anew, saved work or not). Never runs on main.
 name: Imagery process (align and tile)
 on:
   push:
@@ -22,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: '${{ github.ref_name }}' }
       - id: q
-        run: python3 -c "import json;print('jobs='+json.dumps([dict(region=l.split()[0],layer=l.split()[1]) for l in open('archive/imagery/process-queue.txt') if l.strip() and not l.startswith('#')]))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json;print('jobs='+json.dumps([dict(region=l.split()[0],layer=l.split()[1],force='--force' if l.split()[2:]==['again'] else '') for l in open('archive/imagery/process-queue.txt') if l.strip() and not l.startswith('#')]))" >> "$GITHUB_OUTPUT"
   layer:
     needs: plan
     if: needs.plan.outputs.jobs != '[]'
@@ -37,6 +38,7 @@ jobs:
       IMAGERY_CACHE: /mnt/imagery
       REGION: ${{ matrix.job.region }}
       LAYER: ${{ matrix.job.layer }}
+      FORCE: ${{ matrix.job.force }}
       TORCH_HOME: /mnt/imagery/torch
     steps:
       # the branch tip, not the commit that triggered the run, so a queued run sees what the run before it wrote
@@ -49,11 +51,11 @@ jobs:
       - uses: actions/cache/restore@v4
         with: { path: /mnt/imagery/work, key: 'work-${{ matrix.job.layer }}-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'work-${{ matrix.job.layer }}-' }
       - id: made
-        run: python3 -u -m scripts.imagery process --region "$REGION" --layer "$LAYER"
+        run: python3 -u -m scripts.imagery process --region "$REGION" --layer "$LAYER" $FORCE
       - uses: actions/cache/save@v4
         if: always()
         with: { path: /mnt/imagery/work, key: 'work-${{ matrix.job.layer }}-${{ github.run_id }}-${{ github.run_attempt }}' }
-      - run: python3 -u -m scripts.imagery validate --region "$REGION" --layer "$LAYER"
+      - run: python3 -u -m scripts.imagery validate --region "$REGION" --layer "$LAYER" $FORCE
       - run: python3 -m scripts.imagery status --region "$REGION"
         if: always()
       # a layer that fails its check, or for which there is too little evidence, is kept with that verdict: the map does not offer it, the run ends in error

@@ -249,7 +249,7 @@ window.ATLAS_OVERLAYS = [
   "source": "USGS EarthExplorer, declassified satellite imagery, frame D3C1215-200378A004",
   "page": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data",
   "license": "Public domain (U.S. government work)",
-  "tiles": "maps/benghazi-1979-04/{z}/{x}/{y}.webp?v=0d20e459",
+  "tiles": "maps/benghazi-1979-04/{z}/{x}/{y}.webp?v=bb1b9dd7",
   "tileSize": 512,
   "zoomOffset": -1,
   "bounds": [

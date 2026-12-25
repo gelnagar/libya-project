@@ -61,7 +61,7 @@
    "segment": "D3C1215-200378A004_b.tif",
    "joined": [],
    "film_pixel_m": 0.811,
-   "matches": 21207,
+   "matches": 21208,
    "matches_on_water": 87,
    "control_squares": 1094,
    "checkpoints": 212,
@@ -73,7 +73,7 @@
    "coefficients": {
     "centre": [
      2234442.835,
-     3774643.665
+     3774643.666
     ],
     "scale": [
      1247.847,
@@ -82,40 +82,40 @@
     "height0": 12.49,
     "film_xy": [
      [
-      7688.5597,
-      16492.7058
+      7688.5605,
+      16492.7055
      ],
      [
-      389.7,
-      2865.6131
+      389.7001,
+      2865.6137
      ],
      [
       -1.0851,
-      -6.6373
+      -6.6371
      ],
      [
-      -1303.3887,
-      145.906
+      -1303.3888,
+      145.9059
      ],
      [
-      2.6123,
-      -2.6681
+      2.6124,
+      -2.668
      ],
      [
-      1.07,
-      0.1745
+      1.0699,
+      0.1751
      ],
      [
       -0.758,
-      1.9406
+      1.943
      ],
      [
-      -0.4143,
-      -1.3158
+      -0.4142,
+      -1.3164
      ],
      [
-      0.2247,
-      -0.3604
+      0.2248,
+      -0.3624
      ]
     ]
    },
@@ -126,7 +126,7 @@
      "smooth": null,
      "along": null,
      "rmse_m": 7.8,
-     "median_m": 4.73,
+     "median_m": 4.7,
      "p95_m": 13.49
     },
     {
@@ -135,7 +135,7 @@
      "smooth": null,
      "along": null,
      "rmse_m": 6.29,
-     "median_m": 4.03,
+     "median_m": 4.02,
      "p95_m": 14.77
     },
     {
@@ -190,7 +190,7 @@
      "along": null,
      "rmse_m": 1.86,
      "median_m": 1.15,
-     "p95_m": 4.05
+     "p95_m": 4.06
     },
     {
      "order": 2,
@@ -207,7 +207,7 @@
      "smooth": 0.0003,
      "along": null,
      "rmse_m": 2.02,
-     "median_m": 1.12,
+     "median_m": 1.13,
      "p95_m": 4.66
     },
     {
@@ -216,7 +216,7 @@
      "smooth": 0.001,
      "along": null,
      "rmse_m": 1.96,
-     "median_m": 1.11,
+     "median_m": 1.12,
      "p95_m": 4.41
     },
     {
@@ -272,7 +272,7 @@
     "median_m": 0.84,
     "p90_m": 2.35,
     "p95_m": 3.73,
-    "max_m": 5.96,
+    "max_m": 5.95,
     "bias_east_m": 0.13,
     "bias_north_m": -0.04
    },
@@ -284,7 +284,7 @@
      "median_m": 0.84,
      "p90_m": 2.35,
      "p95_m": 3.73,
-     "max_m": 5.96,
+     "max_m": 5.95,
      "bias_east_m": 0.13,
      "bias_north_m": -0.04
     }
@@ -317,7 +317,7 @@
     "points": 1094,
     "windows": 59,
     "rmse_m": 1.52,
-    "median_m": 0.86,
+    "median_m": 0.87,
     "p90_m": 2.11,
     "p95_m": 3.6,
     "max_m": 6.17,
@@ -369,12 +369,12 @@
  "tiles": {
   "path": "maps/benghazi-1979-04",
   "files": 217,
-  "bytes": 10861974,
+  "bytes": 10865454,
   "version": 1
  },
  "picture": {
-  "sha256": "0d20e459f27c3052ddd86e49c0e47e47198e90f712358c64f3594b3e3ab3ac1c",
-  "bytes": 26085868
+  "sha256": "bb1b9dd7585458282ed8f33241931e364e3bc922b28912af7d9b07ac31a59a86",
+  "bytes": 26089837
  },
  "processing_version": 4,
  "licence": "Public domain (U.S. government work)",
@@ -384,21 +384,21 @@
  },
  "checks": {
   "version": 4,
-  "picture_sha256": "0d20e459f27c3052ddd86e49c0e47e47198e90f712358c64f3594b3e3ab3ac1c",
+  "picture_sha256": "bb1b9dd7585458282ed8f33241931e364e3bc922b28912af7d9b07ac31a59a86",
   "against_todays_picture": {
    "reference": "esri-wayback-12718",
    "method": "LoFTR on the finished picture, other windows than the fit",
    "windows_tried": 95,
-   "points": 983,
+   "points": 981,
    "windows": 51,
-   "rmse_m": 1.02,
-   "median_m": 0.83,
-   "p90_m": 1.56,
-   "p95_m": 1.74,
+   "rmse_m": 1.01,
+   "median_m": 0.82,
+   "p90_m": 1.57,
+   "p95_m": 1.75,
    "max_m": 2.89,
    "bias_east_m": 0.24,
    "bias_north_m": -0.32,
-   "worst_window_m": 1.7,
+   "worst_window_m": 1.77,
    "windows_over_3_m": 0,
    "far_points": []
   },
@@ -406,28 +406,28 @@
    {
     "other": "benghazi-1984-07",
     "method": "SIFT corners",
-    "points": 1066,
-    "windows": 29,
-    "rmse_m": 2.64,
-    "median_m": 1.19,
-    "p90_m": 2.92,
-    "p95_m": 3.42,
-    "max_m": 23.19,
-    "bias_east_m": 0.41,
-    "bias_north_m": -0.39,
+    "points": 981,
+    "windows": 24,
+    "rmse_m": 1.96,
+    "median_m": 1.28,
+    "p90_m": 3.15,
+    "p95_m": 3.54,
+    "max_m": 6.71,
+    "bias_east_m": 0.55,
+    "bias_north_m": -0.52,
     "other_sha256": "83b7b3171389f5aeb31b3d9abede7529e11a24e63c9db8db8e97c4fe64be7b02"
    },
    {
     "other": "benghazi-1976-08",
     "method": "SIFT corners",
-    "points": 3310,
-    "windows": 54,
-    "rmse_m": 1.57,
+    "points": 3276,
+    "windows": 53,
+    "rmse_m": 1.56,
     "median_m": 1.09,
-    "p90_m": 2.53,
-    "p95_m": 2.92,
-    "max_m": 6.61,
-    "bias_east_m": 0.26,
+    "p90_m": 2.57,
+    "p95_m": 2.89,
+    "max_m": 5.08,
+    "bias_east_m": 0.24,
     "bias_north_m": -0.11,
     "other_sha256": "0072f25dc498707e47dca23cddd7e582077cadd135f4b4ee024d528d46555850"
    },
@@ -447,8 +447,8 @@
    "unreadable": 0,
    "psnr_db": 36.8,
    "psnr_worst_db": 34.8,
-   "edge_step": 15.51,
-   "inner_step": 14.46,
+   "edge_step": 15.49,
+   "inner_step": 14.44,
    "ok": true
   },
   "verdict": "passed",
@@ -462,326 +462,6 @@
    "median_m": 0.95,
    "p95_m": 4.16
   },
-  "confidence": "medium",
-  "read_by_eye": {
-   "method": "same ground feature read by eye in the film and in today's picture, the film moved by a hidden amount of up to 17 m",
-   "pairs": 12,
-   "read": 7,
-   "corners": 14,
-   "unsure": 1,
-   "no_common_feature": 4,
-   "median_m": 1.46,
-   "p90_m": 2.9,
-   "max_m": 3.93,
-   "bias_east_m": 0.68,
-   "bias_north_m": -0.06,
-   "rows": [
-    {
-     "point": "02",
-     "lon": 20.062734,
-     "lat": 32.118255,
-     "feature": "Inner building corner where the NE-SW lane meets the SSE street, north-centre",
-     "moved": [
-      2.31,
-      5.86
-     ],
-     "read": [
-      5.0,
-      3.0
-     ],
-     "error_east_m": 2.69,
-     "error_north_m": -2.86,
-     "error_m": 3.93,
-     "sure": 0.6,
-     "counts": true
-    },
-    {
-     "point": "02",
-     "lon": 20.062734,
-     "lat": 32.118255,
-     "feature": "Block north-west corner at the north end of the eastern street",
-     "moved": [
-      2.31,
-      5.86
-     ],
-     "read": [
-      4.0,
-      3.5
-     ],
-     "error_east_m": 1.69,
-     "error_north_m": -2.36,
-     "error_m": 2.9,
-     "sure": 0.6,
-     "counts": true
-    },
-    {
-     "point": "03",
-     "lon": 20.085158,
-     "lat": 32.11059,
-     "feature": "Central north-south street where it meets the southern cross street (north side)",
-     "moved": [
-      11.63,
-      2.05
-     ],
-     "read": [
-      11.0,
-      3.0
-     ],
-     "error_east_m": -0.63,
-     "error_north_m": 0.95,
-     "error_m": 1.14,
-     "sure": 0.65,
-     "counts": true
-    },
-    {
-     "point": "03",
-     "lon": 20.085158,
-     "lat": 32.11059,
-     "feature": "Next north-south street to the west, same junction",
-     "moved": [
-      11.63,
-      2.05
-     ],
-     "read": [
-      11.5,
-      3.5
-     ],
-     "error_east_m": -0.13,
-     "error_north_m": 1.45,
-     "error_m": 1.46,
-     "sure": 0.65,
-     "counts": true
-    },
-    {
-     "point": "04",
-     "lon": 20.076762,
-     "lat": 32.107078,
-     "feature": "Inner corner of the west-pointing L-shaped shadow (building corner), west of centre",
-     "moved": [
-      1.01,
-      11.08
-     ],
-     "read": [
-      2.0,
-      9.0
-     ],
-     "error_east_m": 0.99,
-     "error_north_m": -2.08,
-     "error_m": 2.3,
-     "sure": 0.65,
-     "counts": true
-    },
-    {
-     "point": "04",
-     "lon": 20.076762,
-     "lat": 32.107078,
-     "feature": "Similar west-pointing building corner, south-east of centre",
-     "moved": [
-      1.01,
-      11.08
-     ],
-     "read": [
-      3.0,
-      11.0
-     ],
-     "error_east_m": 1.99,
-     "error_north_m": -0.08,
-     "error_m": 1.99,
-     "sure": 0.65,
-     "counts": true
-    },
-    {
-     "point": "05",
-     "lon": 20.08309,
-     "lat": 32.10034,
-     "feature": "South tip of the block face beside the open triangle, south-west",
-     "moved": [
-      -11.37,
-      -1.65
-     ],
-     "read": [
-      -11.0,
-      0.0
-     ],
-     "error_east_m": 0.37,
-     "error_north_m": 1.65,
-     "error_m": 1.69,
-     "sure": 0.7,
-     "counts": true
-    },
-    {
-     "point": "05",
-     "lon": 20.08309,
-     "lat": 32.10034,
-     "feature": "Block corner at the street junction, south-east",
-     "moved": [
-      -11.37,
-      -1.65
-     ],
-     "read": [
-      -10.0,
-      0.5
-     ],
-     "error_east_m": 1.37,
-     "error_north_m": 2.15,
-     "error_m": 2.55,
-     "sure": 0.7,
-     "counts": true
-    },
-    {
-     "point": "06",
-     "lon": 20.070116,
-     "lat": 32.094007,
-     "feature": "West corner of the block east of the central crossroads",
-     "moved": [
-      0.27,
-      2.36
-     ],
-     "read": [
-      1.0,
-      3.0
-     ],
-     "error_east_m": 0.73,
-     "error_north_m": 0.64,
-     "error_m": 0.97,
-     "sure": 0.85,
-     "counts": true
-    },
-    {
-     "point": "06",
-     "lon": 20.070116,
-     "lat": 32.094007,
-     "feature": "West corner of the block at the north-west junction",
-     "moved": [
-      0.27,
-      2.36
-     ],
-     "read": [
-      -0.5,
-      3.0
-     ],
-     "error_east_m": -0.77,
-     "error_north_m": 0.64,
-     "error_m": 1.0,
-     "sure": 0.85,
-     "counts": true
-    },
-    {
-     "point": "09",
-     "lon": 20.064128,
-     "lat": 32.079989,
-     "feature": "South-west corner of a low house roof north of the east-west street",
-     "moved": [
-      5.15,
-      6.15
-     ],
-     "read": [
-      6.5,
-      6.0
-     ],
-     "error_east_m": 1.35,
-     "error_north_m": -0.15,
-     "error_m": 1.36,
-     "sure": 0.4,
-     "counts": false
-    },
-    {
-     "point": "09",
-     "lon": 20.064128,
-     "lat": 32.079989,
-     "feature": "North-west corner of a house roof south of the same street",
-     "moved": [
-      5.15,
-      6.15
-     ],
-     "read": [
-      7.5,
-      5.5
-     ],
-     "error_east_m": 2.35,
-     "error_north_m": -0.65,
-     "error_m": 2.44,
-     "sure": 0.4,
-     "counts": false
-    },
-    {
-     "point": "11",
-     "lon": 20.069714,
-     "lat": 32.076684,
-     "feature": "Centre of the crossroads of the north-south and east-west streets",
-     "moved": [
-      6.28,
-      -3.97
-     ],
-     "read": [
-      5.7,
-      -4.0
-     ],
-     "error_east_m": -0.58,
-     "error_north_m": -0.03,
-     "error_m": 0.58,
-     "sure": 0.75,
-     "counts": true
-    },
-    {
-     "point": "11",
-     "lon": 20.069714,
-     "lat": 32.076684,
-     "feature": "Centre of the north junction on the same north-south street",
-     "moved": [
-      6.28,
-      -3.97
-     ],
-     "read": [
-      6.5,
-      -5.0
-     ],
-     "error_east_m": 0.22,
-     "error_north_m": -1.03,
-     "error_m": 1.05,
-     "sure": 0.75,
-     "counts": true
-    },
-    {
-     "point": "12",
-     "lon": 20.077481,
-     "lat": 32.072666,
-     "feature": "South-west corner of the large low building in the west",
-     "moved": [
-      6.32,
-      -9.46
-     ],
-     "read": [
-      7.0,
-      -11.0
-     ],
-     "error_east_m": 0.68,
-     "error_north_m": -1.54,
-     "error_m": 1.68,
-     "sure": 0.75,
-     "counts": true
-    },
-    {
-     "point": "12",
-     "lon": 20.077481,
-     "lat": 32.072666,
-     "feature": "South-west corner of the narrow north-south building in the east",
-     "moved": [
-      6.32,
-      -9.46
-     ],
-     "read": [
-      7.0,
-      -10.5
-     ],
-     "error_east_m": 0.68,
-     "error_north_m": -1.04,
-     "error_m": 1.24,
-     "sure": 0.75,
-     "counts": true
-    }
-   ],
-   "picture_sha256": "0d20e459f27c3052ddd86e49c0e47e47198e90f712358c64f3594b3e3ab3ac1c"
-  }
+  "confidence": "medium"
  }
 }

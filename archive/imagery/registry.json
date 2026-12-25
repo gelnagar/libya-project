@@ -5596,7 +5596,7 @@
       "median_m": 0.84,
       "p90_m": 2.35,
       "p95_m": 3.73,
-      "max_m": 5.96,
+      "max_m": 5.95,
       "bias_east_m": 0.13,
       "bias_north_m": -0.04
      },
@@ -5616,10 +5616,10 @@
      "tiles": {
       "path": "maps/benghazi-1979-04",
       "files": 217,
-      "bytes": 10861974,
+      "bytes": 10865454,
       "version": 1
      },
-     "picture_sha256": "0d20e459f27c3052ddd86e49c0e47e47198e90f712358c64f3594b3e3ab3ac1c",
+     "picture_sha256": "bb1b9dd7585458282ed8f33241931e364e3bc922b28912af7d9b07ac31a59a86",
      "record": "archive/imagery/layers/benghazi/benghazi-1979-04.json"
     }
    ]

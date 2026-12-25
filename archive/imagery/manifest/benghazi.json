@@ -4,7 +4,7 @@
   "match:D3C1215-200378A004": {
    "state": "done",
    "inputs": "8d89e2fd0a0ace99",
-   "worker": 2471,
+   "worker": 2230,
    "attempt": 1,
    "version": 4,
    "layer": "benghazi-1979-04",
@@ -19,27 +19,27 @@
    "depends": [
     "acquire:D3C1215-200378A004"
    ],
-   "updated": "2026-12-25T08:21:54Z",
-   "seconds": 441.1,
+   "updated": "2026-12-25T08:38:26Z",
+   "seconds": 723.4,
    "output": [
     "cache:work/benghazi/D3C1215-200378A004-c18f5f28/pairs.npz"
    ],
    "error": null,
-   "pairs": 21407,
-   "seconds_all_runs": 441
+   "pairs": 21408,
+   "seconds_all_runs": 723
   },
   "picture:benghazi-1979-04": {
    "state": "done",
-   "inputs": "3d3bb9368a27b3ae",
-   "worker": 2471,
+   "inputs": "7deffea0844d3ebc",
+   "worker": 2230,
    "attempt": 1,
    "version": 4,
    "layer": "benghazi-1979-04",
    "depends": [
     "match:D3C1215-200378A004"
    ],
-   "updated": "2026-12-25T08:22:03Z",
-   "seconds": 6.7,
+   "updated": "2026-12-25T08:38:35Z",
+   "seconds": 7.0,
    "output": [
     "cache:work/benghazi/benghazi-1979-04.tif",
     "cache:work/benghazi/benghazi-1979-04.json"
@@ -49,22 +49,22 @@
   },
   "tiles:benghazi-1979-04": {
    "state": "done",
-   "inputs": "3e826861ca58494b",
-   "worker": 29540,
+   "inputs": "91e917af5ccd7b89",
+   "worker": 2230,
    "attempt": 1,
    "version": 4,
    "layer": "benghazi-1979-04",
    "depends": [
     "picture:benghazi-1979-04"
    ],
-   "updated": "2026-12-25T07:05:28Z",
-   "seconds": 6.9,
+   "updated": "2026-12-25T08:38:41Z",
+   "seconds": 5.1,
    "output": [
     "public/maps/benghazi-1979-04/index.json"
    ],
    "error": null,
    "files": 217,
-   "bytes": 10861974
+   "bytes": 10865454
   },
   "match:D3C1212-200449A004": {
    "state": "done",
@@ -198,16 +198,16 @@
   },
   "validate:benghazi-1979-04": {
    "state": "done",
-   "inputs": "e7743e8eccc58232",
-   "worker": 30970,
+   "inputs": "50c99538be167337",
+   "worker": 2477,
    "attempt": 1,
    "version": 4,
    "layer": "benghazi-1979-04",
    "depends": [
     "tiles:benghazi-1979-04"
    ],
-   "updated": "2026-12-25T07:45:42Z",
-   "seconds": 275.4,
+   "updated": "2026-12-25T08:48:18Z",
+   "seconds": 574.0,
    "output": [
     "archive/imagery/layers/benghazi/benghazi-1979-04.json"
    ],

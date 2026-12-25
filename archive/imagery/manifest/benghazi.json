@@ -1,0 +1,69 @@
+{
+ "region": "benghazi",
+ "tasks": {
+  "match:D3C1215-200378A004": {
+   "state": "done",
+   "inputs": "f0d828f95fd45b0a",
+   "worker": 4590,
+   "attempt": 1,
+   "version": 1,
+   "layer": "benghazi-1979-04",
+   "extent": [
+    20.046,
+    32.054,
+    20.088,
+    32.131
+   ],
+   "source": "D3C1215-200378A004",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1215-200378A004"
+   ],
+   "updated": "2026-12-25T03:13:34Z",
+   "seconds": 1.1,
+   "output": [
+    "cache:work/benghazi/D3C1215-200378A004/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 21592
+  },
+  "picture:benghazi-1979-04": {
+   "state": "done",
+   "inputs": "b55c1ec85d3ed26f",
+   "worker": 4590,
+   "attempt": 1,
+   "version": 1,
+   "layer": "benghazi-1979-04",
+   "depends": [
+    "match:D3C1215-200378A004"
+   ],
+   "updated": "2026-12-25T03:14:21Z",
+   "seconds": 16.0,
+   "output": [
+    "cache:work/benghazi/benghazi-1979-04.tif",
+    "cache:work/benghazi/benghazi-1979-04.json"
+   ],
+   "error": null,
+   "km2": 29.75
+  },
+  "tiles:benghazi-1979-04": {
+   "state": "done",
+   "inputs": "b78d8eeae5c5f84c",
+   "worker": 4590,
+   "attempt": 1,
+   "version": 1,
+   "layer": "benghazi-1979-04",
+   "depends": [
+    "picture:benghazi-1979-04"
+   ],
+   "updated": "2026-12-25T03:14:29Z",
+   "seconds": 7.8,
+   "output": [
+    "public/maps/benghazi-1979-04/index.json"
+   ],
+   "error": null,
+   "files": 217,
+   "bytes": 10867594
+  }
+ }
+}

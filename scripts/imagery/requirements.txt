@@ -1,0 +1,8 @@
+# pip install -r scripts/imagery/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+numpy>=2.1
+scipy>=1.14
+shapely>=2.0
+rasterio>=1.4
+opencv-python-headless>=4.10
+torch>=2.5
+kornia>=0.7.4

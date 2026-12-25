@@ -62,3 +62,6 @@ data/work/
 *.tar.gz
 *.tar.zst
 *.tar.gz.enc
+
+# Python leftovers
+__pycache__/

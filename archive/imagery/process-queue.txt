@@ -1,0 +1,2 @@
+# "<region> <layer>" per line; pushing a change to this file on a work branch starts the job
+benghazi benghazi-1984-07

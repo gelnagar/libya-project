@@ -22,7 +22,46 @@
  "reference": {
   "match": "esri-wayback-10",
   "site": "esri-wayback-12718",
-  "note": "Matched against the 20 Feb 2014 edition of Esri World Imagery (release 10): the city as it stood before the 2014-17 fighting and the later demolitions. Its own offset from today's edition is measured and removed."
+  "note": "Matched against the 20 Feb 2014 edition of Esri World Imagery (release 10): the city as it stood before the 2014-17 fighting and the later demolitions. offset_m is where that edition shows things compared with today's edition, east and north (median of 446 windows, spread about 1 m); it is taken out, so the film lies on the picture the map uses today.",
+  "offset_m": [
+   0.5,
+   -0.4
+  ]
  },
- "note": "pilot_bbox is the window of about 25 km2 of land (sea not counted) that holds the most existing Benghazi pins: 81 of 117 on 25 Dec 2026."
+ "note": "pilot_bbox is the window of about 25 km2 of land (sea not counted) that holds the most existing Benghazi pins: 81 of 117 on 25 Dec 2026.",
+ "layers": [
+  {
+   "id": "benghazi-1979-04",
+   "title": "Benghazi, April 1979 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1215-200378A004"
+   ],
+   "level": 16
+  },
+  {
+   "id": "benghazi-1976-08",
+   "title": "Benghazi, August 1976 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1212-200449A004"
+   ],
+   "level": 16
+  },
+  {
+   "id": "benghazi-1984-07",
+   "title": "Benghazi, July 1984 (KH-9 HEXAGON)",
+   "scenes": [
+    "D3C1219-100075A008",
+    "D3C1219-100075A007"
+   ],
+   "level": 16
+  },
+  {
+   "id": "benghazi-1966-01",
+   "title": "Benghazi, January 1966 (KH-7 GAMBIT)",
+   "scenes": [
+    "DZB00402400026H020001"
+   ],
+   "level": 17
+  }
+ ]
 }

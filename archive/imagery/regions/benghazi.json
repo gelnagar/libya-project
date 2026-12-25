@@ -1,7 +1,28 @@
 {
  "id": "benghazi",
  "name": "Benghazi",
- "bbox": [19.98, 31.98, 20.35, 32.23],
- "pilot_bbox": [20.045, 32.085, 20.098, 32.1301],
- "note": "pilot_bbox is the 5 x 5 km window that holds the most existing Benghazi pins (68 of 117 on 25 Dec 2026)."
+ "bbox": [
+  19.98,
+  31.98,
+  20.35,
+  32.23
+ ],
+ "pilot_bbox": [
+  20.046,
+  32.054,
+  20.088,
+  32.131
+ ],
+ "area_km2": 25,
+ "priority": {
+  "urban": 0.7,
+  "suburban": 0.2,
+  "rural": 0.1
+ },
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718",
+  "note": "Matched against the 20 Feb 2014 edition of Esri World Imagery (release 10): the city as it stood before the 2014-17 fighting and the later demolitions. Its own offset from today's edition is measured and removed."
+ },
+ "note": "pilot_bbox is the window of about 25 km2 of land (sea not counted) that holds the most existing Benghazi pins: 81 of 117 on 25 Dec 2026."
 }

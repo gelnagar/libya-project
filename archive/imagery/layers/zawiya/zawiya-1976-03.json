@@ -432,17 +432,299 @@
    "inner_step": 17.23,
    "ok": true
   },
-  "verdict": "passed",
-  "judged_on": "today's picture",
-  "passed": true,
+  "verdict": "failed",
+  "judged_on": "reading by eye",
+  "passed": false,
   "limits": {
    "median_m": 2.5,
    "p95_m": 8.0
   },
   "error_for_readers": {
-   "median_m": 1.67,
+   "median_m": 3.37,
    "p95_m": 6.45
   },
-  "confidence": "high"
+  "confidence": "none",
+  "read_by_eye": {
+   "method": "same ground feature read by eye in the film and in today's picture, the film moved by a hidden amount of up to 17 m",
+   "pairs": 16,
+   "read": 5,
+   "corners": 5,
+   "unsure": 9,
+   "no_common_feature": 2,
+   "median_m": 3.37,
+   "p90_m": 6.17,
+   "max_m": 6.17,
+   "bias_east_m": 2.13,
+   "bias_north_m": -2.13,
+   "rows": [
+    {
+     "point": "01",
+     "lon": 12.713282,
+     "lat": 32.778324,
+     "feature": "lane junction/bend at south-west",
+     "moved": [
+      10.3,
+      11.72
+     ],
+     "read": [
+      7.0,
+      7.0
+     ],
+     "error_east_m": -3.3,
+     "error_north_m": -4.72,
+     "error_m": 5.76,
+     "sure": 0.3,
+     "counts": false
+    },
+    {
+     "point": "02",
+     "lon": 12.743991,
+     "lat": 32.776421,
+     "feature": "side track meets north-south road, south-east",
+     "moved": [
+      6.39,
+      -3.95
+     ],
+     "read": [
+      7.0,
+      -8.0
+     ],
+     "error_east_m": 0.61,
+     "error_north_m": -4.05,
+     "error_m": 4.1,
+     "sure": 0.4,
+     "counts": false
+    },
+    {
+     "point": "03",
+     "lon": 12.730971,
+     "lat": 32.776171,
+     "feature": "north-south lane meets east-west road",
+     "moved": [
+      3.19,
+      8.17
+     ],
+     "read": [
+      3.0,
+      2.0
+     ],
+     "error_east_m": -0.19,
+     "error_north_m": -6.17,
+     "error_m": 6.17,
+     "sure": 0.75,
+     "counts": true
+    },
+    {
+     "point": "05",
+     "lon": 12.707932,
+     "lat": 32.769738,
+     "feature": "north-south street meets east-west street",
+     "moved": [
+      -7.33,
+      -11.71
+     ],
+     "read": [
+      -7.0,
+      -15.0
+     ],
+     "error_east_m": 0.33,
+     "error_north_m": -3.29,
+     "error_m": 3.31,
+     "sure": 0.25,
+     "counts": false
+    },
+    {
+     "point": "06",
+     "lon": 12.714307,
+     "lat": 32.768745,
+     "feature": "north road meets east-west track",
+     "moved": [
+      6.78,
+      3.61
+     ],
+     "read": [
+      5.0,
+      1.0
+     ],
+     "error_east_m": -1.78,
+     "error_north_m": -2.61,
+     "error_m": 3.16,
+     "sure": 0.45,
+     "counts": false
+    },
+    {
+     "point": "07",
+     "lon": 12.7376,
+     "lat": 32.767361,
+     "feature": "north road meets diagonal road",
+     "moved": [
+      -1.97,
+      5.25
+     ],
+     "read": [
+      8.0,
+      -4.0
+     ],
+     "error_east_m": 9.97,
+     "error_north_m": -9.25,
+     "error_m": 13.6,
+     "sure": 0.4,
+     "counts": false
+    },
+    {
+     "point": "08",
+     "lon": 12.731622,
+     "lat": 32.767058,
+     "feature": "road fork with branch north-east",
+     "moved": [
+      -2.67,
+      11.29
+     ],
+     "read": [
+      1.0,
+      -2.0
+     ],
+     "error_east_m": 3.67,
+     "error_north_m": -13.29,
+     "error_m": 13.79,
+     "sure": 0.3,
+     "counts": false
+    },
+    {
+     "point": "09",
+     "lon": 12.741326,
+     "lat": 32.759425,
+     "feature": "north corner of large diamond-shaped courtyard block",
+     "moved": [
+      -9.34,
+      -9.87
+     ],
+     "read": [
+      -10.0,
+      -12.0
+     ],
+     "error_east_m": -0.66,
+     "error_north_m": -2.13,
+     "error_m": 2.23,
+     "sure": 0.75,
+     "counts": true
+    },
+    {
+     "point": "10",
+     "lon": 12.729942,
+     "lat": 32.754907,
+     "feature": "west end of long white building by road",
+     "moved": [
+      9.75,
+      10.62
+     ],
+     "read": [
+      -1.0,
+      11.0
+     ],
+     "error_east_m": -10.75,
+     "error_north_m": 0.38,
+     "error_m": 10.76,
+     "sure": 0.3,
+     "counts": false
+    },
+    {
+     "point": "11",
+     "lon": 12.722078,
+     "lat": 32.754813,
+     "feature": "street crossroads",
+     "moved": [
+      8.64,
+      2.91
+     ],
+     "read": [
+      12.0,
+      0.0
+     ],
+     "error_east_m": 3.36,
+     "error_north_m": -2.91,
+     "error_m": 4.44,
+     "sure": 0.55,
+     "counts": true
+    },
+    {
+     "point": "12",
+     "lon": 12.698864,
+     "lat": 32.753078,
+     "feature": "path from north meets east-west track",
+     "moved": [
+      9.97,
+      10.61
+     ],
+     "read": [
+      0.0,
+      10.0
+     ],
+     "error_east_m": -9.97,
+     "error_north_m": -0.61,
+     "error_m": 9.99,
+     "sure": 0.4,
+     "counts": false
+    },
+    {
+     "point": "14",
+     "lon": 12.731791,
+     "lat": 32.745832,
+     "feature": "side road joins diagonal main road",
+     "moved": [
+      -7.13,
+      -8.35
+     ],
+     "read": [
+      -5.0,
+      -7.0
+     ],
+     "error_east_m": 2.13,
+     "error_north_m": 1.35,
+     "error_m": 2.52,
+     "sure": 0.65,
+     "counts": true
+    },
+    {
+     "point": "15",
+     "lon": 12.703158,
+     "lat": 32.745244,
+     "feature": "northern lane meets north-south road",
+     "moved": [
+      0.14,
+      -2.87
+     ],
+     "read": [
+      4.0,
+      -4.0
+     ],
+     "error_east_m": 3.86,
+     "error_north_m": -1.13,
+     "error_m": 4.02,
+     "sure": 0.45,
+     "counts": false
+    },
+    {
+     "point": "16",
+     "lon": 12.719717,
+     "lat": 32.740591,
+     "feature": "east-west road meets north-south road",
+     "moved": [
+      0.74,
+      2.85
+     ],
+     "read": [
+      4.0,
+      2.0
+     ],
+     "error_east_m": 3.26,
+     "error_north_m": -0.85,
+     "error_m": 3.37,
+     "sure": 0.65,
+     "counts": true
+    }
+   ],
+   "picture_sha256": "c7f5a47ac641def50ec817ee047619a9667638d7585eabe82e766257dd6c609a"
+  }
  }
 }

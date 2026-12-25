@@ -37,9 +37,9 @@
     "native_pixel_m": 0.764,
     "delivered_pixel_m": 1.004,
     "land_km2": 25.14,
-    "typical_error_m": 1.67,
+    "typical_error_m": 3.37,
     "error_95_percent_m": 6.45,
-    "checked": true
+    "checked": false
    }
   },
   {
@@ -78,9 +78,9 @@
     "native_pixel_m": 0.811,
     "delivered_pixel_m": 1.004,
     "land_km2": 25.14,
-    "typical_error_m": 1.4,
+    "typical_error_m": 4.96,
     "error_95_percent_m": 6.88,
-    "checked": true
+    "checked": false
    }
   }
  ]

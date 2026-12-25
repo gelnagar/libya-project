@@ -160,9 +160,9 @@
     "native_pixel_m": 1.064,
     "delivered_pixel_m": 1.003,
     "land_km2": 25.48,
-    "typical_error_m": 1.35,
-    "error_95_percent_m": 4.46,
-    "checked": true
+    "typical_error_m": 4.86,
+    "error_95_percent_m": 9.54,
+    "checked": false
    }
   }
  ]

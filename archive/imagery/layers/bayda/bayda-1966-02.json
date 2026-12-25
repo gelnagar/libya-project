@@ -770,6 +770,41 @@
    "median_m": 1.54,
    "p95_m": 5.1
   },
-  "confidence": "medium"
+  "confidence": "medium",
+  "read_by_eye": {
+   "method": "same ground feature read by eye in the film and in today's picture, the film moved by a hidden amount of up to 17 m",
+   "pairs": 16,
+   "read": 1,
+   "corners": 1,
+   "unsure": 0,
+   "no_common_feature": 15,
+   "median_m": 6.27,
+   "p90_m": 6.27,
+   "max_m": 6.27,
+   "bias_east_m": -5.6,
+   "bias_north_m": -2.81,
+   "rows": [
+    {
+     "point": "13",
+     "lon": 21.730427,
+     "lat": 32.751157,
+     "feature": "south-west end of the diagonal tree row beside the field",
+     "moved": [
+      2.6,
+      9.81
+     ],
+     "read": [
+      -3.0,
+      7.0
+     ],
+     "error_east_m": -5.6,
+     "error_north_m": -2.81,
+     "error_m": 6.27,
+     "sure": 0.5,
+     "counts": true
+    }
+   ],
+   "picture_sha256": "d8be1a8fe63e7a570f6ed0ce9196a480e44a7793713ada0f1e2f8b39f481e438"
+  }
  }
 }

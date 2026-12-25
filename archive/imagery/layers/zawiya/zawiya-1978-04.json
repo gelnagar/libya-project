@@ -413,17 +413,242 @@
    "inner_step": 13.35,
    "ok": true
   },
-  "verdict": "passed",
-  "judged_on": "today's picture",
-  "passed": true,
+  "verdict": "failed",
+  "judged_on": "reading by eye",
+  "passed": false,
   "limits": {
    "median_m": 2.5,
    "p95_m": 8.0
   },
   "error_for_readers": {
-   "median_m": 1.4,
+   "median_m": 4.96,
    "p95_m": 6.88
   },
-  "confidence": "high"
+  "confidence": "none",
+  "read_by_eye": {
+   "method": "same ground feature read by eye in the film and in today's picture, the film moved by a hidden amount of up to 17 m",
+   "pairs": 16,
+   "read": 6,
+   "corners": 6,
+   "unsure": 5,
+   "no_common_feature": 5,
+   "median_m": 4.96,
+   "p90_m": 6.4,
+   "max_m": 6.4,
+   "bias_east_m": -0.01,
+   "bias_north_m": -3.9,
+   "rows": [
+    {
+     "point": "01",
+     "lon": 12.712425,
+     "lat": 32.778856,
+     "feature": "track junction",
+     "moved": [
+      -7.48,
+      -5.29
+     ],
+     "read": [
+      -10.0,
+      -7.0
+     ],
+     "error_east_m": -2.52,
+     "error_north_m": -1.71,
+     "error_m": 3.05,
+     "sure": 0.2,
+     "counts": false
+    },
+    {
+     "point": "02",
+     "lon": 12.737366,
+     "lat": 32.778724,
+     "feature": "side road joins north-south road",
+     "moved": [
+      1.02,
+      -0.46
+     ],
+     "read": [
+      2.0,
+      -6.0
+     ],
+     "error_east_m": 0.98,
+     "error_north_m": -5.54,
+     "error_m": 5.63,
+     "sure": 0.75,
+     "counts": true
+    },
+    {
+     "point": "03",
+     "lon": 12.705823,
+     "lat": 32.77707,
+     "feature": "north-south lane meets southern road",
+     "moved": [
+      8.09,
+      3.96
+     ],
+     "read": [
+      8.0,
+      -1.0
+     ],
+     "error_east_m": -0.09,
+     "error_north_m": -4.96,
+     "error_m": 4.96,
+     "sure": 0.75,
+     "counts": true
+    },
+    {
+     "point": "04",
+     "lon": 12.73083,
+     "lat": 32.776196,
+     "feature": "north-south lane meets east-west road",
+     "moved": [
+      9.37,
+      -8.8
+     ],
+     "read": [
+      8.0,
+      -14.0
+     ],
+     "error_east_m": -1.37,
+     "error_north_m": -5.2,
+     "error_m": 5.38,
+     "sure": 0.65,
+     "counts": true
+    },
+    {
+     "point": "06",
+     "lon": 12.737724,
+     "lat": 32.76733,
+     "feature": "junction of diagonal roads",
+     "moved": [
+      2.75,
+      -0.48
+     ],
+     "read": [
+      2.0,
+      -2.0
+     ],
+     "error_east_m": -0.75,
+     "error_north_m": -1.52,
+     "error_m": 1.69,
+     "sure": 0.25,
+     "counts": false
+    },
+    {
+     "point": "07",
+     "lon": 12.73668,
+     "lat": 32.766835,
+     "feature": "north lane joins north-east road",
+     "moved": [
+      6.96,
+      2.37
+     ],
+     "read": [
+      7.0,
+      1.0
+     ],
+     "error_east_m": 0.04,
+     "error_north_m": -1.37,
+     "error_m": 1.37,
+     "sure": 0.3,
+     "counts": false
+    },
+    {
+     "point": "11",
+     "lon": 12.710019,
+     "lat": 32.755472,
+     "feature": "western lane meets northern road",
+     "moved": [
+      -6.06,
+      6.16
+     ],
+     "read": [
+      -6.0,
+      11.0
+     ],
+     "error_east_m": 0.06,
+     "error_north_m": 4.84,
+     "error_m": 4.84,
+     "sure": 0.55,
+     "counts": true
+    },
+    {
+     "point": "12",
+     "lon": 12.717688,
+     "lat": 32.753023,
+     "feature": "centre of roundabout island",
+     "moved": [
+      -9.78,
+      -1.17
+     ],
+     "read": [
+      -10.0,
+      -4.0
+     ],
+     "error_east_m": -0.22,
+     "error_north_m": -2.83,
+     "error_m": 2.84,
+     "sure": 0.85,
+     "counts": true
+    },
+    {
+     "point": "14",
+     "lon": 12.707519,
+     "lat": 32.74417,
+     "feature": "north end corner of long wall",
+     "moved": [
+      0.56,
+      -3.36
+     ],
+     "read": [
+      0.0,
+      2.0
+     ],
+     "error_east_m": -0.56,
+     "error_north_m": 5.36,
+     "error_m": 5.39,
+     "sure": 0.3,
+     "counts": false
+    },
+    {
+     "point": "15",
+     "lon": 12.72994,
+     "lat": 32.743009,
+     "feature": "north-east lane leaves north-south road",
+     "moved": [
+      5.43,
+      -0.02
+     ],
+     "read": [
+      0.0,
+      -3.0
+     ],
+     "error_east_m": -5.43,
+     "error_north_m": -2.98,
+     "error_m": 6.19,
+     "sure": 0.4,
+     "counts": false
+    },
+    {
+     "point": "16",
+     "lon": 12.719668,
+     "lat": 32.740523,
+     "feature": "east-west road meets eastern road",
+     "moved": [
+      -2.5,
+      3.73
+     ],
+     "read": [
+      3.0,
+      7.0
+     ],
+     "error_east_m": 5.5,
+     "error_north_m": 3.27,
+     "error_m": 6.4,
+     "sure": 0.65,
+     "counts": true
+    }
+   ],
+   "picture_sha256": "56913e70da9aa1bef85aa673711ccfab8cc68bfcd401732acd17bb393d11bede"
+  }
  }
 }

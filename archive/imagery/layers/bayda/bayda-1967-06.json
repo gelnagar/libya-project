@@ -863,6 +863,98 @@
    "median_m": 1.25,
    "p95_m": 7.25
   },
-  "confidence": "medium"
+  "confidence": "medium",
+  "read_by_eye": {
+   "method": "same ground feature read by eye in the film and in today's picture, the film moved by a hidden amount of up to 17 m",
+   "pairs": 16,
+   "read": 2,
+   "corners": 2,
+   "unsure": 2,
+   "no_common_feature": 12,
+   "median_m": 2.92,
+   "p90_m": 3.97,
+   "max_m": 3.97,
+   "bias_east_m": -2.46,
+   "bias_north_m": -0.81,
+   "rows": [
+    {
+     "point": "02",
+     "lon": 21.722811,
+     "lat": 32.783629,
+     "feature": "large isolated tree east of the bare strip",
+     "moved": [
+      -2.31,
+      3.39
+     ],
+     "read": [
+      -7.0,
+      3.0
+     ],
+     "error_east_m": -4.69,
+     "error_north_m": -0.39,
+     "error_m": 4.71,
+     "sure": 0.35,
+     "counts": false
+    },
+    {
+     "point": "03",
+     "lon": 21.737729,
+     "lat": 32.782864,
+     "feature": "bend of the north-east running road",
+     "moved": [
+      9.12,
+      5.32
+     ],
+     "read": [
+      3.0,
+      1.0
+     ],
+     "error_east_m": -6.12,
+     "error_north_m": -4.32,
+     "error_m": 7.49,
+     "sure": 0.25,
+     "counts": false
+    },
+    {
+     "point": "06",
+     "lon": 21.762312,
+     "lat": 32.769421,
+     "feature": "junction of the north-south street and the northern east-west street",
+     "moved": [
+      -7.9,
+      7.71
+     ],
+     "read": [
+      -9.0,
+      5.0
+     ],
+     "error_east_m": -1.1,
+     "error_north_m": -2.71,
+     "error_m": 2.92,
+     "sure": 0.6,
+     "counts": true
+    },
+    {
+     "point": "13",
+     "lon": 21.730249,
+     "lat": 32.751569,
+     "feature": "south-west end of the diagonal tree row beside the striped field",
+     "moved": [
+      -3.18,
+      -7.09
+     ],
+     "read": [
+      -7.0,
+      -6.0
+     ],
+     "error_east_m": -3.82,
+     "error_north_m": 1.09,
+     "error_m": 3.97,
+     "sure": 0.55,
+     "counts": true
+    }
+   ],
+   "picture_sha256": "9660ec3a49514941bdfcd6e482a4508ea7bf1853dbdc9475d16643bdb955e081"
+  }
  }
 }

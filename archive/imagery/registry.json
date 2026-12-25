@@ -3,9 +3,10 @@
  "count": 194,
  "states": {
   "free to download": 167,
-  "aligned and checked": 12,
+  "aligned and checked": 10,
   "published (older method)": 6,
   "in the shared cache": 8,
+  "aligned, failed": 2,
   "aligned, not judged": 1
  },
  "scenes": [
@@ -4673,7 +4674,7 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 4527553255,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1211-4/00762/F/D3C1211-400762F007.jpg",
-   "state": "aligned and checked",
+   "state": "aligned, failed",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
    "regions": [],
@@ -4754,10 +4755,10 @@
       "bias_north_m": -0.3
      },
      "stated_error": {
-      "median_m": 1.67,
+      "median_m": 3.37,
       "p95_m": 6.45
      },
-     "judged_on": "today's picture",
+     "judged_on": "reading by eye",
      "coverage_land_km2": 25.14,
      "bbox": [
       12.6973,
@@ -5686,7 +5687,7 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 4088434473,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-1/00222/F/D3C1214-100222F003.jpg",
-   "state": "aligned and checked",
+   "state": "aligned, failed",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
    "regions": [],
@@ -5767,10 +5768,10 @@
       "bias_north_m": -0.21
      },
      "stated_error": {
-      "median_m": 1.4,
+      "median_m": 4.96,
       "p95_m": 6.88
      },
-     "judged_on": "today's picture",
+     "judged_on": "reading by eye",
      "coverage_land_km2": 25.14,
      "bbox": [
       12.6973,
@@ -7735,10 +7736,10 @@
       "bias_north_m": -0.3
      },
      "stated_error": {
-      "median_m": 1.35,
-      "p95_m": 4.46
+      "median_m": 4.86,
+      "p95_m": 9.54
      },
-     "judged_on": "today's picture",
+     "judged_on": "reading by eye",
      "coverage_land_km2": 25.48,
      "bbox": [
       13.1592,

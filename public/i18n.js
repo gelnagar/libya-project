@@ -299,6 +299,7 @@
     (window.ATLAS_DISTRICTS || []).forEach(function (d) { if (d[1] && !AR[d[0]]) AR[d[0]] = d[1]; });
     (window.ATLAS_STORIES || []).forEach(function (st) { if (st.ar) AR[st.title] = st.ar; });
     (window.ATLAS_PEOPLE || []).forEach(function (pp) { if (pp.ar) AR[pp.name] = pp.ar; });
+    [['Bayda', 'البيضاء'], ['Derna', 'درنة'], ['Misrata', 'مصراتة'], ['Sirte', 'سرت'], ['Tobruk', 'طبرق'], ['Zawiya', 'الزاوية'], ['Sabha', 'سبها']].forEach(function (n) { if (!AR[n[0]]) AR[n[0]] = n[1]; });
     (window.ATLAS_REGIONS || []).forEach(function (r) { if (r.ar && !AR[r.name]) AR[r.name] = r.ar; });
   }
   addNames();

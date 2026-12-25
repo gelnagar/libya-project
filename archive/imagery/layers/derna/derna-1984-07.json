@@ -440,6 +440,117 @@
    "median_m": 1.2,
    "p95_m": 3.66
   },
-  "confidence": "high"
+  "confidence": "high",
+  "read_by_eye": {
+   "method": "same ground feature read by eye in the film and in today's picture, the film moved by a hidden amount of up to 17 m",
+   "pairs": 6,
+   "read": 2,
+   "corners": 2,
+   "unsure": 3,
+   "no_common_feature": 1,
+   "median_m": 3.39,
+   "p90_m": 3.49,
+   "max_m": 3.49,
+   "bias_east_m": 1.23,
+   "bias_north_m": 2.15,
+   "rows": [
+    {
+     "point": "01",
+     "lon": 22.587235,
+     "lat": 32.779812,
+     "feature": "north-west corner of the large hall roof",
+     "moved": [
+      -7.19,
+      -2.39
+     ],
+     "read": [
+      -8.0,
+      1.0
+     ],
+     "error_east_m": -0.81,
+     "error_north_m": 3.39,
+     "error_m": 3.49,
+     "sure": 0.75,
+     "counts": true
+    },
+    {
+     "point": "03",
+     "lon": 22.629297,
+     "lat": 32.771826,
+     "feature": "north-east corner of the south-west compound at the road",
+     "moved": [
+      7.02,
+      11.68
+     ],
+     "read": [
+      5.0,
+      9.0
+     ],
+     "error_east_m": -2.02,
+     "error_north_m": -2.68,
+     "error_m": 3.36,
+     "sure": 0.35,
+     "counts": false
+    },
+    {
+     "point": "04",
+     "lon": 22.64318,
+     "lat": 32.77163,
+     "feature": "corner of walled block on the south side of the curved road",
+     "moved": [
+      1.73,
+      -11.91
+     ],
+     "read": [
+      5.0,
+      -11.0
+     ],
+     "error_east_m": 3.27,
+     "error_north_m": 0.91,
+     "error_m": 3.39,
+     "sure": 0.5,
+     "counts": true
+    },
+    {
+     "point": "05",
+     "lon": 22.640319,
+     "lat": 32.768169,
+     "feature": "junction of the north-north-east lane with the north-west to south-east street",
+     "moved": [
+      -6.71,
+      8.87
+     ],
+     "read": [
+      0.0,
+      8.0
+     ],
+     "error_east_m": 6.71,
+     "error_north_m": -0.87,
+     "error_m": 6.77,
+     "sure": 0.3,
+     "counts": false
+    },
+    {
+     "point": "06",
+     "lon": 22.603955,
+     "lat": 32.767979,
+     "feature": "cross alley through the middle row of houses",
+     "moved": [
+      -10.76,
+      1.0
+     ],
+     "read": [
+      -12.0,
+      0.0
+     ],
+     "error_east_m": -1.24,
+     "error_north_m": -1.0,
+     "error_m": 1.59,
+     "sure": 0.2,
+     "counts": false
+    }
+   ],
+   "picture_sha256": "3f6e74581bb579eab674060fd04919daca69187362d3f0824069df603d70cf80"
+  }
  }
 }

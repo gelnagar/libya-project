@@ -424,6 +424,193 @@
    "median_m": 1.41,
    "p95_m": 7.74
   },
-  "confidence": "medium"
+  "confidence": "medium",
+  "read_by_eye": {
+   "method": "same ground feature read by eye in the film and in today's picture, the film moved by a hidden amount of up to 17 m",
+   "pairs": 16,
+   "read": 4,
+   "corners": 4,
+   "unsure": 5,
+   "no_common_feature": 7,
+   "median_m": 1.89,
+   "p90_m": 10.93,
+   "max_m": 10.93,
+   "bias_east_m": -0.54,
+   "bias_north_m": 1.71,
+   "rows": [
+    {
+     "point": "04",
+     "lon": 13.195169,
+     "lat": 32.891353,
+     "feature": "centre of round domed building",
+     "moved": [
+      8.92,
+      9.36
+     ],
+     "read": [
+      -2.0,
+      9.0
+     ],
+     "error_east_m": -10.92,
+     "error_north_m": -0.36,
+     "error_m": 10.93,
+     "sure": 0.85,
+     "counts": true
+    },
+    {
+     "point": "05",
+     "lon": 13.17457,
+     "lat": 32.882034,
+     "feature": "south-east corner of main road / side street junction",
+     "moved": [
+      -2.44,
+      10.12
+     ],
+     "read": [
+      -2.0,
+      11.0
+     ],
+     "error_east_m": 0.44,
+     "error_north_m": 0.88,
+     "error_m": 0.98,
+     "sure": 0.45,
+     "counts": false
+    },
+    {
+     "point": "06",
+     "lon": 13.168727,
+     "lat": 32.876967,
+     "feature": "main road crossing of side street",
+     "moved": [
+      2.09,
+      -11.56
+     ],
+     "read": [
+      5.0,
+      -10.0
+     ],
+     "error_east_m": 2.91,
+     "error_north_m": 1.56,
+     "error_m": 3.3,
+     "sure": 0.4,
+     "counts": false
+    },
+    {
+     "point": "07",
+     "lon": 13.185519,
+     "lat": 32.876426,
+     "feature": "junction where partial east-west street ends at north-south street",
+     "moved": [
+      -1.15,
+      8.46
+     ],
+     "read": [
+      -2.0,
+      10.0
+     ],
+     "error_east_m": -0.85,
+     "error_north_m": 1.54,
+     "error_m": 1.76,
+     "sure": 0.65,
+     "counts": true
+    },
+    {
+     "point": "08",
+     "lon": 13.187821,
+     "lat": 32.873411,
+     "feature": "crossroads of east-west and north-south streets beside diagonal street",
+     "moved": [
+      -2.78,
+      -4.88
+     ],
+     "read": [
+      -3.0,
+      -3.0
+     ],
+     "error_east_m": -0.22,
+     "error_north_m": 1.88,
+     "error_m": 1.89,
+     "sure": 0.7,
+     "counts": true
+    },
+    {
+     "point": "12",
+     "lon": 13.195167,
+     "lat": 32.852376,
+     "feature": "junction of top street with east-side street by vacant lot",
+     "moved": [
+      6.9,
+      -4.28
+     ],
+     "read": [
+      8.0,
+      -1.0
+     ],
+     "error_east_m": 1.1,
+     "error_north_m": 3.28,
+     "error_m": 3.46,
+     "sure": 0.6,
+     "counts": true
+    },
+    {
+     "point": "14",
+     "lon": 13.181511,
+     "lat": 32.849622,
+     "feature": "west end of east street where it meets north-south road",
+     "moved": [
+      -9.61,
+      -3.72
+     ],
+     "read": [
+      -11.0,
+      -3.0
+     ],
+     "error_east_m": -1.39,
+     "error_north_m": 0.72,
+     "error_m": 1.57,
+     "sure": 0.45,
+     "counts": false
+    },
+    {
+     "point": "15",
+     "lon": 13.176319,
+     "lat": 32.848897,
+     "feature": "junction of north-south street with cross street",
+     "moved": [
+      -9.59,
+      2.37
+     ],
+     "read": [
+      -9.0,
+      6.0
+     ],
+     "error_east_m": 0.59,
+     "error_north_m": 3.63,
+     "error_m": 3.68,
+     "sure": 0.4,
+     "counts": false
+    },
+    {
+     "point": "16",
+     "lon": 13.18995,
+     "lat": 32.837071,
+     "feature": "south-east side of open square at diagonal street entry",
+     "moved": [
+      -0.84,
+      -11.57
+     ],
+     "read": [
+      -10.0,
+      -8.0
+     ],
+     "error_east_m": -9.16,
+     "error_north_m": 3.57,
+     "error_m": 9.83,
+     "sure": 0.3,
+     "counts": false
+    }
+   ],
+   "picture_sha256": "1ea0301edea74e1a56689a19f2145c66b623d1348808eb7044e51d275cf04b65"
+  }
  }
 }

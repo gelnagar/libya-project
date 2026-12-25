@@ -516,6 +516,117 @@
    "median_m": 1.24,
    "p95_m": 3.22
   },
-  "confidence": "high"
+  "confidence": "high",
+  "read_by_eye": {
+   "method": "same ground feature read by eye in the film and in today's picture, the film moved by a hidden amount of up to 17 m",
+   "pairs": 13,
+   "read": 2,
+   "corners": 2,
+   "unsure": 3,
+   "no_common_feature": 8,
+   "median_m": 1.0,
+   "p90_m": 1.85,
+   "max_m": 1.85,
+   "bias_east_m": 0.36,
+   "bias_north_m": -1.33,
+   "rows": [
+    {
+     "point": "01",
+     "lon": 22.587431,
+     "lat": 32.77903,
+     "feature": "north end corner of the big building at its west-side shadow",
+     "moved": [
+      -1.91,
+      -6.5
+     ],
+     "read": [
+      -2.0,
+      -7.5
+     ],
+     "error_east_m": -0.09,
+     "error_north_m": -1.0,
+     "error_m": 1.0,
+     "sure": 0.8,
+     "counts": true
+    },
+    {
+     "point": "03",
+     "lon": 22.574552,
+     "lat": 32.772431,
+     "feature": "bend in the pale track",
+     "moved": [
+      -10.27,
+      5.49
+     ],
+     "read": [
+      -7.0,
+      5.0
+     ],
+     "error_east_m": 3.27,
+     "error_north_m": -0.49,
+     "error_m": 3.31,
+     "sure": 0.25,
+     "counts": false
+    },
+    {
+     "point": "05",
+     "lon": 22.633005,
+     "lat": 32.770247,
+     "feature": "south-west corner of the white building at top left",
+     "moved": [
+      -5.68,
+      8.48
+     ],
+     "read": [
+      -1.0,
+      7.5
+     ],
+     "error_east_m": 4.68,
+     "error_north_m": -0.98,
+     "error_m": 4.78,
+     "sure": 0.3,
+     "counts": false
+    },
+    {
+     "point": "10",
+     "lon": 22.593863,
+     "lat": 32.764653,
+     "feature": "larger south-western bush of a distinctive pair (second bush agrees)",
+     "moved": [
+      -1.31,
+      -9.84
+     ],
+     "read": [
+      -0.5,
+      -11.5
+     ],
+     "error_east_m": 0.81,
+     "error_north_m": -1.66,
+     "error_m": 1.85,
+     "sure": 0.85,
+     "counts": true
+    },
+    {
+     "point": "11",
+     "lon": 22.619448,
+     "lat": 32.763508,
+     "feature": "junction of a north-south lane and an east-west lane in the street grid",
+     "moved": [
+      -9.1,
+      2.76
+     ],
+     "read": [
+      -9.0,
+      5.0
+     ],
+     "error_east_m": 0.1,
+     "error_north_m": 2.24,
+     "error_m": 2.24,
+     "sure": 0.35,
+     "counts": false
+    }
+   ],
+   "picture_sha256": "6d998d96a71e1a6a7531be48f93c8e2705437e8adc15883b8f10694e41c58f65"
+  }
  }
 }

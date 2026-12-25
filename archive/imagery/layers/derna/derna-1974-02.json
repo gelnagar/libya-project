@@ -479,6 +479,136 @@
    "median_m": 1.54,
    "p95_m": 4.2
   },
-  "confidence": "medium"
+  "confidence": "medium",
+  "read_by_eye": {
+   "method": "same ground feature read by eye in the film and in today's picture, the film moved by a hidden amount of up to 17 m",
+   "pairs": 16,
+   "read": 2,
+   "corners": 2,
+   "unsure": 4,
+   "no_common_feature": 10,
+   "median_m": 1.32,
+   "p90_m": 3.6,
+   "max_m": 3.6,
+   "bias_east_m": 0.36,
+   "bias_north_m": 2.31,
+   "rows": [
+    {
+     "point": "02",
+     "lon": 22.604376,
+     "lat": 32.772384,
+     "feature": "bend in the dark east bank edge of the dry gully",
+     "moved": [
+      2.24,
+      2.1
+     ],
+     "read": [
+      2.0,
+      2.0
+     ],
+     "error_east_m": -0.24,
+     "error_north_m": -0.1,
+     "error_m": 0.26,
+     "sure": 0.4,
+     "counts": false
+    },
+    {
+     "point": "03",
+     "lon": 22.630006,
+     "lat": 32.771923,
+     "feature": "north-east corner of compound where east wall meets the north building",
+     "moved": [
+      -9.06,
+      -6.51
+     ],
+     "read": [
+      -3.0,
+      -1.0
+     ],
+     "error_east_m": 6.06,
+     "error_north_m": 5.51,
+     "error_m": 8.19,
+     "sure": 0.3,
+     "counts": false
+    },
+    {
+     "point": "04",
+     "lon": 22.628499,
+     "lat": 32.771818,
+     "feature": "north-east corner of the walled compound south of the road",
+     "moved": [
+      -5.2,
+      1.61
+     ],
+     "read": [
+      -4.0,
+      5.0
+     ],
+     "error_east_m": 1.2,
+     "error_north_m": 3.39,
+     "error_m": 3.6,
+     "sure": 0.65,
+     "counts": true
+    },
+    {
+     "point": "06",
+     "lon": 22.59391,
+     "lat": 32.765717,
+     "feature": "dark hollow near the top of the slope",
+     "moved": [
+      9.16,
+      -5.58
+     ],
+     "read": [
+      6.0,
+      -3.0
+     ],
+     "error_east_m": -3.16,
+     "error_north_m": 2.58,
+     "error_m": 4.08,
+     "sure": 0.2,
+     "counts": false
+    },
+    {
+     "point": "09",
+     "lon": 22.601963,
+     "lat": 32.762251,
+     "feature": "deepest point of the gully",
+     "moved": [
+      3.83,
+      -0.43
+     ],
+     "read": [
+      -3.0,
+      3.0
+     ],
+     "error_east_m": -6.83,
+     "error_north_m": 3.43,
+     "error_m": 7.64,
+     "sure": 0.3,
+     "counts": false
+    },
+    {
+     "point": "12",
+     "lon": 22.580348,
+     "lat": 32.753617,
+     "feature": "centre of the large dark tree clump near the top (left elongated clump agrees)",
+     "moved": [
+      2.48,
+      -4.23
+     ],
+     "read": [
+      2.0,
+      -3.0
+     ],
+     "error_east_m": -0.48,
+     "error_north_m": 1.23,
+     "error_m": 1.32,
+     "sure": 0.75,
+     "counts": true
+    }
+   ],
+   "picture_sha256": "72e376dd8df0d7fd0a1526e0a6e062279c2c5ffe6e34a4d63eead1c6a7003a3a"
+  }
  }
 }

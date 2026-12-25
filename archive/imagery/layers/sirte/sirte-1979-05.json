@@ -1,0 +1,455 @@
+{
+ "id": "sirte-1979-05",
+ "region": "sirte",
+ "title": "Sirte, May 1979 (KH-9 HEXAGON)",
+ "date": "1979-05-04",
+ "camera": "KH-9 HEXAGON",
+ "collection": "declassiii",
+ "mission": "1215-2",
+ "scenes": [
+  "D3C1215-200427F003"
+ ],
+ "stated_resolution": "2 to 4 feet",
+ "film_pixel_m": [
+  0.828
+ ],
+ "delivered_pixel_m": 1.022,
+ "crs": "EPSG:3857",
+ "bbox": [
+  16.5627,
+  31.1657,
+  16.6152,
+  31.2108
+ ],
+ "coverage_km2": 25.06,
+ "coverage_land_km2": 25.06,
+ "coverage": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     16.562747955322255,
+     31.210746052115102
+    ],
+    [
+     16.562747955322255,
+     31.16566270170271
+    ],
+    [
+     16.615104675292958,
+     31.16566270170271
+    ],
+    [
+     16.61527633666991,
+     31.210746052115102
+    ],
+    [
+     16.562747955322255,
+     31.210746052115102
+    ]
+   ]
+  ]
+ },
+ "stated_error": {
+  "median_m": 1.0,
+  "p95_m": 6.84,
+  "rmse_m": 2.51
+ },
+ "alignment": [
+  {
+   "scene": "D3C1215-200427F003",
+   "segment": "D3C1215-200427F003_c.tif",
+   "joined": [
+    {
+     "segment": "D3C1215-200427F003_b.tif",
+     "matrix": [
+      [
+       0.9999652035338936,
+       0.0004449896509520267,
+       -35560.68546517479
+      ],
+      [
+       -0.00030367064414636746,
+       0.9999846600026239,
+       80.34878115546215
+      ]
+     ],
+     "spread_px": 0.18,
+     "windows": 48
+    }
+   ],
+   "film_pixel_m": 0.828,
+   "matches": 3044,
+   "matches_on_water": 0,
+   "control_squares": 211,
+   "checkpoints": 68,
+   "dropped": 3,
+   "windows": 17,
+   "windows_held_back": 4,
+   "windows_too_weak": 2,
+   "map": "polynomial 2 + terrain + thin plate (smoothing 0.0003)",
+   "coefficients": {
+    "centre": [
+     1846678.188,
+     3659315.723
+    ],
+    "scale": [
+     1493.844,
+     1473.704
+    ],
+    "height0": 7.14,
+    "film_xy": [
+     [
+      1128.5315,
+      11702.2848
+     ],
+     [
+      -269.4137,
+      -1504.4167
+     ],
+     [
+      -0.6161,
+      -2.7025
+     ],
+     [
+      1514.1789,
+      -217.1779
+     ],
+     [
+      -0.3084,
+      -2.3198
+     ],
+     [
+      2.7334,
+      -0.6752
+     ],
+     [
+      -3.4412,
+      2.5665
+     ],
+     [
+      -1.2255,
+      0.3273
+     ],
+     [
+      -0.9408,
+      -0.479
+     ]
+    ]
+   },
+   "compared": [
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 5.48,
+     "median_m": 4.19,
+     "p95_m": 9.63
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 10.71,
+     "median_m": 2.43,
+     "p95_m": 34.24
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 13.95,
+     "median_m": 2.74,
+     "p95_m": 41.73
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 9.77,
+     "median_m": 1.48,
+     "p95_m": 30.53
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 10.05,
+     "median_m": 1.55,
+     "p95_m": 30.98
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 10.68,
+     "median_m": 1.57,
+     "p95_m": 32.15
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 12.6,
+     "median_m": 2.07,
+     "p95_m": 36.94
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 13.76,
+     "median_m": 3.02,
+     "p95_m": 40.93
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 3.87,
+     "median_m": 1.08,
+     "p95_m": 11.51
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 2.91,
+     "median_m": 1.33,
+     "p95_m": 7.34
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 3.54,
+     "median_m": 1.16,
+     "p95_m": 9.78
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 3.88,
+     "median_m": 1.14,
+     "p95_m": 11.18
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 3.87,
+     "median_m": 1.06,
+     "p95_m": 11.5
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 3.85,
+     "median_m": 1.05,
+     "p95_m": 11.42
+    },
+    {
+     "order": 3,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 43.36,
+     "median_m": 2.31,
+     "p95_m": 141.31
+    },
+    {
+     "order": 3,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 20.54,
+     "median_m": 1.42,
+     "p95_m": 67.89
+    }
+   ],
+   "checkpoint_error": {
+    "points": 68,
+    "windows": 4,
+    "rmse_m": 2.47,
+    "median_m": 1.0,
+    "p90_m": 2.97,
+    "p95_m": 6.84,
+    "max_m": 6.88,
+    "bias_east_m": -0.18,
+    "bias_north_m": 0.14
+   },
+   "checkpoint_error_by_reference": {
+    "esri-wayback-10": {
+     "points": 68,
+     "windows": 4,
+     "rmse_m": 2.47,
+     "median_m": 1.0,
+     "p90_m": 2.97,
+     "p95_m": 6.84,
+     "max_m": 6.88,
+     "bias_east_m": -0.18,
+     "bias_north_m": 0.14
+    }
+   },
+   "every_window_in_turn": {
+    "points": 214,
+    "windows": 17,
+    "rmse_m": 2.51,
+    "median_m": 1.0,
+    "p90_m": 3.57,
+    "p95_m": 6.84,
+    "max_m": 8.93,
+    "bias_east_m": 0.03,
+    "bias_north_m": -0.11
+   },
+   "every_window_by_reference": {
+    "esri-wayback-10": {
+     "points": 214,
+     "windows": 17,
+     "rmse_m": 2.51,
+     "median_m": 1.0,
+     "p90_m": 3.57,
+     "p95_m": 6.84,
+     "max_m": 8.93,
+     "bias_east_m": 0.03,
+     "bias_north_m": -0.11
+    }
+   },
+   "fitted_error": {
+    "points": 211,
+    "windows": 17,
+    "rmse_m": 0.64,
+    "median_m": 0.46,
+    "p90_m": 0.92,
+    "p95_m": 1.23,
+    "max_m": 1.84,
+    "bias_east_m": -0.01,
+    "bias_north_m": -0.08
+   },
+   "stated_error": {
+    "median_m": 1.0,
+    "p95_m": 6.84,
+    "rmse_m": 2.51,
+    "checked_windows": 17,
+    "held_back_windows": 4
+   },
+   "control_file": "archive/imagery/control/sirte/D3C1215-200427F003.csv",
+   "matched_against": [
+    "esri-wayback-10"
+   ],
+   "frame_edge_agreement": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "tone": [
+  72.0,
+  211.0
+ ],
+ "joins": [
+  {
+   "gain": 0.996,
+   "offset": 1.116,
+   "overlap_points": 2677
+  }
+ ],
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718",
+  "offset_m": [
+   -0.24,
+   1.97
+  ],
+  "offset_spread_m": [
+   0.33,
+   0.59
+  ],
+  "offset_windows": 31
+ },
+ "terrain": "Copernicus GLO-30 (smoothed to about 90 m)",
+ "levels": [
+  12,
+  16
+ ],
+ "tiles": {
+  "path": "maps/sirte-1979-05",
+  "files": 175,
+  "bytes": 7333480,
+  "version": 1
+ },
+ "picture": {
+  "sha256": "f48822bd458fcfba1829ee481674cd2af6dccc5f99c537c66c1a7560f2ba279a",
+  "bytes": 18089037
+ },
+ "processing_version": 4,
+ "licence": "Public domain (U.S. government work)",
+ "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+ "scan_sha256": {
+  "D3C1215-200427F003": "0e58720589e17d61e40f28718928ec31b90594d964f6ae8182fbadc290c54483"
+ },
+ "checks": {
+  "version": 4,
+  "picture_sha256": "f48822bd458fcfba1829ee481674cd2af6dccc5f99c537c66c1a7560f2ba279a",
+  "against_todays_picture": {
+   "reference": "esri-wayback-12718",
+   "method": "LoFTR on the finished picture, other windows than the fit",
+   "windows_tried": 64,
+   "points": 35,
+   "windows": 4,
+   "rmse_m": 1.27,
+   "median_m": 1.08,
+   "p90_m": 1.82,
+   "p95_m": 2.1,
+   "max_m": 2.63,
+   "bias_east_m": -0.21,
+   "bias_north_m": 0.89,
+   "worst_window_m": 1.5,
+   "windows_over_3_m": 0,
+   "far_points": []
+  },
+  "against_other_dates": [],
+  "tiles": {
+   "files": 175,
+   "listed": 175,
+   "missing": 0,
+   "extra": 0,
+   "unreadable": 0,
+   "psnr_db": 37.1,
+   "psnr_worst_db": 34.3,
+   "edge_step": 12.08,
+   "inner_step": 11.11,
+   "ok": true
+  },
+  "against_a_checked_date": null,
+  "dates_there_were": {},
+  "verdict": "not judged",
+  "judged_on": "only 4 windows in common with today's picture",
+  "passed": false,
+  "limits": {
+   "median_m": 2.5,
+   "p95_m": 8.0
+  },
+  "error_for_readers": {
+   "median_m": 1.08,
+   "p95_m": 6.84
+  },
+  "confidence": "none"
+ }
+}

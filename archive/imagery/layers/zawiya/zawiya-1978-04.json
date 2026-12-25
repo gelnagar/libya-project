@@ -1,0 +1,429 @@
+{
+ "id": "zawiya-1978-04",
+ "region": "zawiya",
+ "title": "Zawiya, April 1978 (KH-9 HEXAGON)",
+ "date": "1978-04-11",
+ "camera": "KH-9 HEXAGON",
+ "collection": "declassiii",
+ "mission": "1214-1",
+ "scenes": [
+  "D3C1214-100222F003"
+ ],
+ "stated_resolution": "2 to 4 feet",
+ "film_pixel_m": [
+  0.811
+ ],
+ "delivered_pixel_m": 1.004,
+ "crs": "EPSG:3857",
+ "bbox": [
+  12.6973,
+  32.7391,
+  12.7507,
+  32.7842
+ ],
+ "coverage_km2": 25.14,
+ "coverage_land_km2": 25.14,
+ "coverage": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     12.69727706909179,
+     32.784243892452295
+    ],
+    [
+     12.69727706909179,
+     32.73906077143313
+    ],
+    [
+     12.750663757324212,
+     32.73906077143313
+    ],
+    [
+     12.750663757324212,
+     32.784243892452295
+    ],
+    [
+     12.69727706909179,
+     32.784243892452295
+    ]
+   ]
+  ]
+ },
+ "stated_error": {
+  "median_m": 0.9,
+  "p95_m": 2.35,
+  "rmse_m": 1.46
+ },
+ "alignment": [
+  {
+   "scene": "D3C1214-100222F003",
+   "segment": "D3C1214-100222F003_g.tif",
+   "joined": [],
+   "film_pixel_m": 0.811,
+   "matches": 8610,
+   "matches_on_water": 0,
+   "control_squares": 641,
+   "checkpoints": 137,
+   "dropped": 3,
+   "windows": 42,
+   "windows_held_back": 9,
+   "windows_too_weak": 6,
+   "map": "polynomial 2 + terrain",
+   "coefficients": {
+    "centre": [
+     1415287.998,
+     3863461.075
+    ],
+    "scale": [
+     1164.729,
+     2111.259
+    ],
+    "height0": 20.94,
+    "film_xy": [
+     [
+      19060.0841,
+      15494.1034
+     ],
+     [
+      -234.4729,
+      -2179.5336
+     ],
+     [
+      0.1765,
+      -4.2968
+     ],
+     [
+      1199.9522,
+      -193.2994
+     ],
+     [
+      3.2187,
+      2.4562
+     ],
+     [
+      -1.3715,
+      0.0816
+     ],
+     [
+      3.0789,
+      2.5559
+     ],
+     [
+      1.0985,
+      0.0653
+     ],
+     [
+      0.5887,
+      -0.1837
+     ]
+    ]
+   },
+   "compared": [
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 5.69,
+     "median_m": 3.77,
+     "p95_m": 11.7
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 5.28,
+     "median_m": 2.57,
+     "p95_m": 12.15
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 2.48,
+     "median_m": 1.44,
+     "p95_m": 5.58
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 2.69,
+     "median_m": 1.36,
+     "p95_m": 6.75
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 2.75,
+     "median_m": 1.32,
+     "p95_m": 6.84
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 2.75,
+     "median_m": 1.35,
+     "p95_m": 6.73
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 2.55,
+     "median_m": 1.36,
+     "p95_m": 6.05
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 2.45,
+     "median_m": 1.36,
+     "p95_m": 5.59
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 1.7,
+     "median_m": 1.06,
+     "p95_m": 3.06
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 2.03,
+     "median_m": 1.21,
+     "p95_m": 3.79
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 1.9,
+     "median_m": 1.17,
+     "p95_m": 3.62
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 1.82,
+     "median_m": 1.1,
+     "p95_m": 3.44
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 1.73,
+     "median_m": 1.01,
+     "p95_m": 3.24
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 1.72,
+     "median_m": 1.02,
+     "p95_m": 3.14
+    },
+    {
+     "order": 3,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 2.6,
+     "median_m": 1.39,
+     "p95_m": 5.99
+    },
+    {
+     "order": 3,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 1.75,
+     "median_m": 1.02,
+     "p95_m": 3.7
+    }
+   ],
+   "checkpoint_error": {
+    "points": 137,
+    "windows": 9,
+    "rmse_m": 1.07,
+    "median_m": 0.82,
+    "p90_m": 1.73,
+    "p95_m": 2.23,
+    "max_m": 2.58,
+    "bias_east_m": -0.12,
+    "bias_north_m": -0.21
+   },
+   "checkpoint_error_by_reference": {
+    "esri-wayback-10": {
+     "points": 137,
+     "windows": 9,
+     "rmse_m": 1.07,
+     "median_m": 0.82,
+     "p90_m": 1.73,
+     "p95_m": 2.23,
+     "max_m": 2.58,
+     "bias_east_m": -0.12,
+     "bias_north_m": -0.21
+    }
+   },
+   "every_window_in_turn": {
+    "points": 644,
+    "windows": 42,
+    "rmse_m": 1.46,
+    "median_m": 0.9,
+    "p90_m": 2.04,
+    "p95_m": 2.35,
+    "max_m": 8.33,
+    "bias_east_m": -0.02,
+    "bias_north_m": -0.01
+   },
+   "every_window_by_reference": {
+    "esri-wayback-10": {
+     "points": 644,
+     "windows": 42,
+     "rmse_m": 1.46,
+     "median_m": 0.9,
+     "p90_m": 2.04,
+     "p95_m": 2.35,
+     "max_m": 8.33,
+     "bias_east_m": -0.02,
+     "bias_north_m": -0.01
+    }
+   },
+   "fitted_error": {
+    "points": 641,
+    "windows": 42,
+    "rmse_m": 1.14,
+    "median_m": 0.84,
+    "p90_m": 1.69,
+    "p95_m": 2.06,
+    "max_m": 4.57,
+    "bias_east_m": -0.03,
+    "bias_north_m": 0.03
+   },
+   "stated_error": {
+    "median_m": 0.9,
+    "p95_m": 2.35,
+    "rmse_m": 1.46,
+    "checked_windows": 42,
+    "held_back_windows": 9
+   },
+   "control_file": "archive/imagery/control/zawiya/D3C1214-100222F003.csv",
+   "matched_against": [
+    "esri-wayback-10"
+   ],
+   "frame_edge_agreement": [
+    0.84,
+    0.72
+   ]
+  }
+ ],
+ "tone": [
+  0.0,
+  255.0
+ ],
+ "joins": [],
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718",
+  "offset_m": [
+   0.06,
+   -0.94
+  ],
+  "offset_spread_m": [
+   0.43,
+   0.52
+  ],
+  "offset_windows": 32
+ },
+ "terrain": "Copernicus GLO-30 (smoothed to about 90 m)",
+ "levels": [
+  12,
+  16
+ ],
+ "tiles": {
+  "path": "maps/zawiya-1978-04",
+  "files": 179,
+  "bytes": 7971758,
+  "version": 1
+ },
+ "picture": {
+  "sha256": "56913e70da9aa1bef85aa673711ccfab8cc68bfcd401732acd17bb393d11bede",
+  "bytes": 15609419
+ },
+ "processing_version": 4,
+ "licence": "Public domain (U.S. government work)",
+ "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+ "scan_sha256": {
+  "D3C1214-100222F003": "f72726a37e99794bf749df39b4210eee0b5d33bd3716c6cb9077d9e915ac8285"
+ },
+ "checks": {
+  "version": 4,
+  "picture_sha256": "56913e70da9aa1bef85aa673711ccfab8cc68bfcd401732acd17bb393d11bede",
+  "against_todays_picture": {
+   "reference": "esri-wayback-12718",
+   "method": "LoFTR on the finished picture, other windows than the fit",
+   "windows_tried": 64,
+   "points": 249,
+   "windows": 28,
+   "rmse_m": 2.58,
+   "median_m": 1.4,
+   "p90_m": 4.92,
+   "p95_m": 6.88,
+   "max_m": 7.63,
+   "bias_east_m": 0.16,
+   "bias_north_m": -1.05,
+   "worst_window_m": 6.02,
+   "windows_over_3_m": 2,
+   "far_points": []
+  },
+  "against_other_dates": [],
+  "tiles": {
+   "files": 179,
+   "listed": 179,
+   "missing": 0,
+   "extra": 0,
+   "unreadable": 0,
+   "psnr_db": 36.8,
+   "psnr_worst_db": 34.4,
+   "edge_step": 13.68,
+   "inner_step": 13.35,
+   "ok": true
+  },
+  "verdict": "passed",
+  "judged_on": "today's picture",
+  "passed": true,
+  "limits": {
+   "median_m": 2.5,
+   "p95_m": 8.0
+  },
+  "error_for_readers": {
+   "median_m": 1.4,
+   "p95_m": 6.88
+  },
+  "confidence": "high"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "region": "sirte",
+ "tasks": {
+  "match:D3C1215-200427F003": {
+   "state": "done",
+   "inputs": "b90b3ce3d2f9d147",
+   "worker": 2512,
+   "attempt": 1,
+   "version": 4,
+   "layer": "sirte-1979-05",
+   "extent": [
+    16.5627,
+    31.1657,
+    16.6152,
+    31.2108
+   ],
+   "source": "D3C1215-200427F003",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1215-200427F003"
+   ],
+   "updated": "2026-12-25T19:24:22Z",
+   "seconds": 616.7,
+   "output": [
+    "cache:work/sirte/D3C1215-200427F003-11cc6944/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 3071,
+   "seconds_all_runs": 617
+  },
+  "picture:sirte-1979-05": {
+   "state": "done",
+   "inputs": "b0fbcc92efc55d0d",
+   "worker": 2512,
+   "attempt": 1,
+   "version": 4,
+   "layer": "sirte-1979-05",
+   "depends": [
+    "match:D3C1215-200427F003"
+   ],
+   "updated": "2026-12-25T19:25:01Z",
+   "seconds": 38.2,
+   "output": [
+    "cache:work/sirte/sirte-1979-05.tif",
+    "cache:work/sirte/sirte-1979-05.json"
+   ],
+   "error": null,
+   "km2": 25.06
+  },
+  "tiles:sirte-1979-05": {
+   "state": "done",
+   "inputs": "6515962172d10017",
+   "worker": 2512,
+   "attempt": 1,
+   "version": 4,
+   "layer": "sirte-1979-05",
+   "depends": [
+    "picture:sirte-1979-05"
+   ],
+   "updated": "2026-12-25T19:25:06Z",
+   "seconds": 4.5,
+   "output": [
+    "public/maps/sirte-1979-05/index.json"
+   ],
+   "error": null,
+   "files": 175,
+   "bytes": 7333480
+  },
+  "validate:sirte-1979-05": {
+   "state": "done",
+   "inputs": "9a073d541ebd6728",
+   "worker": 2816,
+   "attempt": 1,
+   "version": 4,
+   "layer": "sirte-1979-05",
+   "depends": [
+    "tiles:sirte-1979-05"
+   ],
+   "updated": "2026-12-25T19:30:36Z",
+   "seconds": 328.6,
+   "output": [
+    "archive/imagery/layers/sirte/sirte-1979-05.json"
+   ],
+   "error": null,
+   "passed": false,
+   "verdict": "not judged",
+   "confidence": "none"
+  }
+ }
+}

@@ -1,0 +1,445 @@
+{
+ "id": "derna-1984-07",
+ "region": "derna",
+ "title": "Derna, July 1984 (KH-9 HEXAGON)",
+ "date": "1984-07-21",
+ "camera": "KH-9 HEXAGON",
+ "collection": "declassiii",
+ "mission": "1219-1",
+ "scenes": [
+  "D3C1219-100183F002"
+ ],
+ "stated_resolution": "2 to 4 feet",
+ "film_pixel_m": [
+  0.959
+ ],
+ "delivered_pixel_m": 1.004,
+ "crs": "EPSG:3857",
+ "bbox": [
+  22.5736,
+  32.7433,
+  22.6484,
+  32.7816
+ ],
+ "coverage_km2": 29.86,
+ "coverage_land_km2": 25.17,
+ "coverage": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     22.573642730712887,
+     32.78164612355644
+    ],
+    [
+     22.573642730712887,
+     32.74324803068646
+    ],
+    [
+     22.648487091064457,
+     32.74339241542703
+    ],
+    [
+     22.648315429687504,
+     32.78164612355644
+    ],
+    [
+     22.573642730712887,
+     32.78164612355644
+    ]
+   ]
+  ]
+ },
+ "stated_error": {
+  "median_m": 1.2,
+  "p95_m": 3.66,
+  "rmse_m": 2.06
+ },
+ "alignment": [
+  {
+   "scene": "D3C1219-100183F002",
+   "segment": "D3C1219-100183F002_d.tif",
+   "joined": [],
+   "film_pixel_m": 0.959,
+   "matches": 101862,
+   "matches_on_water": 0,
+   "control_squares": 1994,
+   "checkpoints": 437,
+   "dropped": 156,
+   "windows": 76,
+   "windows_held_back": 16,
+   "windows_too_weak": 0,
+   "map": "polynomial 3 + terrain",
+   "coefficients": {
+    "centre": [
+     2516908.744,
+     3863080.45
+    ],
+    "scale": [
+     2784.051,
+     1413.053
+    ],
+    "height0": 198.05,
+    "film_xy": [
+     [
+      10122.9987,
+      18054.189
+     ],
+     [
+      -186.835,
+      -1218.5138
+     ],
+     [
+      -0.0917,
+      -1.5331
+     ],
+     [
+      -0.0617,
+      -0.0575
+     ],
+     [
+      2456.8371,
+      -356.505
+     ],
+     [
+      2.0386,
+      -1.6803
+     ],
+     [
+      -0.1945,
+      -0.2069
+     ],
+     [
+      0.5346,
+      -1.3978
+     ],
+     [
+      0.0073,
+      -0.1177
+     ],
+     [
+      -0.3792,
+      -0.1814
+     ],
+     [
+      -0.0983,
+      2.1116
+     ],
+     [
+      0.1365,
+      -0.1231
+     ],
+     [
+      0.0279,
+      -0.1474
+     ]
+    ]
+   },
+   "compared": [
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 10.93,
+     "median_m": 7.86,
+     "p95_m": 20.7
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 2.36,
+     "median_m": 1.76,
+     "p95_m": 4.49
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 10.13,
+     "median_m": 7.13,
+     "p95_m": 20.26
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 7.67,
+     "median_m": 2.76,
+     "p95_m": 18.66
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 7.85,
+     "median_m": 3.17,
+     "p95_m": 19.27
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 8.03,
+     "median_m": 3.54,
+     "p95_m": 16.85
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 8.83,
+     "median_m": 4.99,
+     "p95_m": 17.28
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 9.79,
+     "median_m": 6.69,
+     "p95_m": 20.24
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 1.76,
+     "median_m": 1.2,
+     "p95_m": 3.45
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 1.79,
+     "median_m": 1.17,
+     "p95_m": 3.48
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 1.73,
+     "median_m": 1.14,
+     "p95_m": 3.31
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 1.7,
+     "median_m": 1.13,
+     "p95_m": 3.26
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 1.71,
+     "median_m": 1.15,
+     "p95_m": 3.28
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 1.75,
+     "median_m": 1.19,
+     "p95_m": 3.46
+    },
+    {
+     "order": 3,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 10.32,
+     "median_m": 5.92,
+     "p95_m": 23.35
+    },
+    {
+     "order": 3,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 1.72,
+     "median_m": 1.19,
+     "p95_m": 3.36
+    }
+   ],
+   "checkpoint_error": {
+    "points": 437,
+    "windows": 16,
+    "rmse_m": 2.06,
+    "median_m": 1.2,
+    "p90_m": 3.39,
+    "p95_m": 4.36,
+    "max_m": 6.64,
+    "bias_east_m": 0.03,
+    "bias_north_m": -0.03
+   },
+   "checkpoint_error_by_reference": {
+    "esri-wayback-10": {
+     "points": 437,
+     "windows": 16,
+     "rmse_m": 2.06,
+     "median_m": 1.2,
+     "p90_m": 3.39,
+     "p95_m": 4.36,
+     "max_m": 6.64,
+     "bias_east_m": 0.03,
+     "bias_north_m": -0.03
+    }
+   },
+   "every_window_in_turn": {
+    "points": 2150,
+    "windows": 76,
+    "rmse_m": 1.82,
+    "median_m": 1.18,
+    "p90_m": 2.87,
+    "p95_m": 3.66,
+    "max_m": 10.16,
+    "bias_east_m": 0.07,
+    "bias_north_m": -0.03
+   },
+   "every_window_by_reference": {
+    "esri-wayback-10": {
+     "points": 2150,
+     "windows": 76,
+     "rmse_m": 1.82,
+     "median_m": 1.18,
+     "p90_m": 2.87,
+     "p95_m": 3.66,
+     "max_m": 10.16,
+     "bias_east_m": 0.07,
+     "bias_north_m": -0.03
+    }
+   },
+   "fitted_error": {
+    "points": 1994,
+    "windows": 76,
+    "rmse_m": 1.64,
+    "median_m": 1.09,
+    "p90_m": 2.54,
+    "p95_m": 3.28,
+    "max_m": 6.64,
+    "bias_east_m": 0.01,
+    "bias_north_m": 0.04
+   },
+   "stated_error": {
+    "median_m": 1.2,
+    "p95_m": 3.66,
+    "rmse_m": 2.06,
+    "checked_windows": 76,
+    "held_back_windows": 16
+   },
+   "control_file": "archive/imagery/control/derna/D3C1219-100183F002.csv",
+   "matched_against": [
+    "esri-wayback-10"
+   ],
+   "frame_edge_agreement": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "tone": [
+  37.0,
+  245.0
+ ],
+ "joins": [],
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718",
+  "offset_m": [
+   0.85,
+   -0.33
+  ],
+  "offset_spread_m": [
+   0.7,
+   0.32
+  ],
+  "offset_windows": 35
+ },
+ "terrain": "Copernicus GLO-30 (smoothed to about 90 m)",
+ "levels": [
+  12,
+  16
+ ],
+ "tiles": {
+  "path": "maps/derna-1984-07",
+  "files": 197,
+  "bytes": 9558870,
+  "version": 1
+ },
+ "picture": {
+  "sha256": "3f6e74581bb579eab674060fd04919daca69187362d3f0824069df603d70cf80",
+  "bytes": 22947049
+ },
+ "processing_version": 4,
+ "licence": "Public domain (U.S. government work)",
+ "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+ "scan_sha256": {
+  "D3C1219-100183F002": "1fff35874b58d68b16d7a26f4d9648bf143099cda5069139ad15650303d974b4"
+ },
+ "checks": {
+  "version": 4,
+  "picture_sha256": "3f6e74581bb579eab674060fd04919daca69187362d3f0824069df603d70cf80",
+  "against_todays_picture": {
+   "reference": "esri-wayback-12718",
+   "method": "LoFTR on the finished picture, other windows than the fit",
+   "windows_tried": 70,
+   "points": 1674,
+   "windows": 53,
+   "rmse_m": 1.21,
+   "median_m": 0.86,
+   "p90_m": 1.89,
+   "p95_m": 2.23,
+   "max_m": 5.45,
+   "bias_east_m": 0.03,
+   "bias_north_m": 0.02,
+   "worst_window_m": 1.66,
+   "windows_over_3_m": 0,
+   "far_points": []
+  },
+  "against_other_dates": [],
+  "tiles": {
+   "files": 197,
+   "listed": 197,
+   "missing": 0,
+   "extra": 0,
+   "unreadable": 0,
+   "psnr_db": 37.0,
+   "psnr_worst_db": 34.7,
+   "edge_step": 12.35,
+   "inner_step": 11.29,
+   "ok": true
+  },
+  "verdict": "passed",
+  "judged_on": "today's picture",
+  "passed": true,
+  "limits": {
+   "median_m": 2.5,
+   "p95_m": 8.0
+  },
+  "error_for_readers": {
+   "median_m": 1.2,
+   "p95_m": 3.66
+  },
+  "confidence": "high"
+ }
+}

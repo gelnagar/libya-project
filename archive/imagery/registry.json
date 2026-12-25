@@ -2,9 +2,11 @@
  "about": "Declassified satellite scenes over Libya that are free to download, and what has been done with each. Search it with: python3 -m scripts.imagery registry --near 20.06,32.11 --from 1970 --to 1980",
  "count": 194,
  "states": {
-  "free to download": 183,
-  "aligned and checked": 5,
-  "published (older method)": 6
+  "free to download": 167,
+  "aligned and checked": 10,
+  "in the shared cache": 10,
+  "published (older method)": 6,
+  "aligned, not judged": 1
  },
  "scenes": [
   {
@@ -884,10 +886,37 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 3277475512,
    "preview": "https://ims.cr.usgs.gov/browse/declassii/004025/00026/DZB00402500026H025001-01292.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "b7d38c88c603cdbd7e07ec4ba6cedd3831ad4548a167262a74254bfdde1afdd9",
+    "files": [
+     {
+      "name": "DZB00402500026H025001_a.tif",
+      "width": 37156,
+      "height": 35942,
+      "bytes": 1051280294,
+      "sha256": "37091c2c30b4244694490ce6d9a649ff34cf2d24176702606a9518442fc5d889"
+     },
+     {
+      "name": "DZB00402500026H025001_b.tif",
+      "width": 37156,
+      "height": 35942,
+      "bytes": 1135997016,
+      "sha256": "6f2996db3432fa76cc6668ba99287215f33887d5cda14886378bcba299445b11"
+     },
+     {
+      "name": "DZB00402500026H025001_c.tif",
+      "width": 37156,
+      "height": 35942,
+      "bytes": 1090365370,
+      "sha256": "477e8f1503bba5b62d897b1fad067db206bf1d388a7a6f877b0ce84d58a3973c"
+     }
+    ]
+   }
   },
   {
    "scene": "DZB00402500026H026001",
@@ -960,6 +989,33 @@
    "regions": [
     "tripoli"
    ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "68b839b72ea0d9a8e5671e74e8bd97775819367eae4a468c24f877394112b420",
+    "files": [
+     {
+      "name": "DZB00402500075H027001_a.tif",
+      "width": 35989,
+      "height": 35279,
+      "bytes": 403347766,
+      "sha256": "902d8bc152c8eb80e58fb36316a109c30d4dfc46c13fdb42cab1f07a251d2533"
+     },
+     {
+      "name": "DZB00402500075H027001_b.tif",
+      "width": 35989,
+      "height": 35279,
+      "bytes": 818158554,
+      "sha256": "f3f4ed18b6cd51008e6da1585e63683f0224fe86a52d01c23ae831b781651539"
+     },
+     {
+      "name": "DZB00402500075H027001_c.tif",
+      "width": 35989,
+      "height": 35279,
+      "bytes": 422075131,
+      "sha256": "c3e1949fa62d0a54c08ce333fc0dab443b741912f29d9043c3489e2c564ad7ed"
+     }
+    ]
+   },
    "layers": [
     {
      "layer": "kh7-1966",
@@ -1286,10 +1342,30 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 1541690883,
    "preview": "https://ims.cr.usgs.gov/browse/declassii/004036/00010/DZB00403600010H022001-00429.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "089f4c497e8128693e4e125caec93d5da7561474bcc5c82478c1e83b6aebb828",
+    "files": [
+     {
+      "name": "DZB00403600010H022001_a.tif",
+      "width": 37156,
+      "height": 35942,
+      "bytes": 814562349,
+      "sha256": "e410b253d3d31e2a672d2e0e7bec2dea6b722810e749652346841c31a93eec60"
+     },
+     {
+      "name": "DZB00403600010H022001_b.tif",
+      "width": 37156,
+      "height": 35942,
+      "bytes": 854458579,
+      "sha256": "f5740ba97ac1899b7a0d9bfb2c49e5ac8ca5293ba6dab5320a5cbabca93ec760"
+     }
+    ]
+   }
   },
   {
    "scene": "DZB00403600010H023001",
@@ -1426,10 +1502,30 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 1396678275,
    "preview": "https://ims.cr.usgs.gov/browse/declassii/004037/00010/DZB00403700010H012001-00593.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "13d4260825a971b7fc62fb0abd0d480ca41c5c1c9bdba471927ed4258184aedd",
+    "files": [
+     {
+      "name": "DZB00403700010H012001_a.tif",
+      "width": 36089,
+      "height": 35934,
+      "bytes": 373318932,
+      "sha256": "1846e6dfa43a6eb7a1e7dc6d98fc7b38fc6b5c5b74fdb29d8d4c6b15b3a080a0"
+     },
+     {
+      "name": "DZB00403700010H012001_b.tif",
+      "width": 36089,
+      "height": 35934,
+      "bytes": 944071447,
+      "sha256": "bc941b4e71d6ad567fd1509c5780246e9cafc55e66250ddcbd767bf05ddeb608"
+     }
+    ]
+   }
   },
   {
    "scene": "DZB00403700058H025001",
@@ -1531,10 +1627,30 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 2230678800,
    "preview": "https://ims.cr.usgs.gov/browse/declassii/004038/00042/DZB00403800042H024001-00384.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "07797ca3f502d4ef6732a333ca95c2b49c80aa364975ea99ec4a9d7fb7a6fb05",
+    "files": [
+     {
+      "name": "DZB00403800042H024001_a.tif",
+      "width": 37156,
+      "height": 35942,
+      "bytes": 1066322077,
+      "sha256": "708cab49f2c938e8b169177e898d555ec33bc680bb1c1fac0919229ee5d6ce33"
+     },
+     {
+      "name": "DZB00403800042H024001_b.tif",
+      "width": 37156,
+      "height": 35942,
+      "bytes": 1073921881,
+      "sha256": "e26810b72f9d0822a72b92082e68bc377a42a981f03b429dade9e7341531dacb"
+     }
+    ]
+   }
   },
   {
    "scene": "DS1043-2201DF029",
@@ -1846,10 +1962,44 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 1273591252,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1201-2/00142/A/D3C1201-200142A001.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "6b7e82cad6a95fff93c31edf274767e4bfb4ee0248077f2939535e581d48552a",
+    "files": [
+     {
+      "name": "D3C1201-200142A001_a.tif",
+      "width": 37290,
+      "height": 24800,
+      "bytes": 256141255,
+      "sha256": "8a20fd9e0906226bce3fbace69e51979011a2192c6242844ec4ba93e94083803"
+     },
+     {
+      "name": "D3C1201-200142A001_b.tif",
+      "width": 37290,
+      "height": 24800,
+      "bytes": 404543679,
+      "sha256": "0a300207dac57c3b39efdb30748f2ce8a5e4928247b0fc0fabda64dc8237a685"
+     },
+     {
+      "name": "D3C1201-200142A001_c.tif",
+      "width": 37290,
+      "height": 24800,
+      "bytes": 445665810,
+      "sha256": "10fdf79ddcddc915bcf6d6bacfe996d0e777901588b933a0f5247e9a77d5ab18"
+     },
+     {
+      "name": "D3C1201-200142A001_d.tif",
+      "width": 37290,
+      "height": 24800,
+      "bytes": 112181797,
+      "sha256": "9c702fcd31d2146fc933544e3fb4415ba5d2b56baf5960f8c4205dd4f969a19c"
+     }
+    ]
+   }
   },
   {
    "scene": "D3C1201-200142A014",
@@ -2377,6 +2527,61 @@
    "regions": [
     "tripoli"
    ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "5314457007e1e6d8b36c2ff329e109aae174a0e5eeebdf9a4484cf6174e1648e",
+    "files": [
+     {
+      "name": "D3C1203-100014A002_a.tif",
+      "width": 37268,
+      "height": 24805,
+      "bytes": 21448327,
+      "sha256": "667c59912486d51564bb5d2a60a0a66028cb89256a822a6dcce29893a8d68697"
+     },
+     {
+      "name": "D3C1203-100014A002_b.tif",
+      "width": 37268,
+      "height": 24805,
+      "bytes": 17876731,
+      "sha256": "8ee351c72aa20bdd2cc5532c0dcd61ee22768d118a0fa05fc8f6c260d6e3e4cd"
+     },
+     {
+      "name": "D3C1203-100014A002_c.tif",
+      "width": 37268,
+      "height": 24805,
+      "bytes": 180425313,
+      "sha256": "182a4e9f173d2d289d45f226fd28b7ba57c1d93612244161d4f6e72622ce8b7d"
+     },
+     {
+      "name": "D3C1203-100014A002_d.tif",
+      "width": 37268,
+      "height": 24805,
+      "bytes": 401916130,
+      "sha256": "0d0871f26bccaef635d7ae84df31d3cba67de2bf0e4c92f21699da837035b609"
+     },
+     {
+      "name": "D3C1203-100014A002_e.tif",
+      "width": 37268,
+      "height": 24805,
+      "bytes": 444595377,
+      "sha256": "77003cc4bb3b71a347a0f2d69a01227984b5106897dc29e4d356ac23a4e0874b"
+     },
+     {
+      "name": "D3C1203-100014A002_f.tif",
+      "width": 37268,
+      "height": 24805,
+      "bytes": 527725384,
+      "sha256": "4ac5d88366eab02d0ddab959105c641c29698fc657e38e58c59730d4c09e640e"
+     },
+     {
+      "name": "D3C1203-100014A002_g.tif",
+      "width": 37268,
+      "height": 24805,
+      "bytes": 359195511,
+      "sha256": "243aa01cecc0a34c6b5e0e0b8dc021bda39aac6230c14a0684c0a02c75b451f7"
+     }
+    ]
+   },
    "layers": [
     {
      "layer": "kh9-1972-jul",
@@ -2458,10 +2663,65 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 3965941548,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A004.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "020b6f4003938d0d64323d1d67900f8488315a52652edd66763a799a27dc4d32",
+    "files": [
+     {
+      "name": "D3C1203-100014A004_a.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 505664328,
+      "sha256": "68b200b1be5f27b39bb80ee5352574100ee684dbb9e5d778450fd1d9eeae7589"
+     },
+     {
+      "name": "D3C1203-100014A004_b.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 579943601,
+      "sha256": "168269d0bc443d1f772856a420fe0856bba34fe402beea1faac58ff3e2c9db9f"
+     },
+     {
+      "name": "D3C1203-100014A004_c.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 555884011,
+      "sha256": "6863cdfffd9913b7f0fb5652e4acbf0a9d1a415dde7241864cc3dd2e86133db0"
+     },
+     {
+      "name": "D3C1203-100014A004_d.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 532296371,
+      "sha256": "dc73a7fbd90e574bbc0eca4b4bf62a7762ea8841b3c4f624bb3d781ee3c0cea1"
+     },
+     {
+      "name": "D3C1203-100014A004_e.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 565637213,
+      "sha256": "c6082d5b0a17b14887c8c6964e9e0b617ff443df1163faa740bdaa5b075fa1ab"
+     },
+     {
+      "name": "D3C1203-100014A004_f.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 563667171,
+      "sha256": "2be8df82fd0a45c1415e8ba54564d08eac3ce64f1c957d7b7cfada7a37c65520"
+     },
+     {
+      "name": "D3C1203-100014A004_g.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 426849946,
+      "sha256": "87c895b357085009fd1e07dfa2247b4cc4469c1833df0344ea11312548947f4c"
+     }
+    ]
+   }
   },
   {
    "scene": "D3C1203-100014A005",
@@ -2954,7 +3214,83 @@
    "regions": [
     "tripoli"
    ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "f60655484c18ba8dd3c2cf2eb60bba19599e53e357cb2681ca7addf1130850d8",
+    "files": [
+     {
+      "name": "D3C1204-300332F003_a.tif",
+      "width": 37282,
+      "height": 24811,
+      "bytes": 513545360,
+      "sha256": "8feea49edd83619e000e97eff38e6ef779f34420c6aa01401f8c6c2a83e95a22"
+     },
+     {
+      "name": "D3C1204-300332F003_b.tif",
+      "width": 37282,
+      "height": 24811,
+      "bytes": 663691433,
+      "sha256": "a4f36e5c8f0897465621472a32774e82644722d1caea97918f103e545cbfcba7"
+     },
+     {
+      "name": "D3C1204-300332F003_c.tif",
+      "width": 37282,
+      "height": 24811,
+      "bytes": 563017429,
+      "sha256": "a4ef2dbe5ece8eb06519df2382f90acf3335720bea689cfbad39a325db25a685"
+     },
+     {
+      "name": "D3C1204-300332F003_d.tif",
+      "width": 37282,
+      "height": 24811,
+      "bytes": 493793024,
+      "sha256": "36b9e5972ab8a547dca490fd5b0e4bc12444a84054000a11780edf39a856287b"
+     }
+    ]
+   },
    "layers": [
+    {
+     "layer": "tripoli-1972-11",
+     "region": "tripoli",
+     "native_pixel_m": 1.057,
+     "delivered_pixel_m": 1.003,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain + thin plate (smoothing 0.003)",
+     "control_points": 510,
+     "control_file": "archive/imagery/control/tripoli/D3C1204-300332F003.csv",
+     "checkpoints": {
+      "points": 82,
+      "windows": 9,
+      "rmse_m": 3.35,
+      "median_m": 1.41,
+      "p90_m": 6.93,
+      "p95_m": 8.23,
+      "max_m": 8.9,
+      "bias_east_m": 0.59,
+      "bias_north_m": 0.25
+     },
+     "stated_error": {
+      "median_m": 1.41,
+      "p95_m": 7.74
+     },
+     "judged_on": "today's picture",
+     "coverage_land_km2": 25.48,
+     "bbox": [
+      13.1592,
+      32.8329,
+      13.1967,
+      32.9073
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/tripoli-1972-11",
+      "files": 219,
+      "bytes": 8483252,
+      "version": 1
+     },
+     "picture_sha256": "1ea0301edea74e1a56689a19f2145c66b623d1348808eb7044e51d275cf04b65",
+     "record": "archive/imagery/layers/tripoli/tripoli-1972-11.json"
+    },
     {
      "layer": "kh9-1972-nov",
      "region": "tripoli",
@@ -3000,10 +3336,65 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 3947990623,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1205-1/00055/A/D3C1205-100055A011.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "271ea719e3c266325f5b1e7819ad56b327446425bb412f9f6ae23cec3df315be",
+    "files": [
+     {
+      "name": "D3C1205-100055A011_a.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 319036473,
+      "sha256": "06708837be3af92ad0f4c7998c0e49f879634904e0d40159904ac3049584f4fb"
+     },
+     {
+      "name": "D3C1205-100055A011_b.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 475572705,
+      "sha256": "5513a02eea99b8838fa35dd4a7f597eb80760c98753847b6db5004e8c9cdde99"
+     },
+     {
+      "name": "D3C1205-100055A011_c.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 512606034,
+      "sha256": "1cedc8fdecd186afcf2906d5c47f4d5bfaffe5d1027edabc2acfd3281fdeaa0e"
+     },
+     {
+      "name": "D3C1205-100055A011_d.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 605648805,
+      "sha256": "1398e87d8b162e3a1cb381b30c9a4c870774abe52e84bacd76cc5018d1a5504a"
+     },
+     {
+      "name": "D3C1205-100055A011_e.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 627220168,
+      "sha256": "b9b5a5e2bcd0280df20fcd36db2349ff02928be42940eedc9c2c5916c2f793c6"
+     },
+     {
+      "name": "D3C1205-100055A011_f.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 639153230,
+      "sha256": "95ccf7a555aa4c5dccede2f3eb65489900fb49f3198b7543c693f542034c6db0"
+     },
+     {
+      "name": "D3C1205-100055A011_g.tif",
+      "width": 37280,
+      "height": 24668,
+      "bytes": 462908169,
+      "sha256": "bf8a836afb548774670a74f6f5b4f9bdf9fe02dc7dd08dc5c3fd1bdd7836418a"
+     }
+    ]
+   }
   },
   {
    "scene": "D3C1205-100055F009",
@@ -3315,10 +3706,130 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 5989911274,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1207-4/00607/F/D3C1207-400607F002.jpg",
-   "state": "free to download",
+   "state": "aligned and checked",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "6838d71ef303d4d58b4f0453e143604385d592c77700913fc3fd8866c3e2bc32",
+    "files": [
+     {
+      "name": "D3C1207-400607F002_a.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 506150999,
+      "sha256": "7ec76cc4fe9f2b60bd17df2f42ddd0eb4b2de40f15e0ab6af0704d2dd3062fcc"
+     },
+     {
+      "name": "D3C1207-400607F002_b.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 536484920,
+      "sha256": "b07c4d3b1fdfe08227b43ac1c9d4bd507a30a8d30004543e9bf7e898783eee4d"
+     },
+     {
+      "name": "D3C1207-400607F002_c.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 606356186,
+      "sha256": "b5d8cc380b80023527ea0f9c7e32aae83aa7c75b7c4a488c364439e194f3b50f"
+     },
+     {
+      "name": "D3C1207-400607F002_d.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 650075547,
+      "sha256": "f46f530e9c248957a34392bf90b20142fb8076a622b67801024a7fa464fe61c6"
+     },
+     {
+      "name": "D3C1207-400607F002_e.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 711789796,
+      "sha256": "7e6cfe23cac0cb63479fec7e4188da905b03d1d031cbeead3bb7f4abcb61ae04"
+     },
+     {
+      "name": "D3C1207-400607F002_f.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 695153427,
+      "sha256": "e59a5fc64f4eedc994e45307c5062951d67fa4f19684eef0be472a8b97137670"
+     },
+     {
+      "name": "D3C1207-400607F002_g.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 515536832,
+      "sha256": "dff14f94e278cf83cdea610f2a7d8fe48a645e1a47387796577f7ec1819dd271"
+     },
+     {
+      "name": "D3C1207-400607F002_h.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 464595972,
+      "sha256": "ca8bb155c629867d31b643c2deac73a332e80bde59f60883fc8491345e46c888"
+     },
+     {
+      "name": "D3C1207-400607F002_i.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 558278009,
+      "sha256": "4dd20b408dfa1bb43791ec0f6e3f229eb259ca553acdcce6757786d38f5c8c72"
+     },
+     {
+      "name": "D3C1207-400607F002_j.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 491266801,
+      "sha256": "c16896c2875ea9f5a21a84a0190e88ff9a6e95f206243261364cbc9bce0db6de"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "layer": "derna-1974-02",
+     "region": "derna",
+     "native_pixel_m": 0.789,
+     "delivered_pixel_m": 1.004,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain",
+     "control_points": 1551,
+     "control_file": "archive/imagery/control/derna/D3C1207-400607F002.csv",
+     "checkpoints": {
+      "points": 340,
+      "windows": 12,
+      "rmse_m": 2.16,
+      "median_m": 1.54,
+      "p90_m": 3.5,
+      "p95_m": 4.05,
+      "max_m": 6.19,
+      "bias_east_m": -0.24,
+      "bias_north_m": 0.27
+     },
+     "stated_error": {
+      "median_m": 1.54,
+      "p95_m": 4.2
+     },
+     "judged_on": "today's picture",
+     "coverage_land_km2": 25.17,
+     "bbox": [
+      22.5736,
+      32.7433,
+      22.6484,
+      32.7816
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/derna-1974-02",
+      "files": 197,
+      "bytes": 9432402,
+      "version": 1
+     },
+     "picture_sha256": "72e376dd8df0d7fd0a1526e0a6e062279c2c5ffe6e34a4d63eead1c6a7003a3a",
+     "record": "archive/imagery/layers/derna/derna-1974-02.json"
+    }
+   ]
   },
   {
    "scene": "D3C1208-200150A017",
@@ -3630,10 +4141,44 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 2560338645,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1209-2/00166/A/D3C1209-200166A003.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "aff45a1409df5cf03a6e478f220a2f784cd50ad8dce8b77b72cdbfbef620f3d6",
+    "files": [
+     {
+      "name": "D3C1209-200166A003_a.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 643783890,
+      "sha256": "c005751ae55219c1d63b61990b7b0ad06656f95d53cb2e799ffeb692950315df"
+     },
+     {
+      "name": "D3C1209-200166A003_b.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 644531052,
+      "sha256": "7d3920c86fc96a297646fce137bc075c20ef656f196d3faa8d3897f7d3a8234f"
+     },
+     {
+      "name": "D3C1209-200166A003_c.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 601949016,
+      "sha256": "a5e9eb856d59950e908ee3206a128089d307564e9a266c329992df13dc172578"
+     },
+     {
+      "name": "D3C1209-200166A003_d.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 526776793,
+      "sha256": "ac19658f49c5251d2560a18bfa020e9eb0fad63bea4c011698731395eab588f7"
+     }
+    ]
+   }
   },
   {
    "scene": "D3C1209-200166F003",
@@ -3706,6 +4251,61 @@
    "regions": [
     "tripoli"
    ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "fa59cf09f4a3a606dd050e01bf2847e25f1fff65e8d455ca174827e65da6cc6e",
+    "files": [
+     {
+      "name": "D3C1211-400762F005_a.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 420732425,
+      "sha256": "5ef75a25dae5dadaa54da675cfcca9ce9f2ad26644aff8e666f3c3b8ac77e56d"
+     },
+     {
+      "name": "D3C1211-400762F005_b.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 526235174,
+      "sha256": "f3f768faa0d17313ffb62301ba212ce4cd822f1ae16e9f2a1bb68e71be3c3d65"
+     },
+     {
+      "name": "D3C1211-400762F005_c.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 626720096,
+      "sha256": "e41f7cb6e42142235529f37611a99106987e27ce40d1f8299bef800ebd874c25"
+     },
+     {
+      "name": "D3C1211-400762F005_d.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 667207725,
+      "sha256": "6a115a86926f89b2ee5e4a113cf869929525e239032a6770cd346bce6a30d559"
+     },
+     {
+      "name": "D3C1211-400762F005_e.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 594456405,
+      "sha256": "ab478b51d8731e0f08ca12595c45dbba731ce13fd0dfc49b25f564232e2f3d5b"
+     },
+     {
+      "name": "D3C1211-400762F005_f.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 434683798,
+      "sha256": "b77330205f53ad75acc8a323be62a077081c352fa98ab444a9731aba4969524b"
+     },
+     {
+      "name": "D3C1211-400762F005_g.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 250579290,
+      "sha256": "b08a4ab1cf9bafc4b58e03e7236a9fa0888112148ccd912c62046bffd4f1c910"
+     }
+    ]
+   },
    "layers": [
     {
      "layer": "kh9-1976-north",
@@ -3758,6 +4358,61 @@
    "regions": [
     "tripoli"
    ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "9a98e286e03dd42363befdff2a03b2f2a8b69a4dfb6facd17dce3ea433112792",
+    "files": [
+     {
+      "name": "D3C1211-400762F006_a.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 514466541,
+      "sha256": "3075bfb50d3f5b1d7ca1be3e2006f06dae6bfea3819fac84d6bfaca82af0d7d1"
+     },
+     {
+      "name": "D3C1211-400762F006_b.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 454955663,
+      "sha256": "8a5db4d0049c95c876a6f0db821c95cf416133f45c892b885bf948788190f372"
+     },
+     {
+      "name": "D3C1211-400762F006_c.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 618846758,
+      "sha256": "f4a21915e8165f75fcafdccf54b134b93c73b4eee8810207bfa2d834cd757a3d"
+     },
+     {
+      "name": "D3C1211-400762F006_d.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 544314141,
+      "sha256": "2f514a81ad11be03b95cdd3e69ead092957c3f4196d8c5ba72c9f6e6a070be21"
+     },
+     {
+      "name": "D3C1211-400762F006_e.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 662080952,
+      "sha256": "f798258fcc86cc9ba14837e424b5980c58528dfcf7ebb6b8ecb72c8cfedb0fb5"
+     },
+     {
+      "name": "D3C1211-400762F006_f.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 707834343,
+      "sha256": "aca78abfd74bdfef12cf3b90e18222040a683a550ca3e09e7748324ab8fc16c4"
+     },
+     {
+      "name": "D3C1211-400762F006_g.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 343883672,
+      "sha256": "9b2de2848c59c6f1cb82dbb690fb163800145001702667db313bd871d2cf3769"
+     }
+    ]
+   },
    "layers": [
     {
      "layer": "kh9-1976-south",
@@ -3804,10 +4459,109 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 4527553255,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1211-4/00762/F/D3C1211-400762F007.jpg",
-   "state": "free to download",
+   "state": "aligned and checked",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "9729b8030b1ec4f0911e686a5a742fdde0f9e5f7d87fb7c86e58770d1e345066",
+    "files": [
+     {
+      "name": "D3C1211-400762F007_a.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 562142689,
+      "sha256": "7ad2000cda2e5aaf148728c49630100ff129298f2ae47440f46760456d13bb3d"
+     },
+     {
+      "name": "D3C1211-400762F007_b.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 653373327,
+      "sha256": "8bb08e4f9802bd4f731a361f9df9d25ee199d52abae35a8b49ec8fba70c2dee9"
+     },
+     {
+      "name": "D3C1211-400762F007_c.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 692519038,
+      "sha256": "bed64a34ebb8a313cf49e4a42bb6efa33aeb2b2193138faeed98b1a1b1641da5"
+     },
+     {
+      "name": "D3C1211-400762F007_d.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 710533768,
+      "sha256": "1110b001fdcb78afd140c4cf7177eed343891fcc82ba5518798ff4013add900f"
+     },
+     {
+      "name": "D3C1211-400762F007_e.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 702747541,
+      "sha256": "b0a99d76a7b4df025664fbc46e8575c7bffa750034a7040819f47ccfba1a3ce3"
+     },
+     {
+      "name": "D3C1211-400762F007_f.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 679489304,
+      "sha256": "1d8aa39982fb0bf3322ec35fa63750f301de4af9254e29492be441158151a916"
+     },
+     {
+      "name": "D3C1211-400762F007_g.tif",
+      "width": 37230,
+      "height": 25047,
+      "bytes": 393267050,
+      "sha256": "336411da9ffeca09bc2685e0921c0fd963b25af3364c52982002f610f3e6131a"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "layer": "zawiya-1976-03",
+     "region": "zawiya",
+     "native_pixel_m": 0.764,
+     "delivered_pixel_m": 1.004,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain",
+     "control_points": 787,
+     "control_file": "archive/imagery/control/zawiya/D3C1211-400762F007.csv",
+     "checkpoints": {
+      "points": 143,
+      "windows": 11,
+      "rmse_m": 1.69,
+      "median_m": 0.82,
+      "p90_m": 2.88,
+      "p95_m": 4.16,
+      "max_m": 5.39,
+      "bias_east_m": 0.04,
+      "bias_north_m": -0.3
+     },
+     "stated_error": {
+      "median_m": 1.67,
+      "p95_m": 6.45
+     },
+     "judged_on": "today's picture",
+     "coverage_land_km2": 25.14,
+     "bbox": [
+      12.6973,
+      32.7391,
+      12.7507,
+      32.7842
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/zawiya-1976-03",
+      "files": 179,
+      "bytes": 10166552,
+      "version": 1
+     },
+     "picture_sha256": "c7f5a47ac641def50ec817ee047619a9667638d7585eabe82e766257dd6c609a",
+     "record": "archive/imagery/layers/zawiya/zawiya-1976-03.json"
+    }
+   ]
   },
   {
    "scene": "D3C1211-400762F008",
@@ -4205,10 +4959,86 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 2898956156,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1212-2/00457/A/D3C1212-200457A002.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "40054a05e38609302fa689b75a044ad99bc658a3dda205d1587205014c0ecdd7",
+    "files": [
+     {
+      "name": "D3C1212-200457A002_a.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 277262228,
+      "sha256": "376dd2929ddb7bb815e6baa2a2d0ca79f2d474d3d776fd167f775aeca13e5011"
+     },
+     {
+      "name": "D3C1212-200457A002_b.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 314637311,
+      "sha256": "cabba624ee555e1f06c9c5f35d96b9fd67d28a73c54b6afff38b9c6c2cd02afa"
+     },
+     {
+      "name": "D3C1212-200457A002_c.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 306307043,
+      "sha256": "76e775b42c0266cc7b25146aa151cb96e39aaec73458bb4180579ec0dc46d3aa"
+     },
+     {
+      "name": "D3C1212-200457A002_d.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 275103709,
+      "sha256": "4a2edb069946e7dda2507215fc4c65edcae61def6c28a0311c81d991de5b83df"
+     },
+     {
+      "name": "D3C1212-200457A002_e.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 227584713,
+      "sha256": "a6c5c4ba923f9644273a1027e8ff7d4cdb55aac6046d0599bb2ae7703c1d1110"
+     },
+     {
+      "name": "D3C1212-200457A002_f.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 191707353,
+      "sha256": "8328b3bc8e82f77e00fcab45a2ebe97a9dc67c989325405c60714c3acbbfeaab"
+     },
+     {
+      "name": "D3C1212-200457A002_g.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 151423955,
+      "sha256": "aa9bdf2e2966a549f18389af1f4250be574cf25e62b1382dcd7b9430d6468e64"
+     },
+     {
+      "name": "D3C1212-200457A002_h.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 224160915,
+      "sha256": "60a7a9e51f2212df4c78a6d8832d79d43eea61a031c65629b080a0a507bac7ca"
+     },
+     {
+      "name": "D3C1212-200457A002_i.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 500681169,
+      "sha256": "de0f54fc8c8453039d2d1bae6fd923c652add184cf34331b9b0914a1acd7d05b"
+     },
+     {
+      "name": "D3C1212-200457A002_j.tif",
+      "width": 37207,
+      "height": 24749,
+      "bytes": 490764940,
+      "sha256": "f1172e791d16cc66f43a10f8e84d89fc94b06b76cb557bb205a28032daa77470"
+     }
+    ]
+   }
   },
   {
    "scene": "D3C1212-200457A003",
@@ -4310,10 +5140,130 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 2715573406,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1213-1/00061/A/D3C1213-100061A003.jpg",
-   "state": "free to download",
+   "state": "aligned and checked",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "a11be2bfdd4fd9c255309f43477bc803b12c39f6ce6ce5f25bac1d32064a7e89",
+    "files": [
+     {
+      "name": "D3C1213-100061A003_a.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 196607517,
+      "sha256": "b3a81e3408e1eb849076614bef16b03749d2177861dc6e3ad31ccf2221be0d05"
+     },
+     {
+      "name": "D3C1213-100061A003_b.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 450182603,
+      "sha256": "de8083af4151727c5d2cceb6e6c58af67d2e1180f1ff791e758649ea4c5c05c4"
+     },
+     {
+      "name": "D3C1213-100061A003_c.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 532318917,
+      "sha256": "0a1d4612aeaa4ee688da1fffd3412861e56e9e01a3a1440485c886fbb731b477"
+     },
+     {
+      "name": "D3C1213-100061A003_d.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 437965459,
+      "sha256": "a0b7daeedbc4641cd6e73e3ab8578760fb588d7426888a28c6893a76fb4558a4"
+     },
+     {
+      "name": "D3C1213-100061A003_e.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 320455795,
+      "sha256": "aaa6aa1f6bb31ae4f004929e3859ce5def120966fc6c818db7b72d3dd8960b79"
+     },
+     {
+      "name": "D3C1213-100061A003_f.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 440597175,
+      "sha256": "aa268eb193e50602a8804d74709dc4423cc4394ad6da26b5589b34b4fd1624fb"
+     },
+     {
+      "name": "D3C1213-100061A003_g.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 344010556,
+      "sha256": "51981d205a8a382b66a9c40451569ce10fdb44f0b487be1de481439e6fd9b754"
+     },
+     {
+      "name": "D3C1213-100061A003_h.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 182221071,
+      "sha256": "3de2c085238aa9a616ff52dc95cb8406abb998dbae49d486a7a9f6fdb476024d"
+     },
+     {
+      "name": "D3C1213-100061A003_i.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 24444695,
+      "sha256": "3b18e459cb6a6cf9739db05e227c6ea83146b6baead44d380fbdca30d422d119"
+     },
+     {
+      "name": "D3C1213-100061A003_j.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 89453438,
+      "sha256": "12a9b23b9b34d30b89f8463fdb047d7457baa8eadd1e72ba682ec4ff517dd09e"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "layer": "derna-1977-07",
+     "region": "derna",
+     "native_pixel_m": 0.775,
+     "delivered_pixel_m": 1.004,
+     "crs": "EPSG:3857",
+     "map": "polynomial 3 + terrain",
+     "control_points": 574,
+     "control_file": "archive/imagery/control/derna/D3C1213-100061A003.csv",
+     "checkpoints": {
+      "points": 86,
+      "windows": 6,
+      "rmse_m": 1.63,
+      "median_m": 1.24,
+      "p90_m": 2.41,
+      "p95_m": 3.22,
+      "max_m": 4.59,
+      "bias_east_m": -0.45,
+      "bias_north_m": -0.16
+     },
+     "stated_error": {
+      "median_m": 1.24,
+      "p95_m": 3.22
+     },
+     "judged_on": "today's picture",
+     "coverage_land_km2": 10.84,
+     "bbox": [
+      22.5736,
+      32.7433,
+      22.6484,
+      32.7816
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/derna-1977-07",
+      "files": 122,
+      "bytes": 5096730,
+      "version": 1
+     },
+     "picture_sha256": "6d998d96a71e1a6a7531be48f93c8e2705437e8adc15883b8f10694e41c58f65",
+     "record": "archive/imagery/layers/derna/derna-1977-07.json"
+    }
+   ]
   },
   {
    "scene": "DZB1213-500053L003001",
@@ -4522,10 +5472,109 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 4088434473,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-1/00222/F/D3C1214-100222F003.jpg",
-   "state": "free to download",
+   "state": "aligned and checked",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "f72726a37e99794bf749df39b4210eee0b5d33bd3716c6cb9077d9e915ac8285",
+    "files": [
+     {
+      "name": "D3C1214-100222F003_a.tif",
+      "width": 37292,
+      "height": 24803,
+      "bytes": 658671123,
+      "sha256": "566715a229b482ff6f8819c7a8175edd3d16cfe6240dca6751a07f4a1d05f999"
+     },
+     {
+      "name": "D3C1214-100222F003_b.tif",
+      "width": 37292,
+      "height": 24803,
+      "bytes": 760355716,
+      "sha256": "34a5b56ba632e26cc143d6ed05447b3adb515bc6038681f9027f946890ab352e"
+     },
+     {
+      "name": "D3C1214-100222F003_c.tif",
+      "width": 37292,
+      "height": 24803,
+      "bytes": 748247252,
+      "sha256": "7a5319e36fdfa6a5b22a4d9658c2f964148a36ea7a59de7745650104b908ebf9"
+     },
+     {
+      "name": "D3C1214-100222F003_d.tif",
+      "width": 37292,
+      "height": 24803,
+      "bytes": 738091976,
+      "sha256": "7b48a009bcfa9f4aa55642f1d294dfbbf3ce70fcb593e6226ca10d3c3245009a"
+     },
+     {
+      "name": "D3C1214-100222F003_e.tif",
+      "width": 37292,
+      "height": 24803,
+      "bytes": 360361102,
+      "sha256": "b1e4870f656d8d4e4a7a5cf98056aa6e14fbd9790458bafbb8aabd4c7e67957c"
+     },
+     {
+      "name": "D3C1214-100222F003_f.tif",
+      "width": 37292,
+      "height": 24803,
+      "bytes": 607582611,
+      "sha256": "50fe82a92ca9dfd6130d1ff9e0c1e079fc52fdcc95be372f54f1d1c672b1f361"
+     },
+     {
+      "name": "D3C1214-100222F003_g.tif",
+      "width": 37292,
+      "height": 24803,
+      "bytes": 514484867,
+      "sha256": "433de86bbb1eee393e879e76b7129e0e146dee5bd3f7d654a5d7046ed0d499ae"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "layer": "zawiya-1978-04",
+     "region": "zawiya",
+     "native_pixel_m": 0.811,
+     "delivered_pixel_m": 1.004,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain",
+     "control_points": 641,
+     "control_file": "archive/imagery/control/zawiya/D3C1214-100222F003.csv",
+     "checkpoints": {
+      "points": 137,
+      "windows": 9,
+      "rmse_m": 1.07,
+      "median_m": 0.82,
+      "p90_m": 1.73,
+      "p95_m": 2.23,
+      "max_m": 2.58,
+      "bias_east_m": -0.12,
+      "bias_north_m": -0.21
+     },
+     "stated_error": {
+      "median_m": 1.4,
+      "p95_m": 6.88
+     },
+     "judged_on": "today's picture",
+     "coverage_land_km2": 25.14,
+     "bbox": [
+      12.6973,
+      32.7391,
+      12.7507,
+      32.7842
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/zawiya-1978-04",
+      "files": 179,
+      "bytes": 7971758,
+      "version": 1
+     },
+     "picture_sha256": "56913e70da9aa1bef85aa673711ccfab8cc68bfcd401732acd17bb393d11bede",
+     "record": "archive/imagery/layers/zawiya/zawiya-1978-04.json"
+    }
+   ]
   },
   {
    "scene": "D3C1214-100222F004",
@@ -4697,10 +5746,44 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 2162764222,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-3/00831/F/D3C1214-300831F003.jpg",
-   "state": "free to download",
+   "state": "in the shared cache",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "1e2e977e2679e0def7d0cab4ffe74a69623152803aaddfa0aeebf399185ae329",
+    "files": [
+     {
+      "name": "D3C1214-300831F003_a.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 573289424,
+      "sha256": "dc994e9e44683e024ac2dc0d9efb6734f68f9a989a495f1687be89df64d7f9a5"
+     },
+     {
+      "name": "D3C1214-300831F003_b.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 508124845,
+      "sha256": "1fe2cb9cfe8eae5402ac3f73276180ae3392c6df7909970f5566bcda2ba88e01"
+     },
+     {
+      "name": "D3C1214-300831F003_c.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 542178729,
+      "sha256": "fae2d95a109f78dca81501204b3d358970234ff02cd96b3c8cd5c969627365e5"
+     },
+     {
+      "name": "D3C1214-300831F003_d.tif",
+      "width": 37280,
+      "height": 24812,
+      "bytes": 432567795,
+      "sha256": "13538393f56a15987580a21f32a698b2a25d8e4d45113ec18466ae16b46ef78c"
+     }
+    ]
+   }
   },
   {
    "scene": "D3C1214-401017F003",
@@ -5689,10 +6772,88 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 2054770464,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1215-2/00427/F/D3C1215-200427F003.jpg",
-   "state": "free to download",
+   "state": "aligned, not judged",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "0e58720589e17d61e40f28718928ec31b90594d964f6ae8182fbadc290c54483",
+    "files": [
+     {
+      "name": "D3C1215-200427F003_a.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 447312033,
+      "sha256": "2ad5bea87eb7c57192098e826c57ed35e4ba8338c05c33e065f4adbbf93df0b3"
+     },
+     {
+      "name": "D3C1215-200427F003_b.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 498494357,
+      "sha256": "46866714d391310e1434f83af7b0fb0a77759b0d82325348eecc23ac3b39a3f3"
+     },
+     {
+      "name": "D3C1215-200427F003_c.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 613472422,
+      "sha256": "8a59cd8c3a889f0d7891de424bd60e91c7580570b3f1e46a2c45208b12c89587"
+     },
+     {
+      "name": "D3C1215-200427F003_d.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 486698837,
+      "sha256": "1f567cfeded50509b784323f6701ef06e7f1468c6dcb59fd9538ce7662c7aee7"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "layer": "sirte-1979-05",
+     "region": "sirte",
+     "native_pixel_m": 0.828,
+     "delivered_pixel_m": 1.022,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain + thin plate (smoothing 0.0003)",
+     "control_points": 211,
+     "control_file": "archive/imagery/control/sirte/D3C1215-200427F003.csv",
+     "checkpoints": {
+      "points": 68,
+      "windows": 4,
+      "rmse_m": 2.47,
+      "median_m": 1.0,
+      "p90_m": 2.97,
+      "p95_m": 6.84,
+      "max_m": 6.88,
+      "bias_east_m": -0.18,
+      "bias_north_m": 0.14
+     },
+     "stated_error": {
+      "median_m": 1.08,
+      "p95_m": 6.84
+     },
+     "judged_on": "only 4 windows in common with today's picture",
+     "coverage_land_km2": 25.06,
+     "bbox": [
+      16.5627,
+      31.1657,
+      16.6152,
+      31.2108
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/sirte-1979-05",
+      "files": 175,
+      "bytes": 7333480,
+      "version": 1
+     },
+     "picture_sha256": "f48822bd458fcfba1829ee481674cd2af6dccc5f99c537c66c1a7560f2ba279a",
+     "record": "archive/imagery/layers/sirte/sirte-1979-05.json"
+    }
+   ]
   },
   {
    "scene": "D3C1215-200515F010",
@@ -6255,7 +7416,132 @@
    "regions": [
     "tripoli"
    ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "cc7188fe8faeda9566aaa67ddb17cb77ae2ff5953972a4e4e92384bcba6d869a",
+    "files": [
+     {
+      "name": "D3C1218-100323A003_a.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 686280417,
+      "sha256": "e3dc6b5c8678022c7e714aad739ca3f0da970398bc777048c09a6c0d09de293c"
+     },
+     {
+      "name": "D3C1218-100323A003_b.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 770619214,
+      "sha256": "23ccda1d28834bc73c884ff28a8e2e0c4b0ea180b0f4e50dc68a569838c74a10"
+     },
+     {
+      "name": "D3C1218-100323A003_c.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 742320712,
+      "sha256": "f982e11f2aeecf897c504f5042bdc00448b32afbf1831a95a59edaff69c5af4e"
+     },
+     {
+      "name": "D3C1218-100323A003_d.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 279137377,
+      "sha256": "7ff96fbbbb4d9e72c30503e11997e0249879ce66a8ae2dbd160900da0b0bdb20"
+     },
+     {
+      "name": "D3C1218-100323A003_e.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 43925041,
+      "sha256": "64a205cb238efefaa2788c58d9125963016e12ea06af27f88c82bbddf415d08e"
+     },
+     {
+      "name": "D3C1218-100323A003_f.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 330312430,
+      "sha256": "c218fe572de5dea6057e139f2555db90e93201caa3ca2b75a3014d634bf444d5"
+     },
+     {
+      "name": "D3C1218-100323A003_g.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 519729037,
+      "sha256": "381b0ba02f7f2356c4fe52a2ed7285148b6ed9dd13b39c2d6ba2e61279ac9bb4"
+     },
+     {
+      "name": "D3C1218-100323A003_h.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 647958465,
+      "sha256": "d7f51e86e65f8bc3ab39629509ceef6a93a5dc1571530693c407de3f1bd1c2b6"
+     },
+     {
+      "name": "D3C1218-100323A003_i.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 681381943,
+      "sha256": "4d5f4bf512e5699ca9490aa6b4664b3cc2a2c7ecf14899ddcc8a339746101d1f"
+     },
+     {
+      "name": "D3C1218-100323A003_j.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 569916189,
+      "sha256": "3782315d4e3b3017bbf2f36f930f35d40e414b150edde23ec841d80d772a6720"
+     },
+     {
+      "name": "D3C1218-100323A003_k.tif",
+      "width": 37218,
+      "height": 25065,
+      "bytes": 470518518,
+      "sha256": "e1dafd0be74584fac27c8caac54f7242b751050ffb8224dc4aef81b0509ed558"
+     }
+    ]
+   },
    "layers": [
+    {
+     "layer": "tripoli-1983-08",
+     "region": "tripoli",
+     "native_pixel_m": 1.064,
+     "delivered_pixel_m": 1.003,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain",
+     "control_points": 1057,
+     "control_file": "archive/imagery/control/tripoli/D3C1218-100323A003.csv",
+     "checkpoints": {
+      "points": 147,
+      "windows": 11,
+      "rmse_m": 2.65,
+      "median_m": 1.35,
+      "p90_m": 4.74,
+      "p95_m": 5.71,
+      "max_m": 7.49,
+      "bias_east_m": 0.46,
+      "bias_north_m": -0.3
+     },
+     "stated_error": {
+      "median_m": 1.35,
+      "p95_m": 4.46
+     },
+     "judged_on": "today's picture",
+     "coverage_land_km2": 25.48,
+     "bbox": [
+      13.1592,
+      32.8329,
+      13.1967,
+      32.9073
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/tripoli-1983-08",
+      "files": 219,
+      "bytes": 9049932,
+      "version": 1
+     },
+     "picture_sha256": "127c8647ce2210ddf9eba13a297b05d17b9f3d1a7c194822f35a0fce54e58124",
+     "record": "archive/imagery/layers/tripoli/tripoli-1983-08.json"
+    },
     {
      "layer": "kh9-1983",
      "region": "tripoli",
@@ -7343,10 +8629,109 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 4861683156,
    "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00183/F/D3C1219-100183F002.jpg",
-   "state": "free to download",
+   "state": "aligned and checked",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
-   "regions": []
+   "regions": [],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "1fff35874b58d68b16d7a26f4d9648bf143099cda5069139ad15650303d974b4",
+    "files": [
+     {
+      "name": "D3C1219-100183F002_a.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 553395402,
+      "sha256": "6f112e7496dc8e8971348ad22e318695f68459512624bb06fbe15ab394b1dc9f"
+     },
+     {
+      "name": "D3C1219-100183F002_b.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 727948693,
+      "sha256": "1e84a924378d04f9779182b4005e536fbd8bff377da1a2f2d304cc72c4156b88"
+     },
+     {
+      "name": "D3C1219-100183F002_c.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 756030168,
+      "sha256": "7bf72e3b7c509e5e63b4db4cad8f547de0a6612f56809039a4d1b348aaf23cfb"
+     },
+     {
+      "name": "D3C1219-100183F002_d.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 766971666,
+      "sha256": "3052d75544c1e2e878f7686aa976f83d3a8cca2d67c2dd36680adad82418e093"
+     },
+     {
+      "name": "D3C1219-100183F002_e.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 794911505,
+      "sha256": "3d628de567ef6d383b220088976a000ea50e01bd8ebb390b5956edbeec0728fe"
+     },
+     {
+      "name": "D3C1219-100183F002_f.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 809153700,
+      "sha256": "5011cff74b799811d8d5b33f84108d4ae903d5ac2f4d16e8cd5cc439b2f143f5"
+     },
+     {
+      "name": "D3C1219-100183F002_g.tif",
+      "width": 37289,
+      "height": 24800,
+      "bytes": 577449677,
+      "sha256": "4de9d54b44cff7208b4cc5a255164b2a5af5cadaa215af04a3be9a78eae2fdc3"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "layer": "derna-1984-07",
+     "region": "derna",
+     "native_pixel_m": 0.959,
+     "delivered_pixel_m": 1.004,
+     "crs": "EPSG:3857",
+     "map": "polynomial 3 + terrain",
+     "control_points": 1994,
+     "control_file": "archive/imagery/control/derna/D3C1219-100183F002.csv",
+     "checkpoints": {
+      "points": 437,
+      "windows": 16,
+      "rmse_m": 2.06,
+      "median_m": 1.2,
+      "p90_m": 3.39,
+      "p95_m": 4.36,
+      "max_m": 6.64,
+      "bias_east_m": 0.03,
+      "bias_north_m": -0.03
+     },
+     "stated_error": {
+      "median_m": 1.2,
+      "p95_m": 3.66
+     },
+     "judged_on": "today's picture",
+     "coverage_land_km2": 25.17,
+     "bbox": [
+      22.5736,
+      32.7433,
+      22.6484,
+      32.7816
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/derna-1984-07",
+      "files": 197,
+      "bytes": 9558870,
+      "version": 1
+     },
+     "picture_sha256": "3f6e74581bb579eab674060fd04919daca69187362d3f0824069df603d70cf80",
+     "record": "archive/imagery/layers/derna/derna-1984-07.json"
+    }
+   ]
   }
  ]
 }

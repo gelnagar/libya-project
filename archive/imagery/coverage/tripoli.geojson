@@ -1,0 +1,87 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       13.159217834472653,
+       32.907262244883036
+      ],
+      [
+       13.159217834472653,
+       32.83286589070041
+      ],
+      [
+       13.196640014648434,
+       32.83286589070041
+      ],
+      [
+       13.196640014648434,
+       32.907262244883036
+      ],
+      [
+       13.159217834472653,
+       32.907262244883036
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "tripoli-1972-11",
+    "title": "Tripoli, November 1972 (KH-9 HEXAGON)",
+    "date": "1972-11-07",
+    "native_pixel_m": 1.057,
+    "delivered_pixel_m": 1.003,
+    "land_km2": 25.48,
+    "typical_error_m": 1.41,
+    "error_95_percent_m": 7.74,
+    "checked": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       13.159217834472653,
+       32.907262244883036
+      ],
+      [
+       13.159217834472653,
+       32.83286589070041
+      ],
+      [
+       13.196640014648434,
+       32.83286589070041
+      ],
+      [
+       13.196640014648434,
+       32.907262244883036
+      ],
+      [
+       13.159217834472653,
+       32.907262244883036
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "tripoli-1983-08",
+    "title": "Tripoli, August 1983 (KH-9 HEXAGON)",
+    "date": "1983-08-13",
+    "native_pixel_m": 1.064,
+    "delivered_pixel_m": 1.003,
+    "land_km2": 25.48,
+    "typical_error_m": 1.35,
+    "error_95_percent_m": 4.46,
+    "checked": true
+   }
+  }
+ ]
+}

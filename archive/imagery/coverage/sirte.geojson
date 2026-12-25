@@ -1,0 +1,46 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       16.562747955322255,
+       31.210746052115102
+      ],
+      [
+       16.562747955322255,
+       31.16566270170271
+      ],
+      [
+       16.615104675292958,
+       31.16566270170271
+      ],
+      [
+       16.61527633666991,
+       31.210746052115102
+      ],
+      [
+       16.562747955322255,
+       31.210746052115102
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "sirte-1979-05",
+    "title": "Sirte, May 1979 (KH-9 HEXAGON)",
+    "date": "1979-05-04",
+    "native_pixel_m": 0.828,
+    "delivered_pixel_m": 1.022,
+    "land_km2": 25.06,
+    "typical_error_m": 1.08,
+    "error_95_percent_m": 6.84,
+    "checked": false
+   }
+  }
+ ]
+}

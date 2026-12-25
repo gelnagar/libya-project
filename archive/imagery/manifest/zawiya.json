@@ -1,0 +1,175 @@
+{
+ "region": "zawiya",
+ "tasks": {
+  "match:D3C1211-400762F007": {
+   "state": "done",
+   "inputs": "8731f08a54b8cae6",
+   "worker": 2465,
+   "attempt": 1,
+   "version": 4,
+   "layer": "zawiya-1976-03",
+   "extent": [
+    12.6973,
+    32.7391,
+    12.7507,
+    32.7842
+   ],
+   "source": "D3C1211-400762F007",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1211-400762F007"
+   ],
+   "updated": "2026-12-25T19:19:41Z",
+   "seconds": 473.7,
+   "output": [
+    "cache:work/zawiya/D3C1211-400762F007-a7895155/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 9784,
+   "seconds_all_runs": 474
+  },
+  "picture:zawiya-1976-03": {
+   "state": "done",
+   "inputs": "4f24c4172365b63e",
+   "worker": 2465,
+   "attempt": 1,
+   "version": 4,
+   "layer": "zawiya-1976-03",
+   "depends": [
+    "match:D3C1211-400762F007"
+   ],
+   "updated": "2026-12-25T19:19:50Z",
+   "seconds": 7.2,
+   "output": [
+    "cache:work/zawiya/zawiya-1976-03.tif",
+    "cache:work/zawiya/zawiya-1976-03.json"
+   ],
+   "error": null,
+   "km2": 25.14
+  },
+  "tiles:zawiya-1976-03": {
+   "state": "done",
+   "inputs": "0a1693a5eb8c6233",
+   "worker": 2465,
+   "attempt": 1,
+   "version": 4,
+   "layer": "zawiya-1976-03",
+   "depends": [
+    "picture:zawiya-1976-03"
+   ],
+   "updated": "2026-12-25T19:19:55Z",
+   "seconds": 4.4,
+   "output": [
+    "public/maps/zawiya-1976-03/index.json"
+   ],
+   "error": null,
+   "files": 179,
+   "bytes": 10166552
+  },
+  "validate:zawiya-1976-03": {
+   "state": "done",
+   "inputs": "35249438475fbbad",
+   "worker": 2666,
+   "attempt": 1,
+   "version": 4,
+   "layer": "zawiya-1976-03",
+   "depends": [
+    "tiles:zawiya-1976-03"
+   ],
+   "updated": "2026-12-25T19:23:06Z",
+   "seconds": 189.2,
+   "output": [
+    "archive/imagery/layers/zawiya/zawiya-1976-03.json"
+   ],
+   "error": null,
+   "passed": true,
+   "verdict": "passed",
+   "confidence": "high"
+  },
+  "match:D3C1214-100222F003": {
+   "state": "done",
+   "inputs": "563321000e278290",
+   "worker": 2558,
+   "attempt": 1,
+   "version": 4,
+   "layer": "zawiya-1978-04",
+   "extent": [
+    12.6973,
+    32.7391,
+    12.7507,
+    32.7842
+   ],
+   "source": "D3C1214-100222F003",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1214-100222F003"
+   ],
+   "updated": "2026-12-25T19:24:56Z",
+   "seconds": 666.6,
+   "output": [
+    "cache:work/zawiya/D3C1214-100222F003-a7895155/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 8739,
+   "seconds_all_runs": 667
+  },
+  "picture:zawiya-1978-04": {
+   "state": "done",
+   "inputs": "a17844090d3c484d",
+   "worker": 2558,
+   "attempt": 1,
+   "version": 4,
+   "layer": "zawiya-1978-04",
+   "depends": [
+    "match:D3C1214-100222F003"
+   ],
+   "updated": "2026-12-25T19:25:06Z",
+   "seconds": 8.2,
+   "output": [
+    "cache:work/zawiya/zawiya-1978-04.tif",
+    "cache:work/zawiya/zawiya-1978-04.json"
+   ],
+   "error": null,
+   "km2": 25.14
+  },
+  "tiles:zawiya-1978-04": {
+   "state": "done",
+   "inputs": "0fd928411cd9266c",
+   "worker": 2558,
+   "attempt": 1,
+   "version": 4,
+   "layer": "zawiya-1978-04",
+   "depends": [
+    "picture:zawiya-1978-04"
+   ],
+   "updated": "2026-12-25T19:25:11Z",
+   "seconds": 4.5,
+   "output": [
+    "public/maps/zawiya-1978-04/index.json"
+   ],
+   "error": null,
+   "files": 179,
+   "bytes": 7971758
+  },
+  "validate:zawiya-1978-04": {
+   "state": "done",
+   "inputs": "aeb4437a6141e905",
+   "worker": 2843,
+   "attempt": 1,
+   "version": 4,
+   "layer": "zawiya-1978-04",
+   "depends": [
+    "tiles:zawiya-1978-04"
+   ],
+   "updated": "2026-12-25T19:29:54Z",
+   "seconds": 280.5,
+   "output": [
+    "archive/imagery/layers/zawiya/zawiya-1978-04.json"
+   ],
+   "error": null,
+   "passed": true,
+   "verdict": "passed",
+   "confidence": "high"
+  }
+ }
+}

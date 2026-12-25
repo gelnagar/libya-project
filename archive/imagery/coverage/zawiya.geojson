@@ -1,0 +1,87 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       12.69727706909179,
+       32.784243892452295
+      ],
+      [
+       12.69727706909179,
+       32.73906077143313
+      ],
+      [
+       12.750663757324212,
+       32.73906077143313
+      ],
+      [
+       12.750663757324212,
+       32.784243892452295
+      ],
+      [
+       12.69727706909179,
+       32.784243892452295
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zawiya-1976-03",
+    "title": "Zawiya, March 1976 (KH-9 HEXAGON)",
+    "date": "1976-03-20",
+    "native_pixel_m": 0.764,
+    "delivered_pixel_m": 1.004,
+    "land_km2": 25.14,
+    "typical_error_m": 1.67,
+    "error_95_percent_m": 6.45,
+    "checked": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       12.69727706909179,
+       32.784243892452295
+      ],
+      [
+       12.69727706909179,
+       32.73906077143313
+      ],
+      [
+       12.750663757324212,
+       32.73906077143313
+      ],
+      [
+       12.750663757324212,
+       32.784243892452295
+      ],
+      [
+       12.69727706909179,
+       32.784243892452295
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "zawiya-1978-04",
+    "title": "Zawiya, April 1978 (KH-9 HEXAGON)",
+    "date": "1978-04-11",
+    "native_pixel_m": 0.811,
+    "delivered_pixel_m": 1.004,
+    "land_km2": 25.14,
+    "typical_error_m": 1.4,
+    "error_95_percent_m": 6.88,
+    "checked": true
+   }
+  }
+ ]
+}

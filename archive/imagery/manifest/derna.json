@@ -1,0 +1,260 @@
+{
+ "region": "derna",
+ "tasks": {
+  "match:D3C1207-400607F002": {
+   "state": "done",
+   "inputs": "67818a9cac60671a",
+   "worker": 2497,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1974-02",
+   "extent": [
+    22.5736,
+    32.7433,
+    22.6484,
+    32.7816
+   ],
+   "source": "D3C1207-400607F002",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1207-400607F002"
+   ],
+   "updated": "2026-12-25T19:22:52Z",
+   "seconds": 562.8,
+   "output": [
+    "cache:work/derna/D3C1207-400607F002-a5d12234/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 71961,
+   "seconds_all_runs": 563
+  },
+  "picture:derna-1974-02": {
+   "state": "done",
+   "inputs": "68327b999f759e4d",
+   "worker": 2497,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1974-02",
+   "depends": [
+    "match:D3C1207-400607F002"
+   ],
+   "updated": "2026-12-25T19:23:35Z",
+   "seconds": 37.3,
+   "output": [
+    "cache:work/derna/derna-1974-02.tif",
+    "cache:work/derna/derna-1974-02.json"
+   ],
+   "error": null,
+   "km2": 25.17
+  },
+  "tiles:derna-1974-02": {
+   "state": "done",
+   "inputs": "38eff7c079c9789b",
+   "worker": 2497,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1974-02",
+   "depends": [
+    "picture:derna-1974-02"
+   ],
+   "updated": "2026-12-25T19:23:41Z",
+   "seconds": 6.0,
+   "output": [
+    "public/maps/derna-1974-02/index.json"
+   ],
+   "error": null,
+   "files": 197,
+   "bytes": 9432402
+  },
+  "validate:derna-1974-02": {
+   "state": "done",
+   "inputs": "f5c3c8a0f7b07234",
+   "worker": 2799,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1974-02",
+   "depends": [
+    "tiles:derna-1974-02"
+   ],
+   "updated": "2026-12-25T19:28:12Z",
+   "seconds": 268.8,
+   "output": [
+    "archive/imagery/layers/derna/derna-1974-02.json"
+   ],
+   "error": null,
+   "passed": true,
+   "verdict": "passed",
+   "confidence": "medium"
+  },
+  "match:D3C1213-100061A003": {
+   "state": "done",
+   "inputs": "2bb55f6b91dcaa9c",
+   "worker": 2214,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1977-07",
+   "extent": [
+    22.5736,
+    32.7433,
+    22.6484,
+    32.7816
+   ],
+   "source": "D3C1213-100061A003",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1213-100061A003"
+   ],
+   "updated": "2026-12-25T19:16:47Z",
+   "seconds": 264.2,
+   "output": [
+    "cache:work/derna/D3C1213-100061A003-a5d12234/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 15368,
+   "seconds_all_runs": 264
+  },
+  "picture:derna-1977-07": {
+   "state": "done",
+   "inputs": "91e17c78caa1e233",
+   "worker": 2214,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1977-07",
+   "depends": [
+    "match:D3C1213-100061A003"
+   ],
+   "updated": "2026-12-25T19:17:00Z",
+   "seconds": 12.0,
+   "output": [
+    "cache:work/derna/derna-1977-07.tif",
+    "cache:work/derna/derna-1977-07.json"
+   ],
+   "error": null,
+   "km2": 10.84
+  },
+  "tiles:derna-1977-07": {
+   "state": "done",
+   "inputs": "f9948bf2163299ad",
+   "worker": 2214,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1977-07",
+   "depends": [
+    "picture:derna-1977-07"
+   ],
+   "updated": "2026-12-25T19:17:03Z",
+   "seconds": 2.5,
+   "output": [
+    "public/maps/derna-1977-07/index.json"
+   ],
+   "error": null,
+   "files": 122,
+   "bytes": 5096730
+  },
+  "validate:derna-1977-07": {
+   "state": "done",
+   "inputs": "b0cc9a443e22e9e6",
+   "worker": 2525,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1977-07",
+   "depends": [
+    "tiles:derna-1977-07"
+   ],
+   "updated": "2026-12-25T19:18:34Z",
+   "seconds": 89.5,
+   "output": [
+    "archive/imagery/layers/derna/derna-1977-07.json"
+   ],
+   "error": null,
+   "passed": true,
+   "verdict": "passed",
+   "confidence": "high"
+  },
+  "match:D3C1219-100183F002": {
+   "state": "done",
+   "inputs": "b3c947e97536392b",
+   "worker": 2519,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1984-07",
+   "extent": [
+    22.5736,
+    32.7433,
+    22.6484,
+    32.7816
+   ],
+   "source": "D3C1219-100183F002",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1219-100183F002"
+   ],
+   "updated": "2026-12-25T19:27:15Z",
+   "seconds": 798.3,
+   "output": [
+    "cache:work/derna/D3C1219-100183F002-a5d12234/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 101862,
+   "seconds_all_runs": 798
+  },
+  "picture:derna-1984-07": {
+   "state": "done",
+   "inputs": "d93965bfe248e4d5",
+   "worker": 2519,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1984-07",
+   "depends": [
+    "match:D3C1219-100183F002"
+   ],
+   "updated": "2026-12-25T19:27:37Z",
+   "seconds": 7.9,
+   "output": [
+    "cache:work/derna/derna-1984-07.tif",
+    "cache:work/derna/derna-1984-07.json"
+   ],
+   "error": null,
+   "km2": 25.17
+  },
+  "tiles:derna-1984-07": {
+   "state": "done",
+   "inputs": "ea2675913e60710b",
+   "worker": 2519,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1984-07",
+   "depends": [
+    "picture:derna-1984-07"
+   ],
+   "updated": "2026-12-25T19:27:44Z",
+   "seconds": 6.2,
+   "output": [
+    "public/maps/derna-1984-07/index.json"
+   ],
+   "error": null,
+   "files": 197,
+   "bytes": 9558870
+  },
+  "validate:derna-1984-07": {
+   "state": "done",
+   "inputs": "188fcf05cb7edf4c",
+   "worker": 2864,
+   "attempt": 1,
+   "version": 4,
+   "layer": "derna-1984-07",
+   "depends": [
+    "tiles:derna-1984-07"
+   ],
+   "updated": "2026-12-25T19:33:29Z",
+   "seconds": 342.6,
+   "output": [
+    "archive/imagery/layers/derna/derna-1984-07.json"
+   ],
+   "error": null,
+   "passed": true,
+   "verdict": "passed",
+   "confidence": "high"
+  }
+ }
+}

@@ -47,7 +47,16 @@
  "area_km2": 25.0,
  "reference": {
   "match": "esri-wayback-10",
-  "site": "esri-wayback-12718"
+  "site": "esri-wayback-12718",
+  "offset_m": [
+   0.85,
+   -0.33
+  ],
+  "offset_spread_m": [
+   0.7,
+   0.32
+  ],
+  "offset_windows": 35
  },
  "land_use": {
   "urban": 0.92,

@@ -8,6 +8,47 @@
     "coordinates": [
      [
       [
+       13.159217834472651,
+       32.90733430409495
+      ],
+      [
+       13.159217834472651,
+       32.83286589070041
+      ],
+      [
+       13.196640014648432,
+       32.83286589070041
+      ],
+      [
+       13.196725845336909,
+       32.907262244883036
+      ],
+      [
+       13.159217834472651,
+       32.90733430409495
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "tripoli-1966-02",
+    "title": "Tripoli, February 1966 (KH-7 GAMBIT)",
+    "date": "1966-02-20",
+    "native_pixel_m": 0.709,
+    "delivered_pixel_m": 0.502,
+    "land_km2": 25.51,
+    "typical_error_m": 2.14,
+    "error_95_percent_m": 9.18,
+    "checked": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
        13.159217834472653,
        32.907262244883036
       ],
@@ -40,6 +81,47 @@
     "typical_error_m": 1.41,
     "error_95_percent_m": 7.74,
     "checked": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       13.159217834472653,
+       32.907262244883036
+      ],
+      [
+       13.159217834472653,
+       32.83286589070041
+      ],
+      [
+       13.196640014648434,
+       32.83286589070041
+      ],
+      [
+       13.196640014648434,
+       32.907262244883036
+      ],
+      [
+       13.159217834472653,
+       32.907262244883036
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "layer": "tripoli-1976-03",
+    "title": "Tripoli, March 1976 (KH-9 HEXAGON)",
+    "date": "1976-03-20",
+    "native_pixel_m": 0.797,
+    "delivered_pixel_m": 1.003,
+    "land_km2": 25.48,
+    "typical_error_m": 5.58,
+    "error_95_percent_m": 10.32,
+    "checked": false
    }
   },
   {

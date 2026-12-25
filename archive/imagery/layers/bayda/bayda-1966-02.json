@@ -1,0 +1,775 @@
+{
+ "id": "bayda-1966-02",
+ "region": "bayda",
+ "title": "Bayda, February 1966 (KH-7 GAMBIT)",
+ "date": "1966-02-17",
+ "camera": "KH-7 GAMBIT",
+ "collection": "declassii",
+ "mission": "4025",
+ "scenes": [
+  "DZB00402500026H025001"
+ ],
+ "stated_resolution": "2 to 4 feet",
+ "film_pixel_m": [
+  0.618
+ ],
+ "delivered_pixel_m": 0.502,
+ "crs": "EPSG:3857",
+ "bbox": [
+  21.7208,
+  32.738,
+  21.7636,
+  32.7943
+ ],
+ "coverage_km2": 25.07,
+ "coverage_land_km2": 25.07,
+ "coverage": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     21.72082901000977,
+     32.794273454879445
+    ],
+    [
+     21.72082901000977,
+     32.73797782753359
+    ],
+    [
+     21.763572692871097,
+     32.73797782753359
+    ],
+    [
+     21.763572692871097,
+     32.794273454879445
+    ],
+    [
+     21.72082901000977,
+     32.794273454879445
+    ]
+   ]
+  ]
+ },
+ "stated_error": {
+  "median_m": 1.54,
+  "p95_m": 5.1,
+  "rmse_m": 2.47
+ },
+ "alignment": [
+  {
+   "scene": "DZB00402500026H025001",
+   "segment": "DZB00402500026H025001_b.tif",
+   "joined": [],
+   "film_pixel_m": 0.618,
+   "matches": 23662,
+   "matches_on_water": 0,
+   "control_squares": 852,
+   "checkpoints": 215,
+   "dropped": 23,
+   "windows": 45,
+   "windows_held_back": 11,
+   "windows_too_weak": 2,
+   "map": "polynomial 2 + terrain + shift along the strip (smoothing 0.0001)",
+   "coefficients": {
+    "centre": [
+     2419934.198,
+     3864940.504
+    ],
+    "scale": [
+     1778.645,
+     2610.169
+    ],
+    "height0": 584.77,
+    "film_xy": [
+     [
+      17413.9841,
+      23320.5291
+     ],
+     [
+      3499.3486,
+      -668.0727
+     ],
+     [
+      0.096,
+      -0.0201
+     ],
+     [
+      488.4949,
+      2389.1273
+     ],
+     [
+      -0.6046,
+      1.873
+     ],
+     [
+      0.6659,
+      -3.8575
+     ],
+     [
+      -4.1078,
+      4.2572
+     ],
+     [
+      -0.0716,
+      0.1124
+     ],
+     [
+      -0.2143,
+      0.1845
+     ]
+    ],
+    "shift_along_strip": [
+     [
+      10350,
+      7.32,
+      -1.47
+     ],
+     [
+      10676,
+      7.24,
+      -1.19
+     ],
+     [
+      11002,
+      6.69,
+      -0.82
+     ],
+     [
+      11328,
+      5.02,
+      -0.36
+     ],
+     [
+      11655,
+      2.26,
+      -0.11
+     ],
+     [
+      11981,
+      -0.65,
+      -0.01
+     ],
+     [
+      12307,
+      -3.26,
+      0.05
+     ],
+     [
+      12633,
+      -4.86,
+      -0.34
+     ],
+     [
+      12959,
+      -5.15,
+      -0.37
+     ],
+     [
+      13285,
+      -4.23,
+      -0.03
+     ],
+     [
+      13611,
+      -1.86,
+      -0.03
+     ],
+     [
+      13937,
+      1.73,
+      -0.32
+     ],
+     [
+      14263,
+      5.19,
+      -0.37
+     ],
+     [
+      14589,
+      7.59,
+      -0.24
+     ],
+     [
+      14915,
+      8.23,
+      -0.16
+     ],
+     [
+      15241,
+      7.08,
+      -0.26
+     ],
+     [
+      15567,
+      4.72,
+      -0.83
+     ],
+     [
+      15893,
+      2.28,
+      -1.49
+     ],
+     [
+      16219,
+      0.58,
+      -1.28
+     ],
+     [
+      16546,
+      0.04,
+      -0.31
+     ],
+     [
+      16872,
+      1.02,
+      0.11
+     ],
+     [
+      17198,
+      2.83,
+      -0.05
+     ],
+     [
+      17524,
+      4.16,
+      -0.05
+     ],
+     [
+      17850,
+      4.21,
+      0.32
+     ],
+     [
+      18176,
+      2.94,
+      0.7
+     ],
+     [
+      18502,
+      1.15,
+      0.45
+     ],
+     [
+      18828,
+      -0.63,
+      -0.13
+     ],
+     [
+      19154,
+      -2.16,
+      -0.31
+     ],
+     [
+      19480,
+      -3.12,
+      0.01
+     ],
+     [
+      19806,
+      -3.51,
+      0.47
+     ],
+     [
+      20132,
+      -2.51,
+      0.64
+     ],
+     [
+      20458,
+      -0.58,
+      0.86
+     ],
+     [
+      20784,
+      1.24,
+      0.91
+     ],
+     [
+      21110,
+      2.28,
+      0.71
+     ],
+     [
+      21437,
+      2.24,
+      0.23
+     ],
+     [
+      21763,
+      1.36,
+      -0.08
+     ],
+     [
+      22089,
+      0.63,
+      -0.64
+     ],
+     [
+      22415,
+      0.02,
+      -1.62
+     ],
+     [
+      22741,
+      -1.26,
+      -2.58
+     ],
+     [
+      23067,
+      -3.15,
+      -3.34
+     ]
+    ]
+   },
+   "compared": [
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 17.38,
+     "median_m": 12.3,
+     "p95_m": 38.02
+    },
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": 1e-05,
+     "rmse_m": 18.71,
+     "median_m": 10.55,
+     "p95_m": 41.21
+    },
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.0001,
+     "rmse_m": 17.61,
+     "median_m": 10.56,
+     "p95_m": 38.05
+    },
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.001,
+     "rmse_m": 16.57,
+     "median_m": 10.15,
+     "p95_m": 36.0
+    },
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.01,
+     "rmse_m": 16.01,
+     "median_m": 10.48,
+     "p95_m": 33.02
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 4.1,
+     "median_m": 3.22,
+     "p95_m": 7.53
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": 1e-05,
+     "rmse_m": 3.9,
+     "median_m": 2.69,
+     "p95_m": 8.27
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.0001,
+     "rmse_m": 3.74,
+     "median_m": 2.63,
+     "p95_m": 7.34
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.001,
+     "rmse_m": 3.76,
+     "median_m": 2.65,
+     "p95_m": 6.8
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.01,
+     "rmse_m": 3.89,
+     "median_m": 3.06,
+     "p95_m": 6.99
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 12.12,
+     "median_m": 6.38,
+     "p95_m": 25.89
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 9.71,
+     "median_m": 4.85,
+     "p95_m": 20.66
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 9.18,
+     "median_m": 5.39,
+     "p95_m": 19.36
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 9.44,
+     "median_m": 5.6,
+     "p95_m": 18.31
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 11.03,
+     "median_m": 5.54,
+     "p95_m": 23.29
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 11.67,
+     "median_m": 6.29,
+     "p95_m": 24.63
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": 1e-05,
+     "rmse_m": 15.42,
+     "median_m": 7.86,
+     "p95_m": 33.39
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.0001,
+     "rmse_m": 14.44,
+     "median_m": 6.96,
+     "p95_m": 30.48
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.001,
+     "rmse_m": 13.27,
+     "median_m": 7.4,
+     "p95_m": 29.78
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.01,
+     "rmse_m": 12.64,
+     "median_m": 6.3,
+     "p95_m": 27.99
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 3.4,
+     "median_m": 2.67,
+     "p95_m": 6.3
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 3.14,
+     "median_m": 2.18,
+     "p95_m": 6.02
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 3.01,
+     "median_m": 2.12,
+     "p95_m": 5.75
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 2.97,
+     "median_m": 2.16,
+     "p95_m": 5.69
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 3.16,
+     "median_m": 2.33,
+     "p95_m": 6.04
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 3.33,
+     "median_m": 2.58,
+     "p95_m": 6.25
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": 1e-05,
+     "rmse_m": 2.77,
+     "median_m": 1.72,
+     "p95_m": 5.65
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.0001,
+     "rmse_m": 2.66,
+     "median_m": 1.52,
+     "p95_m": 5.22
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.001,
+     "rmse_m": 2.79,
+     "median_m": 1.9,
+     "p95_m": 5.46
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.01,
+     "rmse_m": 3.05,
+     "median_m": 2.17,
+     "p95_m": 5.91
+    },
+    {
+     "order": 3,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 12.31,
+     "median_m": 5.63,
+     "p95_m": 26.56
+    },
+    {
+     "order": 3,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 3.54,
+     "median_m": 2.6,
+     "p95_m": 6.96
+    }
+   ],
+   "checkpoint_error": {
+    "points": 215,
+    "windows": 11,
+    "rmse_m": 2.47,
+    "median_m": 1.54,
+    "p90_m": 4.02,
+    "p95_m": 5.33,
+    "max_m": 6.76,
+    "bias_east_m": -0.08,
+    "bias_north_m": -0.32
+   },
+   "checkpoint_error_by_reference": {
+    "esri-wayback-10": {
+     "points": 215,
+     "windows": 11,
+     "rmse_m": 2.47,
+     "median_m": 1.54,
+     "p90_m": 4.02,
+     "p95_m": 5.33,
+     "max_m": 6.76,
+     "bias_east_m": -0.08,
+     "bias_north_m": -0.32
+    }
+   },
+   "every_window_in_turn": {
+    "points": 875,
+    "windows": 45,
+    "rmse_m": 2.47,
+    "median_m": 1.46,
+    "p90_m": 3.94,
+    "p95_m": 5.1,
+    "max_m": 12.29,
+    "bias_east_m": 0.02,
+    "bias_north_m": 0.05
+   },
+   "every_window_by_reference": {
+    "esri-wayback-10": {
+     "points": 875,
+     "windows": 45,
+     "rmse_m": 2.47,
+     "median_m": 1.46,
+     "p90_m": 3.94,
+     "p95_m": 5.1,
+     "max_m": 12.29,
+     "bias_east_m": 0.02,
+     "bias_north_m": 0.05
+    }
+   },
+   "fitted_error": {
+    "points": 852,
+    "windows": 45,
+    "rmse_m": 1.91,
+    "median_m": 1.14,
+    "p90_m": 3.15,
+    "p95_m": 3.77,
+    "max_m": 10.3,
+    "bias_east_m": -0.07,
+    "bias_north_m": 0.09
+   },
+   "stated_error": {
+    "median_m": 1.54,
+    "p95_m": 5.1,
+    "rmse_m": 2.47,
+    "checked_windows": 45,
+    "held_back_windows": 11
+   },
+   "control_file": "archive/imagery/control/bayda/DZB00402500026H025001.csv",
+   "matched_against": [
+    "esri-wayback-10"
+   ],
+   "frame_edge_agreement": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "tone": [
+  21.0,
+  244.0
+ ],
+ "joins": [],
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718",
+  "offset_m": [
+   0.85,
+   -0.33
+  ],
+  "offset_spread_m": [
+   0.7,
+   0.32
+  ],
+  "offset_windows": 35
+ },
+ "terrain": "Copernicus GLO-30 (smoothed to about 90 m)",
+ "levels": [
+  12,
+  17
+ ],
+ "tiles": {
+  "path": "maps/bayda-1966-02",
+  "files": 566,
+  "bytes": 31571590,
+  "version": 1
+ },
+ "picture": {
+  "sha256": "d8be1a8fe63e7a570f6ed0ce9196a480e44a7793713ada0f1e2f8b39f481e438",
+  "bytes": 74737314
+ },
+ "processing_version": 4,
+ "licence": "Public domain (U.S. government work)",
+ "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+ "scan_sha256": {
+  "DZB00402500026H025001": "b7d38c88c603cdbd7e07ec4ba6cedd3831ad4548a167262a74254bfdde1afdd9"
+ },
+ "checks": {
+  "version": 4,
+  "picture_sha256": "d8be1a8fe63e7a570f6ed0ce9196a480e44a7793713ada0f1e2f8b39f481e438",
+  "against_todays_picture": {
+   "reference": "esri-wayback-12718",
+   "method": "LoFTR on the finished picture, other windows than the fit",
+   "windows_tried": 70,
+   "points": 281,
+   "windows": 24,
+   "rmse_m": 1.52,
+   "median_m": 0.89,
+   "p90_m": 1.86,
+   "p95_m": 2.23,
+   "max_m": 7.38,
+   "bias_east_m": -0.2,
+   "bias_north_m": -0.21,
+   "worst_window_m": 1.62,
+   "windows_over_3_m": 0,
+   "far_points": []
+  },
+  "against_other_dates": [],
+  "tiles": {
+   "files": 566,
+   "listed": 566,
+   "missing": 0,
+   "extra": 0,
+   "unreadable": 0,
+   "psnr_db": 37.0,
+   "psnr_worst_db": 34.6,
+   "edge_step": 11.72,
+   "inner_step": 10.67,
+   "ok": true
+  },
+  "verdict": "passed",
+  "judged_on": "today's picture",
+  "passed": true,
+  "limits": {
+   "median_m": 2.5,
+   "p95_m": 8.0
+  },
+  "error_for_readers": {
+   "median_m": 1.54,
+   "p95_m": 5.1
+  },
+  "confidence": "medium"
+ }
+}

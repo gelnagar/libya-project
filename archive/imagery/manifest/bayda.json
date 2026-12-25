@@ -1,4 +1,175 @@
 {
  "region": "bayda",
- "tasks": {}
+ "tasks": {
+  "match:DZB00402500026H025001": {
+   "state": "done",
+   "inputs": "11b31a5851f6ac3b",
+   "worker": 2210,
+   "attempt": 1,
+   "version": 4,
+   "layer": "bayda-1966-02",
+   "extent": [
+    21.7208,
+    32.738,
+    21.7636,
+    32.7943
+   ],
+   "source": "DZB00402500026H025001",
+   "priority": 1,
+   "depends": [
+    "acquire:DZB00402500026H025001"
+   ],
+   "updated": "2026-12-25T21:04:42Z",
+   "seconds": 404.5,
+   "output": [
+    "cache:work/bayda/DZB00402500026H025001-acb63131/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 23694,
+   "seconds_all_runs": 404
+  },
+  "picture:bayda-1966-02": {
+   "state": "done",
+   "inputs": "921da2654fe9d9b9",
+   "worker": 2210,
+   "attempt": 1,
+   "version": 4,
+   "layer": "bayda-1966-02",
+   "depends": [
+    "match:DZB00402500026H025001"
+   ],
+   "updated": "2026-12-25T21:04:58Z",
+   "seconds": 10.7,
+   "output": [
+    "cache:work/bayda/bayda-1966-02.tif",
+    "cache:work/bayda/bayda-1966-02.json"
+   ],
+   "error": null,
+   "km2": 25.07
+  },
+  "tiles:bayda-1966-02": {
+   "state": "done",
+   "inputs": "bb1c576e729f3627",
+   "worker": 2210,
+   "attempt": 1,
+   "version": 4,
+   "layer": "bayda-1966-02",
+   "depends": [
+    "picture:bayda-1966-02"
+   ],
+   "updated": "2026-12-25T21:05:15Z",
+   "seconds": 16.2,
+   "output": [
+    "public/maps/bayda-1966-02/index.json"
+   ],
+   "error": null,
+   "files": 566,
+   "bytes": 31571590
+  },
+  "validate:bayda-1966-02": {
+   "state": "done",
+   "inputs": "4fdaa232c9729481",
+   "worker": 2426,
+   "attempt": 1,
+   "version": 4,
+   "layer": "bayda-1966-02",
+   "depends": [
+    "tiles:bayda-1966-02"
+   ],
+   "updated": "2026-12-25T21:09:27Z",
+   "seconds": 249.3,
+   "output": [
+    "archive/imagery/layers/bayda/bayda-1966-02.json"
+   ],
+   "error": null,
+   "passed": true,
+   "verdict": "passed",
+   "confidence": "medium"
+  },
+  "match:DZB00403800042H024001": {
+   "state": "done",
+   "inputs": "28bb07944de14daa",
+   "worker": 2468,
+   "attempt": 1,
+   "version": 4,
+   "layer": "bayda-1967-06",
+   "extent": [
+    21.7208,
+    32.738,
+    21.7636,
+    32.7943
+   ],
+   "source": "DZB00403800042H024001",
+   "priority": 1,
+   "depends": [
+    "acquire:DZB00403800042H024001"
+   ],
+   "updated": "2026-12-25T21:09:23Z",
+   "seconds": 682.9,
+   "output": [
+    "cache:work/bayda/DZB00403800042H024001-acb63131/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 25729,
+   "seconds_all_runs": 683
+  },
+  "picture:bayda-1967-06": {
+   "state": "done",
+   "inputs": "5772c52e7e4709c4",
+   "worker": 2468,
+   "attempt": 1,
+   "version": 4,
+   "layer": "bayda-1967-06",
+   "depends": [
+    "match:DZB00403800042H024001"
+   ],
+   "updated": "2026-12-25T21:09:44Z",
+   "seconds": 12.4,
+   "output": [
+    "cache:work/bayda/bayda-1967-06.tif",
+    "cache:work/bayda/bayda-1967-06.json"
+   ],
+   "error": null,
+   "km2": 24.78
+  },
+  "tiles:bayda-1967-06": {
+   "state": "done",
+   "inputs": "3d5e953a400d96f6",
+   "worker": 2468,
+   "attempt": 1,
+   "version": 4,
+   "layer": "bayda-1967-06",
+   "depends": [
+    "picture:bayda-1967-06"
+   ],
+   "updated": "2026-12-25T21:10:03Z",
+   "seconds": 18.2,
+   "output": [
+    "public/maps/bayda-1967-06/index.json"
+   ],
+   "error": null,
+   "files": 558,
+   "bytes": 28928086
+  },
+  "validate:bayda-1967-06": {
+   "state": "done",
+   "inputs": "1c957ce0446c4bad",
+   "worker": 2782,
+   "attempt": 1,
+   "version": 4,
+   "layer": "bayda-1967-06",
+   "depends": [
+    "tiles:bayda-1967-06"
+   ],
+   "updated": "2026-12-25T21:14:40Z",
+   "seconds": 273.3,
+   "output": [
+    "archive/imagery/layers/bayda/bayda-1967-06.json"
+   ],
+   "error": null,
+   "passed": true,
+   "verdict": "passed",
+   "confidence": "medium"
+  }
+ }
 }

@@ -170,6 +170,204 @@
    "passed": true,
    "verdict": "passed",
    "confidence": "medium"
+  },
+  "match:DZB00402500075H027001": {
+   "state": "done",
+   "inputs": "a0bc9ddc13c33e5b",
+   "worker": 2471,
+   "attempt": 1,
+   "version": 4,
+   "layer": "tripoli-1966-02",
+   "extent": [
+    13.1592,
+    32.8329,
+    13.1967,
+    32.9073
+   ],
+   "source": "DZB00402500075H027001",
+   "priority": 1,
+   "depends": [
+    "acquire:DZB00402500075H027001"
+   ],
+   "updated": "2026-12-25T21:10:24Z",
+   "seconds": 725.5,
+   "output": [
+    "cache:work/tripoli/DZB00402500075H027001-5a734960/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 19323,
+   "seconds_all_runs": 725
+  },
+  "picture:tripoli-1966-02": {
+   "state": "done",
+   "inputs": "8faa5e875fdfaa78",
+   "worker": 2471,
+   "attempt": 1,
+   "version": 4,
+   "layer": "tripoli-1966-02",
+   "depends": [
+    "match:DZB00402500075H027001"
+   ],
+   "updated": "2026-12-25T21:10:46Z",
+   "seconds": 12.5,
+   "output": [
+    "cache:work/tripoli/tripoli-1966-02.tif",
+    "cache:work/tripoli/tripoli-1966-02.json"
+   ],
+   "error": null,
+   "km2": 25.51
+  },
+  "tiles:tripoli-1966-02": {
+   "state": "done",
+   "inputs": "b9af750d4d08ba67",
+   "worker": 2471,
+   "attempt": 1,
+   "version": 4,
+   "layer": "tripoli-1966-02",
+   "depends": [
+    "picture:tripoli-1966-02"
+   ],
+   "updated": "2026-12-25T21:11:07Z",
+   "seconds": 20.3,
+   "output": [
+    "public/maps/tripoli-1966-02/index.json"
+   ],
+   "error": null,
+   "files": 695,
+   "bytes": 20814792
+  },
+  "validate:tripoli-1966-02": {
+   "state": "done",
+   "inputs": "e5aa82af7d99ee90",
+   "worker": 2838,
+   "attempt": 1,
+   "version": 4,
+   "layer": "tripoli-1966-02",
+   "depends": [
+    "tiles:tripoli-1966-02"
+   ],
+   "updated": "2026-12-25T21:17:41Z",
+   "seconds": 389.1,
+   "output": [
+    "archive/imagery/layers/tripoli/tripoli-1966-02.json"
+   ],
+   "error": null,
+   "passed": false,
+   "verdict": "failed",
+   "confidence": "none"
+  },
+  "match:D3C1211-400762F006": {
+   "state": "done",
+   "inputs": "c02996eb8a7a4421",
+   "worker": 2425,
+   "attempt": 1,
+   "version": 4,
+   "layer": "tripoli-1976-03",
+   "extent": [
+    13.1592,
+    32.8329,
+    13.1967,
+    32.9073
+   ],
+   "source": "D3C1211-400762F006",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1211-400762F006"
+   ],
+   "updated": "2026-12-25T21:01:40Z",
+   "seconds": 210.8,
+   "output": [
+    "cache:work/tripoli/D3C1211-400762F006-5a734960/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 50757,
+   "seconds_all_runs": 1004
+  },
+  "match:D3C1211-400762F005": {
+   "state": "done",
+   "inputs": "25c51ca399870c02",
+   "worker": 2425,
+   "attempt": 1,
+   "version": 4,
+   "layer": "tripoli-1976-03",
+   "extent": [
+    13.1592,
+    32.8329,
+    13.1967,
+    32.9073
+   ],
+   "source": "D3C1211-400762F005",
+   "priority": 1,
+   "depends": [
+    "acquire:D3C1211-400762F005"
+   ],
+   "updated": "2026-12-25T21:05:56Z",
+   "seconds": 244.5,
+   "output": [
+    "cache:work/tripoli/D3C1211-400762F005-5a734960/pairs.npz"
+   ],
+   "error": null,
+   "pairs": 14485,
+   "seconds_all_runs": 4580
+  },
+  "picture:tripoli-1976-03": {
+   "state": "done",
+   "inputs": "17bf59261593b21f",
+   "worker": 2425,
+   "attempt": 1,
+   "version": 4,
+   "layer": "tripoli-1976-03",
+   "depends": [
+    "match:D3C1211-400762F006",
+    "match:D3C1211-400762F005"
+   ],
+   "updated": "2026-12-25T21:06:34Z",
+   "seconds": 37.4,
+   "output": [
+    "cache:work/tripoli/tripoli-1976-03.tif",
+    "cache:work/tripoli/tripoli-1976-03.json"
+   ],
+   "error": null,
+   "km2": 25.48
+  },
+  "tiles:tripoli-1976-03": {
+   "state": "done",
+   "inputs": "0a54f3f8e3e2e602",
+   "worker": 2425,
+   "attempt": 1,
+   "version": 4,
+   "layer": "tripoli-1976-03",
+   "depends": [
+    "picture:tripoli-1976-03"
+   ],
+   "updated": "2026-12-25T21:06:41Z",
+   "seconds": 6.4,
+   "output": [
+    "public/maps/tripoli-1976-03/index.json"
+   ],
+   "error": null,
+   "files": 219,
+   "bytes": 9942334
+  },
+  "validate:tripoli-1976-03": {
+   "state": "done",
+   "inputs": "165a364d198e4d73",
+   "worker": 2720,
+   "attempt": 1,
+   "version": 4,
+   "layer": "tripoli-1976-03",
+   "depends": [
+    "tiles:tripoli-1976-03"
+   ],
+   "updated": "2026-12-25T21:12:55Z",
+   "seconds": 371.5,
+   "output": [
+    "archive/imagery/layers/tripoli/tripoli-1976-03.json"
+   ],
+   "error": null,
+   "passed": false,
+   "verdict": "failed",
+   "confidence": "none"
   }
  }
 }

@@ -1,0 +1,828 @@
+{
+ "id": "tripoli-1966-02",
+ "region": "tripoli",
+ "title": "Tripoli, February 1966 (KH-7 GAMBIT)",
+ "date": "1966-02-20",
+ "camera": "KH-7 GAMBIT",
+ "collection": "declassii",
+ "mission": "4025",
+ "scenes": [
+  "DZB00402500075H027001"
+ ],
+ "stated_resolution": "2 to 4 feet",
+ "film_pixel_m": [
+  0.709
+ ],
+ "delivered_pixel_m": 0.502,
+ "crs": "EPSG:3857",
+ "bbox": [
+  13.1592,
+  32.8329,
+  13.1967,
+  32.9073
+ ],
+ "coverage_km2": 29.02,
+ "coverage_land_km2": 25.51,
+ "coverage": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     13.159217834472651,
+     32.90733430409495
+    ],
+    [
+     13.159217834472651,
+     32.83286589070041
+    ],
+    [
+     13.196640014648432,
+     32.83286589070041
+    ],
+    [
+     13.196725845336909,
+     32.907262244883036
+    ],
+    [
+     13.159217834472651,
+     32.90733430409495
+    ]
+   ]
+  ]
+ },
+ "stated_error": {
+  "median_m": 2.14,
+  "p95_m": 9.18,
+  "rmse_m": 4.03
+ },
+ "alignment": [
+  {
+   "scene": "DZB00402500075H027001",
+   "segment": "DZB00402500075H027001_b.tif",
+   "joined": [],
+   "film_pixel_m": 0.709,
+   "matches": 18743,
+   "matches_on_water": 540,
+   "control_squares": 961,
+   "checkpoints": 268,
+   "dropped": 46,
+   "windows": 60,
+   "windows_held_back": 15,
+   "windows_too_weak": 2,
+   "map": "polynomial 2 + terrain + shift along the strip (smoothing 0.001)",
+   "coefficients": {
+    "centre": [
+     1467123.858,
+     3878115.656
+    ],
+    "scale": [
+     1142.431,
+     2715.858
+    ],
+    "height0": 17.16,
+    "film_xy": [
+     [
+      28474.6478,
+      25622.1987
+     ],
+     [
+      3218.9693,
+      -539.8033
+     ],
+     [
+      -0.2007,
+      -0.048
+     ],
+     [
+      368.6648,
+      1283.0575
+     ],
+     [
+      0.8379,
+      -3.9474
+     ],
+     [
+      -0.7405,
+      3.4555
+     ],
+     [
+      1.1151,
+      -2.4607
+     ],
+     [
+      0.4763,
+      1.68
+     ],
+     [
+      0.1837,
+      -0.8555
+     ]
+    ],
+    "shift_along_strip": [
+     [
+      22041,
+      -1.76,
+      0.54
+     ],
+     [
+      22358,
+      -0.9,
+      0.29
+     ],
+     [
+      22676,
+      -0.08,
+      0.05
+     ],
+     [
+      22993,
+      0.58,
+      -0.12
+     ],
+     [
+      23310,
+      0.98,
+      -0.2
+     ],
+     [
+      23627,
+      1.11,
+      -0.22
+     ],
+     [
+      23945,
+      1.11,
+      -0.25
+     ],
+     [
+      24262,
+      1.04,
+      -0.27
+     ],
+     [
+      24579,
+      0.86,
+      -0.28
+     ],
+     [
+      24896,
+      0.49,
+      -0.25
+     ],
+     [
+      25213,
+      -0.05,
+      -0.16
+     ],
+     [
+      25531,
+      -0.67,
+      0.01
+     ],
+     [
+      25848,
+      -1.27,
+      0.23
+     ],
+     [
+      26165,
+      -1.84,
+      0.5
+     ],
+     [
+      26482,
+      -2.42,
+      0.74
+     ],
+     [
+      26800,
+      -2.99,
+      0.86
+     ],
+     [
+      27117,
+      -3.37,
+      0.84
+     ],
+     [
+      27434,
+      -3.25,
+      0.71
+     ],
+     [
+      27751,
+      -2.49,
+      0.52
+     ],
+     [
+      28068,
+      -1.18,
+      0.3
+     ],
+     [
+      28386,
+      0.56,
+      0.06
+     ],
+     [
+      28703,
+      2.57,
+      -0.25
+     ],
+     [
+      29020,
+      4.57,
+      -0.64
+     ],
+     [
+      29337,
+      6.16,
+      -1.07
+     ],
+     [
+      29655,
+      6.71,
+      -1.41
+     ],
+     [
+      29972,
+      6.03,
+      -1.55
+     ],
+     [
+      30289,
+      4.58,
+      -1.43
+     ],
+     [
+      30606,
+      2.97,
+      -1.08
+     ],
+     [
+      30923,
+      1.63,
+      -0.69
+     ],
+     [
+      31241,
+      0.63,
+      -0.38
+     ],
+     [
+      31558,
+      -0.09,
+      -0.19
+     ],
+     [
+      31875,
+      -0.41,
+      -0.03
+     ],
+     [
+      32192,
+      -0.28,
+      0.13
+     ],
+     [
+      32510,
+      -0.02,
+      0.33
+     ],
+     [
+      32827,
+      -0.04,
+      0.51
+     ],
+     [
+      33144,
+      -0.55,
+      0.58
+     ],
+     [
+      33461,
+      -1.44,
+      0.55
+     ],
+     [
+      33778,
+      -2.52,
+      0.52
+     ],
+     [
+      34096,
+      -3.69,
+      0.5
+     ],
+     [
+      34413,
+      -4.87,
+      0.49
+     ]
+    ]
+   },
+   "compared": [
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 5.89,
+     "median_m": 4.4,
+     "p95_m": 10.86
+    },
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": 1e-05,
+     "rmse_m": 7.07,
+     "median_m": 4.88,
+     "p95_m": 11.93
+    },
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.0001,
+     "rmse_m": 6.33,
+     "median_m": 4.79,
+     "p95_m": 11.05
+    },
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.001,
+     "rmse_m": 5.75,
+     "median_m": 4.73,
+     "p95_m": 10.2
+    },
+    {
+     "order": 1,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.01,
+     "rmse_m": 5.61,
+     "median_m": 4.4,
+     "p95_m": 9.93
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 4.27,
+     "median_m": 2.75,
+     "p95_m": 8.6
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": 1e-05,
+     "rmse_m": 3.94,
+     "median_m": 2.7,
+     "p95_m": 7.6
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.0001,
+     "rmse_m": 3.71,
+     "median_m": 2.5,
+     "p95_m": 7.19
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.001,
+     "rmse_m": 3.62,
+     "median_m": 2.52,
+     "p95_m": 7.05
+    },
+    {
+     "order": 1,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.01,
+     "rmse_m": 3.78,
+     "median_m": 2.56,
+     "p95_m": 7.25
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 4.39,
+     "median_m": 2.38,
+     "p95_m": 9.34
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 3.89,
+     "median_m": 1.91,
+     "p95_m": 7.75
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 3.82,
+     "median_m": 2.04,
+     "p95_m": 7.74
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 3.81,
+     "median_m": 2.09,
+     "p95_m": 7.91
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 4.02,
+     "median_m": 2.06,
+     "p95_m": 8.27
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 4.31,
+     "median_m": 2.37,
+     "p95_m": 9.04
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": 1e-05,
+     "rmse_m": 3.32,
+     "median_m": 2.06,
+     "p95_m": 6.98
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.0001,
+     "rmse_m": 3.23,
+     "median_m": 1.94,
+     "p95_m": 7.06
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.001,
+     "rmse_m": 3.23,
+     "median_m": 1.99,
+     "p95_m": 6.87
+    },
+    {
+     "order": 2,
+     "terrain": false,
+     "smooth": null,
+     "along": 0.01,
+     "rmse_m": 3.57,
+     "median_m": 2.01,
+     "p95_m": 6.9
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 3.81,
+     "median_m": 2.0,
+     "p95_m": 8.45
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.0003,
+     "along": null,
+     "rmse_m": 3.52,
+     "median_m": 1.94,
+     "p95_m": 7.52
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.001,
+     "along": null,
+     "rmse_m": 3.49,
+     "median_m": 2.01,
+     "p95_m": 7.42
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.003,
+     "along": null,
+     "rmse_m": 3.48,
+     "median_m": 2.08,
+     "p95_m": 7.25
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.03,
+     "along": null,
+     "rmse_m": 3.59,
+     "median_m": 1.92,
+     "p95_m": 7.65
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": 0.3,
+     "along": null,
+     "rmse_m": 3.78,
+     "median_m": 2.04,
+     "p95_m": 8.2
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": 1e-05,
+     "rmse_m": 3.01,
+     "median_m": 1.89,
+     "p95_m": 6.21
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.0001,
+     "rmse_m": 2.88,
+     "median_m": 1.74,
+     "p95_m": 5.83
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.001,
+     "rmse_m": 2.82,
+     "median_m": 1.79,
+     "p95_m": 5.49
+    },
+    {
+     "order": 2,
+     "terrain": true,
+     "smooth": null,
+     "along": 0.01,
+     "rmse_m": 3.09,
+     "median_m": 1.89,
+     "p95_m": 5.9
+    },
+    {
+     "order": 3,
+     "terrain": false,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 4.33,
+     "median_m": 2.04,
+     "p95_m": 8.92
+    },
+    {
+     "order": 3,
+     "terrain": true,
+     "smooth": null,
+     "along": null,
+     "rmse_m": 3.94,
+     "median_m": 1.94,
+     "p95_m": 8.17
+    }
+   ],
+   "checkpoint_error": {
+    "points": 268,
+    "windows": 15,
+    "rmse_m": 2.59,
+    "median_m": 1.61,
+    "p90_m": 4.41,
+    "p95_m": 4.81,
+    "max_m": 7.26,
+    "bias_east_m": 0.09,
+    "bias_north_m": -0.35
+   },
+   "checkpoint_error_by_reference": {
+    "esri-wayback-10": {
+     "points": 68,
+     "windows": 4,
+     "rmse_m": 2.61,
+     "median_m": 1.81,
+     "p90_m": 4.09,
+     "p95_m": 4.36,
+     "max_m": 7.26,
+     "bias_east_m": 1.02,
+     "bias_north_m": 1.23
+    },
+    "tripoli-1972-11": {
+     "points": 200,
+     "windows": 11,
+     "rmse_m": 2.58,
+     "median_m": 1.61,
+     "p90_m": 4.56,
+     "p95_m": 4.9,
+     "max_m": 6.32,
+     "bias_east_m": -0.03,
+     "bias_north_m": -0.91
+    }
+   },
+   "every_window_in_turn": {
+    "points": 1007,
+    "windows": 60,
+    "rmse_m": 3.01,
+    "median_m": 1.79,
+    "p90_m": 4.81,
+    "p95_m": 6.7,
+    "max_m": 10.79,
+    "bias_east_m": 0.09,
+    "bias_north_m": -0.05
+   },
+   "every_window_by_reference": {
+    "esri-wayback-10": {
+     "points": 302,
+     "windows": 23,
+     "rmse_m": 3.91,
+     "median_m": 2.48,
+     "p90_m": 7.09,
+     "p95_m": 8.83,
+     "max_m": 10.79,
+     "bias_east_m": 0.36,
+     "bias_north_m": 1.75
+    },
+    "tripoli-1972-11": {
+     "points": 705,
+     "windows": 39,
+     "rmse_m": 2.58,
+     "median_m": 1.57,
+     "p90_m": 4.23,
+     "p95_m": 5.12,
+     "max_m": 9.86,
+     "bias_east_m": -0.01,
+     "bias_north_m": -0.53
+    }
+   },
+   "fitted_error": {
+    "points": 961,
+    "windows": 59,
+    "rmse_m": 2.15,
+    "median_m": 1.42,
+    "p90_m": 3.43,
+    "p95_m": 4.26,
+    "max_m": 7.89,
+    "bias_east_m": 0.09,
+    "bias_north_m": -0.1
+   },
+   "stated_error": {
+    "median_m": 2.14,
+    "p95_m": 9.18,
+    "rmse_m": 4.03,
+    "checked_windows": 60,
+    "held_back_windows": 15
+   },
+   "control_file": "archive/imagery/control/tripoli/DZB00402500075H027001.csv",
+   "matched_against": [
+    "esri-wayback-10",
+    "tripoli-1972-11",
+    "tripoli-1983-08"
+   ],
+   "frame_edge_agreement": [
+    0.59,
+    1.0
+   ]
+  }
+ ],
+ "tone": [
+  13.0,
+  241.0
+ ],
+ "joins": [],
+ "reference": {
+  "match": "esri-wayback-10",
+  "site": "esri-wayback-12718",
+  "offset_m": [
+   0.85,
+   -0.33
+  ],
+  "offset_spread_m": [
+   0.7,
+   0.32
+  ],
+  "offset_windows": 35
+ },
+ "terrain": "Copernicus GLO-30 (smoothed to about 90 m)",
+ "levels": [
+  12,
+  17
+ ],
+ "tiles": {
+  "path": "maps/tripoli-1966-02",
+  "files": 695,
+  "bytes": 20814792,
+  "version": 1
+ },
+ "picture": {
+  "sha256": "88afd89bf0007225af17af727f44cece650d48076ccf520badfc20c7c1145b6e",
+  "bytes": 73307014
+ },
+ "processing_version": 4,
+ "licence": "Public domain (U.S. government work)",
+ "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+ "scan_sha256": {
+  "DZB00402500075H027001": "68b839b72ea0d9a8e5671e74e8bd97775819367eae4a468c24f877394112b420"
+ },
+ "checks": {
+  "version": 4,
+  "picture_sha256": "88afd89bf0007225af17af727f44cece650d48076ccf520badfc20c7c1145b6e",
+  "against_todays_picture": {
+   "reference": "esri-wayback-12718",
+   "method": "LoFTR on the finished picture, other windows than the fit",
+   "windows_tried": 75,
+   "points": 255,
+   "windows": 18,
+   "rmse_m": 2.51,
+   "median_m": 1.42,
+   "p90_m": 4.45,
+   "p95_m": 6.53,
+   "max_m": 7.8,
+   "bias_east_m": -0.48,
+   "bias_north_m": -0.9,
+   "worst_window_m": 5.98,
+   "windows_over_3_m": 1,
+   "far_points": []
+  },
+  "against_other_dates": [
+   {
+    "other": "tripoli-1983-08",
+    "method": "SIFT corners",
+    "points": 13,
+    "windows": 1,
+    "rmse_m": 38.51,
+    "median_m": 3.35,
+    "p90_m": 3.94,
+    "p95_m": 138.38,
+    "max_m": 138.38,
+    "bias_east_m": 3.29,
+    "bias_north_m": -0.87,
+    "other_sha256": "127c8647ce2210ddf9eba13a297b05d17b9f3d1a7c194822f35a0fce54e58124"
+   },
+   {
+    "other": "tripoli-1972-11",
+    "method": "SIFT corners",
+    "points": 93,
+    "windows": 6,
+    "rmse_m": 2.62,
+    "median_m": 2.23,
+    "p90_m": 3.57,
+    "p95_m": 4.99,
+    "max_m": 6.87,
+    "bias_east_m": 1.02,
+    "bias_north_m": 1.53,
+    "other_sha256": "1ea0301edea74e1a56689a19f2145c66b623d1348808eb7044e51d275cf04b65"
+   }
+  ],
+  "tiles": {
+   "files": 695,
+   "listed": 695,
+   "missing": 0,
+   "extra": 0,
+   "unreadable": 0,
+   "psnr_db": 38.8,
+   "psnr_worst_db": 37.0,
+   "edge_step": 7.67,
+   "inner_step": 5.82,
+   "ok": true
+  },
+  "verdict": "failed",
+  "judged_on": "its check points",
+  "passed": false,
+  "limits": {
+   "median_m": 2.5,
+   "p95_m": 8.0
+  },
+  "error_for_readers": {
+   "median_m": 2.14,
+   "p95_m": 9.18
+  },
+  "confidence": "none"
+ }
+}

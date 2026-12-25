@@ -3,9 +3,9 @@
  "count": 194,
  "states": {
   "free to download": 167,
-  "aligned and checked": 10,
-  "in the shared cache": 10,
+  "aligned and checked": 12,
   "published (older method)": 6,
+  "in the shared cache": 8,
   "aligned, not judged": 1
  },
  "scenes": [
@@ -886,7 +886,7 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 3277475512,
    "preview": "https://ims.cr.usgs.gov/browse/declassii/004025/00026/DZB00402500026H025001-01292.jpg",
-   "state": "in the shared cache",
+   "state": "aligned and checked",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
    "regions": [],
@@ -916,7 +916,51 @@
       "sha256": "477e8f1503bba5b62d897b1fad067db206bf1d388a7a6f877b0ce84d58a3973c"
      }
     ]
-   }
+   },
+   "layers": [
+    {
+     "layer": "bayda-1966-02",
+     "region": "bayda",
+     "native_pixel_m": 0.618,
+     "delivered_pixel_m": 0.502,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain + shift along the strip (smoothing 0.0001)",
+     "control_points": 852,
+     "control_file": "archive/imagery/control/bayda/DZB00402500026H025001.csv",
+     "checkpoints": {
+      "points": 215,
+      "windows": 11,
+      "rmse_m": 2.47,
+      "median_m": 1.54,
+      "p90_m": 4.02,
+      "p95_m": 5.33,
+      "max_m": 6.76,
+      "bias_east_m": -0.08,
+      "bias_north_m": -0.32
+     },
+     "stated_error": {
+      "median_m": 1.54,
+      "p95_m": 5.1
+     },
+     "judged_on": "today's picture",
+     "coverage_land_km2": 25.07,
+     "bbox": [
+      21.7208,
+      32.738,
+      21.7636,
+      32.7943
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/bayda-1966-02",
+      "files": 566,
+      "bytes": 31571590,
+      "version": 1
+     },
+     "picture_sha256": "d8be1a8fe63e7a570f6ed0ce9196a480e44a7793713ada0f1e2f8b39f481e438",
+     "record": "archive/imagery/layers/bayda/bayda-1966-02.json"
+    }
+   ]
   },
   {
    "scene": "DZB00402500026H026001",
@@ -1017,6 +1061,48 @@
     ]
    },
    "layers": [
+    {
+     "layer": "tripoli-1966-02",
+     "region": "tripoli",
+     "native_pixel_m": 0.709,
+     "delivered_pixel_m": 0.502,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain + shift along the strip (smoothing 0.001)",
+     "control_points": 961,
+     "control_file": "archive/imagery/control/tripoli/DZB00402500075H027001.csv",
+     "checkpoints": {
+      "points": 268,
+      "windows": 15,
+      "rmse_m": 2.59,
+      "median_m": 1.61,
+      "p90_m": 4.41,
+      "p95_m": 4.81,
+      "max_m": 7.26,
+      "bias_east_m": 0.09,
+      "bias_north_m": -0.35
+     },
+     "stated_error": {
+      "median_m": 2.14,
+      "p95_m": 9.18
+     },
+     "judged_on": "its check points",
+     "coverage_land_km2": 25.51,
+     "bbox": [
+      13.1592,
+      32.8329,
+      13.1967,
+      32.9073
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/tripoli-1966-02",
+      "files": 695,
+      "bytes": 20814792,
+      "version": 1
+     },
+     "picture_sha256": "88afd89bf0007225af17af727f44cece650d48076ccf520badfc20c7c1145b6e",
+     "record": "archive/imagery/layers/tripoli/tripoli-1966-02.json"
+    },
     {
      "layer": "kh7-1966",
      "region": "tripoli",
@@ -1627,7 +1713,7 @@
    "stated_resolution": "2 to 4 feet",
    "bytes": 2230678800,
    "preview": "https://ims.cr.usgs.gov/browse/declassii/004038/00042/DZB00403800042H024001-00384.jpg",
-   "state": "in the shared cache",
+   "state": "aligned and checked",
    "licence": "Public domain (U.S. government work)",
    "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
    "regions": [],
@@ -1650,7 +1736,51 @@
       "sha256": "e26810b72f9d0822a72b92082e68bc377a42a981f03b429dade9e7341531dacb"
      }
     ]
-   }
+   },
+   "layers": [
+    {
+     "layer": "bayda-1967-06",
+     "region": "bayda",
+     "native_pixel_m": 0.625,
+     "delivered_pixel_m": 0.502,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain + shift along the strip (smoothing 0.0001)",
+     "control_points": 905,
+     "control_file": "archive/imagery/control/bayda/DZB00403800042H024001.csv",
+     "checkpoints": {
+      "points": 211,
+      "windows": 10,
+      "rmse_m": 1.68,
+      "median_m": 1.07,
+      "p90_m": 2.89,
+      "p95_m": 3.15,
+      "max_m": 5.31,
+      "bias_east_m": 0.21,
+      "bias_north_m": 0.31
+     },
+     "stated_error": {
+      "median_m": 1.25,
+      "p95_m": 7.25
+     },
+     "judged_on": "today's picture",
+     "coverage_land_km2": 24.78,
+     "bbox": [
+      21.7208,
+      32.738,
+      21.7636,
+      32.7943
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/bayda-1967-06",
+      "files": 558,
+      "bytes": 28928086,
+      "version": 1
+     },
+     "picture_sha256": "9660ec3a49514941bdfcd6e482a4508ea7bf1853dbdc9475d16643bdb955e081",
+     "record": "archive/imagery/layers/bayda/bayda-1967-06.json"
+    }
+   ]
   },
   {
    "scene": "DS1043-2201DF029",
@@ -4308,6 +4438,48 @@
    },
    "layers": [
     {
+     "layer": "tripoli-1976-03",
+     "region": "tripoli",
+     "native_pixel_m": 0.811,
+     "delivered_pixel_m": 1.003,
+     "crs": "EPSG:3857",
+     "map": "polynomial 1",
+     "control_points": 415,
+     "control_file": "archive/imagery/control/tripoli/D3C1211-400762F005.csv",
+     "checkpoints": {
+      "points": 92,
+      "windows": 4,
+      "rmse_m": 4.02,
+      "median_m": 1.26,
+      "p90_m": 7.77,
+      "p95_m": 7.99,
+      "max_m": 8.28,
+      "bias_east_m": -0.38,
+      "bias_north_m": -0.25
+     },
+     "stated_error": {
+      "median_m": 5.58,
+      "p95_m": 10.32
+     },
+     "judged_on": "its check points",
+     "coverage_land_km2": 25.48,
+     "bbox": [
+      13.1592,
+      32.8329,
+      13.1967,
+      32.9073
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/tripoli-1976-03",
+      "files": 219,
+      "bytes": 9942334,
+      "version": 1
+     },
+     "picture_sha256": "ef5f68758a832585e249729eccb8fdea231aa5bab09ee01d91cc3e3a51f9fa23",
+     "record": "archive/imagery/layers/tripoli/tripoli-1976-03.json"
+    },
+    {
      "layer": "kh9-1976-north",
      "region": "tripoli",
      "control_points": 357,
@@ -4414,6 +4586,48 @@
     ]
    },
    "layers": [
+    {
+     "layer": "tripoli-1976-03",
+     "region": "tripoli",
+     "native_pixel_m": 0.797,
+     "delivered_pixel_m": 1.003,
+     "crs": "EPSG:3857",
+     "map": "polynomial 2 + terrain + thin plate (smoothing 0.003)",
+     "control_points": 1812,
+     "control_file": "archive/imagery/control/tripoli/D3C1211-400762F006.csv",
+     "checkpoints": {
+      "points": 331,
+      "windows": 16,
+      "rmse_m": 3.79,
+      "median_m": 1.41,
+      "p90_m": 6.93,
+      "p95_m": 8.34,
+      "max_m": 13.87,
+      "bias_east_m": -0.29,
+      "bias_north_m": -0.06
+     },
+     "stated_error": {
+      "median_m": 5.58,
+      "p95_m": 10.32
+     },
+     "judged_on": "its check points",
+     "coverage_land_km2": 25.48,
+     "bbox": [
+      13.1592,
+      32.8329,
+      13.1967,
+      32.9073
+     ],
+     "processing_version": 4,
+     "tiles": {
+      "path": "maps/tripoli-1976-03",
+      "files": 219,
+      "bytes": 9942334,
+      "version": 1
+     },
+     "picture_sha256": "ef5f68758a832585e249729eccb8fdea231aa5bab09ee01d91cc3e3a51f9fa23",
+     "record": "archive/imagery/layers/tripoli/tripoli-1976-03.json"
+    },
     {
      "layer": "kh9-1976-south",
      "region": "tripoli",

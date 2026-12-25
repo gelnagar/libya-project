@@ -1,0 +1,7132 @@
+{
+ "about": "Declassified satellite scenes over Libya that are free to download, and what has been done with each. Search it with: python3 -m scripts.imagery registry --near 20.06,32.11 --from 1970 --to 1980",
+ "count": 194,
+ "states": {
+  "free to download": 183,
+  "in the shared cache": 5,
+  "published (older method)": 6
+ },
+ "scenes": [
+  {
+   "scene": "DS09058A041MC044",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1963-08-29",
+   "footprint": [
+    [
+     21.052,
+     32.84
+    ],
+    [
+     25.844,
+     33.726
+    ],
+    [
+     24.607,
+     38.718
+    ],
+    [
+     19.523,
+     37.776
+    ],
+    [
+     21.052,
+     32.84
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 275276221,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9058A/041M/C/DS09058A041MC044.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09058A041MC056",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1963-08-29",
+   "footprint": [
+    [
+     23.299,
+     15.589
+    ],
+    [
+     27.421,
+     16.412
+    ],
+    [
+     26.398,
+     21.347
+    ],
+    [
+     22.162,
+     20.501
+    ],
+    [
+     23.299,
+     15.589
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 199012534,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9058A/041M/C/DS09058A041MC056.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09058A041MC057",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1963-08-29",
+   "footprint": [
+    [
+     23.443,
+     14.144
+    ],
+    [
+     27.534,
+     14.964
+    ],
+    [
+     26.52,
+     19.897
+    ],
+    [
+     22.325,
+     19.056
+    ],
+    [
+     23.443,
+     14.144
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 205378803,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9058A/041M/C/DS09058A041MC057.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09059A010MC023",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1963-10-29",
+   "footprint": [
+    [
+     8.796,
+     29.28
+    ],
+    [
+     14.176,
+     29.522
+    ],
+    [
+     13.991,
+     35.348
+    ],
+    [
+     8.257,
+     35.09
+    ],
+    [
+     8.796,
+     29.28
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 236141796,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9059A/010M/C/DS09059A010MC023.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09059A041MC031",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1963-10-29",
+   "footprint": [
+    [
+     21.657,
+     14.596
+    ],
+    [
+     26.541,
+     14.873
+    ],
+    [
+     26.26,
+     20.752
+    ],
+    [
+     21.214,
+     20.466
+    ],
+    [
+     21.657,
+     14.596
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 261856456,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9059A/041M/C/DS09059A041MC031.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09059A057MC031",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1963-10-29",
+   "footprint": [
+    [
+     17.03,
+     14.521
+    ],
+    [
+     21.913,
+     14.798
+    ],
+    [
+     21.631,
+     20.677
+    ],
+    [
+     16.588,
+     20.391
+    ],
+    [
+     17.03,
+     14.521
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 221982283,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9059A/057M/C/DS09059A057MC031.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09065A010MC050",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1964-06-14",
+   "footprint": [
+    [
+     13.999,
+     32.674
+    ],
+    [
+     17.808,
+     37.923
+    ],
+    [
+     12.331,
+     40.414
+    ],
+    [
+     8.775,
+     35.002
+    ],
+    [
+     13.999,
+     32.674
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 251997365,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9065A/010M/C/DS09065A010MC050.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09065A057MC050",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1964-06-17",
+   "footprint": [
+    [
+     20.29,
+     27.361
+    ],
+    [
+     23.613,
+     32.721
+    ],
+    [
+     18.396,
+     35.025
+    ],
+    [
+     15.288,
+     29.539
+    ],
+    [
+     20.29,
+     27.361
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 236134803,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9065A/057M/C/DS09065A057MC050.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ]
+  },
+  {
+   "scene": "DS09065A088MC056",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1964-06-18",
+   "footprint": [
+    [
+     27.082,
+     15.458
+    ],
+    [
+     29.707,
+     20.974
+    ],
+    [
+     24.913,
+     22.977
+    ],
+    [
+     22.417,
+     17.397
+    ],
+    [
+     27.082,
+     15.458
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 253495412,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9065A/088M/C/DS09065A088MC056.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09065A088MC057",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1964-06-18",
+   "footprint": [
+    [
+     26.131,
+     13.822
+    ],
+    [
+     28.695,
+     19.35
+    ],
+    [
+     23.945,
+     21.327
+    ],
+    [
+     21.497,
+     15.74
+    ],
+    [
+     26.131,
+     13.822
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 257457742,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9065A/088M/C/DS09065A088MC057.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09065A088MC058",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1964-06-18",
+   "footprint": [
+    [
+     25.18,
+     12.185
+    ],
+    [
+     27.688,
+     17.726
+    ],
+    [
+     22.977,
+     19.677
+    ],
+    [
+     20.574,
+     14.084
+    ],
+    [
+     25.18,
+     12.185
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 236720393,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9065A/088M/C/DS09065A088MC058.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09066A009MC055",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1964-08-21",
+   "footprint": [
+    [
+     25.314,
+     15.934
+    ],
+    [
+     27.959,
+     21.447
+    ],
+    [
+     23.151,
+     23.459
+    ],
+    [
+     20.638,
+     17.88
+    ],
+    [
+     25.314,
+     15.934
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 252146018,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9066A/009M/C/DS09066A009MC055.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS09066A064MC019",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1964-08-21",
+   "footprint": [
+    [
+     10.73,
+     31.343
+    ],
+    [
+     15.809,
+     33.602
+    ],
+    [
+     12.422,
+     38.947
+    ],
+    [
+     7.109,
+     36.54
+    ],
+    [
+     10.73,
+     31.343
+    ]
+   ],
+   "stated_resolution": "Vertical Low",
+   "bytes": 323670784,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/9066A/064M/C/DS09066A064MC019.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1028-2104DF035",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1965-12-31",
+   "footprint": [
+    [
+     23.9,
+     24.466
+    ],
+    [
+     26.566,
+     24.85
+    ],
+    [
+     26.516,
+     25
+    ],
+    [
+     23.9,
+     24.633
+    ],
+    [
+     23.9,
+     24.466
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 709766749,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1028-2/104D/F/DS1028-2104DF035.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1028-2104DF036",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1965-12-31",
+   "footprint": [
+    [
+     23.933,
+     24.3
+    ],
+    [
+     26.6,
+     24.716
+    ],
+    [
+     26.533,
+     24.866
+    ],
+    [
+     23.933,
+     24.466
+    ],
+    [
+     23.933,
+     24.3
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 732587501,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1028-2/104D/F/DS1028-2104DF036.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1028-2104DF037",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1965-12-31",
+   "footprint": [
+    [
+     23.95,
+     24.166
+    ],
+    [
+     26.616,
+     24.566
+    ],
+    [
+     26.566,
+     24.716
+    ],
+    [
+     23.95,
+     24.333
+    ],
+    [
+     23.95,
+     24.166
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 699326074,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1028-2/104D/F/DS1028-2104DF037.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1028-2104DF038",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1965-12-31",
+   "footprint": [
+    [
+     23.966,
+     24.033
+    ],
+    [
+     26.633,
+     24.4
+    ],
+    [
+     26.583,
+     24.566
+    ],
+    [
+     23.966,
+     24.183
+    ],
+    [
+     23.966,
+     24.033
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 745237496,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1028-2/104D/F/DS1028-2104DF038.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1028-2104DF039",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1965-12-31",
+   "footprint": [
+    [
+     24,
+     23.866
+    ],
+    [
+     26.666,
+     24.283
+    ],
+    [
+     26.6,
+     24.433
+    ],
+    [
+     24,
+     24.016
+    ],
+    [
+     24,
+     23.866
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 703685859,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1028-2/104D/F/DS1028-2104DF039.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1028-2104DF040",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1965-12-31",
+   "footprint": [
+    [
+     24.033,
+     23.716
+    ],
+    [
+     26.683,
+     24.133
+    ],
+    [
+     26.616,
+     24.283
+    ],
+    [
+     24.033,
+     23.866
+    ],
+    [
+     24.033,
+     23.716
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 760558994,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1028-2/104D/F/DS1028-2104DF040.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1028-2104DF041",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1965-12-31",
+   "footprint": [
+    [
+     24.05,
+     23.566
+    ],
+    [
+     26.7,
+     23.983
+    ],
+    [
+     26.65,
+     24.133
+    ],
+    [
+     24.05,
+     23.733
+    ],
+    [
+     24.05,
+     23.566
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 728841091,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1028-2/104D/F/DS1028-2104DF041.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00402400026H020001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1966-01-21",
+   "footprint": [
+    [
+     19.932,
+     31.932
+    ],
+    [
+     20.215,
+     31.9
+    ],
+    [
+     20.3,
+     32.4
+    ],
+    [
+     20,
+     32.432
+    ],
+    [
+     19.932,
+     31.932
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2402716521,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004024/00026/DZB00402400026H020001-01404.jpg",
+   "state": "in the shared cache",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "f36125d09b9f8831c228cee0769399b69179da06f5c00e9222d5986e2f7c610f",
+    "files": [
+     {
+      "name": "DZB00402400026H020001_a.tif",
+      "width": 36381,
+      "height": 35650,
+      "bytes": 558949969,
+      "sha256": "de01fa1467969f9bd0ff7032b17ec492ad4066e99f3373bead98183257308945"
+     },
+     {
+      "name": "DZB00402400026H020001_b.tif",
+      "width": 36381,
+      "height": 35650,
+      "bytes": 759166265,
+      "sha256": "dc81e44021fde6fe1c5bfaa9e5a3e13c0a1f1bfc7b09f4e2270bf99f6226cb25"
+     },
+     {
+      "name": "DZB00402400026H020001_c.tif",
+      "width": 36381,
+      "height": 35650,
+      "bytes": 668267908,
+      "sha256": "a3f77328710d53fd166bc4a629cdaadd39b2af7d016661437912d1706aab45ca"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "DZB00402400026H021001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1966-01-21",
+   "footprint": [
+    [
+     19.882,
+     31.965
+    ],
+    [
+     20.165,
+     31.932
+    ],
+    [
+     20.232,
+     32.4
+    ],
+    [
+     19.95,
+     32.432
+    ],
+    [
+     19.882,
+     31.965
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2354980280,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004024/00026/DZB00402400026H021001-01404.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ]
+  },
+  {
+   "scene": "DZB00402500026H025001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1966-02-17",
+   "footprint": [
+    [
+     21.565,
+     32.582
+    ],
+    [
+     21.765,
+     32.55
+    ],
+    [
+     21.882,
+     33.015
+    ],
+    [
+     21.682,
+     33.05
+    ],
+    [
+     21.565,
+     32.582
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3277475512,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004025/00026/DZB00402500026H025001-01292.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00402500026H026001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1966-02-17",
+   "footprint": [
+    [
+     21.532,
+     32.6
+    ],
+    [
+     21.732,
+     32.565
+    ],
+    [
+     21.832,
+     33.032
+    ],
+    [
+     21.632,
+     33.065
+    ],
+    [
+     21.532,
+     32.6
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3184011168,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004025/00026/DZB00402500026H026001-01292.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00402500075H027001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1966-02-20",
+   "footprint": [
+    [
+     12.95,
+     32.65
+    ],
+    [
+     13.2,
+     32.615
+    ],
+    [
+     13.3,
+     33.132
+    ],
+    [
+     13.05,
+     33.165
+    ],
+    [
+     12.95,
+     32.65
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1855052284,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004025/00075/DZB00402500075H027001-01338.jpg",
+   "state": "published (older method)",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "tripoli"
+   ],
+   "layers": [
+    {
+     "layer": "kh7-1966",
+     "region": "tripoli",
+     "control_points": 412,
+     "fitted_error": {
+      "rmse_m": 31.9,
+      "median_m": 8.0,
+      "p90_m": 34.2
+     },
+     "checkpoints": null,
+     "note": "error measured on the fitted points, not on held-back checkpoints",
+     "record": "archive/maps/overlays.json"
+    }
+   ]
+  },
+  {
+   "scene": "DS1034-1010DA006",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1966-06-22",
+   "footprint": [
+    [
+     11.95,
+     27.666
+    ],
+    [
+     14.883,
+     28.05
+    ],
+    [
+     14.9,
+     28.216
+    ],
+    [
+     11.883,
+     27.833
+    ],
+    [
+     11.95,
+     27.666
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 829268504,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1034-1/010D/A/DS1034-1010DA006.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1034-1010DA007",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1966-06-22",
+   "footprint": [
+    [
+     11.983,
+     27.466
+    ],
+    [
+     14.916,
+     27.85
+    ],
+    [
+     14.933,
+     28.033
+    ],
+    [
+     11.916,
+     27.633
+    ],
+    [
+     11.983,
+     27.466
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 819253394,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1034-1/010D/A/DS1034-1010DA007.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1034-1010DA008",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1966-06-22",
+   "footprint": [
+    [
+     12.016,
+     27.266
+    ],
+    [
+     14.95,
+     27.666
+    ],
+    [
+     14.95,
+     27.833
+    ],
+    [
+     11.95,
+     27.433
+    ],
+    [
+     12.016,
+     27.266
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 806967360,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1034-1/010D/A/DS1034-1010DA008.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1034-1010DA009",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1966-06-22",
+   "footprint": [
+    [
+     12.05,
+     27.066
+    ],
+    [
+     14.966,
+     27.466
+    ],
+    [
+     14.983,
+     27.65
+    ],
+    [
+     11.983,
+     27.233
+    ],
+    [
+     12.05,
+     27.066
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 800461388,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1034-1/010D/A/DS1034-1010DA009.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1034-1010DF005",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1966-06-22",
+   "footprint": [
+    [
+     11.933,
+     27.55
+    ],
+    [
+     14.95,
+     27.966
+    ],
+    [
+     14.883,
+     28.133
+    ],
+    [
+     11.933,
+     27.733
+    ],
+    [
+     11.933,
+     27.55
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 903591849,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1034-1/010D/F/DS1034-1010DF005.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1034-1010DF006",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1966-06-22",
+   "footprint": [
+    [
+     11.966,
+     27.366
+    ],
+    [
+     14.983,
+     27.783
+    ],
+    [
+     14.916,
+     27.95
+    ],
+    [
+     11.966,
+     27.533
+    ],
+    [
+     11.966,
+     27.366
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 918669538,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1034-1/010D/F/DS1034-1010DF006.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1034-1010DF007",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1966-06-22",
+   "footprint": [
+    [
+     12,
+     27.166
+    ],
+    [
+     15.016,
+     27.583
+    ],
+    [
+     14.95,
+     27.75
+    ],
+    [
+     12,
+     27.35
+    ],
+    [
+     12,
+     27.166
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 903876760,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1034-1/010D/F/DS1034-1010DF007.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1034-1010DF008",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1966-06-22",
+   "footprint": [
+    [
+     12.033,
+     26.983
+    ],
+    [
+     15.033,
+     27.383
+    ],
+    [
+     14.966,
+     27.55
+    ],
+    [
+     12.033,
+     27.15
+    ],
+    [
+     12.033,
+     26.983
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 863273634,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1034-1/010D/F/DS1034-1010DF008.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00403600010H022001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1967-02-03",
+   "footprint": [
+    [
+     14.215,
+     26.915
+    ],
+    [
+     14.532,
+     26.832
+    ],
+    [
+     14.632,
+     27.115
+    ],
+    [
+     14.315,
+     27.2
+    ],
+    [
+     14.215,
+     26.915
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1541690883,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004036/00010/DZB00403600010H022001-00429.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00403600010H023001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1967-02-03",
+   "footprint": [
+    [
+     14.165,
+     26.95
+    ],
+    [
+     14.482,
+     26.865
+    ],
+    [
+     14.582,
+     27.15
+    ],
+    [
+     14.282,
+     27.232
+    ],
+    [
+     14.165,
+     26.95
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1443897647,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004036/00010/DZB00403600010H023001-00429.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00403600091H028001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1967-02-08",
+   "footprint": [
+    [
+     9.282,
+     30.065
+    ],
+    [
+     9.6,
+     29.965
+    ],
+    [
+     9.7,
+     30.215
+    ],
+    [
+     9.382,
+     30.315
+    ],
+    [
+     9.282,
+     30.065
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1808656211,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004036/00091/DZB00403600091H028001-00468.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00403600091H029001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1967-02-08",
+   "footprint": [
+    [
+     9.232,
+     30.065
+    ],
+    [
+     9.55,
+     29.982
+    ],
+    [
+     9.65,
+     30.232
+    ],
+    [
+     9.315,
+     30.315
+    ],
+    [
+     9.232,
+     30.065
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1790538544,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004036/00091/DZB00403600091H029001-00468.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00403700010H012001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1967-05-23",
+   "footprint": [
+    [
+     15.05,
+     32.215
+    ],
+    [
+     15.232,
+     32.2
+    ],
+    [
+     15.265,
+     32.5
+    ],
+    [
+     15.082,
+     32.515
+    ],
+    [
+     15.05,
+     32.215
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1396678275,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004037/00010/DZB00403700010H012001-00593.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00403700058H025001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1967-05-26",
+   "footprint": [
+    [
+     22.215,
+     32.482
+    ],
+    [
+     22.4,
+     32.465
+    ],
+    [
+     22.432,
+     32.815
+    ],
+    [
+     22.25,
+     32.832
+    ],
+    [
+     22.215,
+     32.482
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3042363774,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004037/00058/DZB00403700058H025001-00553.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00403700058H026001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1967-05-26",
+   "footprint": [
+    [
+     22.165,
+     32.515
+    ],
+    [
+     22.365,
+     32.5
+    ],
+    [
+     22.4,
+     32.85
+    ],
+    [
+     22.2,
+     32.865
+    ],
+    [
+     22.165,
+     32.515
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2776463093,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004037/00058/DZB00403700058H026001-00553.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB00403800042H024001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1967-06-07",
+   "footprint": [
+    [
+     21.55,
+     32.65
+    ],
+    [
+     21.75,
+     32.582
+    ],
+    [
+     21.882,
+     32.882
+    ],
+    [
+     21.682,
+     32.95
+    ],
+    [
+     21.55,
+     32.65
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2230678800,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/004038/00042/DZB00403800042H024001-00384.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1043-2201DF029",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1967-08-20",
+   "footprint": [
+    [
+     8.409,
+     32.543
+    ],
+    [
+     11.461,
+     32.988
+    ],
+    [
+     11.372,
+     33.19
+    ],
+    [
+     8.411,
+     32.758
+    ],
+    [
+     8.409,
+     32.543
+    ]
+   ],
+   "stated_resolution": "Stereo Medium",
+   "bytes": 973653108,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1043-2/201D/F/DS1043-2201DF029.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1105-1058DF005",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1968-11-07",
+   "footprint": [
+    [
+     24.233,
+     22.016
+    ],
+    [
+     26.45,
+     22.25
+    ],
+    [
+     26.416,
+     22.383
+    ],
+    [
+     24.25,
+     22.15
+    ],
+    [
+     24.233,
+     22.016
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 753115918,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1105-1/058D/F/DS1105-1058DF005.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1105-1058DF006",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1968-11-07",
+   "footprint": [
+    [
+     24.25,
+     21.9
+    ],
+    [
+     26.466,
+     22.116
+    ],
+    [
+     26.416,
+     22.25
+    ],
+    [
+     24.266,
+     22.033
+    ],
+    [
+     24.25,
+     21.9
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 694829659,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1105-1/058D/F/DS1105-1058DF006.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1105-1058DF007",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1968-11-07",
+   "footprint": [
+    [
+     24.266,
+     21.766
+    ],
+    [
+     26.466,
+     21.983
+    ],
+    [
+     26.433,
+     22.116
+    ],
+    [
+     24.266,
+     21.9
+    ],
+    [
+     24.266,
+     21.766
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 625425486,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1105-1/058D/F/DS1105-1058DF007.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1110-1010DA009",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1970-05-21",
+   "footprint": [
+    [
+     16.55,
+     20.65
+    ],
+    [
+     18.832,
+     20.85
+    ],
+    [
+     18.85,
+     21
+    ],
+    [
+     16.5,
+     20.782
+    ],
+    [
+     16.55,
+     20.65
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 935995360,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1110-1/010D/A/DS1110-1010DA009.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1110-1010DA010",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1970-05-21",
+   "footprint": [
+    [
+     16.55,
+     20.55
+    ],
+    [
+     18.85,
+     20.7
+    ],
+    [
+     18.865,
+     20.85
+    ],
+    [
+     16.515,
+     20.682
+    ],
+    [
+     16.55,
+     20.55
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 464569669,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1110-1/010D/A/DS1110-1010DA010.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1110-1010DF003",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1970-05-22",
+   "footprint": [
+    [
+     16.532,
+     20.6
+    ],
+    [
+     18.865,
+     20.8
+    ],
+    [
+     18.832,
+     20.95
+    ],
+    [
+     16.532,
+     20.732
+    ],
+    [
+     16.532,
+     20.6
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 460297064,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1110-1/010D/F/DS1110-1010DF003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1110-1010DF004",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1970-05-22",
+   "footprint": [
+    [
+     16.55,
+     20.465
+    ],
+    [
+     18.882,
+     20.682
+    ],
+    [
+     18.85,
+     20.832
+    ],
+    [
+     16.55,
+     20.6
+    ],
+    [
+     16.55,
+     20.465
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 947884483,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1110-1/010D/F/DS1110-1010DF004.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1201-200142A001",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1971-06-24",
+   "footprint": [
+    [
+     15.367,
+     31.222
+    ],
+    [
+     16.779,
+     31.034
+    ],
+    [
+     16.868,
+     31.269
+    ],
+    [
+     15.401,
+     31.395
+    ],
+    [
+     15.367,
+     31.222
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1273591252,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1201-2/00142/A/D3C1201-200142A001.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1201-200142A014",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1971-06-24",
+   "footprint": [
+    [
+     14.915,
+     29.125
+    ],
+    [
+     16.298,
+     28.942
+    ],
+    [
+     16.385,
+     29.177
+    ],
+    [
+     14.948,
+     29.299
+    ],
+    [
+     14.915,
+     29.125
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1536437249,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1201-2/00142/A/D3C1201-200142A014.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1201-200142F013",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1971-06-24",
+   "footprint": [
+    [
+     14.969,
+     29.179
+    ],
+    [
+     16.385,
+     28.954
+    ],
+    [
+     16.378,
+     29.201
+    ],
+    [
+     14.989,
+     29.354
+    ],
+    [
+     14.969,
+     29.179
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2327627107,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1201-2/00142/F/D3C1201-200142F013.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1201-400426A005",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1971-07-16",
+   "footprint": [
+    [
+     11.859,
+     31.936
+    ],
+    [
+     15.878,
+     31.529
+    ],
+    [
+     15.971,
+     31.772
+    ],
+    [
+     11.833,
+     32.192
+    ],
+    [
+     11.859,
+     31.936
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6449118328,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1201-4/00426/A/D3C1201-400426A005.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1201-400426A006",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1971-07-16",
+   "footprint": [
+    [
+     11.826,
+     31.77
+    ],
+    [
+     15.839,
+     31.363
+    ],
+    [
+     15.932,
+     31.607
+    ],
+    [
+     11.8,
+     32.026
+    ],
+    [
+     11.826,
+     31.77
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6549054691,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1201-4/00426/A/D3C1201-400426A006.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1201-400426A007",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1971-07-16",
+   "footprint": [
+    [
+     11.793,
+     31.603
+    ],
+    [
+     15.801,
+     31.197
+    ],
+    [
+     15.894,
+     31.44
+    ],
+    [
+     11.767,
+     31.859
+    ],
+    [
+     11.793,
+     31.603
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6604760454,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1201-4/00426/A/D3C1201-400426A007.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1201-400426A008",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1971-07-16",
+   "footprint": [
+    [
+     11.76,
+     31.435
+    ],
+    [
+     15.762,
+     31.03
+    ],
+    [
+     15.855,
+     31.273
+    ],
+    [
+     11.734,
+     31.692
+    ],
+    [
+     11.76,
+     31.435
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6645903622,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1201-4/00426/A/D3C1201-400426A008.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1116-1123DF014",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1972-04-27",
+   "footprint": [
+    [
+     15.747,
+     29.115
+    ],
+    [
+     17.826,
+     29.346
+    ],
+    [
+     17.781,
+     29.481
+    ],
+    [
+     15.752,
+     29.255
+    ],
+    [
+     15.747,
+     29.115
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 855241723,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1116-1/123D/F/DS1116-1123DF014.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1116-1123DF015",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1972-04-27",
+   "footprint": [
+    [
+     15.769,
+     28.99
+    ],
+    [
+     17.842,
+     29.233
+    ],
+    [
+     17.798,
+     29.368
+    ],
+    [
+     15.772,
+     29.13
+    ],
+    [
+     15.769,
+     28.99
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 831200363,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1116-1/123D/F/DS1116-1123DF015.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1116-1123DF016",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1972-04-27",
+   "footprint": [
+    [
+     15.79,
+     28.866
+    ],
+    [
+     17.86,
+     29.119
+    ],
+    [
+     17.812,
+     29.255
+    ],
+    [
+     15.792,
+     29.007
+    ],
+    [
+     15.79,
+     28.866
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 811400005,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1116-1/123D/F/DS1116-1123DF016.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1117-2091DA069",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1972-05-31",
+   "footprint": [
+    [
+     10.774,
+     29.972
+    ],
+    [
+     10.836,
+     30.113
+    ],
+    [
+     8.613,
+     30.5
+    ],
+    [
+     8.61,
+     30.35
+    ],
+    [
+     10.774,
+     29.972
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 573275829,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1117-2/091D/A/DS1117-2091DA069.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1117-2091DA070",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1972-05-31",
+   "footprint": [
+    [
+     10.744,
+     29.845
+    ],
+    [
+     10.806,
+     29.985
+    ],
+    [
+     8.583,
+     30.362
+    ],
+    [
+     8.579,
+     30.211
+    ],
+    [
+     10.744,
+     29.845
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 558009695,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1117-2/091D/A/DS1117-2091DA070.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1117-2091DF039",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1972-05-31",
+   "footprint": [
+    [
+     11.515,
+     33.265
+    ],
+    [
+     11.524,
+     33.415
+    ],
+    [
+     9.301,
+     33.81
+    ],
+    [
+     9.237,
+     33.669
+    ],
+    [
+     11.515,
+     33.265
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 788864034,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1117-2/091D/F/DS1117-2091DF039.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1117-2091DF040",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1972-05-31",
+   "footprint": [
+    [
+     11.484,
+     33.134
+    ],
+    [
+     11.495,
+     33.284
+    ],
+    [
+     9.273,
+     33.679
+    ],
+    [
+     9.21,
+     33.539
+    ],
+    [
+     11.484,
+     33.134
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 849639080,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1117-2/091D/F/DS1117-2091DF040.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DS1117-2091DF041",
+   "collection": "corona2",
+   "camera": "CORONA",
+   "date": "1972-05-31",
+   "footprint": [
+    [
+     11.455,
+     33.005
+    ],
+    [
+     11.465,
+     33.155
+    ],
+    [
+     9.247,
+     33.548
+    ],
+    [
+     9.183,
+     33.41
+    ],
+    [
+     11.455,
+     33.005
+    ]
+   ],
+   "stated_resolution": "Stereo High",
+   "bytes": 823214687,
+   "preview": "https://ims.cr.usgs.gov/browse/DIT/1117-2/091D/F/DS1117-2091DF041.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A002",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.885,
+     32.8
+    ],
+    [
+     15.37,
+     32.53
+    ],
+    [
+     15.396,
+     32.698
+    ],
+    [
+     11.779,
+     33.168
+    ],
+    [
+     11.885,
+     32.8
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2197901282,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A002.jpg",
+   "state": "published (older method)",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "tripoli"
+   ],
+   "layers": [
+    {
+     "layer": "kh9-1972-jul",
+     "region": "tripoli",
+     "control_points": 575,
+     "fitted_error": {
+      "rmse_m": 20.8,
+      "median_m": 11.5,
+      "p90_m": 32.9
+     },
+     "checkpoints": null,
+     "note": "error measured on the fitted points, not on held-back checkpoints",
+     "record": "archive/maps/overlays.json"
+    }
+   ]
+  },
+  {
+   "scene": "D3C1203-100014A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.856,
+     32.64
+    ],
+    [
+     15.333,
+     32.369
+    ],
+    [
+     15.359,
+     32.537
+    ],
+    [
+     11.75,
+     33.008
+    ],
+    [
+     11.856,
+     32.64
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3324411971,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.826,
+     32.481
+    ],
+    [
+     15.297,
+     32.21
+    ],
+    [
+     15.322,
+     32.378
+    ],
+    [
+     11.72,
+     32.849
+    ],
+    [
+     11.826,
+     32.481
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3965941548,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A004.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A005",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.796,
+     32.323
+    ],
+    [
+     15.26,
+     32.051
+    ],
+    [
+     15.285,
+     32.219
+    ],
+    [
+     11.691,
+     32.691
+    ],
+    [
+     11.796,
+     32.323
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3673783460,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A005.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A006",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.767,
+     32.164
+    ],
+    [
+     15.224,
+     31.892
+    ],
+    [
+     15.249,
+     32.06
+    ],
+    [
+     11.662,
+     32.532
+    ],
+    [
+     11.767,
+     32.164
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3686153007,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A006.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A007",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.738,
+     32.005
+    ],
+    [
+     15.187,
+     31.734
+    ],
+    [
+     15.212,
+     31.901
+    ],
+    [
+     11.633,
+     32.373
+    ],
+    [
+     11.738,
+     32.005
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3649326505,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A007.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A008",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.709,
+     31.846
+    ],
+    [
+     15.151,
+     31.575
+    ],
+    [
+     15.176,
+     31.742
+    ],
+    [
+     11.605,
+     32.214
+    ],
+    [
+     11.709,
+     31.846
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4096842776,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A008.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A009",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.68,
+     31.687
+    ],
+    [
+     15.115,
+     31.416
+    ],
+    [
+     15.14,
+     31.583
+    ],
+    [
+     11.576,
+     32.054
+    ],
+    [
+     11.68,
+     31.687
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3589459184,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A009.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A010",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.65,
+     31.527
+    ],
+    [
+     15.079,
+     31.257
+    ],
+    [
+     15.104,
+     31.424
+    ],
+    [
+     11.546,
+     31.895
+    ],
+    [
+     11.65,
+     31.527
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3609944377,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A010.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A011",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.621,
+     31.368
+    ],
+    [
+     15.043,
+     31.098
+    ],
+    [
+     15.067,
+     31.265
+    ],
+    [
+     11.517,
+     31.735
+    ],
+    [
+     11.621,
+     31.368
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3548662207,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A011.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A012",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.591,
+     31.209
+    ],
+    [
+     15.006,
+     30.939
+    ],
+    [
+     15.031,
+     31.106
+    ],
+    [
+     11.487,
+     31.576
+    ],
+    [
+     11.591,
+     31.209
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3580719960,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A012.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A013",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.561,
+     31.049
+    ],
+    [
+     14.971,
+     30.78
+    ],
+    [
+     14.995,
+     30.947
+    ],
+    [
+     11.458,
+     31.416
+    ],
+    [
+     11.561,
+     31.049
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3562829594,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A013.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A014",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.532,
+     30.889
+    ],
+    [
+     14.935,
+     30.621
+    ],
+    [
+     14.959,
+     30.788
+    ],
+    [
+     11.429,
+     31.257
+    ],
+    [
+     11.532,
+     30.889
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3575441473,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A014.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A015",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.502,
+     30.73
+    ],
+    [
+     14.899,
+     30.462
+    ],
+    [
+     14.923,
+     30.629
+    ],
+    [
+     11.398,
+     31.097
+    ],
+    [
+     11.502,
+     30.73
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3587352406,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A015.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A016",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.471,
+     30.571
+    ],
+    [
+     14.863,
+     30.303
+    ],
+    [
+     14.887,
+     30.47
+    ],
+    [
+     11.368,
+     30.938
+    ],
+    [
+     11.471,
+     30.571
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3599012073,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A016.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1203-100014A017",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-07-08",
+   "footprint": [
+    [
+     11.441,
+     30.411
+    ],
+    [
+     14.827,
+     30.144
+    ],
+    [
+     14.851,
+     30.311
+    ],
+    [
+     11.338,
+     30.778
+    ],
+    [
+     11.441,
+     30.411
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3597981904,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1203-1/00014/A/D3C1203-100014A017.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1204-300332F003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1972-11-07",
+   "footprint": [
+    [
+     12.712,
+     32.797
+    ],
+    [
+     14.006,
+     32.684
+    ],
+    [
+     14.041,
+     32.834
+    ],
+    [
+     12.79,
+     33.003
+    ],
+    [
+     12.712,
+     32.797
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2453527089,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1204-3/00332/F/D3C1204-300332F003.jpg",
+   "state": "published (older method)",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "tripoli"
+   ],
+   "layers": [
+    {
+     "layer": "kh9-1972-nov",
+     "region": "tripoli",
+     "control_points": 975,
+     "fitted_error": {
+      "rmse_m": 28.4,
+      "median_m": 8.9,
+      "p90_m": 32.4
+     },
+     "checkpoints": null,
+     "note": "error measured on the fitted points, not on held-back checkpoints",
+     "record": "archive/maps/overlays.json"
+    }
+   ]
+  },
+  {
+   "scene": "D3C1205-100055A011",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1973-03-14",
+   "footprint": [
+    [
+     13.571,
+     32.473
+    ],
+    [
+     15.681,
+     32.246
+    ],
+    [
+     15.755,
+     32.447
+    ],
+    [
+     13.58,
+     32.623
+    ],
+    [
+     13.571,
+     32.473
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3947990623,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1205-1/00055/A/D3C1205-100055A011.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1205-100055F009",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1973-03-14",
+   "footprint": [
+    [
+     13.63,
+     32.682
+    ],
+    [
+     15.781,
+     32.398
+    ],
+    [
+     15.775,
+     32.608
+    ],
+    [
+     13.662,
+     32.83
+    ],
+    [
+     13.63,
+     32.682
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3412692465,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1205-1/00055/F/D3C1205-100055F009.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1205-100055F010",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1973-03-14",
+   "footprint": [
+    [
+     13.603,
+     32.544
+    ],
+    [
+     15.752,
+     32.26
+    ],
+    [
+     15.745,
+     32.47
+    ],
+    [
+     13.635,
+     32.692
+    ],
+    [
+     13.603,
+     32.544
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4140732967,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1205-1/00055/F/D3C1205-100055F010.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1205-100055F011",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1973-03-14",
+   "footprint": [
+    [
+     13.576,
+     32.406
+    ],
+    [
+     15.722,
+     32.122
+    ],
+    [
+     15.715,
+     32.332
+    ],
+    [
+     13.608,
+     32.554
+    ],
+    [
+     13.576,
+     32.406
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4553294043,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1205-1/00055/F/D3C1205-100055F011.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1205-100055F012",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1973-03-14",
+   "footprint": [
+    [
+     13.549,
+     32.268
+    ],
+    [
+     15.692,
+     31.984
+    ],
+    [
+     15.685,
+     32.194
+    ],
+    [
+     13.581,
+     32.416
+    ],
+    [
+     13.549,
+     32.268
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4276547018,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1205-1/00055/F/D3C1205-100055F012.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1205-100055F013",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1973-03-14",
+   "footprint": [
+    [
+     13.522,
+     32.13
+    ],
+    [
+     15.662,
+     31.846
+    ],
+    [
+     15.656,
+     32.056
+    ],
+    [
+     13.554,
+     32.278
+    ],
+    [
+     13.522,
+     32.13
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4127548727,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1205-1/00055/F/D3C1205-100055F013.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB1205-500027L010001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1973-03-14",
+   "footprint": [
+    [
+     12.229,
+     25.781
+    ],
+    [
+     13.373,
+     25.666
+    ],
+    [
+     13.649,
+     27.73
+    ],
+    [
+     12.479,
+     27.85
+    ],
+    [
+     12.229,
+     25.781
+    ]
+   ],
+   "stated_resolution": "20 to 30 feet",
+   "bytes": 2004472220,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/1205-5/00027/DZB1205-500027L010001-00194.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB1206-500043L004001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1973-07-22",
+   "footprint": [
+    [
+     10.014,
+     33.098
+    ],
+    [
+     11.269,
+     32.962
+    ],
+    [
+     11.618,
+     35.063
+    ],
+    [
+     10.333,
+     35.203
+    ],
+    [
+     10.014,
+     33.098
+    ]
+   ],
+   "stated_resolution": "20 to 30 feet",
+   "bytes": 1338378503,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/1206-5/00043/DZB1206-500043L004001-00189.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB1206-500043L005001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1973-07-22",
+   "footprint": [
+    [
+     9.885,
+     32.472
+    ],
+    [
+     11.13,
+     32.337
+    ],
+    [
+     11.474,
+     34.438
+    ],
+    [
+     10.199,
+     34.577
+    ],
+    [
+     9.885,
+     32.472
+    ]
+   ],
+   "stated_resolution": "20 to 30 feet",
+   "bytes": 1305434224,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/1206-5/00043/DZB1206-500043L005001-00189.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1207-400607F002",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-02-03",
+   "footprint": [
+    [
+     20.481,
+     32.911
+    ],
+    [
+     24.103,
+     32.432
+    ],
+    [
+     24.101,
+     32.655
+    ],
+    [
+     20.566,
+     33.124
+    ],
+    [
+     20.481,
+     32.911
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 5989911274,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1207-4/00607/F/D3C1207-400607F002.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1208-200150A017",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-04-26",
+   "footprint": [
+    [
+     9.439,
+     33.33
+    ],
+    [
+     11.623,
+     33.215
+    ],
+    [
+     11.647,
+     33.367
+    ],
+    [
+     9.409,
+     33.545
+    ],
+    [
+     9.439,
+     33.33
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3292915205,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1208-2/00150/A/D3C1208-200150A017.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1208-200150A018",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-04-26",
+   "footprint": [
+    [
+     9.417,
+     33.189
+    ],
+    [
+     11.598,
+     33.075
+    ],
+    [
+     11.622,
+     33.226
+    ],
+    [
+     9.387,
+     33.403
+    ],
+    [
+     9.417,
+     33.189
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3589381731,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1208-2/00150/A/D3C1208-200150A018.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1208-200150A019",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-04-26",
+   "footprint": [
+    [
+     9.395,
+     33.048
+    ],
+    [
+     11.572,
+     32.933
+    ],
+    [
+     11.596,
+     33.085
+    ],
+    [
+     9.366,
+     33.262
+    ],
+    [
+     9.395,
+     33.048
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4808333479,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1208-2/00150/A/D3C1208-200150A019.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1208-200150A020",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-04-26",
+   "footprint": [
+    [
+     9.373,
+     32.907
+    ],
+    [
+     11.547,
+     32.793
+    ],
+    [
+     11.57,
+     32.944
+    ],
+    [
+     9.344,
+     33.121
+    ],
+    [
+     9.373,
+     32.907
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4331650976,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1208-2/00150/A/D3C1208-200150A020.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1208-200150A021",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-04-26",
+   "footprint": [
+    [
+     9.351,
+     32.766
+    ],
+    [
+     11.521,
+     32.652
+    ],
+    [
+     11.545,
+     32.803
+    ],
+    [
+     9.322,
+     32.98
+    ],
+    [
+     9.351,
+     32.766
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4616018052,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1208-2/00150/A/D3C1208-200150A021.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1208-200150A022",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-04-26",
+   "footprint": [
+    [
+     9.33,
+     32.624
+    ],
+    [
+     11.496,
+     32.511
+    ],
+    [
+     11.519,
+     32.662
+    ],
+    [
+     9.3,
+     32.839
+    ],
+    [
+     9.33,
+     32.624
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4624152313,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1208-2/00150/A/D3C1208-200150A022.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1208-200150F016",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-04-26",
+   "footprint": [
+    [
+     9.431,
+     33.421
+    ],
+    [
+     11.669,
+     33.262
+    ],
+    [
+     11.681,
+     33.416
+    ],
+    [
+     9.501,
+     33.63
+    ],
+    [
+     9.431,
+     33.421
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4105343799,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1208-2/00150/F/D3C1208-200150F016.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1208-200150F017",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-04-26",
+   "footprint": [
+    [
+     9.41,
+     33.28
+    ],
+    [
+     11.643,
+     33.122
+    ],
+    [
+     11.656,
+     33.275
+    ],
+    [
+     9.48,
+     33.488
+    ],
+    [
+     9.41,
+     33.28
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3905656869,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1208-2/00150/F/D3C1208-200150F017.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1209-200166A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-11-22",
+   "footprint": [
+    [
+     15.529,
+     31.288
+    ],
+    [
+     16.762,
+     31.118
+    ],
+    [
+     16.84,
+     31.323
+    ],
+    [
+     15.56,
+     31.439
+    ],
+    [
+     15.529,
+     31.288
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2560338645,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1209-2/00166/A/D3C1209-200166A003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1209-200166F003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1974-11-22",
+   "footprint": [
+    [
+     15.546,
+     31.195
+    ],
+    [
+     16.806,
+     30.991
+    ],
+    [
+     16.801,
+     31.207
+    ],
+    [
+     15.565,
+     31.348
+    ],
+    [
+     15.546,
+     31.195
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1860284941,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1209-2/00166/F/D3C1209-200166F003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1211-400762F005",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-03-20",
+   "footprint": [
+    [
+     11.726,
+     33.042
+    ],
+    [
+     13.784,
+     32.792
+    ],
+    [
+     13.795,
+     32.969
+    ],
+    [
+     11.776,
+     33.215
+    ],
+    [
+     11.726,
+     33.042
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3578815577,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1211-4/00762/F/D3C1211-400762F005.jpg",
+   "state": "published (older method)",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "tripoli"
+   ],
+   "layers": [
+    {
+     "layer": "kh9-1976-north",
+     "region": "tripoli",
+     "control_points": 357,
+     "fitted_error": {
+      "rmse_m": 9.9,
+      "median_m": 4.8,
+      "p90_m": 15.6
+     },
+     "checkpoints": null,
+     "note": "error measured on the fitted points, not on held-back checkpoints",
+     "record": "archive/maps/overlays.json"
+    }
+   ]
+  },
+  {
+   "scene": "D3C1211-400762F006",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-03-20",
+   "footprint": [
+    [
+     11.697,
+     32.897
+    ],
+    [
+     13.752,
+     32.647
+    ],
+    [
+     13.763,
+     32.824
+    ],
+    [
+     11.746,
+     33.07
+    ],
+    [
+     11.697,
+     32.897
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4052256151,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1211-4/00762/F/D3C1211-400762F006.jpg",
+   "state": "published (older method)",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "tripoli"
+   ],
+   "layers": [
+    {
+     "layer": "kh9-1976-south",
+     "region": "tripoli",
+     "control_points": 968,
+     "fitted_error": {
+      "rmse_m": 20.1,
+      "median_m": 5.7,
+      "p90_m": 22.4
+     },
+     "checkpoints": null,
+     "note": "error measured on the fitted points, not on held-back checkpoints",
+     "record": "archive/maps/overlays.json"
+    }
+   ]
+  },
+  {
+   "scene": "D3C1211-400762F007",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-03-20",
+   "footprint": [
+    [
+     11.668,
+     32.752
+    ],
+    [
+     13.719,
+     32.502
+    ],
+    [
+     13.73,
+     32.679
+    ],
+    [
+     11.717,
+     32.926
+    ],
+    [
+     11.668,
+     32.752
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4527553255,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1211-4/00762/F/D3C1211-400762F007.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1211-400762F008",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-03-20",
+   "footprint": [
+    [
+     11.638,
+     32.607
+    ],
+    [
+     13.687,
+     32.358
+    ],
+    [
+     13.698,
+     32.535
+    ],
+    [
+     11.688,
+     32.781
+    ],
+    [
+     11.638,
+     32.607
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4312517370,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1211-4/00762/F/D3C1211-400762F008.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1211-400762F009",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-03-20",
+   "footprint": [
+    [
+     11.609,
+     32.462
+    ],
+    [
+     13.655,
+     32.213
+    ],
+    [
+     13.665,
+     32.39
+    ],
+    [
+     11.659,
+     32.636
+    ],
+    [
+     11.609,
+     32.462
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4171437302,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1211-4/00762/F/D3C1211-400762F009.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1211-400762F010",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-03-20",
+   "footprint": [
+    [
+     11.58,
+     32.317
+    ],
+    [
+     13.622,
+     32.068
+    ],
+    [
+     13.633,
+     32.245
+    ],
+    [
+     11.629,
+     32.49
+    ],
+    [
+     11.58,
+     32.317
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3982189886,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1211-4/00762/F/D3C1211-400762F010.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB1212-500041L002001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1976-07-19",
+   "footprint": [
+    [
+     13.143,
+     31.304
+    ],
+    [
+     14.406,
+     31.152
+    ],
+    [
+     14.786,
+     33.304
+    ],
+    [
+     13.497,
+     33.463
+    ],
+    [
+     13.143,
+     31.304
+    ]
+   ],
+   "stated_resolution": "20 to 30 feet",
+   "bytes": 1793114664,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/1212-5/00041/DZB1212-500041L002001-00050.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1212-200449A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-08-28",
+   "footprint": [
+    [
+     19.561,
+     32.163
+    ],
+    [
+     20.566,
+     32.066
+    ],
+    [
+     20.589,
+     32.217
+    ],
+    [
+     19.565,
+     32.341
+    ],
+    [
+     19.561,
+     32.163
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1843265990,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1212-2/00449/A/D3C1212-200449A003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ]
+  },
+  {
+   "scene": "D3C1212-200449A004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-08-28",
+   "footprint": [
+    [
+     19.53,
+     32.018
+    ],
+    [
+     20.533,
+     31.921
+    ],
+    [
+     20.556,
+     32.072
+    ],
+    [
+     19.533,
+     32.196
+    ],
+    [
+     19.53,
+     32.018
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1822537271,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1212-2/00449/A/D3C1212-200449A004.jpg",
+   "state": "in the shared cache",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "765cafd99225c2ae13b0e8c517fead532a3251c4cdb80241f2625dee393bcb5e",
+    "files": [
+     {
+      "name": "D3C1212-200449A004_a.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 478842929,
+      "sha256": "dc59a0f8b49f87a322a9e30e1a57510888d382b5b8390fbfe41d42956c1af083"
+     },
+     {
+      "name": "D3C1212-200449A004_b.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 621339358,
+      "sha256": "e8e14d7280a5ed024747f5a39e62230ef60b521d8b6aad51f84ab43b800e63d0"
+     },
+     {
+      "name": "D3C1212-200449A004_c.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 328594912,
+      "sha256": "03faeee7c386a0d4e50146ff45462759569ba91c4794d4d74812dd846e15cb74"
+     },
+     {
+      "name": "D3C1212-200449A004_d.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 234055232,
+      "sha256": "27c1f23ca7924a5145bb3c50ff7775f2a8a351aad97abcee3138e1bc6aca9df7"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "D3C1212-200449F004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-08-28",
+   "footprint": [
+    [
+     19.523,
+     31.959
+    ],
+    [
+     20.543,
+     31.84
+    ],
+    [
+     20.571,
+     31.99
+    ],
+    [
+     19.575,
+     32.131
+    ],
+    [
+     19.523,
+     31.959
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1237838225,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1212-2/00449/F/D3C1212-200449F004.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ]
+  },
+  {
+   "scene": "DZB1212-500244L001001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1976-08-28",
+   "footprint": [
+    [
+     19.767,
+     31.053
+    ],
+    [
+     21.016,
+     30.903
+    ],
+    [
+     21.392,
+     33.039
+    ],
+    [
+     20.117,
+     33.196
+    ],
+    [
+     19.767,
+     31.053
+    ]
+   ],
+   "stated_resolution": "20 to 30 feet",
+   "bytes": 1497172673,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/1212-5/00244/DZB1212-500244L001001-00093.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ]
+  },
+  {
+   "scene": "D3C1212-200457A002",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-08-29",
+   "footprint": [
+    [
+     23.458,
+     31.878
+    ],
+    [
+     27.547,
+     31.5
+    ],
+    [
+     27.596,
+     31.672
+    ],
+    [
+     23.371,
+     32.208
+    ],
+    [
+     23.458,
+     31.878
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2898956156,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1212-2/00457/A/D3C1212-200457A002.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1212-200457A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-08-29",
+   "footprint": [
+    [
+     23.429,
+     31.733
+    ],
+    [
+     27.512,
+     31.356
+    ],
+    [
+     27.561,
+     31.527
+    ],
+    [
+     23.342,
+     32.063
+    ],
+    [
+     23.429,
+     31.733
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3551564657,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1212-2/00457/A/D3C1212-200457A003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1212-200457A004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1976-08-29",
+   "footprint": [
+    [
+     23.401,
+     31.588
+    ],
+    [
+     27.478,
+     31.211
+    ],
+    [
+     27.526,
+     31.383
+    ],
+    [
+     23.314,
+     31.918
+    ],
+    [
+     23.401,
+     31.588
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 5385528392,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1212-2/00457/A/D3C1212-200457A004.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1213-100061A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1977-07-06",
+   "footprint": [
+    [
+     20.583,
+     32.943
+    ],
+    [
+     24.12,
+     32.543
+    ],
+    [
+     24.204,
+     32.754
+    ],
+    [
+     20.565,
+     33.167
+    ],
+    [
+     20.583,
+     32.943
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2715573406,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1213-1/00061/A/D3C1213-100061A003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "DZB1213-500053L003001",
+   "collection": "declassii",
+   "camera": "KH-7 GAMBIT",
+   "date": "1977-07-13",
+   "footprint": [
+    [
+     19.738,
+     30.457
+    ],
+    [
+     21.006,
+     30.301
+    ],
+    [
+     21.392,
+     32.481
+    ],
+    [
+     20.1,
+     32.644
+    ],
+    [
+     19.738,
+     30.457
+    ]
+   ],
+   "stated_resolution": "20 to 30 feet",
+   "bytes": 1744572267,
+   "preview": "https://ims.cr.usgs.gov/browse/declassii/1213-5/00053/DZB1213-500053L003001-00062.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ]
+  },
+  {
+   "scene": "D3C1213-200240F005",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1977-08-10",
+   "footprint": [
+    [
+     13.968,
+     26.703
+    ],
+    [
+     14.949,
+     26.553
+    ],
+    [
+     14.96,
+     26.733
+    ],
+    [
+     13.994,
+     26.857
+    ],
+    [
+     13.968,
+     26.703
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2621808611,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1213-2/00240/F/D3C1213-200240F005.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1213-200439F007",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1977-09-05",
+   "footprint": [
+    [
+     16.094,
+     21.41
+    ],
+    [
+     17.984,
+     21.154
+    ],
+    [
+     17.993,
+     21.334
+    ],
+    [
+     16.141,
+     21.587
+    ],
+    [
+     16.094,
+     21.41
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4128935103,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1213-2/00439/F/D3C1213-200439F007.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-100048F030",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-03-20",
+   "footprint": [
+    [
+     10.95,
+     25.749
+    ],
+    [
+     12.88,
+     25.505
+    ],
+    [
+     12.889,
+     25.684
+    ],
+    [
+     10.997,
+     25.924
+    ],
+    [
+     10.95,
+     25.749
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4301245979,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-1/00048/F/D3C1214-100048F030.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-100048F031",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-03-20",
+   "footprint": [
+    [
+     10.923,
+     25.604
+    ],
+    [
+     12.851,
+     25.36
+    ],
+    [
+     12.859,
+     25.538
+    ],
+    [
+     10.969,
+     25.779
+    ],
+    [
+     10.923,
+     25.604
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4250700545,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-1/00048/F/D3C1214-100048F031.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-100222F003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-04-11",
+   "footprint": [
+    [
+     10.436,
+     32.941
+    ],
+    [
+     12.727,
+     32.703
+    ],
+    [
+     12.747,
+     32.86
+    ],
+    [
+     10.518,
+     33.154
+    ],
+    [
+     10.436,
+     32.941
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4088434473,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-1/00222/F/D3C1214-100222F003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-100222F004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-04-11",
+   "footprint": [
+    [
+     10.407,
+     32.794
+    ],
+    [
+     12.695,
+     32.557
+    ],
+    [
+     12.714,
+     32.714
+    ],
+    [
+     10.489,
+     33.007
+    ],
+    [
+     10.407,
+     32.794
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4572853954,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-1/00222/F/D3C1214-100222F004.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-100222F005",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-04-11",
+   "footprint": [
+    [
+     10.377,
+     32.648
+    ],
+    [
+     12.662,
+     32.411
+    ],
+    [
+     12.682,
+     32.568
+    ],
+    [
+     10.459,
+     32.861
+    ],
+    [
+     10.377,
+     32.648
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4430043027,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-1/00222/F/D3C1214-100222F005.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-100222F006",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-04-11",
+   "footprint": [
+    [
+     10.348,
+     32.502
+    ],
+    [
+     12.629,
+     32.265
+    ],
+    [
+     12.649,
+     32.422
+    ],
+    [
+     10.43,
+     32.715
+    ],
+    [
+     10.348,
+     32.502
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4345826634,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-1/00222/F/D3C1214-100222F006.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-100222F007",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-04-11",
+   "footprint": [
+    [
+     10.319,
+     32.356
+    ],
+    [
+     12.597,
+     32.119
+    ],
+    [
+     12.616,
+     32.276
+    ],
+    [
+     10.401,
+     32.569
+    ],
+    [
+     10.319,
+     32.356
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4328577185,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-1/00222/F/D3C1214-100222F007.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-300831F003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-02",
+   "footprint": [
+    [
+     22.003,
+     32.653
+    ],
+    [
+     23.409,
+     32.536
+    ],
+    [
+     23.446,
+     32.699
+    ],
+    [
+     22.088,
+     32.877
+    ],
+    [
+     22.003,
+     32.653
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2162764222,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-3/00831/F/D3C1214-300831F003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.291,
+     32.516
+    ],
+    [
+     11.65,
+     32.18
+    ],
+    [
+     11.645,
+     32.412
+    ],
+    [
+     9.328,
+     32.679
+    ],
+    [
+     9.291,
+     32.516
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4446698507,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.259,
+     32.365
+    ],
+    [
+     11.615,
+     32.029
+    ],
+    [
+     11.609,
+     32.261
+    ],
+    [
+     9.296,
+     32.528
+    ],
+    [
+     9.259,
+     32.365
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4670817967,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F004.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F005",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.227,
+     32.215
+    ],
+    [
+     11.579,
+     31.878
+    ],
+    [
+     11.574,
+     32.11
+    ],
+    [
+     9.264,
+     32.377
+    ],
+    [
+     9.227,
+     32.215
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4614762816,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F005.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F006",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.196,
+     32.064
+    ],
+    [
+     11.544,
+     31.727
+    ],
+    [
+     11.538,
+     31.958
+    ],
+    [
+     9.232,
+     32.226
+    ],
+    [
+     9.196,
+     32.064
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4446937529,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F006.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F007",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.164,
+     31.913
+    ],
+    [
+     11.508,
+     31.575
+    ],
+    [
+     11.503,
+     31.807
+    ],
+    [
+     9.2,
+     32.075
+    ],
+    [
+     9.164,
+     31.913
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4632453333,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F007.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F008",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.132,
+     31.761
+    ],
+    [
+     11.473,
+     31.423
+    ],
+    [
+     11.468,
+     31.655
+    ],
+    [
+     9.168,
+     31.923
+    ],
+    [
+     9.132,
+     31.761
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4589562092,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F008.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F009",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.1,
+     31.608
+    ],
+    [
+     11.438,
+     31.271
+    ],
+    [
+     11.432,
+     31.502
+    ],
+    [
+     9.136,
+     31.771
+    ],
+    [
+     9.1,
+     31.608
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4590158783,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F009.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F010",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.068,
+     31.456
+    ],
+    [
+     11.402,
+     31.118
+    ],
+    [
+     11.397,
+     31.35
+    ],
+    [
+     9.105,
+     31.619
+    ],
+    [
+     9.068,
+     31.456
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4580308103,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F010.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F011",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.037,
+     31.304
+    ],
+    [
+     11.368,
+     30.966
+    ],
+    [
+     11.363,
+     31.198
+    ],
+    [
+     9.073,
+     31.466
+    ],
+    [
+     9.037,
+     31.304
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4557165709,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F011.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F012",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     9.006,
+     31.151
+    ],
+    [
+     11.333,
+     30.814
+    ],
+    [
+     11.328,
+     31.046
+    ],
+    [
+     9.042,
+     31.314
+    ],
+    [
+     9.006,
+     31.151
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4465996856,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F012.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F013",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     8.974,
+     30.998
+    ],
+    [
+     11.298,
+     30.662
+    ],
+    [
+     11.293,
+     30.893
+    ],
+    [
+     9.01,
+     31.161
+    ],
+    [
+     8.974,
+     30.998
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4394660863,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F013.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F014",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     8.942,
+     30.846
+    ],
+    [
+     11.263,
+     30.509
+    ],
+    [
+     11.258,
+     30.741
+    ],
+    [
+     8.978,
+     31.009
+    ],
+    [
+     8.942,
+     30.846
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4327459164,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F014.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F015",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     8.911,
+     30.693
+    ],
+    [
+     11.229,
+     30.357
+    ],
+    [
+     11.223,
+     30.589
+    ],
+    [
+     8.947,
+     30.856
+    ],
+    [
+     8.911,
+     30.693
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4440212378,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F015.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F016",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     8.879,
+     30.541
+    ],
+    [
+     11.194,
+     30.205
+    ],
+    [
+     11.188,
+     30.437
+    ],
+    [
+     8.915,
+     30.704
+    ],
+    [
+     8.879,
+     30.541
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4390470816,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F016.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F017",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     8.848,
+     30.388
+    ],
+    [
+     11.159,
+     30.053
+    ],
+    [
+     11.153,
+     30.285
+    ],
+    [
+     8.884,
+     30.551
+    ],
+    [
+     8.848,
+     30.388
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4441233694,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F017.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F018",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     8.817,
+     30.235
+    ],
+    [
+     11.124,
+     29.901
+    ],
+    [
+     11.119,
+     30.133
+    ],
+    [
+     8.852,
+     30.398
+    ],
+    [
+     8.817,
+     30.235
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4661927426,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F018.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F019",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     8.785,
+     30.083
+    ],
+    [
+     11.09,
+     29.749
+    ],
+    [
+     11.085,
+     29.981
+    ],
+    [
+     8.821,
+     30.246
+    ],
+    [
+     8.785,
+     30.083
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4627976022,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F019.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401017F020",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-07-25",
+   "footprint": [
+    [
+     8.754,
+     29.93
+    ],
+    [
+     11.055,
+     29.597
+    ],
+    [
+     11.05,
+     29.829
+    ],
+    [
+     8.789,
+     30.093
+    ],
+    [
+     8.754,
+     29.93
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4585074197,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01017/F/D3C1214-401017F020.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401148A004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-08-08",
+   "footprint": [
+    [
+     10.768,
+     26.59
+    ],
+    [
+     17.043,
+     26.163
+    ],
+    [
+     17.218,
+     26.481
+    ],
+    [
+     10.674,
+     26.94
+    ],
+    [
+     10.768,
+     26.59
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 9182498788,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01148/A/D3C1214-401148A004.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401209A002",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-08-15",
+   "footprint": [
+    [
+     24.979,
+     26.53
+    ],
+    [
+     31.239,
+     26.106
+    ],
+    [
+     31.413,
+     26.423
+    ],
+    [
+     24.885,
+     26.88
+    ],
+    [
+     24.979,
+     26.53
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 9700873037,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01209/A/D3C1214-401209A002.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401209A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-08-15",
+   "footprint": [
+    [
+     24.832,
+     25.706
+    ],
+    [
+     31.058,
+     25.285
+    ],
+    [
+     31.231,
+     25.603
+    ],
+    [
+     24.739,
+     26.057
+    ],
+    [
+     24.832,
+     25.706
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 9153984387,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01209/A/D3C1214-401209A003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1214-401451A006",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1978-09-06",
+   "footprint": [
+    [
+     5.139,
+     25.113
+    ],
+    [
+     11.326,
+     24.698
+    ],
+    [
+     11.498,
+     25.017
+    ],
+    [
+     5.046,
+     25.462
+    ],
+    [
+     5.139,
+     25.113
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 8739530464,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1214-4/01451/A/D3C1214-401451A006.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1215-200378A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1979-04-30",
+   "footprint": [
+    [
+     19.427,
+     32.184
+    ],
+    [
+     20.404,
+     32.088
+    ],
+    [
+     20.436,
+     32.252
+    ],
+    [
+     19.439,
+     32.35
+    ],
+    [
+     19.427,
+     32.184
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1658116001,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1215-2/00378/A/D3C1215-200378A003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ]
+  },
+  {
+   "scene": "D3C1215-200378A004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1979-04-30",
+   "footprint": [
+    [
+     19.395,
+     32.031
+    ],
+    [
+     20.37,
+     31.935
+    ],
+    [
+     20.402,
+     32.099
+    ],
+    [
+     19.407,
+     32.197
+    ],
+    [
+     19.395,
+     32.031
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1823249332,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1215-2/00378/A/D3C1215-200378A004.jpg",
+   "state": "in the shared cache",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "f770c7c3ed53598302a23877c841ab7fdd9da1959bc76bae3352e906b90f7080",
+    "files": [
+     {
+      "name": "D3C1215-200378A004_a.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 560752264,
+      "sha256": "aa185d9bfe960129472af16c972d6c1bdf862cff38dffc4f82079f7591fbb7ed"
+     },
+     {
+      "name": "D3C1215-200378A004_b.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 499959684,
+      "sha256": "ef8fc8b5f1efcdf2f3f02fd0676f49650aaf9e062bd5bdd1ba650234b541a276"
+     },
+     {
+      "name": "D3C1215-200378A004_c.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 309927711,
+      "sha256": "ecb9c7e910a45ee013fe7f38f7cd2af5893bc2ab4b9f57df1d5f1b1e3809e2af"
+     },
+     {
+      "name": "D3C1215-200378A004_d.tif",
+      "width": 37389,
+      "height": 24867,
+      "bytes": 318792118,
+      "sha256": "b3e51b43ef8e1bdef14c7587649403103946b552bbfba81b56f2eff16d3e19dc"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "D3C1215-200427A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1979-05-04",
+   "footprint": [
+    [
+     15.895,
+     31.242
+    ],
+    [
+     16.941,
+     31.154
+    ],
+    [
+     16.962,
+     31.312
+    ],
+    [
+     15.895,
+     31.428
+    ],
+    [
+     15.895,
+     31.242
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2079619397,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1215-2/00427/A/D3C1215-200427A003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1215-200427F003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1979-05-04",
+   "footprint": [
+    [
+     15.89,
+     31.181
+    ],
+    [
+     16.954,
+     31.07
+    ],
+    [
+     16.981,
+     31.228
+    ],
+    [
+     15.942,
+     31.363
+    ],
+    [
+     15.89,
+     31.181
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2054770464,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1215-2/00427/F/D3C1215-200427F003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1215-200515F010",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1979-05-12",
+   "footprint": [
+    [
+     12.324,
+     31.892
+    ],
+    [
+     13.696,
+     31.674
+    ],
+    [
+     13.691,
+     31.908
+    ],
+    [
+     12.344,
+     32.058
+    ],
+    [
+     12.324,
+     31.892
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2215766086,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1215-2/00515/F/D3C1215-200515F010.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1215-401176F003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1979-08-07",
+   "footprint": [
+    [
+     10.781,
+     33.011
+    ],
+    [
+     12.194,
+     32.894
+    ],
+    [
+     12.231,
+     33.058
+    ],
+    [
+     10.866,
+     33.235
+    ],
+    [
+     10.781,
+     33.011
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 1714440931,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1215-4/01176/F/D3C1215-401176F003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1216-100056A027",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1980-06-24",
+   "footprint": [
+    [
+     16.221,
+     21.225
+    ],
+    [
+     18.337,
+     21.042
+    ],
+    [
+     18.365,
+     21.206
+    ],
+    [
+     16.2,
+     21.458
+    ],
+    [
+     16.221,
+     21.225
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4354586621,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1216-1/00056/A/D3C1216-100056A027.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1216-100056A028",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1980-06-24",
+   "footprint": [
+    [
+     16.193,
+     21.073
+    ],
+    [
+     18.308,
+     20.891
+    ],
+    [
+     18.336,
+     21.054
+    ],
+    [
+     16.172,
+     21.307
+    ],
+    [
+     16.193,
+     21.073
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4426423763,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1216-1/00056/A/D3C1216-100056A028.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1216-100056A029",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1980-06-24",
+   "footprint": [
+    [
+     16.165,
+     20.922
+    ],
+    [
+     18.279,
+     20.739
+    ],
+    [
+     18.307,
+     20.903
+    ],
+    [
+     16.145,
+     21.155
+    ],
+    [
+     16.165,
+     20.922
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4392129746,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1216-1/00056/A/D3C1216-100056A029.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1216-100140A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1980-07-03",
+   "footprint": [
+    [
+     21.774,
+     32.852
+    ],
+    [
+     22.76,
+     32.763
+    ],
+    [
+     22.791,
+     32.926
+    ],
+    [
+     21.785,
+     33.018
+    ],
+    [
+     21.774,
+     32.852
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2227746869,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1216-1/00140/A/D3C1216-100140A003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1216-200396F011",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1980-08-05",
+   "footprint": [
+    [
+     12.001,
+     26.58
+    ],
+    [
+     13.339,
+     26.463
+    ],
+    [
+     13.374,
+     26.629
+    ],
+    [
+     12.082,
+     26.807
+    ],
+    [
+     12.001,
+     26.58
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2333758360,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1216-2/00396/F/D3C1216-200396F011.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1216-200396F012",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1980-08-05",
+   "footprint": [
+    [
+     11.972,
+     26.426
+    ],
+    [
+     13.309,
+     26.309
+    ],
+    [
+     13.343,
+     26.475
+    ],
+    [
+     12.053,
+     26.653
+    ],
+    [
+     11.972,
+     26.426
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2428196325,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1216-2/00396/F/D3C1216-200396F012.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1216-300685F017",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1980-09-13",
+   "footprint": [
+    [
+     13.274,
+     26.729
+    ],
+    [
+     14.598,
+     26.613
+    ],
+    [
+     14.633,
+     26.777
+    ],
+    [
+     13.354,
+     26.953
+    ],
+    [
+     13.274,
+     26.729
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2298278495,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1216-3/00685/F/D3C1216-300685F017.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1216-300685F018",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1980-09-13",
+   "footprint": [
+    [
+     13.245,
+     26.576
+    ],
+    [
+     14.568,
+     26.46
+    ],
+    [
+     14.602,
+     26.624
+    ],
+    [
+     13.325,
+     26.8
+    ],
+    [
+     13.245,
+     26.576
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2333189358,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1216-3/00685/F/D3C1216-300685F018.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1216-300685F019",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1980-09-13",
+   "footprint": [
+    [
+     13.216,
+     26.423
+    ],
+    [
+     14.538,
+     26.307
+    ],
+    [
+     14.572,
+     26.471
+    ],
+    [
+     13.296,
+     26.647
+    ],
+    [
+     13.216,
+     26.423
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 2434482140,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1216-3/00685/F/D3C1216-300685F019.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1217-402021A005",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1982-11-11",
+   "footprint": [
+    [
+     19.986,
+     30.791
+    ],
+    [
+     22.276,
+     30.522
+    ],
+    [
+     22.358,
+     30.744
+    ],
+    [
+     19.998,
+     30.957
+    ],
+    [
+     19.986,
+     30.791
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4250930762,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1217-4/02021/A/D3C1217-402021A005.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1217-402021A006",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1982-11-11",
+   "footprint": [
+    [
+     19.955,
+     30.638
+    ],
+    [
+     22.241,
+     30.369
+    ],
+    [
+     22.323,
+     30.592
+    ],
+    [
+     19.967,
+     30.804
+    ],
+    [
+     19.955,
+     30.638
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4316668851,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1217-4/02021/A/D3C1217-402021A006.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1217-402021A008",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1982-11-11",
+   "footprint": [
+    [
+     19.893,
+     30.332
+    ],
+    [
+     22.172,
+     30.065
+    ],
+    [
+     22.254,
+     30.287
+    ],
+    [
+     19.905,
+     30.499
+    ],
+    [
+     19.893,
+     30.332
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4286791506,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1217-4/02021/A/D3C1217-402021A008.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1217-402021A010",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1982-11-11",
+   "footprint": [
+    [
+     19.831,
+     30.027
+    ],
+    [
+     22.103,
+     29.76
+    ],
+    [
+     22.184,
+     29.983
+    ],
+    [
+     19.842,
+     30.193
+    ],
+    [
+     19.831,
+     30.027
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4267576603,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1217-4/02021/A/D3C1217-402021A010.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1218-100323A003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1983-08-13",
+   "footprint": [
+    [
+     12.484,
+     32.796
+    ],
+    [
+     16.202,
+     32.41
+    ],
+    [
+     16.287,
+     32.632
+    ],
+    [
+     12.462,
+     33.031
+    ],
+    [
+     12.484,
+     32.796
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 5297871272,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1218-1/00323/A/D3C1218-100323A003.jpg",
+   "state": "published (older method)",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "tripoli"
+   ],
+   "layers": [
+    {
+     "layer": "kh9-1983",
+     "region": "tripoli",
+     "control_points": 1421,
+     "fitted_error": {
+      "rmse_m": 19.8,
+      "median_m": 7.7,
+      "p90_m": 23.0
+     },
+     "checkpoints": null,
+     "note": "error measured on the fitted points, not on held-back checkpoints",
+     "record": "archive/maps/overlays.json"
+    }
+   ]
+  },
+  {
+   "scene": "D3C1218-100344F016",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1983-08-17",
+   "footprint": [
+    [
+     14.622,
+     29.255
+    ],
+    [
+     18.227,
+     28.806
+    ],
+    [
+     18.222,
+     29.036
+    ],
+    [
+     14.703,
+     29.476
+    ],
+    [
+     14.622,
+     29.255
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6582341814,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1218-1/00344/F/D3C1218-100344F016.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1218-100344F017",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1983-08-17",
+   "footprint": [
+    [
+     14.593,
+     29.103
+    ],
+    [
+     18.193,
+     28.655
+    ],
+    [
+     18.187,
+     28.885
+    ],
+    [
+     14.674,
+     29.325
+    ],
+    [
+     14.593,
+     29.103
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6399971092,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1218-1/00344/F/D3C1218-100344F017.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1218-200479F003",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1983-09-06",
+   "footprint": [
+    [
+     6.69,
+     30.439
+    ],
+    [
+     10.374,
+     29.983
+    ],
+    [
+     10.369,
+     30.215
+    ],
+    [
+     6.773,
+     30.663
+    ],
+    [
+     6.69,
+     30.439
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6289979192,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1218-2/00479/F/D3C1218-200479F003.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1218-200479F004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1983-09-06",
+   "footprint": [
+    [
+     6.661,
+     30.287
+    ],
+    [
+     10.339,
+     29.831
+    ],
+    [
+     10.334,
+     30.063
+    ],
+    [
+     6.744,
+     30.511
+    ],
+    [
+     6.661,
+     30.287
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6241464993,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1218-2/00479/F/D3C1218-200479F004.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1218-301302A009",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-01-08",
+   "footprint": [
+    [
+     9.62,
+     32.068
+    ],
+    [
+     13.428,
+     31.682
+    ],
+    [
+     13.516,
+     31.912
+    ],
+    [
+     9.597,
+     32.311
+    ],
+    [
+     9.62,
+     32.068
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6692532779,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1218-3/01302/A/D3C1218-301302A009.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1218-401454A027",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-01-26",
+   "footprint": [
+    [
+     6.222,
+     33.591
+    ],
+    [
+     10.03,
+     33.208
+    ],
+    [
+     10.118,
+     33.434
+    ],
+    [
+     6.197,
+     33.83
+    ],
+    [
+     6.222,
+     33.591
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6184417882,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1218-4/01454/A/D3C1218-401454A027.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1218-401454A028",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-01-26",
+   "footprint": [
+    [
+     6.192,
+     33.435
+    ],
+    [
+     9.992,
+     33.053
+    ],
+    [
+     10.08,
+     33.279
+    ],
+    [
+     6.167,
+     33.674
+    ],
+    [
+     6.192,
+     33.435
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 6285681990,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1218-4/01454/A/D3C1218-401454A028.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100064F017",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-10",
+   "footprint": [
+    [
+     12.849,
+     26.49
+    ],
+    [
+     15.058,
+     26.168
+    ],
+    [
+     15.051,
+     26.398
+    ],
+    [
+     12.882,
+     26.652
+    ],
+    [
+     12.849,
+     26.49
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4185839456,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00064/F/D3C1219-100064F017.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100064F018",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-10",
+   "footprint": [
+    [
+     12.819,
+     26.339
+    ],
+    [
+     15.025,
+     26.017
+    ],
+    [
+     15.018,
+     26.247
+    ],
+    [
+     12.853,
+     26.501
+    ],
+    [
+     12.819,
+     26.339
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4154013786,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00064/F/D3C1219-100064F018.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100064F020",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-10",
+   "footprint": [
+    [
+     12.759,
+     26.036
+    ],
+    [
+     14.959,
+     25.716
+    ],
+    [
+     14.952,
+     25.946
+    ],
+    [
+     12.793,
+     26.198
+    ],
+    [
+     12.759,
+     26.036
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4007296610,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00064/F/D3C1219-100064F020.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100064F021",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-10",
+   "footprint": [
+    [
+     12.729,
+     25.885
+    ],
+    [
+     14.927,
+     25.565
+    ],
+    [
+     14.919,
+     25.795
+    ],
+    [
+     12.763,
+     26.046
+    ],
+    [
+     12.729,
+     25.885
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3904136630,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00064/F/D3C1219-100064F021.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100075A007",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-11",
+   "footprint": [
+    [
+     19.84,
+     32.114
+    ],
+    [
+     21.912,
+     31.905
+    ],
+    [
+     21.961,
+     32.084
+    ],
+    [
+     19.841,
+     32.297
+    ],
+    [
+     19.84,
+     32.114
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4234331459,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00075/A/D3C1219-100075A007.jpg",
+   "state": "in the shared cache",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "424a6dc567edbe73cbeec9f79f22bb994bd6ff48fe304c49be97213de46066b5",
+    "files": [
+     {
+      "name": "D3C1219-100075A007_a.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 592811165,
+      "sha256": "9752e8aab2a172335e65516ef459132d43d3c75749352c1298702e1527ddf222"
+     },
+     {
+      "name": "D3C1219-100075A007_b.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 682004571,
+      "sha256": "73448cf4e0cfa95b427ffef21974ead90e764dde2503098e76b1b881139ece96"
+     },
+     {
+      "name": "D3C1219-100075A007_c.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 696258112,
+      "sha256": "45601aa0508dee725d414033d40ae4139a73dfc07aeb78c40f208a2942e748fb"
+     },
+     {
+      "name": "D3C1219-100075A007_d.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 736498652,
+      "sha256": "7b281e16b81955d91a17c680fca8386703fc32c3b290ef3a3a5a63ae8733f046"
+     },
+     {
+      "name": "D3C1219-100075A007_e.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 710122949,
+      "sha256": "842457b7b5810a31347be3f4fa9c9a5a8460cc9e9df593eba28666b51f90a733"
+     },
+     {
+      "name": "D3C1219-100075A007_f.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 714117672,
+      "sha256": "d84bc9844f01b6f4ec3c0652adf3c23af44bb4b94ba3bbadac1a3fe4c31dd930"
+     },
+     {
+      "name": "D3C1219-100075A007_g.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 310745304,
+      "sha256": "b5de15758094b3f9512eea4ff288a0493f0536ed63b68bcf032bdfc4b66334c5"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "D3C1219-100075A008",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-11",
+   "footprint": [
+    [
+     19.809,
+     31.963
+    ],
+    [
+     21.877,
+     31.755
+    ],
+    [
+     21.926,
+     31.934
+    ],
+    [
+     19.81,
+     32.147
+    ],
+    [
+     19.809,
+     31.963
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4013626442,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00075/A/D3C1219-100075A008.jpg",
+   "state": "in the shared cache",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": [
+    "benghazi"
+   ],
+   "original": {
+    "where": "https://github.com/gelnagar/libya-project/releases/download/usgs-scenes/",
+    "sha256_download": "cef3bf6444b6be19a2e53747a1be75478f68fe3ab1518cf733638e69d93d7dc8",
+    "files": [
+     {
+      "name": "D3C1219-100075A008_a.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 576832879,
+      "sha256": "0d674a6da4c24b40ec0af6dc39d36bb6032c3895ef0c0b006d3ca4975abdb37d"
+     },
+     {
+      "name": "D3C1219-100075A008_b.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 687482423,
+      "sha256": "56eb238b47c8d7f0c7ba4c307b0e2a7f58fedf8dee0feb5956eead518800bb63"
+     },
+     {
+      "name": "D3C1219-100075A008_c.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 712030966,
+      "sha256": "45da22a2fa9f8baa6ca642d687221596e7fc4bf429a8a3ee6ae32a02cb440a4a"
+     },
+     {
+      "name": "D3C1219-100075A008_d.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 700367534,
+      "sha256": "14e276dcd035d3e6a900a09fa59d53bec5118cab319e0186520d880fa166b684"
+     },
+     {
+      "name": "D3C1219-100075A008_e.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 733107863,
+      "sha256": "e03d0d2fce73ad076b344181d60dc76bf19ef2a1dcd98b02284c8d50f8a2813b"
+     },
+     {
+      "name": "D3C1219-100075A008_f.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 754021226,
+      "sha256": "0d12c49bbe580046dbdd45224c554c0bf93a024380d0a2ecd3fbaeff2f29cdc7"
+     },
+     {
+      "name": "D3C1219-100075A008_g.tif",
+      "width": 37286,
+      "height": 24091,
+      "bytes": 365562648,
+      "sha256": "f62cc96de356070bcc89c7105bc46391567f11c66975193dba92b8d0452e3c21"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "D3C1219-100075A009",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-11",
+   "footprint": [
+    [
+     19.778,
+     31.814
+    ],
+    [
+     21.843,
+     31.605
+    ],
+    [
+     21.892,
+     31.784
+    ],
+    [
+     19.779,
+     31.997
+    ],
+    [
+     19.778,
+     31.814
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4063540905,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00075/A/D3C1219-100075A009.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100075A012",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-11",
+   "footprint": [
+    [
+     19.688,
+     31.364
+    ],
+    [
+     21.742,
+     31.156
+    ],
+    [
+     21.79,
+     31.335
+    ],
+    [
+     19.688,
+     31.547
+    ],
+    [
+     19.688,
+     31.364
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3905192102,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00075/A/D3C1219-100075A012.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100075A014",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-11",
+   "footprint": [
+    [
+     19.627,
+     31.064
+    ],
+    [
+     21.675,
+     30.857
+    ],
+    [
+     21.723,
+     31.036
+    ],
+    [
+     19.628,
+     31.247
+    ],
+    [
+     19.627,
+     31.064
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3757748007,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00075/A/D3C1219-100075A014.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100075A015",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-11",
+   "footprint": [
+    [
+     19.597,
+     30.914
+    ],
+    [
+     21.642,
+     30.707
+    ],
+    [
+     21.69,
+     30.886
+    ],
+    [
+     19.598,
+     31.097
+    ],
+    [
+     19.597,
+     30.914
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3823968754,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00075/A/D3C1219-100075A015.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100075A016",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-11",
+   "footprint": [
+    [
+     19.567,
+     30.764
+    ],
+    [
+     21.608,
+     30.558
+    ],
+    [
+     21.656,
+     30.736
+    ],
+    [
+     19.567,
+     30.947
+    ],
+    [
+     19.567,
+     30.764
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3841694321,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00075/A/D3C1219-100075A016.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100075A019",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-11",
+   "footprint": [
+    [
+     19.476,
+     30.314
+    ],
+    [
+     21.509,
+     30.109
+    ],
+    [
+     21.556,
+     30.288
+    ],
+    [
+     19.477,
+     30.497
+    ],
+    [
+     19.476,
+     30.314
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3802838623,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00075/A/D3C1219-100075A019.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100075A020",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-11",
+   "footprint": [
+    [
+     19.446,
+     30.164
+    ],
+    [
+     21.475,
+     29.96
+    ],
+    [
+     21.523,
+     30.138
+    ],
+    [
+     19.447,
+     30.347
+    ],
+    [
+     19.446,
+     30.164
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3879458336,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00075/A/D3C1219-100075A020.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100161A004",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-19",
+   "footprint": [
+    [
+     10.503,
+     26.656
+    ],
+    [
+     12.864,
+     26.42
+    ],
+    [
+     12.919,
+     26.635
+    ],
+    [
+     10.502,
+     26.878
+    ],
+    [
+     10.503,
+     26.656
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4085137912,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00161/A/D3C1219-100161A004.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100175A013",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-20",
+   "footprint": [
+    [
+     15.739,
+     29.05
+    ],
+    [
+     18.148,
+     28.808
+    ],
+    [
+     18.204,
+     29.022
+    ],
+    [
+     15.739,
+     29.271
+    ],
+    [
+     15.739,
+     29.05
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4466739221,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00175/A/D3C1219-100175A013.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100183A023",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-21",
+   "footprint": [
+    [
+     20.606,
+     29.149
+    ],
+    [
+     23.016,
+     28.906
+    ],
+    [
+     23.073,
+     29.121
+    ],
+    [
+     20.606,
+     29.369
+    ],
+    [
+     20.606,
+     29.149
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3922813439,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00183/A/D3C1219-100183A023.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100183A024",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-21",
+   "footprint": [
+    [
+     20.571,
+     28.969
+    ],
+    [
+     22.977,
+     28.727
+    ],
+    [
+     23.034,
+     28.942
+    ],
+    [
+     20.571,
+     29.19
+    ],
+    [
+     20.571,
+     28.969
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 3902505353,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00183/A/D3C1219-100183A024.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  },
+  {
+   "scene": "D3C1219-100183F002",
+   "collection": "declassiii",
+   "camera": "KH-9 HEXAGON",
+   "date": "1984-07-21",
+   "footprint": [
+    [
+     21.354,
+     32.835
+    ],
+    [
+     23.899,
+     32.521
+    ],
+    [
+     23.913,
+     32.741
+    ],
+    [
+     21.415,
+     33.049
+    ],
+    [
+     21.354,
+     32.835
+    ]
+   ],
+   "stated_resolution": "2 to 4 feet",
+   "bytes": 4861683156,
+   "preview": "https://ims.cr.usgs.gov/browse/declass3/1219-1/00183/F/D3C1219-100183F002.jpg",
+   "state": "free to download",
+   "licence": "Public domain (U.S. government work)",
+   "source": "USGS EarthExplorer (EROS Archive, declassified satellite imagery)",
+   "regions": []
+  }
+ ]
+}

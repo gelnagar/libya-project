@@ -1,0 +1,7 @@
+{
+ "id": "benghazi",
+ "name": "Benghazi",
+ "bbox": [19.98, 31.98, 20.35, 32.23],
+ "pilot_bbox": [20.045, 32.085, 20.098, 32.1301],
+ "note": "pilot_bbox is the 5 x 5 km window that holds the most existing Benghazi pins (68 of 117 on 25 Dec 2026)."
+}

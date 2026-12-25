@@ -1,0 +1,21 @@
+name: Imagery search (any region)
+# Searches the declassified film for the regions named in archive/imagery/discover-queue.txt. Orders and downloads nothing.
+on: { workflow_dispatch: {}, push: { branches-ignore: [main], paths: [archive/imagery/discover-queue.txt] } }
+permissions: { contents: write }
+concurrency: { group: imagery-discover, cancel-in-progress: false }
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - run: python3 -m scripts.imagery.discover $(sed 's/#.*//' archive/imagery/discover-queue.txt | xargs -n1 -r printf -- '--region %s ')
+        env: { USGS_USERNAME: '${{ secrets.USGS_USERNAME || vars.USGS_USERNAME }}', USGS_TOKEN: '${{ secrets.USGS_TOKEN || vars.USGS_TOKEN }}' }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/imagery/catalog
+          git diff --cached --quiet && exit 0
+          git commit -m "Imagery search results"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 5)); done; exit 1

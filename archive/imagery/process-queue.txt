@@ -1,3 +1,20 @@
 # "<region> <layer>" per line; pushing a change to this file on a work branch starts the job
 # "again" after it: matched and checked anew, saved work or not
-benghazi benghazi-1979-04 again
+derna derna-1984-07
+derna derna-1978-07
+derna derna-1977-07
+derna derna-1974-02
+bayda bayda-1974-02
+misrata misrata-1973-03
+misrata misrata-1972-07
+sirte sirte-1979-05
+sirte sirte-1974-11
+sirte sirte-1971-06
+tobruk tobruk-1976-08
+tripoli tripoli-1983-08
+tripoli tripoli-1976-03
+tripoli tripoli-1972-11
+tripoli tripoli-1972-07
+zawiya zawiya-1978-04
+zawiya zawiya-1976-03
+zawiya zawiya-1972-07

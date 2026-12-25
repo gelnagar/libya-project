@@ -410,6 +410,23 @@
         h('button', { class: 'btn', text: 'Show ' + g.town + ' on the map', onclick: function () { townOnMap(g); } })]));
     });
   }
+  function about(n, docs) {
+    var a = (window.ATLAS_UNKNOWN_ABOUT || {})[n.id], d = a && docs[a.d], box = h('div', {});
+    if (!a) { box.appendChild(h('p', { class: 'd-text muted', text: 'The documents do not say what this is.' })); return box; }
+    box.appendChild(h('p', { class: 'd-text', text: a.t }));
+    if (d) box.appendChild(h('p', { class: 'un-credit' }, [h('span', { text: 'From' }), ' ', h('a', { href: d.u, target: '_blank', rel: 'noopener', text: d.t })]));
+    return box;
+  }
+  function tabs(body, first, second) {
+    var list = h('div', { class: 'un-tabs', role: 'tablist' }), panes = [first, second];
+    var btns = ['Description', 'Details'].map(function (name, k) {
+      var b = h('button', { type: 'button', role: 'tab', id: 'un-tab-' + k, 'aria-controls': 'un-pane-' + k, text: name, onclick: function () { show(k); },
+        onkeydown: function (ev) { if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { ev.preventDefault(); show(1 - k); btns[1 - k].focus(); } } });
+      list.appendChild(b); panes[k].id = 'un-pane-' + k; panes[k].setAttribute('role', 'tabpanel'); panes[k].setAttribute('aria-labelledby', 'un-tab-' + k); return b;
+    });
+    function show(k) { btns.forEach(function (b, j) { b.setAttribute('aria-selected', String(j === k)); b.tabIndex = j === k ? 0 : -1; panes[j].hidden = j !== k; }); }
+    body.appendChild(list); body.appendChild(first); body.appendChild(second); show(0);
+  }
   function select(i, center) {
     sel = i; paint(); if (center) centerOn(i);
     var n = D.nodes[i], p = picOf(n);
@@ -419,13 +436,15 @@
     API.sheet('Object', picSvg(n, 40), function (body) {
       body.appendChild(h('div', {}, [h('h1', { class: 'd-title', text: n.name })]));
       body.appendChild(h('div', { class: 'un-portrait', html: picSvg(n, 132) }, [h('span', { class: 'un-case', text: caseNo(i) })]));
-      body.appendChild(API.facts([['Object type', n.hub ? 'Town' : PIC_LABEL[p]], ['Roles', n.hub ? '' : (n.roles || []).join('; ')], ['Aliases', (n.aka || []).join(', ')],
+      var more = h('div', {});   // everything about the object's record; behind the "Details" tab where there is a description
+      more.appendChild(API.facts([['Object type', n.hub ? 'Town' : PIC_LABEL[p]], ['Roles', n.hub ? '' : (n.roles || []).join('; ')], ['Aliases', (n.aka || []).join(', ')],
         [n.hub ? 'Entries' : 'Documents', n.n], ['Date range', years(n)], ['Links', n.hub ? '' : links.length], ['Object ID', caseNo(i)]]));
-      if (drawable(n)) body.appendChild(h('p', { class: 'un-credit', text: window.ATLAS_DRAW.caption(n) }));
-      if (hasImg(n) || n.wiki) body.appendChild(h('p', { class: 'un-credit' }, [
+      if (drawable(n)) more.appendChild(h('p', { class: 'un-credit', text: window.ATLAS_DRAW.caption(n) }));
+      if (hasImg(n) || n.wiki) more.appendChild(h('p', { class: 'un-credit' }, [
         hasImg(n) && n.img.why ? h('span', { text: n.img.why + ' ' }) : null,
         hasImg(n) ? h('span', { text: 'Picture: ' + n.img.artist + ', ' + n.img.lic + ', ' }) : null, hasImg(n) ? h('a', { href: n.img.url, target: '_blank', rel: 'noopener', text: 'Wikimedia Commons' }) : null,
         hasImg(n) && n.wiki ? h('span', { text: '. ' }) : null, n.wiki ? h('a', { href: n.wiki, target: '_blank', rel: 'noopener', text: 'Wikipedia article' }) : null]));
+      if (n.hub) body.appendChild(more); else tabs(body, about(n, docs), more);
       if (n.hub) body.appendChild(h('p', { class: 'd-text', text: 'These entries happened in or near ' + n.name + ', but their documents name the town and not the site. They have no place of their own to be drawn at, so they are kept here and not on the map.' }));
       if (n.hub) body.appendChild(h('div', { class: 'row-btns' }, [h('button', { class: 'btn primary', text: 'Show ' + n.name + ' on the map', onclick: function () { townOnMap(n.grp); } }),
         n.grp.twin != null ? h('button', { class: 'btn', text: 'Its links in the files', onclick: function () { select(n.grp.twin, true); } }) : null]));
@@ -444,7 +463,6 @@
         list.appendChild(li);
       });
       body.appendChild(API.section('Source documents', [list]));
-      if (!n.hub) body.appendChild(API.section('How this was made', [h('p', { class: 'd-text', text: 'Claude Haiku read each document and noted who or what it connects. Spellings were merged where they clearly name the same person. The picture only shows the kind of entity; nobody’s face is known or drawn.' })]));
     });
   }
 
@@ -457,7 +475,7 @@
     // pictures found after the data was built (data/unknown-pics.js, scripts/apply-unknown-pics.mjs); a missing file costs nothing
     // and the merges and map links a person approved (data/unknown-links.js, unknown-merge.js); also optional
     var opt = function (src) { return function () { return add(src).catch(function () {}); }; };
-    loading = add('data/unknown.js').then(opt('data/unknown-pics.js')).then(opt('data/unknown-links.js')).then(opt('unknown-merge.js')).then(function () {
+    loading = add('data/unknown.js').then(opt('data/unknown-pics.js')).then(opt('data/unknown-about.js')).then(opt('data/unknown-links.js')).then(opt('unknown-merge.js')).then(function () {
       var P = window.ATLAS_UNKNOWN_PICS || {};
       (window.ATLAS_UNKNOWN.nodes || []).forEach(function (n) { if (!n.img && P[n.id]) n.img = P[n.id]; });
       if (window.ATLAS_UNKNOWN_MERGE && window.ATLAS_UNKNOWN_LINKS) window.ATLAS_UNKNOWN_MERGE(window.ATLAS_UNKNOWN, window.ATLAS_UNKNOWN_LINKS);

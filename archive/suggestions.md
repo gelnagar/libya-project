@@ -16,3 +16,4 @@ The owner's suggestions for the map and its videos, newest last. Add each new on
 | 10 | In Memory: update the dots, with a different shape for each atrocity | Built; preview shown, full video not compiled |
 | 11 | "Where is the tab for the Crimes Against the United States?" | No such tab found; waiting for the owner to say what it should cover |
 | 12 | In the video, call the "In Memory" section "Gaddafi's Crimes"; change its look, contents, pace and narration | Built as a preview; full video not compiled. The live map's In memory page is unchanged |
+| 13 | Reorganize the video so the order makes more conceptual sense | Draft being rendered: place, files, questions, evidence, Gaddafi's Crimes, close. Not published |

@@ -17,3 +17,4 @@ The owner's suggestions for the map and its videos, newest last. Add each new on
 | 11 | "Where is the tab for the Crimes Against the United States?" | No such tab found; waiting for the owner to say what it should cover |
 | 12 | In the video, call the "In Memory" section "Gaddafi's Crimes"; change its look, contents, pace and narration | Built as a preview; full video not compiled. The live map's In memory page is unchanged |
 | 13 | Reorganize the video so the order makes more conceptual sense | Draft being rendered: place, files, questions, evidence, Gaddafi's Crimes, close. Not published |
+| 14 | Have more about Benghazi in the video; tell the owner when something needs to be purchased | Script written; narration needs more voice allowance than is left this month. Waiting for the owner |

@@ -9,5 +9,9 @@ The owner's suggestions for the map and its videos, newest last. Add each new on
 | 3 | Remove the "How this was made" text from those windows | Live |
 | 4 | Zoomed in, lines to crowded icons should not run past other icons | Live (one ring that widens with zoom) |
 | 5 | The same problem shows in the demo videos (inspect only) | Inspected: V2 about 3:00; first video about 0:33–0:45 and 1:24. Videos unchanged |
-| 6 | In the video's opening, the pointer lines should end exactly on their dots | Planned, waiting for the owner's go-ahead |
-| 7 | Open the video with "A single point, no matter how small, can tell a story," (verbatim), then an inspirational segue | Planned, waiting for the owner's go-ahead |
+| 6 | In the video's opening, the pointer lines should end exactly on their dots | Built; preview shown, full video not compiled |
+| 7 | Open the video with "A single point, no matter how small, can tell a story," (verbatim), then an inspirational segue | Built; preview shown, full video not compiled |
+| 8 | Slow the video's Abu Salim section down and read out the hour by hour | Built; preview shown, full video not compiled |
+| 9 | Redesign the video's In Memory section with updated facts, read from every icon | Built; preview shown, full video not compiled |
+| 10 | In Memory: update the dots, with a different shape for each atrocity | Built; preview shown, full video not compiled |
+| 11 | "Where is the tab for the Crimes Against the United States?" | No such tab found; waiting for the owner to say what it should cover |

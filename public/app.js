@@ -305,15 +305,12 @@
       // a place with events on it (the compound with its attacks and strikes) stays in the middle; the events fan out around it
       var EVT = { airstrike: 1, battle: 1, massacre: 1 }, hubs = g.filter(function (a) { return !EVT[a.s.layer]; }), hub = hubs.length === 1 && g.length > 2 ? hubs[0] : (hubs.length === 1 && g.length === 2 ? hubs[0] : null);
       if (hub) { off[hub.s.id] = { dx: Math.round(cx - hub.p.x), dy: Math.round(cy - hub.p.y), p: hub.p, hub: true }; g = g.filter(function (a) { return a !== hub; }); }
-      var n = g.length, rings = n <= 8 ? [n] : [6, n - 6], k = 0, wide = g.some(function (a) { return PRI[a.s.layer]; }) || hub ? 1.35 : 1;
-      rings.forEach(function (m, ri) {
-        var R = ri ? 38 + Math.max(0, m - 12) * 2 : (hub ? Math.max(22, 14 / Math.sin(Math.PI / Math.max(m, 3))) : Math.max(14, 11 / Math.sin(Math.PI / Math.max(m, 3))));
-        if (ri === 0 && n > 8) R = 21;
-        R *= wide;
-        for (var j = 0; j < m; j++, k++) {
-          var ang = -Math.PI / 2 + (j + (ri ? .5 : 0)) * 2 * Math.PI / m, a = g[k];
-          off[a.s.id] = { dx: Math.round(cx + Math.cos(ang) * R - a.p.x), dy: Math.round(cy + Math.sin(ang) * R - a.p.y), p: a.p };
-        }
+      /* One ring, so no line has to run past another icon; it widens as the reader zooms in (owner, Dec 2026). */
+      var n = g.length, wide = g.some(function (a) { return PRI[a.s.layer]; }) || hub ? 1.35 : 1;
+      var R = Math.max(hub ? 22 : 14, (hub ? 14 : 11) / Math.sin(Math.PI / Math.max(n, 3))) * wide * Math.min(1.9, 1 + 0.3 * Math.max(0, z - 15));
+      g.forEach(function (a, k) {
+        var ang = -Math.PI / 2 + k * 2 * Math.PI / n;
+        off[a.s.id] = { dx: Math.round(cx + Math.cos(ang) * R - a.p.x), dy: Math.round(cy + Math.sin(ang) * R - a.p.y), p: a.p };
       });
     });
     SITES.forEach(function (s) {
